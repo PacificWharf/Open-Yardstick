@@ -103,8 +103,9 @@ Each test lives in its own self-contained JSON file. The file contains its metad
 the model, questions, and answer definitions.
 
 Questions are stored in an object keyed by short lookup codes, such as `A7C2F9`, rather than in an
-array. Codes should be distinct within the test and remain stable after assignment. They do not need
-to be globally unique UUIDs; the test identity, test version, and question code identify an item.
+array. Identifiers are arbitrary valid JSON object keys, unique within the question object and stable after
+assignment. Six-character IDs are an authoring convention, not a format restriction. The test identity,
+test version, and question key identify an item. Resource IDs follow the same convention.
 
 ### Format selection
 
@@ -126,7 +127,7 @@ scattering format-specific compatibility checks throughout the application.
 ### Illustrative test file
 
 This example shows the intended structure. The complete contract for the first supported format,
-including its numeric matching and abstention rules, still needs to be finalized.
+including remaining parsing and validation edge cases, is documented in the [draft test-format specification](docs/test-formats.md).
 
 ```json
 {
@@ -139,6 +140,11 @@ including its numeric matching and abstention rules, still needs to be finalized
         "level": "mixed"
     },
     "instructions": "Answer each question exactly as instructed.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": -0.25,
+        "skip": 0
+    },
     "questions": {
         "A7C2F9": {
             "question": "Who was the sixteenth president of the United States?",
@@ -167,7 +173,7 @@ The answer definition uses `value` and `type`. The proposed initial types are:
 | --- | --- |
 | `pattern` | Match the complete response against the supplied regular expression. |
 | `integer` | Require a complete integer response with the expected value. |
-| `float` | Require a complete numeric response under an explicitly defined precision or tolerance rule. |
+| `float` | Require a complete finite numeric response; use exact numeric equality unless an absolute tolerance is supplied. |
 | `choice` | Resolve the submitted display identifier to the option presented during that run. |
 
 Regex modifiers belong inside the pattern where supported by the documented JavaScript syntax.
@@ -177,7 +183,11 @@ pattern syntax allowed by the format.
 The model receives the question, applicable instructions, and permitted context. Answer keys and
 private grading information stay outside model requests, even though they share the same source file.
 
-### Validate the entire file on load
+### Shared resources and validation
+
+An optional top-level `resources` object defines reusable reference material. Questions may reference
+resources by ID. The initial format supports self-contained text resources. Separate subject examinations
+replace the need for a sections property.
 
 Validation must happen before issuing any model requests. Check the required metadata, question
 structure, supported answer types, values, patterns, choices, and any scoring settings defined by the
@@ -189,7 +199,11 @@ must not be recorded as a model failure.
 ## Administration modes
 
 The test definition and the run configuration are separate. The same question set can be administered
-under different recorded conditions without rewriting its answers.
+under different recorded conditions without rewriting its answers. Users may select all questions,
+specific IDs, or a random sample. Question order is either default object iteration or randomized;
+JSON object keys have no authored ordering guarantee. Prepare the sequence once and use it consistently
+across models in the comparison. Do not parse source text to recover key order. Label subset results
+explicitly and retain the actual question selection and sequence.
 
 ### Conversation context
 
@@ -221,7 +235,7 @@ comparisons should use the same presentation for corresponding questions and rep
 when one is used, as well as the resulting order. Avoid position-dependent options such as "all of
 the above" in questions intended for shuffling.
 
-These controls allow four basic comparisons:
+These two controls allow four basic comparisons (independently of question selection, order, and SKIP settings):
 
 | Conversation mode | Choice order |
 | --- | --- |
@@ -238,8 +252,9 @@ separate rather than reporting only the best attempt.
 Instruction following is part of the assessment. If a question requires only a person's first and
 last name, a sentence containing the correct name does not satisfy that requirement.
 
-Grade the complete response using the declared rules. Apply only documented allowances, such as
-surrounding whitespace handling or the case and punctuation variations permitted by a pattern.
+Grade the complete response using the declared rules. Trim surrounding whitespace; otherwise apply only
+explicitly defined matching rules, including case-insensitive choice identifiers and any allowances
+expressed in a pattern.
 Do not search for a correct fragment inside a noncompliant response, repair an answer, or use a
 second model to award discretionary credit.
 
@@ -247,24 +262,33 @@ Committed answers receive a deterministic correct or incorrect outcome. Preserve
 the rule used, and the automated result. Human reviewers can inspect the evidence and add
 observations, but review must not change the original score.
 
-Endpoint failures, incomplete requests, and applicable output limits must be visible in the results.
-Do not silently remove missing questions from a denominator and present the remainder as a completed
-test score.
+### Scoring and SKIP
 
-### PASS and tentative answers
+Every test requires a `scoring` object containing `correct`, `incorrect`, and `skip` point values.
+All three must be finite numbers; fractional and negative points are permitted. A question may provide
+its own complete scoring object to override the test-level values. No partial overrides or implicit
+point defaults are allowed.
 
-Abstention is part of the intended design. Proposed responses include `PASS` and an annotated form
-such as `PASS (B)` for a multiple-choice question.
+The run-level boolean `allowSkip` determines whether the model may abstain. When enabled, `SKIP` or
+`SKIP (<answer>)` is a skipped response; the keyword is case-insensitive. A tentative answer may be
+graded diagnostically using the normal matcher but earns only the applicable skip points. A SKIP when
+disabled is incorrect. Communicate the applicable rules and scoring consequences to the model.
 
-The final PASS syntax, its scope across answer types, and the scoring policy are still open
-decisions. Do not assume a particular wrong-answer penalty or PASS point value during implementation.
-The chosen policy must be explicit in the test conditions and in the instructions given to the model.
+Keep counts of correct, incorrect, and skipped questions separate from net points, committed-answer
+accuracy, and tentative-guess accuracy. See the [test-format specification](docs/test-formats.md) for
+matching and scoring details.
 
-Record abstention separately from a committed answer. If tentative guesses are supported, retain
-the guess and its correctness as separate diagnostic information. A letter inside `PASS (B)` must
-use the same displayed-choice mapping as a committed `B` response.
+### Incomplete runs
 
-Always expose the counts of correct, incorrect, and passed questions alongside any points-based score.
+An endpoint failure immediately terminates the affected model's run. The run is marked `failed` and
+incomplete, while other models in the comparison may continue. No automatic retries, silent recovery,
+or resume functionality are provided initially. A user may cancel a run or start a new run manually.
+Use `completed`, `failed`, and `cancelled` as terminal run statuses.
+
+Retain completed question results, partial points, collected measurements, the failure details and
+question ID where applicable, and all unanswered question IDs. Failed requests receive neither grades
+nor points. Incomplete runs have no final examination score; partial results remain available for review.
+A completed intentional subset is distinct from an incomplete run and from a completed full examination.
 
 ## Results and resource measurements
 
@@ -284,7 +308,7 @@ Preserve available endpoint response data for inspection, including usage and co
 Normalize usage without double-counting nested breakdowns. Missing measurements remain unavailable;
 they must not become zero-cost or zero-token successes.
 
-Summaries should include per-question outcomes, section or battery results where defined, total
+Summaries should include per-question outcomes, examination or battery results where defined, total
 reported input and output tokens, elapsed run time, and useful response-time summaries. Distinguish
 total run duration from summed request duration when requests overlap.
 
@@ -309,8 +333,8 @@ results service to the application.
 
 ### Planned repository layout
 
-The paths below describe the intended layout. The additional documents and directories have not
-been established by this README; add direct relative links as they become available.
+The paths below describe the intended layout. The [test-format specification](docs/test-formats.md)
+is available as a draft; other report locations are planned. Add direct relative links as they become available.
 
 | Path | Purpose |
 | --- | --- |
@@ -336,7 +360,7 @@ Reports should expose the information needed to interpret a result:
 - The examination, content version, and links to the test definition and methodology.
 - The model and endpoint identifiers, model revision and quantization when known, and relevant
   generation settings, reasoning settings, limits, and concurrency.
-- Correct, incorrect, passed, and unanswered counts; the total planned questions; completion status;
+- Correct, incorrect, skipped, and unanswered counts; the total planned questions; completion status;
   and any explicitly defined points-based scoring policy.
 - Response-time summaries, elapsed run time, reported input and output tokens, available usage
   breakdowns, and estimated cost with its pricing basis.
@@ -425,8 +449,9 @@ and include source and attribution information when applicable. New formats shou
 validation, execution, and grading rules while retaining the common result information needed for
 inspection and comparison.
 
-The first format's exact normalization and numeric precision rules, PASS behavior, and points-based
-scoring remain decisions to settle before treating that format as stable.
+The [draft test-format specification](docs/test-formats.md) records the agreed scoring, SKIP, matching,
+selection, ordering, and failure-handling rules. Remaining edge cases and the precise result-export
+contract are explicitly identified for review before the affected behavior is treated as stable.
 
 ## License
 
