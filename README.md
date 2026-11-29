@@ -1,0 +1,433 @@
+# Open Yardstick
+
+**Competence is not proprietary.**
+
+Open Yardstick is an open-source Node.js and Express application for comparing language-model chat
+endpoints through clear, repeatable, exam-style tests. It pairs an accessible local testing harness
+with openly inspectable test materials, grading rules, and benchmark results.
+
+The project asks a practical question: **Which models meet a defined standard of competence, under
+what conditions, and at what cost?**
+
+**Project identifier:** `open-yardstick` — the intended repository and npm package name.
+
+**Status:** Design and initial development. This README describes the intended application and its
+scope. Local setup instructions are a stub and will be completed as the implementation takes shape.
+
+## Benchmark highlights
+
+**No model benchmark results have been published yet.** This section will contain a few measured
+highlights, with links to full reports and their underlying run records once they are available.
+
+The front-page summary will identify the test and version, model configuration, score and question
+count, abstentions, reported token usage, and timing. Detailed reports will explain the conditions
+behind those numbers. Multiple models achieving a perfect score is a meaningful result.
+
+See the [benchmark publication plan](#benchmark-publication) for the planned report locations,
+methodology, and submission approach. This placeholder will be replaced with actual results.
+
+## Why this project exists
+
+A model's ability to solve an exceptional research problem does not tell every user whether that
+model offers a useful improvement for their everyday work. Familiar academic subjects and levels
+provide another way to examine model capability: can a model consistently answer questions that a
+person with a particular level of education or subject knowledge would be expected to handle?
+
+This project supports fixed, understandable tests spanning elementary material through postgraduate
+challenges. Tests can remain useful after several models achieve excellent scores. If two models
+answer every question correctly, the next useful comparison includes how consistently they do so,
+how long they take, and how many resources they consume.
+
+A perfect score using 20,000 tokens and a perfect score using 20 million tokens should both remain
+perfect scores. Their resource requirements should be visible alongside those scores.
+
+The project does not assume that a small open-weight model will match a frontier model, or that a
+frontier model will justify its additional cost. The tests should produce evidence for either outcome.
+
+## Project scope
+
+The application is intended to:
+
+- Provide a friendly local browser interface served by Express.
+- Connect to configurable local or hosted model chat endpoints.
+- Load self-contained JSON test definitions and validate them before execution.
+- Organize tests into batteries covering different subjects and levels.
+- Administer questions independently or in a growing conversation.
+- Present multiple-choice options in their authored order or a randomized order.
+- Grade complete responses using explicit, deterministic answer rules.
+- Preserve model responses and automated outcomes for human inspection.
+- Report correctness, completion, timing, token usage, and other available resource measurements.
+- Export results as JSON and support reviewing saved results without running the test again.
+
+Keep the application straightforward to run and contribute to. It should not require a database,
+application user accounts, a hosted results service, or persistent credential storage.
+
+### Outside the initial scope
+
+- Training, fine-tuning, downloading, or serving the models themselves.
+- Official exam administration, certification, or credentialing.
+- Converting arbitrary question accuracy into official exam scores, human percentiles, or IQ scores.
+- Subjective essay grading or another model deciding whether a response deserves credit.
+- Human overrides that change an automated score after inspecting the response.
+- A universal intelligence ranking that hides differences between subjects and test conditions.
+
+Specialized assessments can be added through their own formats when there is a concrete need.
+
+## Scope of the tests
+
+Test batteries may cover elementary knowledge, secondary-school aptitude, undergraduate subjects,
+professional fundamentals, and postgraduate material. The initial general-purpose format focuses on
+questions with an objectively checkable answer, including patterns, integers, floating-point numbers,
+and multiple-choice selections.
+
+Use original questions or material that is appropriately licensed for its intended use and
+distribution. SAT, ACT, MCAT, and FE may inform subject coverage or the idea of a familiar standard,
+but this project does not bundle those organizations' proprietary question banks or claim their
+endorsement. A score on an original exam-style test is a score on that test, not an official result
+from the organization that inspired it.
+
+Each test should explain its subject coverage, intended level, source, and limitations. Question
+quality and answer-key accuracy are part of the work: a well-functioning runner cannot make an
+ambiguous or incorrectly keyed question into a useful assessment.
+
+Adding a harder battery should add another measurement. It should not erase what an earlier test
+established or change previously recorded results.
+
+Changes to questions, instructions, answer keys, or grading rules require an identifiable new test
+version. Document corrections and retain earlier results with their original versions so readers
+can understand what was measured and any known limitations.
+
+## Test definitions
+
+Each test lives in its own self-contained JSON file. The file contains its metadata, instructions for
+the model, questions, and answer definitions.
+
+Questions are stored in an object keyed by short lookup codes, such as `A7C2F9`, rather than in an
+array. Codes should be distinct within the test and remain stable after assignment. They do not need
+to be globally unique UUIDs; the test identity, test version, and question code identify an item.
+
+### Format selection
+
+`formatVersion` selects the validation and execution rules for the file. It is an exact format
+identifier, not a number that the application compares to infer compatibility.
+
+For example, a general-purpose format and a specialized format may coexist. A specialized format
+does not have to replace or extend every earlier format. Each supported identifier maps to a known
+format handler that owns its rules. Unsupported identifiers must produce a clear load error.
+
+Keep the format identifier separate from the test's own content version:
+
+- `formatVersion` identifies how to interpret and administer the file.
+- `version` identifies a revision of that particular test's questions, instructions, and answer keys.
+
+Shared application functions can handle endpoint access, measurements, and result exports without
+scattering format-specific compatibility checks throughout the application.
+
+### Illustrative test file
+
+This example shows the intended structure. The complete contract for the first supported format,
+including its numeric matching and abstention rules, still needs to be finalized.
+
+```json
+{
+    "formatVersion": "standard-1",
+    "id": "general-aptitude",
+    "version": "0.1.0",
+    "metadata": {
+        "title": "General Aptitude",
+        "description": "Original example questions for demonstrating the format.",
+        "level": "mixed"
+    },
+    "instructions": "Answer each question exactly as instructed.",
+    "questions": {
+        "A7C2F9": {
+            "question": "Who was the sixteenth president of the United States?",
+            "instructions": "Respond with only the person's first and last name.",
+            "answer": {
+                "value": "(?i:Abraham Lincoln\\.?)",
+                "type": "pattern"
+            }
+        },
+        "E4B921": {
+            "question": "What is 6 multiplied by 7?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["36", "40", "42", "48"],
+            "answer": {
+                "value": "42",
+                "type": "choice"
+            }
+        }
+    }
+}
+```
+
+The answer definition uses `value` and `type`. The proposed initial types are:
+
+| Type | Intended grading behavior |
+| --- | --- |
+| `pattern` | Match the complete response against the supplied regular expression. |
+| `integer` | Require a complete integer response with the expected value. |
+| `float` | Require a complete numeric response under an explicitly defined precision or tolerance rule. |
+| `choice` | Resolve the submitted display identifier to the option presented during that run. |
+
+Regex modifiers belong inside the pattern where supported by the documented JavaScript syntax.
+There is no separate answer-level flags field. The supported Node.js version must accommodate the
+pattern syntax allowed by the format.
+
+The model receives the question, applicable instructions, and permitted context. Answer keys and
+private grading information stay outside model requests, even though they share the same source file.
+
+### Validate the entire file on load
+
+Validation must happen before issuing any model requests. Check the required metadata, question
+structure, supported answer types, values, patterns, choices, and any scoring settings defined by the
+selected format. Pattern answers must compile. Choice answers must resolve unambiguously.
+
+Report errors with useful paths or question codes so authors can fix the file. Invalid test content
+must not be recorded as a model failure.
+
+## Administration modes
+
+The test definition and the run configuration are separate. The same question set can be administered
+under different recorded conditions without rewriting its answers.
+
+### Conversation context
+
+- **Independent:** Each question receives the applicable instructions and its own required context,
+  without previous questions or model responses.
+- **Shared conversation:** Questions are asked sequentially, retaining the earlier questions and the
+  model's own responses in the conversation history.
+
+Shared-conversation runs must not feed grades, corrected answers, or reviewer observations back to
+the model. Each model accumulates its own response history.
+
+The harness should not silently discard history, summarize it, or restart a conversation to continue
+a run. Record context-limit failures and any explicitly configured history-management behavior.
+This mode measures behavior as conversation context grows; it does not, by itself, diagnose the
+internal cause of a later error.
+
+### Multiple-choice presentation
+
+Store choices in an array in their authored order. Generate display identifiers such as A, B, C, and D
+after selecting the presentation order. The answer key identifies the underlying correct option,
+not a hardcoded display letter.
+
+In the example above, `42` might be C in an authored presentation and A in a shuffled presentation.
+Both must resolve to the same correct option. The example uses option text as its identity; the
+format must require an unambiguous match.
+
+Randomized runs must retain their actual presented choices and identifier mappings. Controlled model
+comparisons should use the same presentation for corresponding questions and repeats. Record a seed
+when one is used, as well as the resulting order. Avoid position-dependent options such as "all of
+the above" in questions intended for shuffling.
+
+These controls allow four basic comparisons:
+
+| Conversation mode | Choice order |
+| --- | --- |
+| Independent | Authored |
+| Independent | Shuffled |
+| Shared conversation | Authored |
+| Shared conversation | Shuffled |
+
+Retain the question sequence and relevant generation settings with every result. Keep repeated runs
+separate rather than reporting only the best attempt.
+
+## Grading and human review
+
+Instruction following is part of the assessment. If a question requires only a person's first and
+last name, a sentence containing the correct name does not satisfy that requirement.
+
+Grade the complete response using the declared rules. Apply only documented allowances, such as
+surrounding whitespace handling or the case and punctuation variations permitted by a pattern.
+Do not search for a correct fragment inside a noncompliant response, repair an answer, or use a
+second model to award discretionary credit.
+
+Committed answers receive a deterministic correct or incorrect outcome. Preserve the raw response,
+the rule used, and the automated result. Human reviewers can inspect the evidence and add
+observations, but review must not change the original score.
+
+Endpoint failures, incomplete requests, and applicable output limits must be visible in the results.
+Do not silently remove missing questions from a denominator and present the remainder as a completed
+test score.
+
+### PASS and tentative answers
+
+Abstention is part of the intended design. Proposed responses include `PASS` and an annotated form
+such as `PASS (B)` for a multiple-choice question.
+
+The final PASS syntax, its scope across answer types, and the scoring policy are still open
+decisions. Do not assume a particular wrong-answer penalty or PASS point value during implementation.
+The chosen policy must be explicit in the test conditions and in the instructions given to the model.
+
+Record abstention separately from a committed answer. If tentative guesses are supported, retain
+the guess and its correctness as separate diagnostic information. A letter inside `PASS (B)` must
+use the same displayed-choice mapping as a committed `B` response.
+
+Always expose the counts of correct, incorrect, and passed questions alongside any points-based score.
+
+## Results and resource measurements
+
+Correctness is one part of a result. Record the resources required to achieve it.
+
+| Measurement | Intended record |
+| --- | --- |
+| Response time | Elapsed time from sending a request to receiving its complete response. |
+| Input tokens | Provider-reported input usage for each request. |
+| Output tokens | Provider-reported generated-token usage for each request. |
+| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them. |
+| Request attempts | Calls made for a question, including any retries. |
+| Completion status | Normal completion, applicable limits, or request errors. |
+| Estimated cost | An estimate based on available usage and a declared price schedule. |
+
+Preserve available endpoint response data for inspection, including usage and completion metadata.
+Normalize usage without double-counting nested breakdowns. Missing measurements remain unavailable;
+they must not become zero-cost or zero-token successes.
+
+Summaries should include per-question outcomes, section or battery results where defined, total
+reported input and output tokens, elapsed run time, and useful response-time summaries. Distinguish
+total run duration from summed request duration when requests overlap.
+
+For shared conversations, retain both the input size at each question and cumulative input usage
+across the run. These describe different aspects of the experiment.
+
+Save enough context to understand and reproduce a result: test identity and content version,
+`formatVersion`, the test content fingerprint, model and endpoint identifiers, actual question and
+choice order, conversation mode, generation settings, limits, concurrency, timestamps, raw responses,
+and automated grades. Record model revision or quantization information when it is known.
+
+Timing measures the experience of the application, including network and server delays. Cost is an
+estimate when its inputs are available. Keep these measurements alongside the score so readers can
+judge tradeoffs without an opaque combined ranking.
+
+## Benchmark publication
+
+The root README should remain an introduction with a small set of benchmark highlights. Full
+comparisons, methodology, and the JSON evidence belong in separate repository files. Publishing
+these files alongside the source keeps results available without adding a database or hosted
+results service to the application.
+
+### Planned repository layout
+
+The paths below describe the intended layout. The additional documents and directories have not
+been established by this README; add direct relative links as they become available.
+
+| Path | Purpose |
+| --- | --- |
+| `README.md` | Project overview, local setup, and a few highlights linking to detailed reports. |
+| `benchmarks/README.md` | Full benchmark comparisons organized by examination and test conditions. |
+| `benchmarks/results/` | Raw JSON run exports supporting the published comparisons. |
+| `tests/` | Self-contained examination JSON files; these are tests for the models. |
+| `docs/methodology.md` | How runs are administered, scored, compared, and selected for publication. |
+| `docs/test-formats.md` | Supported `formatVersion` identifiers and their validation and execution contracts. |
+
+Once the benchmark index and methodology exist, link them prominently from the highlights section.
+Each highlight should also link to the detailed report and supporting run records.
+
+### Compare examinations and conditions
+
+Organize comparisons around a named test, its content version, and its administration conditions.
+Keep independent-question runs distinguishable from shared-conversation runs, and authored choice
+orders distinguishable from shuffled ones. Compare models using the same questions, declared
+grading rules, and recorded presentation settings.
+
+Reports should expose the information needed to interpret a result:
+
+- The examination, content version, and links to the test definition and methodology.
+- The model and endpoint identifiers, model revision and quantization when known, and relevant
+  generation settings, reasoning settings, limits, and concurrency.
+- Correct, incorrect, passed, and unanswered counts; the total planned questions; completion status;
+  and any explicitly defined points-based scoring policy.
+- Response-time summaries, elapsed run time, reported input and output tokens, available usage
+  breakdowns, and estimated cost with its pricing basis.
+- Run dates, repeated attempts, and relevant hardware and serving-software details for local models
+  when available. Clearly identify unavailable or undisclosed information.
+- Who conducted the run and links to the exported JSON containing responses, grades, and conditions.
+
+Resource measurements should retain their meaning: report provider token counts, distinguish local
+hardware from hosted services, and explain the basis of timing and cost comparisons. Report repeat
+counts and variability when multiple runs are available. Every published highlight should be
+traceable to its source runs, and the selection approach should be documented in the methodology.
+
+If several models reach the same score, publish that outcome. Accuracy, consistency, speed, token
+use, and cost can each answer a different practical question. Additional difficult batteries can
+explore further capabilities while earlier standards and their results remain available.
+
+Results establish performance on the named tests under the recorded conditions. Broader claims
+about a model's capabilities require evidence beyond a single examination.
+
+### Maintainer and community results
+
+The planned contribution workflow is to accept benchmark reports and their JSON exports through
+GitHub pull requests. Submissions should identify the test version, model configuration, run
+conditions, and person or group that conducted the run.
+
+Label maintainer-run results and community-submitted results clearly. Record whether a submission
+has been reviewed and whether its findings have been independently reproduced. Reviewing a JSON
+export does not establish independent reproduction of the run.
+
+Human review can check completeness, flag problems, and add observations while preserving the
+recorded automated grades. Keep credentials out of submitted exports, just as for local exports.
+
+As results accumulate, Markdown tables can be generated from the exported JSON to keep the
+published summaries consistent with their evidence. This is a future convenience; manually
+maintained reports are sufficient to begin publishing results.
+
+## Local execution and persistence
+
+Run state can live in application memory. Nonsecret preferences may be stored in browser local
+storage or cookies. Users can explicitly save results as local JSON files for later review or sharing.
+
+API keys, authorization headers, and other credentials must remain transient. Exclude them from
+browser persistence, saved configurations, logs, and exported result files.
+
+The application runs locally, but a configured endpoint may be remote. Model requests send the
+applicable instructions, questions, and conversation context to that endpoint.
+
+## Running locally
+
+**Setup stub:** Complete this section once the package scripts and runtime configuration are defined.
+The steps below describe the intended workflow; they are not verified installation instructions.
+
+### Prerequisites
+
+- Node.js: **TODO — document the minimum supported version.**
+- Package manager: **TODO — document the supported package manager and version, if required.**
+- Access to at least one supported model chat endpoint.
+- An API credential for endpoints that require authentication.
+
+### Setup
+
+1. Clone this repository and open its directory.
+2. **TODO:** Add the dependency installation command.
+3. **TODO:** Add the development and/or production start command.
+4. **TODO:** Document the local browser URL, port, and relevant configuration options.
+5. Open the interface, configure an endpoint, and load or select a test file.
+6. Review validation results and run settings, then start the test.
+7. Inspect the results and optionally export them as JSON.
+
+**TODO:** Document where bundled example tests live and how to load additional test files.
+
+## Development and contributions
+
+Keep the initial implementation small: Node.js, Express, a browser interface, JSON test definitions,
+format handlers, endpoint adapters, and result handling. Add infrastructure when a concrete feature
+requires it.
+
+Manual functional verification with a small, hand-checked development test is the initial approach.
+There is no requirement to introduce Jest or another automated testing framework. Verify loading and
+validation, strict grading, choice remapping, conversation history, error reporting, measurements,
+and result export before relying on model comparisons.
+
+Contributions may add questions, improve documentation, support an endpoint, or introduce a format.
+Test contributions should explain their intended coverage, use clear questions with checked answers,
+and include source and attribution information when applicable. New formats should document their
+validation, execution, and grading rules while retaining the common result information needed for
+inspection and comparison.
+
+The first format's exact normalization and numeric precision rules, PASS behavior, and points-based
+scoring remain decisions to settle before treating that format as stable.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
