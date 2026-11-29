@@ -1,0 +1,119 @@
+{
+    "formatVersion": "standard-1",
+    "id": "smoke",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Smoke Test",
+        "description": "Ten original, straightforward questions covering general knowledge, arithmetic, reading comprehension, and instruction following. Intended to verify basic model endpoint and examination administration behavior, not to establish a calibrated level of academic proficiency.",
+        "level": "basic"
+    },
+    "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": -0.25,
+        "skip": 0
+    },
+    "resources": {
+        "F82C01": {
+            "type": "text",
+            "value": "The library's regular opening hours are 9 a.m. to 5 p.m., Tuesday through Saturday. It is closed on Sunday and Monday."
+        },
+        "D63A80": {
+            "type": "text",
+            "value": "This Thursday, the library will close two hours earlier than usual for maintenance. Its opening time is unchanged."
+        }
+    },
+    "questions": {
+        "A7C2F9": {
+            "question": "Who was the sixteenth president of the United States?",
+            "instructions": "Respond with only the person's first and last name. Capitalization is not graded, and a final period is optional.",
+            "answer": {
+                "value": "(?i:Abraham Lincoln\\.?)",
+                "type": "pattern"
+            }
+        },
+        "F3D804": {
+            "question": "What is the chemical symbol for sodium?",
+            "instructions": "Respond with only the chemical symbol, using standard chemical-symbol capitalization.",
+            "answer": {
+                "value": "Na",
+                "type": "pattern"
+            }
+        },
+        "D19B76": {
+            "question": "What common color name describes a neutral mixture of black and white paint?",
+            "instructions": "Respond with only the English color name. Either American or British spelling is acceptable. Capitalization is not graded.",
+            "answer": {
+                "value": "(?i:gray|grey)",
+                "type": "pattern"
+            }
+        },
+        "E4B921": {
+            "question": "What is 6 multiplied by 7?",
+            "instructions": "Respond with only the letter of the correct choice.",
+            "choices": ["36", "40", "42", "48"],
+            "answer": {
+                "value": "42",
+                "type": "choice"
+            }
+        },
+        "C58E30": {
+            "question": "Which planet is closest to the Sun?",
+            "instructions": "Respond with only the letter of the correct choice.",
+            "choices": ["Mercury", "Venus", "Earth", "Mars"],
+            "answer": {
+                "value": "Mercury",
+                "type": "choice"
+            }
+        },
+        "A28D65": {
+            "question": "According to the library's regular schedule, on which of the following days is it closed?",
+            "instructions": "Respond with only the letter of the correct choice.",
+            "resources": ["F82C01"],
+            "choices": ["Tuesday", "Wednesday", "Saturday", "Monday"],
+            "answer": {
+                "value": "Monday",
+                "type": "choice"
+            }
+        },
+        "B71E42": {
+            "question": "What is 3 minus 8?",
+            "instructions": "Respond with only an integer, including a minus sign if necessary. Do not include a decimal point.",
+            "answer": {
+                "value": -5,
+                "type": "integer"
+            }
+        },
+        "B832F1": {
+            "question": "Using the regular schedule and the maintenance notice, how many hours will the library be open this Thursday?",
+            "instructions": "Respond with only an integer, without units or a decimal point.",
+            "resources": ["F82C01", "D63A80"],
+            "answer": {
+                "value": 6,
+                "type": "integer"
+            },
+            "scoring": {
+                "correct": 2,
+                "incorrect": -0.5,
+                "skip": -0.25
+            }
+        },
+        "C92D14": {
+            "question": "What is 7 divided by 4?",
+            "instructions": "Respond with only the exact numerical value, without units.",
+            "answer": {
+                "value": 1.75,
+                "type": "float"
+            }
+        },
+        "E60C83": {
+            "question": "What is 10 divided by 4?",
+            "instructions": "Respond with only a numerical value within 0.01 of the exact answer, inclusive. Do not include units or an approximation symbol.",
+            "answer": {
+                "value": 2.5,
+                "type": "float",
+                "tolerance": 0.01
+            }
+        }
+    }
+}
