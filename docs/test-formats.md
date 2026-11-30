@@ -1,9 +1,8 @@
 # Test formats
 
-**Status:** Milestone 1 contract for final maintainer review; not implemented. The approved design
-decisions are formalized below. Remaining decisions are explicitly listed in
-[administration contracts](administration.md#remaining-review-decisions). Implementation waits for
-review of the completed contracts.
+**Status:** Approved contract. Milestone 2 implements definition loading and validation. Answer
+grading and administration remain subsequent implementation milestones; their rules are specified
+below and in the [administration contracts](administration.md).
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.
 This document defines the test-file contract and the administration behavior necessary to interpret

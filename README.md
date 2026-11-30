@@ -11,14 +11,15 @@ what conditions, and at what cost?**
 
 **Project identifier:** `open-yardstick` — the intended repository and npm package name.
 
-**Status:** Design and initial development. This README describes the intended application and its
-scope. Milestone 1 contracts are prepared for final maintainer review; application implementation
-has not begun. Local setup instructions remain a stub until the server exists.
+**Status:** Initial development. Milestone 2 implements a local examination loader, complete
+`standard-1` definition validation, and a browser inspector. Model connections, administration,
+grading, and result export remain future milestones. The broader scope below describes the intended
+application.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
-[result JSON](docs/result-format.md). Prompt text, result details, and explicitly listed remaining
-decisions require review before Milestone 2.
+[result JSON](docs/result-format.md). Milestone 1 contracts have been reviewed and approved for this
+incremental implementation.
 
 ## Benchmark highlights
 
@@ -438,9 +439,7 @@ applicable instructions, questions, and conversation context to that endpoint.
 
 ## Running locally
 
-**Setup stub:** `start` and `dev` scripts already target `src/server.js`, but that file does not
-exist yet. The steps below describe the intended workflow, not a verified installation. Complete
-this section after implementation and manual verification.
+The current interface loads and inspects examinations without contacting a model endpoint.
 
 ### Prerequisites
 
@@ -448,23 +447,68 @@ this section after implementation and manual verification.
   implementation.
 - npm with the existing `package-lock.json`; no additional package-manager version restriction is
   established.
-- Access to a configurable, non-streaming, OpenAI-compatible Chat Completions endpoint.
-- An API credential for endpoints that require authentication.
+- No model endpoint or API credential is needed for examination inspection.
 
 ### Setup
 
 1. Clone this repository and open its directory.
-2. After implementation, install the locked dependencies with `npm ci`. This milestone does not
-   install dependencies.
-3. After `src/server.js` exists, use `npm start` or `npm run dev` (Node watch mode).
-4. The proposed listener defaults to `127.0.0.1:3000`, with explicit `HOST` and `PORT` overrides.
+2. Install the locked dependencies with `npm ci` if they are not already installed.
+3. Use `npm start` or `npm run dev` (Node watch mode).
+4. The listener defaults to `127.0.0.1:3636`, with explicit `HOST` and `PORT` environment overrides.
    See [administration](docs/administration.md).
-5. Open the interface, configure an endpoint, and load or select a test file.
-6. Review validation results and run settings, then start the test.
-7. Inspect the results and optionally export them as JSON.
+5. Open `http://127.0.0.1:3636`, then choose **Examinations**. Load the smoke examination or choose
+   a local JSON file.
+6. Inspect validation errors or the complete question list, resources, answer keys, and scoring.
 
-The initial functional examination is `tests/smoke.json`; the planned interface also accepts local
-JSON files. Default administration is all questions, authored choices, default question order,
+### Browser routes
+
+| Route                          | Purpose                           | Current state                                                |
+| ------------------------------ | --------------------------------- | ------------------------------------------------------------ |
+| `/`                            | Home and workspace navigation     | Available                                                    |
+| `/examinations`                | Examination library and upload    | Directory discovery, upload, validation, and inspection      |
+| `/examinations/:examinationId` | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
+| `/runs/new`                    | Run configuration                 | Placeholder                                                  |
+| `/runs/:runId`                 | Run progress                      | Placeholder                                                  |
+| `/results`                     | Open saved results                | Placeholder                                                  |
+| `/results/:resultId`           | Individual result inspection      | Placeholder                                                  |
+
+These are ordinary browser routes supporting direct navigation and refresh. Placeholder routes do
+not execute any examination. Each route serves a named HTML file in `public/`: `home.html`,
+`examination-library.html`, `examination-detail.html`, `run-setup.html`, `run-progress.html`,
+`results.html`, or `result.html`. All pages load `scripts/navigation.js`, which builds the shared
+logo, title, and navigation in one place, and share `styles/app.css`. The examination loader alone
+loads `scripts/app.js`.
+
+Placeholder routes do not create runs, resolve identifiers, or load results. Identifier storage and
+resolution will be implemented with the corresponding features.
+
+The library discovers regular `.json` files directly inside `tests/`, sorted by filename. It does
+not recurse into subdirectories or list symbolic links. Add a file and reload the page to discover
+it without changing code or restarting the server. Filenames identify library entries; authored
+examination IDs and versions remain unchanged. The selector displays metadata titles, with the
+selected description visible beneath it for desktop, touch, and keyboard users. Invalid or
+unreadable files remain listed with a filename fallback and an explanatory label. Loading always
+validates the current file again and displays any errors.
+
+`GET /api/examinations` lists objects containing `filename`, `title`, and `description`.
+`GET /api/examinations/:filename` loads an exact listed filename (URL-encoded), and
+`POST /api/examinations/validate` validates an upload. Both loading paths use the same examination
+validator. Missing library entries return 404; invalid definitions return 422. Arbitrary paths are
+not accepted by the library endpoint.
+
+Uploads must be UTF-8 JSON without a byte-order mark and are limited to 5 MiB per request. This is
+an application upload limit, not a `standard-1` format restriction. Uploaded files stay in memory;
+the server does not save them. All interface assets are local, with system font fallbacks and no
+external font or analytics requests. JSON parsing uses the documented last-member-wins behavior.
+
+To verify this milestone manually, load the smoke examination and confirm **10 questions**, **11
+all-correct points**, and **2 resources**. Expand a resource and answer key. Upload a copy with a
+duplicate choice, missing resource reference, or unsupported format identifier: it should show a
+specific validation error and no loaded examination. Load the original again to confirm recovery.
+Also try malformed JSON. No model requests are involved in these checks.
+
+The initial functional examination is `tests/smoke.json`; the interface also accepts local JSON
+files. Default administration is all questions, authored choices, default question order,
 independent context, SKIP disabled, one repeat, and concurrency one. Request timeout defaults to 300
 seconds, configurable and recorded. Generation settings are omitted unless explicitly selected.
 Initial real-endpoint verification will use a user-configured local llama.cpp server after separate
@@ -489,9 +533,8 @@ inspection and comparison.
 
 The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
 ordering, and failure rules. The supporting [administration](docs/administration.md),
-[prompt](docs/prompts.md), and [result](docs/result-format.md) contracts complete Milestone 1 for
-review. No dependencies, application code, or real model requests are part of that milestone. Review
-remaining decisions before treating the contracts as stable or proceeding to implementation.
+[prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
+work. Milestone 2 implements definition validation only; it does not grade answers or run models.
 
 ## License
 

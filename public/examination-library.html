@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark" />
+        <title>Open Yardstick · Examination inspector</title>
+        <link rel="stylesheet" href="/styles/app.css" />
+        <script type="module" src="/scripts/app.js"></script>
+        <script type="module" src="/scripts/navigation.js"></script>
+    </head>
+    <body>
+        <main>
+            <section class="intro">
+                <p class="eyebrow">COMPETENCE IS NOT PROPRIETARY.</p>
+                <h1>Examinations</h1>
+                <p class="lede">
+                    Load an examination. Inspect its questions, resources, and scoring rules before
+                    measuring a model.
+                </p>
+            </section>
+            <section class="loader" aria-labelledby="load-heading">
+                <div>
+                    <p class="eyebrow">01 / EXAMINATION</p>
+                    <h2 id="load-heading">Choose your test.</h2>
+                    <p>Choose a bundled examination or bring a self-contained JSON file.</p>
+                </div>
+                <div class="load-actions">
+                    <label for="bundled-exam">Bundled examinations</label>
+                    <select id="bundled-exam" aria-describedby="library-description" disabled>
+                        <option value="">Loading examinations…</option>
+                    </select>
+                    <p id="library-description" class="muted"></p>
+                    <button id="load-exam" type="button" disabled>
+                        Load examination <span aria-hidden="true">↗</span>
+                    </button>
+                    <p id="library-status" class="muted" role="status"></p>
+                    <label class="file-label" for="exam-file"
+                        >Open a JSON file <span class="file-hint">UTF-8 · up to 5 MiB</span></label
+                    >
+                    <input id="exam-file" type="file" accept=".json,application/json" />
+                </div>
+            </section>
+            <p class="privacy-note">
+                Files are inspected by this local server and held in memory. Nothing is sent to a
+                model or saved to disk.
+            </p>
+            <section id="feedback" class="feedback" aria-live="polite" aria-atomic="true">
+                <p id="status">Ready when you are. Select an examination to begin.</p>
+                <ul id="errors" hidden></ul>
+            </section>
+            <section id="inspection" hidden aria-labelledby="exam-title">
+                <div class="section-heading">
+                    <p class="eyebrow">02 / INSPECT</p>
+                    <span class="valid-badge">DEFINITION VALID</span>
+                </div>
+                <h2 id="exam-title"></h2>
+                <p id="exam-description" class="description"></p>
+                <p id="exam-identity" class="mono"></p>
+                <div class="metrics">
+                    <div><strong id="question-count"></strong><span>Questions</span></div>
+                    <div><strong id="all-correct"></strong><span>All-correct points</span></div>
+                    <div><strong id="resource-count"></strong><span>Reference resources</span></div>
+                </div>
+                <details class="exam-rules">
+                    <summary>Test-wide instructions &amp; scoring</summary>
+                    <div id="exam-rules"></div>
+                </details>
+                <div class="section-heading">
+                    <h3>Question inspection</h3>
+                    <span class="mono">INGESTED ORDER</span>
+                </div>
+                <p class="muted">
+                    Answer keys are available below for human review. No examination has been run.
+                </p>
+                <div id="questions"></div>
+            </section>
+            <footer>
+                <span>OPEN YARDSTICK</span
+                ><span>Examination loading &amp; validation · Milestone 2</span>
+            </footer>
+        </main>
+    </body>
+</html>

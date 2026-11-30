@@ -17,7 +17,7 @@ browser owns configuration and inspection. Format handlers own format-specific r
 adapters never receive answer keys. Module names are responsibility boundaries, not mandatory files.
 
 Bind to `127.0.0.1` by default. Permit explicit listening address and port configuration; proposed
-settings are `HOST` and `PORT`, with port `3000` by default. Listening settings are distinct from
+settings are `HOST` and `PORT`, with port `3636` by default. Listening settings are distinct from
 the model endpoint URL. The initial verification target is a user-configured local llama.cpp server;
 its URL, model identifier, serving configuration, and supported parameters must be supplied/verified
 before an authorized run. No endpoint has been contacted as part of contract preparation.
