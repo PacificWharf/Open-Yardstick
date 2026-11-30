@@ -1,0 +1,46 @@
+{
+    "name": "open-yardstick",
+    "version": "0.0.1",
+    "description": "An open-source AI evaluation harness for measuring practical competence against fixed, recognizable human standards.",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PacificWharf/Open-Yardstick.git"
+    },
+    "homepage": "https://github.com/PacificWharf/Open-Yardstick#readme",
+    "bugs": {
+        "url": "https://github.com/PacificWharf/Open-Yardstick/issues"
+    },
+    "keywords": [
+        "ai",
+        "llm",
+        "benchmark",
+        "evaluation",
+        "aptitude-test",
+        "open-weight"
+    ],
+    "engines": {
+        "node": ">=24.0.0"
+    },
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "express": "^5.3.0"
+    },
+    "devDependencies": {
+        "eslint": "^10.1.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-jsdoc": "^62.6.0",
+        "eslint-plugin-prettier": "^5.5.5",
+        "prettier": "^3.8.1",
+        "prettier-plugin-sh": "^0.20.2"
+    }
+}
