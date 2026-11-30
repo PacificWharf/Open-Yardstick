@@ -23,8 +23,9 @@ The front-page summary will identify the test and version, model configuration, 
 count, abstentions, reported token usage, and timing. Detailed reports will explain the conditions
 behind those numbers. Multiple models achieving a perfect score is a meaningful result.
 
-See the [benchmark publication plan](#benchmark-publication) for the planned report locations,
-methodology, and submission approach. This placeholder will be replaced with actual results.
+See the [full benchmark results](benchmarks/README.md) and
+[benchmark methodology](docs/methodology.md) for the comparison protocol, reporting plan, and
+submission approach. This placeholder will be replaced with actual results.
 
 ## Why this project exists
 
@@ -339,9 +340,10 @@ service to the application.
 
 ### Planned repository layout
 
-The paths below describe the intended layout. The [test-format specification](docs/test-formats.md)
-is available as a draft; other report locations are planned. Add direct relative links as they
-become available.
+The paths below describe the intended layout. The [test-format specification](docs/test-formats.md),
+[benchmark index](benchmarks/README.md), and [methodology](docs/methodology.md) are available for
+review. Detailed reports and the results directory will be added as benchmark evidence becomes
+available.
 
 | Path                   | Purpose                                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------- |
@@ -352,8 +354,8 @@ become available.
 | `docs/methodology.md`  | How runs are administered, scored, compared, and selected for publication.          |
 | `docs/test-formats.md` | Supported `formatVersion` identifiers and their validation and execution contracts. |
 
-Once the benchmark index and methodology exist, link them prominently from the highlights section.
-Each highlight should also link to the detailed report and supporting run records.
+The highlights section links to the benchmark index and methodology. Each published highlight should
+also link to the detailed report and supporting run records.
 
 ### Compare examinations and conditions
 
