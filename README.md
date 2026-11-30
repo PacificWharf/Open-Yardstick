@@ -42,7 +42,8 @@ A perfect score using 20,000 tokens and a perfect score using 20 million tokens 
 perfect scores. Their resource requirements should be visible alongside those scores.
 
 The project does not assume that a small open-weight model will match a frontier model, or that a
-frontier model will justify its additional cost. The tests should produce evidence for either outcome.
+frontier model will justify its additional cost. The tests should produce evidence for either
+outcome.
 
 ## Project scope
 
@@ -77,8 +78,8 @@ Specialized assessments can be added through their own formats when there is a c
 
 Test batteries may cover elementary knowledge, secondary-school aptitude, undergraduate subjects,
 professional fundamentals, and postgraduate material. The initial general-purpose format focuses on
-questions with an objectively checkable answer, including patterns, integers, floating-point numbers,
-and multiple-choice selections.
+questions with an objectively checkable answer, including patterns, integers, floating-point
+numbers, and multiple-choice selections.
 
 Use original questions or material that is appropriately licensed for its intended use and
 distribution. SAT, ACT, MCAT, and FE may inform subject coverage or the idea of a familiar standard,
@@ -94,18 +95,19 @@ Adding a harder battery should add another measurement. It should not erase what
 established or change previously recorded results.
 
 Changes to questions, instructions, answer keys, or grading rules require an identifiable new test
-version. Document corrections and retain earlier results with their original versions so readers
-can understand what was measured and any known limitations.
+version. Document corrections and retain earlier results with their original versions so readers can
+understand what was measured and any known limitations.
 
 ## Test definitions
 
-Each test lives in its own self-contained JSON file. The file contains its metadata, instructions for
-the model, questions, and answer definitions.
+Each test lives in its own self-contained JSON file. The file contains its metadata, instructions
+for the model, questions, and answer definitions.
 
 Questions are stored in an object keyed by short lookup codes, such as `A7C2F9`, rather than in an
-array. Identifiers are arbitrary valid JSON object keys, unique within the question object and stable after
-assignment. Six-character IDs are an authoring convention, not a format restriction. The test identity,
-test version, and question key identify an item. Resource IDs follow the same convention.
+array. Identifiers are arbitrary valid JSON object keys, unique within the question object and
+stable after assignment. Six-character IDs are an authoring convention, not a format restriction.
+The test identity, test version, and question key identify an item. Resource IDs follow the same
+convention.
 
 ### Format selection
 
@@ -119,7 +121,8 @@ format handler that owns its rules. Unsupported identifiers must produce a clear
 Keep the format identifier separate from the test's own content version:
 
 - `formatVersion` identifies how to interpret and administer the file.
-- `version` identifies a revision of that particular test's questions, instructions, and answer keys.
+- `version` identifies a revision of that particular test's questions, instructions, and answer
+  keys.
 
 Shared application functions can handle endpoint access, measurements, and result exports without
 scattering format-specific compatibility checks throughout the application.
@@ -127,7 +130,8 @@ scattering format-specific compatibility checks throughout the application.
 ### Illustrative test file
 
 This example shows the intended structure. The complete contract for the first supported format,
-including remaining parsing and validation edge cases, is documented in the [draft test-format specification](docs/test-formats.md).
+including remaining parsing and validation edge cases, is documented in the
+[draft test-format specification](docs/test-formats.md).
 
 ```json
 {
@@ -169,41 +173,42 @@ including remaining parsing and validation edge cases, is documented in the [dra
 
 The answer definition uses `value` and `type`. The proposed initial types are:
 
-| Type | Intended grading behavior |
-| --- | --- |
-| `pattern` | Match the complete response against the supplied regular expression. |
-| `integer` | Require a complete integer response with the expected value. |
-| `float` | Require a complete finite numeric response; use exact numeric equality unless an absolute tolerance is supplied. |
-| `choice` | Resolve the submitted display identifier to the option presented during that run. |
+| Type      | Intended grading behavior                                                                                        |
+| --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `pattern` | Match the complete response against the supplied regular expression.                                             |
+| `integer` | Require a complete integer response with the expected value.                                                     |
+| `float`   | Require a complete finite numeric response; use exact numeric equality unless an absolute tolerance is supplied. |
+| `choice`  | Resolve the submitted display identifier to the option presented during that run.                                |
 
-Regex modifiers belong inside the pattern where supported by the documented JavaScript syntax.
-There is no separate answer-level flags field. The supported Node.js version must accommodate the
-pattern syntax allowed by the format.
+Regex modifiers belong inside the pattern where supported by the documented JavaScript syntax. There
+is no separate answer-level flags field. The supported Node.js version must accommodate the pattern
+syntax allowed by the format.
 
 The model receives the question, applicable instructions, and permitted context. Answer keys and
-private grading information stay outside model requests, even though they share the same source file.
+private grading information stay outside model requests, even though they share the same source
+file.
 
 ### Shared resources and validation
 
-An optional top-level `resources` object defines reusable reference material. Questions may reference
-resources by ID. The initial format supports self-contained text resources. Separate subject examinations
-replace the need for a sections property.
+An optional top-level `resources` object defines reusable reference material. Questions may
+reference resources by ID. The initial format supports self-contained text resources. Separate
+subject examinations replace the need for a sections property.
 
 Validation must happen before issuing any model requests. Check the required metadata, question
-structure, supported answer types, values, patterns, choices, and any scoring settings defined by the
-selected format. Pattern answers must compile. Choice answers must resolve unambiguously.
+structure, supported answer types, values, patterns, choices, and any scoring settings defined by
+the selected format. Pattern answers must compile. Choice answers must resolve unambiguously.
 
 Report errors with useful paths or question codes so authors can fix the file. Invalid test content
 must not be recorded as a model failure.
 
 ## Administration modes
 
-The test definition and the run configuration are separate. The same question set can be administered
-under different recorded conditions without rewriting its answers. Users may select all questions,
-specific IDs, or a random sample. Question order is either default object iteration or randomized;
-JSON object keys have no authored ordering guarantee. Prepare the sequence once and use it consistently
-across models in the comparison. Do not parse source text to recover key order. Label subset results
-explicitly and retain the actual question selection and sequence.
+The test definition and the run configuration are separate. The same question set can be
+administered under different recorded conditions without rewriting its answers. Users may select all
+questions, specific IDs, or a random sample. Question order is either default object iteration or
+randomized; JSON object keys have no authored ordering guarantee. Prepare the sequence once and use
+it consistently across models in the comparison. Do not parse source text to recover key order.
+Label subset results explicitly and retain the actual question selection and sequence.
 
 ### Conversation context
 
@@ -216,14 +221,14 @@ Shared-conversation runs must not feed grades, corrected answers, or reviewer ob
 the model. Each model accumulates its own response history.
 
 The harness should not silently discard history, summarize it, or restart a conversation to continue
-a run. Record context-limit failures and any explicitly configured history-management behavior.
-This mode measures behavior as conversation context grows; it does not, by itself, diagnose the
-internal cause of a later error.
+a run. Record context-limit failures and any explicitly configured history-management behavior. This
+mode measures behavior as conversation context grows; it does not, by itself, diagnose the internal
+cause of a later error.
 
 ### Multiple-choice presentation
 
-Store choices in an array in their authored order. Generate display identifiers such as A, B, C, and D
-after selecting the presentation order. The answer key identifies the underlying correct option,
+Store choices in an array in their authored order. Generate display identifiers such as A, B, C, and
+D after selecting the presentation order. The answer key identifies the underlying correct option,
 not a hardcoded display letter.
 
 In the example above, `42` might be C in an authored presentation and A in a shuffled presentation.
@@ -235,14 +240,15 @@ comparisons should use the same presentation for corresponding questions and rep
 when one is used, as well as the resulting order. Avoid position-dependent options such as "all of
 the above" in questions intended for shuffling.
 
-These two controls allow four basic comparisons (independently of question selection, order, and SKIP settings):
+These two controls allow four basic comparisons (independently of question selection, order, and
+SKIP settings):
 
-| Conversation mode | Choice order |
-| --- | --- |
-| Independent | Authored |
-| Independent | Shuffled |
-| Shared conversation | Authored |
-| Shared conversation | Shuffled |
+| Conversation mode   | Choice order |
+| ------------------- | ------------ |
+| Independent         | Authored     |
+| Independent         | Shuffled     |
+| Shared conversation | Authored     |
+| Shared conversation | Shuffled     |
 
 Retain the question sequence and relevant generation settings with every result. Keep repeated runs
 separate rather than reporting only the best attempt.
@@ -252,11 +258,10 @@ separate rather than reporting only the best attempt.
 Instruction following is part of the assessment. If a question requires only a person's first and
 last name, a sentence containing the correct name does not satisfy that requirement.
 
-Grade the complete response using the declared rules. Trim surrounding whitespace; otherwise apply only
-explicitly defined matching rules, including case-insensitive choice identifiers and any allowances
-expressed in a pattern.
-Do not search for a correct fragment inside a noncompliant response, repair an answer, or use a
-second model to award discretionary credit.
+Grade the complete response using the declared rules. Trim surrounding whitespace; otherwise apply
+only explicitly defined matching rules, including case-insensitive choice identifiers and any
+allowances expressed in a pattern. Do not search for a correct fragment inside a noncompliant
+response, repair an answer, or use a second model to award discretionary credit.
 
 Committed answers receive a deterministic correct or incorrect outcome. Preserve the raw response,
 the rule used, and the automated result. Human reviewers can inspect the evidence and add
@@ -265,44 +270,45 @@ observations, but review must not change the original score.
 ### Scoring and SKIP
 
 Every test requires a `scoring` object containing `correct`, `incorrect`, and `skip` point values.
-All three must be finite numbers; fractional and negative points are permitted. A question may provide
-its own complete scoring object to override the test-level values. No partial overrides or implicit
-point defaults are allowed.
+All three must be finite numbers; fractional and negative points are permitted. A question may
+provide its own complete scoring object to override the test-level values. No partial overrides or
+implicit point defaults are allowed.
 
 The run-level boolean `allowSkip` determines whether the model may abstain. When enabled, `SKIP` or
 `SKIP (<answer>)` is a skipped response; the keyword is case-insensitive. A tentative answer may be
-graded diagnostically using the normal matcher but earns only the applicable skip points. A SKIP when
-disabled is incorrect. Communicate the applicable rules and scoring consequences to the model.
+graded diagnostically using the normal matcher but earns only the applicable skip points. A SKIP
+when disabled is incorrect. Communicate the applicable rules and scoring consequences to the model.
 
 Keep counts of correct, incorrect, and skipped questions separate from net points, committed-answer
-accuracy, and tentative-guess accuracy. See the [test-format specification](docs/test-formats.md) for
-matching and scoring details.
+accuracy, and tentative-guess accuracy. See the [test-format specification](docs/test-formats.md)
+for matching and scoring details.
 
 ### Incomplete runs
 
 An endpoint failure immediately terminates the affected model's run. The run is marked `failed` and
-incomplete, while other models in the comparison may continue. No automatic retries, silent recovery,
-or resume functionality are provided initially. A user may cancel a run or start a new run manually.
-Use `completed`, `failed`, and `cancelled` as terminal run statuses.
+incomplete, while other models in the comparison may continue. No automatic retries, silent
+recovery, or resume functionality are provided initially. A user may cancel a run or start a new run
+manually. Use `completed`, `failed`, and `cancelled` as terminal run statuses.
 
 Retain completed question results, partial points, collected measurements, the failure details and
-question ID where applicable, and all unanswered question IDs. Failed requests receive neither grades
-nor points. Incomplete runs have no final examination score; partial results remain available for review.
-A completed intentional subset is distinct from an incomplete run and from a completed full examination.
+question ID where applicable, and all unanswered question IDs. Failed requests receive neither
+grades nor points. Incomplete runs have no final examination score; partial results remain available
+for review. A completed intentional subset is distinct from an incomplete run and from a completed
+full examination.
 
 ## Results and resource measurements
 
 Correctness is one part of a result. Record the resources required to achieve it.
 
-| Measurement | Intended record |
-| --- | --- |
-| Response time | Elapsed time from sending a request to receiving its complete response. |
-| Input tokens | Provider-reported input usage for each request. |
-| Output tokens | Provider-reported generated-token usage for each request. |
-| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them. |
-| Request attempts | Calls made for a question, including any retries. |
-| Completion status | Normal completion, applicable limits, or request errors. |
-| Estimated cost | An estimate based on available usage and a declared price schedule. |
+| Measurement                 | Intended record                                                         |
+| --------------------------- | ----------------------------------------------------------------------- |
+| Response time               | Elapsed time from sending a request to receiving its complete response. |
+| Input tokens                | Provider-reported input usage for each request.                         |
+| Output tokens               | Provider-reported generated-token usage for each request.               |
+| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them.                    |
+| Request attempts            | Calls made for a question, including any retries.                       |
+| Completion status           | Normal completion, applicable limits, or request errors.                |
+| Estimated cost              | An estimate based on available usage and a declared price schedule.     |
 
 Preserve available endpoint response data for inspection, including usage and completion metadata.
 Normalize usage without double-counting nested breakdowns. Missing measurements remain unavailable;
@@ -317,8 +323,8 @@ across the run. These describe different aspects of the experiment.
 
 Save enough context to understand and reproduce a result: test identity and content version,
 `formatVersion`, the test content fingerprint, model and endpoint identifiers, actual question and
-choice order, conversation mode, generation settings, limits, concurrency, timestamps, raw responses,
-and automated grades. Record model revision or quantization information when it is known.
+choice order, conversation mode, generation settings, limits, concurrency, timestamps, raw
+responses, and automated grades. Record model revision or quantization information when it is known.
 
 Timing measures the experience of the application, including network and server delays. Cost is an
 estimate when its inputs are available. Keep these measurements alongside the score so readers can
@@ -328,21 +334,22 @@ judge tradeoffs without an opaque combined ranking.
 
 The root README should remain an introduction with a small set of benchmark highlights. Full
 comparisons, methodology, and the JSON evidence belong in separate repository files. Publishing
-these files alongside the source keeps results available without adding a database or hosted
-results service to the application.
+these files alongside the source keeps results available without adding a database or hosted results
+service to the application.
 
 ### Planned repository layout
 
 The paths below describe the intended layout. The [test-format specification](docs/test-formats.md)
-is available as a draft; other report locations are planned. Add direct relative links as they become available.
+is available as a draft; other report locations are planned. Add direct relative links as they
+become available.
 
-| Path | Purpose |
-| --- | --- |
-| `README.md` | Project overview, local setup, and a few highlights linking to detailed reports. |
-| `benchmarks/README.md` | Full benchmark comparisons organized by examination and test conditions. |
-| `benchmarks/results/` | Raw JSON run exports supporting the published comparisons. |
-| `tests/` | Self-contained examination JSON files; these are tests for the models. |
-| `docs/methodology.md` | How runs are administered, scored, compared, and selected for publication. |
+| Path                   | Purpose                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `README.md`            | Project overview, local setup, and a few highlights linking to detailed reports.    |
+| `benchmarks/README.md` | Full benchmark comparisons organized by examination and test conditions.            |
+| `benchmarks/results/`  | Raw JSON run exports supporting the published comparisons.                          |
+| `tests/`               | Self-contained examination JSON files; these are tests for the models.              |
+| `docs/methodology.md`  | How runs are administered, scored, compared, and selected for publication.          |
 | `docs/test-formats.md` | Supported `formatVersion` identifiers and their validation and execution contracts. |
 
 Once the benchmark index and methodology exist, link them prominently from the highlights section.
@@ -352,16 +359,16 @@ Each highlight should also link to the detailed report and supporting run record
 
 Organize comparisons around a named test, its content version, and its administration conditions.
 Keep independent-question runs distinguishable from shared-conversation runs, and authored choice
-orders distinguishable from shuffled ones. Compare models using the same questions, declared
-grading rules, and recorded presentation settings.
+orders distinguishable from shuffled ones. Compare models using the same questions, declared grading
+rules, and recorded presentation settings.
 
 Reports should expose the information needed to interpret a result:
 
 - The examination, content version, and links to the test definition and methodology.
 - The model and endpoint identifiers, model revision and quantization when known, and relevant
   generation settings, reasoning settings, limits, and concurrency.
-- Correct, incorrect, skipped, and unanswered counts; the total planned questions; completion status;
-  and any explicitly defined points-based scoring policy.
+- Correct, incorrect, skipped, and unanswered counts; the total planned questions; completion
+  status; and any explicitly defined points-based scoring policy.
 - Response-time summaries, elapsed run time, reported input and output tokens, available usage
   breakdowns, and estimated cost with its pricing basis.
 - Run dates, repeated attempts, and relevant hardware and serving-software details for local models
@@ -377,8 +384,8 @@ If several models reach the same score, publish that outcome. Accuracy, consiste
 use, and cost can each answer a different practical question. Additional difficult batteries can
 explore further capabilities while earlier standards and their results remain available.
 
-Results establish performance on the named tests under the recorded conditions. Broader claims
-about a model's capabilities require evidence beyond a single examination.
+Results establish performance on the named tests under the recorded conditions. Broader claims about
+a model's capabilities require evidence beyond a single examination.
 
 ### Maintainer and community results
 
@@ -393,14 +400,15 @@ export does not establish independent reproduction of the run.
 Human review can check completeness, flag problems, and add observations while preserving the
 recorded automated grades. Keep credentials out of submitted exports, just as for local exports.
 
-As results accumulate, Markdown tables can be generated from the exported JSON to keep the
-published summaries consistent with their evidence. This is a future convenience; manually
-maintained reports are sufficient to begin publishing results.
+As results accumulate, Markdown tables can be generated from the exported JSON to keep the published
+summaries consistent with their evidence. This is a future convenience; manually maintained reports
+are sufficient to begin publishing results.
 
 ## Local execution and persistence
 
 Run state can live in application memory. Nonsecret preferences may be stored in browser local
-storage or cookies. Users can explicitly save results as local JSON files for later review or sharing.
+storage or cookies. Users can explicitly save results as local JSON files for later review or
+sharing.
 
 API keys, authorization headers, and other credentials must remain transient. Exclude them from
 browser persistence, saved configurations, logs, and exported result files.
@@ -410,8 +418,9 @@ applicable instructions, questions, and conversation context to that endpoint.
 
 ## Running locally
 
-**Setup stub:** Complete this section once the package scripts and runtime configuration are defined.
-The steps below describe the intended workflow; they are not verified installation instructions.
+**Setup stub:** Complete this section once the package scripts and runtime configuration are
+defined. The steps below describe the intended workflow; they are not verified installation
+instructions.
 
 ### Prerequisites
 
@@ -449,9 +458,10 @@ and include source and attribution information when applicable. New formats shou
 validation, execution, and grading rules while retaining the common result information needed for
 inspection and comparison.
 
-The [draft test-format specification](docs/test-formats.md) records the agreed scoring, SKIP, matching,
-selection, ordering, and failure-handling rules. Remaining edge cases and the precise result-export
-contract are explicitly identified for review before the affected behavior is treated as stable.
+The [draft test-format specification](docs/test-formats.md) records the agreed scoring, SKIP,
+matching, selection, ordering, and failure-handling rules. Remaining edge cases and the precise
+result-export contract are explicitly identified for review before the affected behavior is treated
+as stable.
 
 ## License
 
