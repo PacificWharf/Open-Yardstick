@@ -156,5 +156,6 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# Local maintainer instructions
+# Local maintainer instructions and Agents
 /AGENTS.md
+/.codex-attachments/
