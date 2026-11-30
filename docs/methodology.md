@@ -1,12 +1,13 @@
 # Benchmark methodology
 
-**Status:** Initial methodology for maintainer review. No benchmark runs have been published yet.
-This document establishes the reporting and comparison principles before results are collected. It
-does not assert that the application already implements them.
+**Status:** Milestone 1 methodology alignment for final review. No benchmark runs have been
+published yet. This document establishes the reporting and comparison principles before results are
+collected. It does not assert that the application already implements them.
 
 See the [project README](../README.md) for the project's purpose and scope, the
 [test-format specification](test-formats.md) for the technical administration and grading contract,
-and the [benchmark index](../benchmarks/README.md) for published results.
+the [administration contract](administration.md), [prompt template](prompts.md),
+[result contract](result-format.md), and [benchmark index](../benchmarks/README.md).
 
 ## What a result means
 
@@ -98,10 +99,21 @@ An endpoint failure terminates the affected run. No automatic retries or resumpt
 Preserve partial responses, measurements, points, and the reason execution stopped. Incomplete runs
 do not receive final examination scores and must not be included in completed-run averages. Keep
 their existence visible, including cancelled runs, rather than reporting only successful attempts.
-Other model runs may continue independently.
+Other model runs may continue independently. Grade returned answer text even when its completion
+reason reports an output limit; preserve that reason. Explicit empty text is incorrect, while absent
+content is a failure. Preserve structured refusal metadata separately. The policy for a structured
+refusal without answer text is explicitly pending final review in the administration contract; do
+not silently count it as either an incorrect answer or a skip.
 
 Human review may identify a defective question, a failure of instruction following, or other
 observations. It cannot change the recorded automated grade.
+
+Introductory exchanges are experimental conditions, not scored questions. Shared mode uses one per
+run; independent mode uses one fresh exchange per question. Preserve the actual introductory replies
+in each conversation without grading understanding or agreement. Record introduction timing, usage,
+and cost separately and include them in full run totals. Report the extra request counts when
+comparing modes. Introductory failures remain failed runs with unanswered questions, not omitted
+connection checks. See the [plain-text prompt contract](prompts.md).
 
 ## Score reporting
 
@@ -203,9 +215,18 @@ published comparisons.
 
 Identify maintainer-run and community-submitted results. Record review status and independent
 reproduction separately. Review of a JSON export is not proof that an endpoint actually produced it.
-A reproduction requires a separate execution under documented comparable conditions.
+A reproduction requires a separate execution under documented comparable conditions. Preserve the
+exact nonsecret outgoing request body, prepared presentation plan, and embedded examination snapshot
+specified in the result contract. Shared histories are actual per-run replies, never corrected text.
+Fingerprint source text rather than a reconstructed object; formatting changes affect fingerprints.
+
+A battery groups examination runs and retains each examination's score independently; it has no
+combined score. Record the concrete schedule and intended repeats before requests begin. The initial
+protocol uses one request at a time and a 300-second configurable timeout; record these conditions
+and any grading limits. Later changes to prompts, graders, or limits must remain identifiable.
 
 Before publication, inspect exports for secrets, authorization headers, private addresses or other
 sensitive material. Any necessary redactions must be identified without altering answers, automated
 grades, or measurement evidence. Do not publish an export if its essential evidence cannot be shared
-safely. The initial result-export schema remains to be finalized as part of implementation.
+safely. The proposed [result-export contract](result-format.md) is part of Milestone 1 review,
+before implementation.

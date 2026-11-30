@@ -1,8 +1,9 @@
 # Test formats
 
-**Status:** Draft for maintainer review. This document specifies the first general-purpose format
-for Open Yardstick. It is not a claim that the format has already been implemented. Items marked
-open at the end must be settled before the affected behavior is treated as stable.
+**Status:** Milestone 1 contract for final maintainer review; not implemented. The approved design
+decisions are formalized below. Remaining decisions are explicitly listed in
+[administration contracts](administration.md#remaining-review-decisions). Implementation waits for
+review of the completed contracts.
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.
 This document defines the test-file contract and the administration behavior necessary to interpret
@@ -15,10 +16,10 @@ handler by exact identifier. Format identifiers do not imply chronological order
 compatibility. Each handler owns its validation, administration, and grading rules. An unsupported
 identifier is a validation error.
 
-This document uses `standard-1` as the proposed identifier for the first format. The test's
-`version` is separate from `formatVersion` and identifies a revision of that test's content and
-rules. Changes affecting questions, instructions, resources, answers, or scoring require a new
-identifiable test version. Preserve earlier results under their original versions.
+The first format identifier is `standard-1`. The test's `version` is separate from `formatVersion`
+and identifies a revision of that test's content and rules. Changes affecting questions,
+instructions, resources, answers, or scoring require a new identifiable test version. Preserve
+earlier results under their original versions.
 
 ## Test object
 
@@ -35,7 +36,28 @@ identifiable test version. Preserve earlier results under their original version
 
 There is no `sections` property or explicit `order` property in this format. Separate subject
 examinations can be composed into batteries without adding section membership to the individual exam
-format. Battery representation is outside this contract.
+format. Battery representation is defined in [administration contracts](administration.md).
+
+### Structural validation
+
+An object means a non-null JSON object, not an array. Require nonempty strings for `id`, `version`,
+metadata `title`, `description`, and `level`, and each question's `question`. Nonempty means that
+JavaScript `trim()` leaves at least one character; validation does not rewrite the stored text.
+Versions are opaque strings, not required to follow semantic versioning. Require at least one
+question. Test `instructions` is a required string and may be empty. Question `instructions` is
+optional and may be empty. Missing optional collections mean no entries; explicit null is invalid.
+
+Reject unknown properties in test, question, answer, scoring, and resource objects. The tables and
+answer-type definitions enumerate their permitted fields. Metadata may contain additional JSON
+properties for description, source, attribution, or limitations; never forward metadata to a model.
+Question/resource dictionary keys remain unrestricted. Scoring contains exactly `correct`,
+`incorrect`, and `skip`. An answer contains `type` and `value`, with `tolerance` permitted only for
+`float`. `choices` is permitted only for a `choice` question.
+
+Parse JSON using ordinary `JSON.parse`: duplicate member names resolve to the last value. The
+validator sees that resulting object, not overwritten members. This limitation applies to all
+objects, including question IDs. Preserve source text in exports so the limitation is inspectable.
+Do not implement a second parser to recover textual property order. Invalid JSON is rejected.
 
 ### Identifiers and order
 
@@ -64,9 +86,8 @@ Each entry in `questions` defines one question. The core fields are:
 | `resources`    | array of strings | Optional references to test-level resources      |
 | `scoring`      | object           | Optional complete override of test-level scoring |
 
-Question text and the answer are required. Choices are required for `choice` answers. The
-illustrative examples use optional question-specific instructions; their exact required/optional
-validation is noted for review below.
+Question text and the answer are required. Choices are required for `choice` answers.
+Question-specific instructions are optional strings.
 
 Never send the answer definition, the full test object, or private grading material to the model.
 Only transmit applicable instructions, question text, presented choices, referenced resources, and
@@ -93,12 +114,19 @@ can be answered independently. Resources are part of the test content; this form
 fetching external material. Other resource types can be introduced when needed through a documented
 format contract.
 
+Each resource has exactly `type` and `value`; `type` is `text` and `value` is a string (possibly
+empty). A question resource list contains string IDs and is presented in its listed order, including
+any repeated reference. An absent or empty list presents no resources.
+
 ## Answers and grading
 
 Each answer has a required `type` and `value`. Grading is deterministic, evaluates the complete
 model response, and applies only the allowances documented below. Preserve the raw answer separately
 from the string used for matching. Trim leading and trailing whitespace before grading; do not
-correct spelling, strip prose, extract a correct substring, or apply discretionary credit.
+correct spelling, strip prose, extract a correct substring, or apply discretionary credit. Trimming
+means JavaScript `String.prototype.trim()`; do not normalize Unicode or internal whitespace. An
+explicit empty or whitespace-only answer is incorrect, even if an authored pattern matches empty
+text. Missing answer content is an execution condition, not an empty string.
 
 | `type`    | `value` | Matching rule                                                                         |
 | --------- | ------- | ------------------------------------------------------------------------------------- |
@@ -119,7 +147,15 @@ correct spelling, strip prose, extract a correct substring, or apply discretiona
 The whole response must match, regardless of whether the author includes anchors. Regex modifiers
 belong inside the pattern where supported by the documented JavaScript runtime. There is no separate
 flags field. Validate that patterns compile in the supported runtime. Use whole-response matching
-that cannot be weakened by an author's alternation or partial-match expression.
+that cannot be weakened by an author's alternation or partial-match expression. Use Node.js 24
+JavaScript RegExp syntax, no externally supplied flags, and a noncapturing wrapper with absolute
+start and end checks. An equivalent expression is `^(?:PATTERN)(?![\s\S])`; do not rely on `$`,
+which can match before a final line terminator. Validate both the supplied pattern and the wrapped
+expression. Scoped modifiers such as `(?i:...)` are permitted; there is no implicit case folding.
+
+Pattern evaluation must be bounded outside the main execution thread. A pattern timeout is an
+application failure without a grade, not an incorrect response. Its proposed default and recording
+requirements are in [administration contracts](administration.md).
 
 In the example, `Abraham Lincoln`, `Abraham lincoln.`, and the same answers surrounded by whitespace
 are accepted. `The president was Abraham Lincoln.` is incorrect.
@@ -133,9 +169,12 @@ are accepted. `The president was Abraham Lincoln.` is incorrect.
 }
 ```
 
-Accept `42` and `42`, but reject `42.0`, `42.`, and `The answer is 42` for this integer answer. Do
-not use prefix parsing that accepts trailing characters. The author must provide a finite integer
-value.
+Accept `42`, `+42`, and `0042`, but reject `42.0`, `42.`, `4.2e1`, and `The answer is 42` for this
+integer answer. After outer trimming, require an optional ASCII `+` or `-` followed by one or more
+ASCII digits, with no other characters. Leading zeros are permitted. Both the expected value and the
+submitted mathematical integer must lie between -9007199254740991 and 9007199254740991, inclusive.
+Validate submitted bounds without first rounding to a JavaScript Number. Negative zero and positive
+zero compare equal. No prefix parsing or coercion of answer-key strings is permitted.
 
 ```json
 "answer": {
@@ -151,10 +190,35 @@ than the tolerance. With no tolerance, require numeric equality. Reject partial 
 and nonfinite numbers. If representation, decimal places, or significant figures are being assessed,
 use a `pattern` instead.
 
-The precise accepted numeric lexical grammar, safe integer bounds, and floating-point boundary
-handling must be documented before implementation (see open items). In particular, inclusive
-tolerance boundaries must not accidentally fail solely because of binary floating-point
-representation.
+After trimming, the entire float response must follow this grammar (ASCII characters):
+
+```text
+sign       := "+" | "-"
+digits     := one or more characters from "0" through "9"
+mantissa   := digits ["." [digits]] | "." digits
+exponent   := ("e" | "E") [sign] digits
+float      := [sign] mantissa [exponent]
+```
+
+Thus `+2.5`, `02.50`, `.5`, `5.`, and `25e-1` are valid syntax. Reject hexadecimal, digit
+separators, commas, internal whitespace, `NaN`, `Infinity`, and trailing prose. The parsed Number
+must be finite. With no tolerance, compare the JavaScript Number to the authored finite Number;
+signed zeros compare equal. This deliberately retains Number rounding, including underflow to zero,
+for numeric equality. Use `pattern` when textual precision is being assessed.
+
+With an explicit tolerance, compare exact decimal quantities: use the submitted decimal token and
+`String(answer.value)` and `String(answer.tolerance)` for the authored values. Evaluate the
+inclusive absolute difference without binary floating-point subtraction and without adding an
+epsilon. The JSON parser has already rounded authored numeric literals to Numbers; their original
+lexical precision is not recovered. Explicit zero tolerance uses this decimal comparison, so it can
+differ from absent tolerance for a submitted decimal that rounds to the same Number. Authors and
+reviewers must retain this distinction. For example, with expected value `1`, submitted text
+`1.00000000000000001` passes without tolerance but fails with explicit zero tolerance. Nonfinite
+Number conversion is still invalid before comparison.
+
+For the smoke tolerance item, `2.49`, `2.5`, and `2.51` pass, while `2.4899` and `2.5101` fail. For
+the example above, `9.80` and `9.82` pass. Processing limits on exceptionally long tokens and
+exponents are a separate review item, not an implicit incorrect grade.
 
 ### Choice
 
@@ -167,10 +231,16 @@ representation.
 ```
 
 A choice answer identifies the underlying option by its content, not by a preassigned letter. The
-value must match exactly one entry in the choice array. Generate display identifiers after deciding
-the option order and retain the identifier-to-option mapping. For ordinary A–D choices, accept `B`
-or `b` for the correct identifier B; reject `B.`, `(B)`, and `The answer is B`. Record the actual
-presented options and mapping with the run.
+array must contain at least two nonempty strings, and **all options must be distinct** by exact
+string equality (case-sensitive, without trimming or Unicode normalization). The answer value must
+match exactly one entry. Authors should avoid visually indistinguishable options even when their
+strings differ. Generate display identifiers after deciding the option order and retain the
+identifier-to-option mapping. For ordinary A–D choices, accept `B` or `b` for the correct identifier
+B; reject `B.`, `(B)`, and `The answer is B`. Record the actual presented options and mapping with
+the run. Labels are uppercase ASCII `A` through `Z`, then `AA`, `AB`, through `AZ`, then `BA`, and
+so on (bijective base 26). There is no separate 26-choice limit. Accept only ASCII letters in an
+identifier, case-insensitively, without punctuation. Retain each option's zero-based original array
+index as well as its text and presented label.
 
 Do not use position-dependent options such as “all of the above” in tests intended for choice
 shuffling.
@@ -232,8 +302,24 @@ When disabled, instruct the model to commit to an answer. A SKIP response is inc
 incorrect points.
 
 Record counts of skips, tentative guesses, and correct tentative guesses separately from
-committed-answer accuracy. Define exact annotated-SKIP parsing and malformed-guess behavior in the
-final contract before implementation.
+committed-answer accuracy. Apply the following annotated-SKIP grammar before ordinary answer
+matching. After outer trimming, a bare case-insensitive `SKIP` is valid. An annotated skip requires
+exactly one ASCII space after `SKIP`, an opening `(`, and a final `)`. Everything between those
+outer delimiters is the tentative answer; internal parentheses and newlines are literal content, not
+balanced syntax. Trim it and require nonempty content. Preserve both the original annotation and
+trimmed tentative answer. Grade that tentative answer with the ordinary matcher, not recursively as
+another SKIP.
+
+Malformed SKIP syntax is incorrect. For explicit classification, reserve strings beginning with
+case-insensitive `SKIP` followed by end of text, whitespace, or `(`. Such strings never fall back to
+a pattern match; `SKIP ()`, `SKIP(42)`, and `SKIP  (42)` are incorrect. Other words, such as
+`skipper`, are ordinary responses. Valid SKIP forms take precedence even if an answer key would
+otherwise accept them. When skipping is disabled, reserved SKIP responses are incorrect and do not
+contribute tentative-guess statistics.
+
+A valid `SKIP (B.)` is skipped when allowed; its tentative choice is diagnostically incorrect. A
+valid `SKIP (SKIP)` is skipped; its tentative text is matched literally by the ordinary matcher. The
+empty-answer rule still applies to ordinary matching.
 
 ## Run configuration and administration
 
@@ -254,10 +340,16 @@ under the same conditions receive the same selected questions and presentation. 
 selections, orders and mappings, plus a random seed if one is used. Label partial tests explicitly
 and distinguish their scores from complete-test results.
 
-In independent mode, do not include previous questions or responses. In shared mode, administer
-sequentially, retaining actual prior questions and model responses, including mistakes. Each model
-accumulates its own conversation. Do not inject scores, answer keys, or reviewer comments. Do not
-silently truncate, summarize, or restart history in order to continue a test.
+Defaults and endpoint classification are specified in [administration contracts](administration.md).
+The [versioned prompt template](prompts.md) defines the actual model-visible material.
+
+Every conversation begins with the ungraded introductory exchange specified in the prompt contract.
+In independent mode, retain only that question's fresh introduction and actual introductory reply;
+do not include previous examination questions or answers. In shared mode, retain the introduction
+and actual introductory reply, then administer sequentially, retaining actual prior questions and
+model responses, including mistakes. Each model accumulates its own conversation. Do not inject
+scores, answer keys, or reviewer comments. Do not silently truncate, summarize, or restart history
+in order to continue a test.
 
 ### Execution failures
 
@@ -315,8 +407,7 @@ score. The common exported result schema is a separate contract, not another tes
 
 ## Illustrative complete test
 
-This example exercises the proposed core format. It is illustrative, not a calibrated examination or
-a claim of conformance with as-yet-unsettled edge rules.
+This example illustrates the core format. It is not a calibrated examination or a measured result.
 
 ```json
 {
@@ -384,23 +475,13 @@ a claim of conformance with as-yet-unsettled edge rules.
 }
 ```
 
-## Open implementation details for maintainer review
+## Related contracts and review boundary
 
-The following are not additional settled requirements. Resolve them explicitly instead of allowing
-an implementation to silently choose a policy that affects benchmark results:
+The [administration contract](administration.md) defines defaults, endpoint outcomes, remaining
+review decisions, and smoke acceptance checks. The [prompt contract](prompts.md) is a versioned
+proposal for model-visible messages. The [result contract](result-format.md) specifies the separate
+export format. These documents must receive final Milestone 1 review before implementation begins.
 
-- Confirm the initial format identifier (`standard-1`), exact required metadata fields, optional
-  question instructions, and treatment of unknown properties.
-- Specify the accepted numeric syntax (signs, leading zeros, exponent notation), integer precision
-  bounds, and inclusive tolerance boundary handling.
-- Specify the exact annotated-SKIP grammar, including empty or malformed tentative answers and any
-  collision with a legitimate expected answer.
-- Specify choice-array size limits and identifier generation beyond single letters if needed.
-- Specify how endpoint adapters distinguish an output-limited answer from a failure to deliver an
-  answer. The failure termination and no-retry policy is settled.
-- Define the precise result export schema and run configuration defaults separately. Decide how to
-  handle duplicate member names in raw JSON if stronger validation than ordinary parsing is desired;
-  do not introduce source-text parsing merely to enforce question ordering.
-
-The README summarizes the agreed project requirements; this document is the detailed test-format
-contract. Keep the two aligned when changing a requirement.
+The README summarizes the agreed requirements. Changes to grading or administration meaning require
+an identifiable contract/grader or prompt revision and disclosure in results; never silently
+reinterpret historical exports.

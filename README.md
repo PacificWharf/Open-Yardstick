@@ -12,7 +12,13 @@ what conditions, and at what cost?**
 **Project identifier:** `open-yardstick` — the intended repository and npm package name.
 
 **Status:** Design and initial development. This README describes the intended application and its
-scope. Local setup instructions are a stub and will be completed as the implementation takes shape.
+scope. Milestone 1 contracts are prepared for final maintainer review; application implementation
+has not begun. Local setup instructions remain a stub until the server exists.
+
+The implementation contracts are [test formats](docs/test-formats.md),
+[administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
+[result JSON](docs/result-format.md). Prompt text, result details, and explicitly listed remaining
+decisions require review before Milestone 2.
 
 ## Benchmark highlights
 
@@ -131,8 +137,8 @@ scattering format-specific compatibility checks throughout the application.
 ### Illustrative test file
 
 This example shows the intended structure. The complete contract for the first supported format,
-including remaining parsing and validation edge cases, is documented in the
-[draft test-format specification](docs/test-formats.md).
+including parsing and validation rules, is documented in the
+[test-format specification](docs/test-formats.md).
 
 ```json
 {
@@ -172,7 +178,7 @@ including remaining parsing and validation edge cases, is documented in the
 }
 ```
 
-The answer definition uses `value` and `type`. The proposed initial types are:
+The answer definition uses `value` and `type`. The initial types are:
 
 | Type      | Intended grading behavior                                                                                        |
 | --------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -213,10 +219,16 @@ Label subset results explicitly and retain the actual question selection and seq
 
 ### Conversation context
 
-- **Independent:** Each question receives the applicable instructions and its own required context,
-  without previous questions or model responses.
-- **Shared conversation:** Questions are asked sequentially, retaining the earlier questions and the
-  model's own responses in the conversation history.
+- **Independent:** Each question starts a fresh introductory exchange, followed by the question with
+  that introduction and actual ungraded reply as context. No earlier examination questions or
+  answers are included.
+- **Shared conversation:** One introductory exchange precedes the questions. Questions are asked
+  sequentially, retaining the introduction, its ungraded reply, earlier questions, and the model's
+  own answers.
+
+Messages use the [plain-text prompt template](docs/prompts.md). Introductory replies are preserved
+but never graded for agreement or understanding. Include introduction requests in total time, token
+usage, and available cost, with separate introduction measurements.
 
 Shared-conversation runs must not feed grades, corrected answers, or reviewer observations back to
 the model. Each model accumulates its own response history.
@@ -233,8 +245,9 @@ D after selecting the presentation order. The answer key identifies the underlyi
 not a hardcoded display letter.
 
 In the example above, `42` might be C in an authored presentation and A in a shuffled presentation.
-Both must resolve to the same correct option. The example uses option text as its identity; the
-format must require an unambiguous match.
+Both must resolve to the same correct option. The format requires at least two nonempty options, all
+distinct by exact string equality. The answer identifies one option by its exact text. Labels
+continue after Z as AA, AB, and so on.
 
 Randomized runs must retain their actual presented choices and identifier mappings. Controlled model
 comparisons should use the same presentation for corresponding questions and repeats. Record a seed
@@ -301,15 +314,15 @@ full examination.
 
 Correctness is one part of a result. Record the resources required to achieve it.
 
-| Measurement                 | Intended record                                                         |
-| --------------------------- | ----------------------------------------------------------------------- |
-| Response time               | Elapsed time from sending a request to receiving its complete response. |
-| Input tokens                | Provider-reported input usage for each request.                         |
-| Output tokens               | Provider-reported generated-token usage for each request.               |
-| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them.                    |
-| Request attempts            | Calls made for a question, including any retries.                       |
-| Completion status           | Normal completion, applicable limits, or request errors.                |
-| Estimated cost              | An estimate based on available usage and a declared price schedule.     |
+| Measurement                 | Intended record                                                           |
+| --------------------------- | ------------------------------------------------------------------------- |
+| Response time               | Elapsed time from sending a request to receiving its complete response.   |
+| Input tokens                | Provider-reported input usage for each request.                           |
+| Output tokens               | Provider-reported generated-token usage for each request.                 |
+| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them.                      |
+| Request attempts            | Introduction and question calls, recorded separately; neither is retried. |
+| Completion status           | Normal completion, applicable limits, or request errors.                  |
+| Estimated cost              | An estimate based on available usage and a declared price schedule.       |
 
 Preserve available endpoint response data for inspection, including usage and completion metadata.
 Normalize usage without double-counting nested breakdowns. Missing measurements remain unavailable;
@@ -330,6 +343,11 @@ responses, and automated grades. Record model revision or quantization informati
 Timing measures the experience of the application, including network and server delays. Cost is an
 estimate when its inputs are available. Keep these measurements alongside the score so readers can
 judge tradeoffs without an opaque combined ranking.
+
+The proposed [result format](docs/result-format.md) embeds examination source and fingerprints,
+prepared presentations, exact nonsecret request bodies, provider evidence, and separate model runs.
+A battery retains individual examination scores; it has no combined score. Unknown measurements
+remain null, and partial totals include coverage. Imports never silently repair or regrade evidence.
 
 ## Benchmark publication
 
@@ -420,28 +438,37 @@ applicable instructions, questions, and conversation context to that endpoint.
 
 ## Running locally
 
-**Setup stub:** Complete this section once the package scripts and runtime configuration are
-defined. The steps below describe the intended workflow; they are not verified installation
-instructions.
+**Setup stub:** `start` and `dev` scripts already target `src/server.js`, but that file does not
+exist yet. The steps below describe the intended workflow, not a verified installation. Complete
+this section after implementation and manual verification.
 
 ### Prerequisites
 
-- Node.js: **TODO — document the minimum supported version.**
-- Package manager: **TODO — document the supported package manager and version, if required.**
-- Access to at least one supported model chat endpoint.
+- Node.js 24 or later, matching `package.json`; verify minimum-runtime compatibility during
+  implementation.
+- npm with the existing `package-lock.json`; no additional package-manager version restriction is
+  established.
+- Access to a configurable, non-streaming, OpenAI-compatible Chat Completions endpoint.
 - An API credential for endpoints that require authentication.
 
 ### Setup
 
 1. Clone this repository and open its directory.
-2. **TODO:** Add the dependency installation command.
-3. **TODO:** Add the development and/or production start command.
-4. **TODO:** Document the local browser URL, port, and relevant configuration options.
+2. After implementation, install the locked dependencies with `npm ci`. This milestone does not
+   install dependencies.
+3. After `src/server.js` exists, use `npm start` or `npm run dev` (Node watch mode).
+4. The proposed listener defaults to `127.0.0.1:3000`, with explicit `HOST` and `PORT` overrides.
+   See [administration](docs/administration.md).
 5. Open the interface, configure an endpoint, and load or select a test file.
 6. Review validation results and run settings, then start the test.
 7. Inspect the results and optionally export them as JSON.
 
-**TODO:** Document where bundled example tests live and how to load additional test files.
+The initial functional examination is `tests/smoke.json`; the planned interface also accepts local
+JSON files. Default administration is all questions, authored choices, default question order,
+independent context, SKIP disabled, one repeat, and concurrency one. Request timeout defaults to 300
+seconds, configurable and recorded. Generation settings are omitted unless explicitly selected.
+Initial real-endpoint verification will use a user-configured local llama.cpp server after separate
+authorization; no server URL or model identifier has been assumed.
 
 ## Development and contributions
 
@@ -460,10 +487,11 @@ and include source and attribution information when applicable. New formats shou
 validation, execution, and grading rules while retaining the common result information needed for
 inspection and comparison.
 
-The [draft test-format specification](docs/test-formats.md) records the agreed scoring, SKIP,
-matching, selection, ordering, and failure-handling rules. Remaining edge cases and the precise
-result-export contract are explicitly identified for review before the affected behavior is treated
-as stable.
+The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
+ordering, and failure rules. The supporting [administration](docs/administration.md),
+[prompt](docs/prompts.md), and [result](docs/result-format.md) contracts complete Milestone 1 for
+review. No dependencies, application code, or real model requests are part of that milestone. Review
+remaining decisions before treating the contracts as stable or proceeding to implementation.
 
 ## License
 
