@@ -128,12 +128,12 @@ means JavaScript `String.prototype.trim()`; do not normalize Unicode or internal
 explicit empty or whitespace-only answer is incorrect, even if an authored pattern matches empty
 text. Missing answer content is an execution condition, not an empty string.
 
-| `type`    | `value` | Matching rule                                                                         |
-| --------- | ------- | ------------------------------------------------------------------------------------- |
-| `pattern` | string  | Full-response JavaScript regular-expression match                                     |
-| `integer` | number  | Complete integer response with exact integer equality                                 |
-| `float`   | number  | Complete finite numeric response with numeric equality or explicit absolute tolerance |
-| `choice`  | string  | Case-insensitive match to the display identifier of the correct presented option      |
+| `type`    | `value` | Matching rule                                                                                         |
+| --------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `pattern` | string  | Full-response JavaScript regular-expression match                                                     |
+| `integer` | number  | Complete integer response with exact integer equality                                                 |
+| `float`   | number  | Complete finite numeric response within the default rounding allowance or explicit absolute tolerance |
+| `choice`  | string  | Case-insensitive match to the display identifier of the correct presented option                      |
 
 ### Pattern
 
@@ -186,9 +186,9 @@ zero compare equal. No prefix parsing or coercion of answer-key strings is permi
 
 The optional `tolerance` is an absolute, finite, nonnegative number. The inclusive criterion is the
 absolute difference between the response's numeric value and the expected value being no greater
-than the tolerance. With no tolerance, require numeric equality. Reject partial numeric responses
-and nonfinite numbers. If representation, decimal places, or significant figures are being assessed,
-use a `pattern` instead.
+than the tolerance. With no tolerance, use the default rounding allowance defined below. Reject
+partial numeric responses and nonfinite numbers. If representation, decimal places, or significant
+figures are being assessed, use a `pattern` instead.
 
 After trimming, the entire float response must follow this grammar (ASCII characters):
 
@@ -201,24 +201,67 @@ float      := [sign] mantissa [exponent]
 ```
 
 Thus `+2.5`, `02.50`, `.5`, `5.`, and `25e-1` are valid syntax. Reject hexadecimal, digit
-separators, commas, internal whitespace, `NaN`, `Infinity`, and trailing prose. The parsed Number
-must be finite. With no tolerance, compare the JavaScript Number to the authored finite Number;
-signed zeros compare equal. This deliberately retains Number rounding, including underflow to zero,
-for numeric equality. Use `pattern` when textual precision is being assessed.
+separators, commas, internal whitespace, `NaN`, `Infinity`, and trailing prose. After the processing
+limit checks below, require finite Number conversion, but do not use the rounded conversion for
+grading. Compare the original submitted decimal quantity. Signed zeros compare equal.
 
-With an explicit tolerance, compare exact decimal quantities: use the submitted decimal token and
-`String(answer.value)` and `String(answer.tolerance)` for the authored values. Evaluate the
-inclusive absolute difference without binary floating-point subtraction and without adding an
-epsilon. The JSON parser has already rounded authored numeric literals to Numbers; their original
-lexical precision is not recovered. Explicit zero tolerance uses this decimal comparison, so it can
-differ from absent tolerance for a submitted decimal that rounds to the same Number. Authors and
-reviewers must retain this distinction. For example, with expected value `1`, submitted text
-`1.00000000000000001` passes without tolerance but fails with explicit zero tolerance. Nonfinite
-Number conversion is still invalid before comparison.
+### Float comparison policy
 
-For the smoke tolerance item, `2.49`, `2.5`, and `2.51` pass, while `2.4899` and `2.5101` fail. For
-the example above, `9.80` and `9.82` pass. Processing limits on exceptionally long tokens and
-exponents are a separate review item, not an implicit incorrect grade.
+When `tolerance` is omitted, use this default absolute allowance:
+
+```text
+allowedDifference = max(1e-12, abs(expectedValue) * 1e-12)
+correct = abs(submittedValue - expectedValue) <= allowedDifference
+```
+
+This combines an absolute floor with a relative allowance. Define the absolute and relative defaults
+once as named constants, rather than scattering numeric literals through the implementation. These
+are grading-policy defaults, not measured endpoint properties. Record their values and the effective
+per-question allowance in results. Changes require an identifiable grader revision.
+
+An explicit `tolerance` replaces the default completely. It remains an absolute, finite, nonnegative
+value. Explicit zero requires exact decimal equality; do not add a rounding allowance to an explicit
+tolerance, including at its inclusive boundary. This deliberate authoring distinction is: omitted
+means use the standard allowance; zero means require exactness. Only float matching is affected.
+Integer, choice, and pattern matching are unchanged.
+
+Use exact decimal arithmetic for the submitted token, allowance calculation, absolute difference,
+and inclusive comparison. Interpret authored values using `String(answer.value)` and, when present,
+`String(answer.tolerance)`. The JSON parser has already rounded authored numbers to JavaScript
+Numbers; their original lexical precision is not recovered. This is not an arbitrary-precision
+answer-key format. Do not perform binary floating-point subtraction or add an undocumented epsilon.
+Equivalent decimal forms such as `1`, `1.0`, and `1e0` remain equal.
+
+| Expected value | Tolerance setting | Submitted text        | Outcome                                        |
+| -------------- | ----------------- | --------------------- | ---------------------------------------------- |
+| `0.3`          | Omitted           | `0.30000000000000004` | Correct                                        |
+| `0.3`          | Omitted           | `0.3000001`           | Incorrect                                      |
+| `1`            | Omitted           | `1.000000000001`      | Correct, inclusive default boundary            |
+| `1`            | Omitted           | `1.0000000000011`     | Incorrect                                      |
+| `1`            | `0`               | `1.00000000000000001` | Incorrect                                      |
+| `0`            | Omitted           | `1e-12`               | Correct                                        |
+| `0`            | `0`               | `1e-400`              | Incorrect; do not round submitted text to zero |
+| `1000000`      | Omitted           | `1000000.000001`      | Correct, default allowance is `0.000001`       |
+| `2.5`          | `0.01`            | `2.49` or `2.51`      | Correct, inclusive explicit boundary           |
+| `2.5`          | `0.01`            | `2.5100000000000001`  | Incorrect; no extra default allowance          |
+
+The absolute floor treats quantities within `1e-12` of zero as equal to zero. Examinations assessing
+smaller quantities should supply a smaller explicit tolerance or explicit zero. Use `pattern` when
+representation, decimal places, or significant figures are the assessment target.
+
+### Numeric processing limits
+
+For integer and float responses, limit the trimmed numeric token to 4096 characters. For float
+syntax with an exponent, limit its mathematical absolute magnitude to 10000. A larger token or
+exponent is an application-limit failure: retain the response, terminate the affected run, and
+assign no grade or points to the question. Do not silently truncate or label it incorrect. Apply the
+same limits to a tentative numeric guess; a processing failure leaves the question ungraded.
+
+Check token length before numeric parsing. For otherwise valid float syntax, check exponent bounds
+before Number conversion or exact decimal arithmetic, so `1e10001` is a limit failure rather than
+merely a nonfinite incorrect answer. Within limits, malformed syntax, out-of-range integers, and
+nonfinite float conversion are incorrect answers. These processing limits do not relax matching
+rules. Record them as specified in [administration](administration.md).
 
 ### Choice
 

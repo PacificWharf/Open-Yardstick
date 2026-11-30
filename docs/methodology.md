@@ -101,9 +101,9 @@ do not receive final examination scores and must not be included in completed-ru
 their existence visible, including cancelled runs, rather than reporting only successful attempts.
 Other model runs may continue independently. Grade returned answer text even when its completion
 reason reports an output limit; preserve that reason. Explicit empty text is incorrect, while absent
-content is a failure. Preserve structured refusal metadata separately. The policy for a structured
-refusal without answer text is explicitly pending final review in the administration contract; do
-not silently count it as either an incorrect answer or a skip.
+content is a failure. Preserve structured refusal metadata separately. A structured refusal without
+answer text terminates the run without a grade or points; preserve it as a distinct failure, not an
+incorrect answer or a skip.
 
 Human review may identify a defective question, a failure of instruction following, or other
 observations. It cannot change the recorded automated grade.

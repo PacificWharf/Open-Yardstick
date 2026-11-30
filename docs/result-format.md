@@ -46,8 +46,8 @@ not infer compatibility from numeric suffixes.
         "revision": null,
         "workingTreeDirty": null,
         "nodeVersion": "<runtime version>",
-        "graderVersion": "standard-1-grader-1",
-        "promptVersion": "standard-1-prompt-2"
+        "graderVersion": "standard-1-grader-2",
+        "promptVersion": "standard-1-prompt-3"
     },
     "protocol": {
         "purpose": "<declared purpose>",
@@ -113,11 +113,12 @@ sent to the model.
 | `environment`          | `{ "modelRevision": string or null, "quantization": string or null, "hardware": string or null, "servingSoftware": string or null, "chatTemplate": string or null, "warmup": string or null }` |
 | `pricing`              | Price schedule below, or null                                                                                                                                                                  |
 
-Grading-limit defaults remain under review in administration; a real export must record concrete
-limits once approved. Environment values are declared observations, not inferred from model names.
-The endpoint URL is null only when unavailable/redacted, with an explanatory redaction or
-annotation; local working results should retain it when safe. Credentials never appear here,
-including embedded URL passwords or authentication query values.
+Approved grading-limit defaults are 1000 ms per pattern match, 4096 numeric-token characters, and
+exponent magnitude 10000. Record the actual values used. Environment values are declared
+observations, not inferred from model names. The endpoint URL is null only when
+unavailable/redacted, with an explanatory redaction or annotation; local working results should
+retain it when safe. Credentials never appear here, including embedded URL passwords or
+authentication query values.
 
 A price schedule contains `currency` (string), `effectiveDate` (YYYY-MM-DD), `source` (string), and
 `rates` (array). Each rate contains `category` (nonempty string), `amount` (finite nonnegative
@@ -125,6 +126,11 @@ number), `perTokens` (positive safe integer), and `usageRule` (string describing
 category). The adapter must have a documented mapping for each rule; arbitrary rule strings are
 descriptions, not executable expressions. Keep pricing null or cost unavailable when categories
 cannot be mapped without overlap. No automated fetching of prices is implied.
+
+Each model configuration additionally requires `floatDefaults`, an object with `absoluteTolerance`
+and `relativeTolerance` as canonical decimal strings, both `"1e-12"` for the approved defaults.
+These are grader policy, not model generation parameters. Equivalent decimal spellings may be
+normalized for display, but do not round recorded allowances to binary Numbers.
 
 ## Presentation plan
 
@@ -147,6 +153,14 @@ objects with `label`, `text`, and `originalIndex`; non-choice questions have an 
 contains the three effective point values. This records presentation independently of any endpoint
 response. Plan arrays must match the snapshot and declared selection. All compared configurations
 and repeats reference the same plan when conditions are intended to match.
+
+Each prepared question additionally requires `floatComparison`: null for non-float questions, or an
+object containing `source` (`default` or `explicit`) and `absoluteTolerance` (exact decimal string).
+Default allowances are calculated from the recorded defaults and the snapshot's canonical expected
+value. Explicit allowances come from the answer's tolerance, including `"0"` for exact comparison.
+This evidence is available even when a run fails before the question is graded, and applies equally
+to tentative guesses. It stays outside model requests. All compared configurations must use the same
+grading defaults for a shared plan. Import validation checks this consistency.
 
 ## Run record
 

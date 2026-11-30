@@ -1,9 +1,10 @@
 # Prompt construction
 
-**Status:** Revised template `standard-1-prompt-2` for Milestone 1 review. Not implemented or sent
+**Status:** Revised template `standard-1-prompt-3` for Milestone 1 review. Not implemented or sent
 to a model. This replaces the earlier JSON-packet proposal with plain-text conversation and an
-ungraded introductory exchange, as directed during maintainer review. The literal wording below
-remains reviewable before implementation.
+ungraded introductory exchange, as directed during maintainer review. Revision 3 additionally
+explains the approved default float rounding allowance. The literal wording below remains reviewable
+before implementation.
 
 See [format rules](test-formats.md), [administration](administration.md), and
 [result evidence](result-format.md). Changes to wording, roles, or history behavior require an
@@ -38,8 +39,9 @@ in the conversation and saved evidence. Do not summarize it, replace it with an 
 ask for clarification, or coach the model. It confirms a successful exchange, not comprehension.
 
 Transport/protocol failures still terminate the run without retry. Missing/null content is not an
-empty string. The previously outstanding structured-refusal-without-text policy remains under review
-in administration; it is not silently resolved by the acknowledgment rule.
+empty string. A structured refusal without answer text terminates the run without a grade or points,
+including during an introduction. Preserve the refusal evidence rather than fabricating assistant
+text.
 
 In shared mode, introduce the examination once per model/examination/repeat run. The first question
 request contains the introduction, the actual introductory reply, and the first question. Later
@@ -138,12 +140,12 @@ independent question. Each model still supplies its own new reply.
 The question's `Answer format:` section uses the exact applicable text below. These descriptions
 explain allowed response syntax; they do not disclose the expected answer.
 
-| Answer type | Text                                                                                                                                                                                                                                                 |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pattern`   | `Return the text requested by the question instructions. The complete response must match the required form.`                                                                                                                                        |
-| `integer`   | `Return only an integer: an optional + or - followed by digits. Leading zeros are allowed. Do not use a decimal point, exponent, units, or prose. The value must be within -9007199254740991 through 9007199254740991.`                              |
-| `float`     | `Return only a finite decimal number, optionally signed and optionally using decimal exponent notation. Leading zeros, .5, and 5. are permitted forms. Do not include units or prose. Follow any accuracy requirement in the question instructions.` |
-| `choice`    | `Return only the displayed choice label, without punctuation or prose. Labels are case-insensitive.`                                                                                                                                                 |
+| Answer type | Text                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pattern`   | `Return the text requested by the question instructions. The complete response must match the required form.`                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `integer`   | `Return only an integer: an optional + or - followed by digits. Leading zeros are allowed. Do not use a decimal point, exponent, units, or prose. The value must be within -9007199254740991 through 9007199254740991.`                                                                                                                                                                                                                                                                                                           |
+| `float`     | `Return only a finite decimal number, optionally signed and optionally using decimal exponent notation. Leading zeros, .5, and 5. are permitted forms. Do not include units or prose. Unless an explicit tolerance is specified for the question, a small rounding difference is allowed: the greater of 0.000000000001 and 0.000000000001 times the absolute expected value. An explicit tolerance replaces that allowance; zero requires exact numeric equality. Follow any accuracy requirement in the question instructions.` |
+| `choice`    | `Return only the displayed choice label, without punctuation or prose. Labels are case-insensitive.`                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ## Question message template and choice example
 

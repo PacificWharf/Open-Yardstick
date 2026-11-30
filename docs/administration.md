@@ -74,8 +74,8 @@ preceding questions and answers. Every model and repeat obtains its own replies.
 Introduction replies are ungraded, including unexpected text, textual refusals, empty strings, and
 output-limited text. Never assess whether the model understood or agreed. Preserve actual replies in
 history and evidence; do not synthesize or reuse acknowledgments. Only the later question answer is
-graded. Transport/protocol failures still stop the run without retry, and the pending policy for
-structured refusal without content remains unresolved.
+graded. Transport/protocol failures still stop the run without retry, and a structured refusal
+without answer content fails the run with no grade or points.
 
 For N completed questions, shared mode makes N + 1 requests and independent mode makes 2N. Record
 introduction attempts separately, include their time/usage/cost in run totals, and do not count them
@@ -106,20 +106,20 @@ message shapes or non-string content are protocol failures, not text obtained by
 The grading actions in the following table apply to question responses. For a successful
 introduction, string content is retained without grading; the failure classifications still apply.
 
-| Observed response                                           | Classification and action                                                      |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| String `message.content` with non-whitespace text           | Grade the entire text normally                                                 |
-| String content with `finish_reason` indicating output limit | Grade normally; preserve reason without retry                                  |
-| Explicit empty or whitespace-only string                    | Record `empty_text`; grade incorrect                                           |
-| Refusal expressed in ordinary answer text                   | Grade normally; do not use a heuristic to reinterpret its meaning              |
-| Structured refusal metadata plus string answer content      | Preserve refusal metadata and grade content, including explicit empty content  |
-| Structured refusal and absent/null content                  | Record `structured_refusal`; proposed failed-run policy remains pending review |
-| Absent/null content without structured refusal              | Record `missing_content`; fail run with no grade or points                     |
-| Tool calls or unsupported content blocks                    | Record `protocol_error`; fail without executing anything                       |
-| Non-success HTTP, invalid JSON, malformed completion        | Record HTTP/protocol failure; preserve available sanitized evidence, no grade  |
-| Transport error or timeout                                  | Fail run; preserve partial body/measurements if available, no grade            |
-| User cancellation                                           | Cancel run; preserve completed grades and any partial attempt evidence         |
-| Application/grading error                                   | Fail run without assigning a grade to the affected question                    |
+| Observed response                                           | Classification and action                                                     |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| String `message.content` with non-whitespace text           | Grade the entire text normally                                                |
+| String content with `finish_reason` indicating output limit | Grade normally; preserve reason without retry                                 |
+| Explicit empty or whitespace-only string                    | Record `empty_text`; grade incorrect                                          |
+| Refusal expressed in ordinary answer text                   | Grade normally; do not use a heuristic to reinterpret its meaning             |
+| Structured refusal metadata plus string answer content      | Preserve refusal metadata and grade content, including explicit empty content |
+| Structured refusal and absent/null content                  | Record `structured_refusal`; fail the run without a grade or points           |
+| Absent/null content without structured refusal              | Record `missing_content`; fail run with no grade or points                    |
+| Tool calls or unsupported content blocks                    | Record `protocol_error`; fail without executing anything                      |
+| Non-success HTTP, invalid JSON, malformed completion        | Record HTTP/protocol failure; preserve available sanitized evidence, no grade |
+| Transport error or timeout                                  | Fail run; preserve partial body/measurements if available, no grade           |
+| User cancellation                                           | Cancel run; preserve completed grades and any partial attempt evidence        |
+| Application/grading error                                   | Fail run without assigning a grade to the affected question                   |
 
 For classification, a structured refusal is a nonempty string in `message.refusal`. Absent/null
 refusal metadata indicates no declared refusal. Other refusal representations are unsupported
@@ -164,10 +164,22 @@ charges when already included in a charged category. If the schedule cannot be u
 applied, leave cost unavailable and explain why. No price lookup or inferred local hardware cost is
 required.
 
-Native worker threads bound pattern evaluation. Proposed grading limit: 1000 ms per pattern match,
-measured after the worker is ready. Timeout is an application failure, including during tentative
-answer grading, with raw response retained and no completed grade for that question. Record the
-limit and observed failure. This default needs review because it affects run completion.
+Native worker threads bound pattern evaluation. The approved default is 1000 ms per pattern match,
+measured after the worker is ready. Define it once as the named constant `PATTERN_MATCH_TIMEOUT_MS`
+so it is easy to change later; do not scatter the literal through the code. Timeout is an
+application failure, including during tentative answer grading, with raw response retained and no
+completed grade for that question. Record the actual limit and observed failure.
+
+The approved numeric processing limits are 4096 characters per trimmed numeric token and an absolute
+exponent magnitude of 10000. Exceeding either is an application-limit failure without a grade, not
+an incorrect answer. Record both limits, and define their defaults once as named constants.
+
+For float questions without explicit tolerance, use the approved default allowance
+`max(1e-12, abs(expectedValue) * 1e-12)`. Define `DEFAULT_FLOAT_ABSOLUTE_TOLERANCE` and
+`DEFAULT_FLOAT_RELATIVE_TOLERANCE` once, both with decimal value `1e-12`. Explicit tolerance
+replaces this allowance; explicit zero means exact decimal equality. All comparison arithmetic is
+decimal, including the inclusive boundary. Record the defaults and effective allowance; see
+[test formats](test-formats.md#float-comparison-policy) for examples and near-zero limitations.
 
 ## Smoke acceptance examples
 
@@ -198,21 +210,13 @@ approved.
 
 ## Remaining review decisions
 
-The following additional proposals must not be silently implemented:
+The maintainer has approved structured-refusal failure handling, numeric processing bounds, the
+one-second pattern timeout with a named constant, and the default float rounding allowance. The
+plain-text introduction and question flow were also approved. The updated public float wording is
+recorded as prompt revision `standard-1-prompt-3`; its wording remains available for final
+inspection.
 
-1. Structured refusal without answer text: recommend failing the run with no grade, rather than
-   treating the refusal field as an answer. This follows the missing-content rule but needs explicit
-   confirmation because some endpoints use this as their normal refusal representation.
-2. Numeric processing bounds: propose at most 4096 characters in the trimmed numeric token and
-   exponent magnitude at most 10000. Exceeding either would be an application limit failure, not an
-   incorrect answer. Record limits in results. A malformed token within limits remains incorrect.
-3. Confirm the proposed 1000 ms pattern limit, which can terminate otherwise valid examinations.
-4. Review the explicit absent-versus-zero tolerance semantics in the format contract: absent uses
-   Number equality; explicit zero uses exact decimal equality. This follows the approved comparison
-   approaches but has a material precision edge case.
-5. Review the versioned prompt text and proposed run scheduling/cancellation details. These are
-   proposed contract completions, not evidence of behavior already implemented.
-
-Local endpoint connection details and usage conventions are deferred to adapter verification, not
-guessed. No implementation, new dependencies, publication, or real model requests are authorized by
-this file.
+The proposed run scheduling and cancellation details remain subject to final contract review. Local
+endpoint connection details and usage conventions are deferred to adapter verification, not guessed.
+These documentation updates do not authorize Milestone 2, dependency installation, publication, or
+real model requests.

@@ -180,12 +180,12 @@ including parsing and validation rules, is documented in the
 
 The answer definition uses `value` and `type`. The initial types are:
 
-| Type      | Intended grading behavior                                                                                        |
-| --------- | ---------------------------------------------------------------------------------------------------------------- |
-| `pattern` | Match the complete response against the supplied regular expression.                                             |
-| `integer` | Require a complete integer response with the expected value.                                                     |
-| `float`   | Require a complete finite numeric response; use exact numeric equality unless an absolute tolerance is supplied. |
-| `choice`  | Resolve the submitted display identifier to the option presented during that run.                                |
+| Type      | Intended grading behavior                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `pattern` | Match the complete response against the supplied regular expression.                                                        |
+| `integer` | Require a complete integer response with the expected value.                                                                |
+| `float`   | Require a complete finite numeric response; use the documented rounding allowance unless an absolute tolerance is supplied. |
+| `choice`  | Resolve the submitted display identifier to the option presented during that run.                                           |
 
 Regex modifiers belong inside the pattern where supported by the documented JavaScript syntax. There
 is no separate answer-level flags field. The supported Node.js version must accommodate the pattern
