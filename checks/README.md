@@ -1,0 +1,60 @@
+# Code checks
+
+This directory contains automated checks for Open Yardstick's core logic. Examination materials,
+including the smoke examination, live in [`tests/`](../tests/); they are inputs to the application,
+not executable code tests.
+
+## Running checks
+
+From the repository root, run:
+
+```sh
+npm test
+```
+
+Node's built-in test runner prints named groups and individual outcomes, followed by a coverage
+report. No Jest or additional test dependencies are required. The command fails if a check fails or
+coverage falls below any required threshold.
+
+## Coverage policy and scope
+
+Coverage includes `src/examinations.js`, all JavaScript modules under `src/formats/`, and future
+modules under `src/grading/`. Require **100% lines, branches, and functions** in this scope;
+`npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
+every module in that scope so a new, otherwise unimported module cannot silently disappear from the
+report. It is coverage setup, not a behavioral test. No coverage-ignore annotations are used. The
+coverage feature is currently enabled with Node's experimental coverage flag.
+
+The current behavioral checks cover parsing, format dispatch, definition validation, resources,
+answer-key constraints, scoring configuration, and summary totals. They use the smoke examination
+and small original definitions, including malformed inputs and numeric boundaries. Actual response
+grading is not implemented yet and is not claimed as tested. Add tests for its contracts when it is
+implemented. Coverage demonstrates execution, not correctness by itself; assertions must verify the
+documented outcomes.
+
+Browser JavaScript, Express routes, server startup, and filesystem library discovery remain outside
+the automated coverage scope and are checked manually. Verify the complete loading, administration,
+and result-inspection flows before relying on model comparisons.
+
+## Organization
+
+- `examinations.test.js` checks parsing, format dispatch, and examination summaries.
+- `formats/standard-1.test.js` checks the `standard-1` definition contract, grouped by rule area.
+- `coverage-scope.test.js` is coverage setup. It imports every module in the configured core scope
+  so an otherwise unimported module cannot disappear from the coverage report. It does not call
+  those modules' functions or replace behavioral checks. It runs as an ordinary discovered test
+  file; it does not need to run before the other files.
+
+## Adding checks
+
+Use files named `*.test.js` and mirror the relevant source responsibility. Put checks for a new
+format in `formats/` and name its top-level group with the exact format identifier. Add a `grading/`
+directory when grading logic is implemented.
+
+Use descriptive groups and test names that explain the expected behavior. Cover accepted inputs,
+rejections, and boundaries with assertions against documented outcomes. Use the smoke examination
+where appropriate and small original fixtures for focused cases. Keep code checks separate from real
+model requests.
+
+When the core coverage scope changes, keep the include patterns in `package.json` and module
+discovery in `coverage-scope.test.js` aligned with the policy in this guide.

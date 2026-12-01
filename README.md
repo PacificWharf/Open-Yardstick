@@ -520,10 +520,9 @@ Keep the initial implementation small: Node.js, Express, a browser interface, JS
 format handlers, endpoint adapters, and result handling. Add infrastructure when a concrete feature
 requires it.
 
-Manual functional verification with a small, hand-checked development test is the initial approach.
-There is no requirement to introduce Jest or another automated testing framework. Verify loading and
-validation, strict grading, choice remapping, conversation history, error reporting, measurements,
-and result export before relying on model comparisons.
+Run `npm test` for core examination and format checks. See the [code-checks guide](checks/README.md)
+for test organization, coverage requirements, and the boundary between automated and manual
+verification.
 
 Contributions may add questions, improve documentation, support an endpoint, or introduce a format.
 Test contributions should explain their intended coverage, use clear questions with checked answers,
