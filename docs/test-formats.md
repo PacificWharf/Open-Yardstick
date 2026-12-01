@@ -1,8 +1,9 @@
 # Test formats
 
 **Status:** Approved contract. Definition loading, validation, and standalone standard-1 answer
-grading are implemented. Run administration remains a subsequent milestone. See the
-[grading implementation](grading.md) and [administration contracts](administration.md).
+grading are implemented, along with offline selection, presentation preparation, and prompt
+assembly. Run execution remains a subsequent milestone. See the [grading implementation](grading.md)
+and [administration contracts](administration.md).
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.
 This document defines the test-file contract and the administration behavior necessary to interpret

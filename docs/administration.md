@@ -1,9 +1,9 @@
 # Administration and endpoint contract
 
-**Status:** Milestone 1 contract for final review; no application or endpoint implementation exists.
-Approved decisions are recorded here. Proposed resolutions to additional ambiguities are listed
-explicitly at the end. Do not begin Milestone 2 until the maintainer approves the completed
-contracts.
+**Status:** Definition loading, validation, standalone grading, offline preparation, and prompt
+assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` template are
+approved for this increment. Endpoint communication and run execution are not implemented.
+Scheduling and cancellation details remain subject to review as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
@@ -63,6 +63,69 @@ combined battery score. Record the concrete run schedule before execution. Propo
 is repeat, then examination, then model, respecting their declared orders. A failed run ends that
 run only; subsequent scheduled runs may proceed. Cancellation targets must be explicit (one run or
 all pending and active runs). Record cancelled-before-start runs rather than silently removing them.
+
+## Offline preparation API
+
+`prepareExamination(sourceText, settings)` from `src/preparation.js` prepares one examination
+without making requests or creating a run. It accepts decoded JSON source text and validates the
+complete definition with the existing loader, including questions outside a selected subset.
+Malformed or invalid definitions throw a `TypeError` whose `errors` array retains the loader's
+diagnostic paths. Invalid settings throw a `TypeError` before a plan is returned.
+
+Settings are optional and limited to `selection`, `questionOrder`, `choiceOrder`, `conversation`,
+and `allowSkip`, using the defaults above. Selection accepts `{ mode: 'all' }`,
+`{ mode: 'ids', requestedIds: [...] }`, or `{ mode: 'sample', sampleSize: n }`. Unused
+`requestedIds` and `sampleSize` may be explicitly supplied as `[]` and `null`, respectively. Unknown
+settings and conflicting selection fields are rejected. Repeat counts, endpoints, and execution
+settings are not part of this API.
+
+The return value and its nested records are frozen:
+
+- `snapshot`: the exact source text, validated definition, SHA-256 fingerprint, identity, generated
+  snapshot UUID, and null source reference/revision. It contains private grading data and must never
+  be sent as a model request.
+- `plan`: a generated plan UUID referencing the snapshot, normalized selection, concrete question
+  sequence, conversation/SKIP settings, randomization description, and effective scoring and choice
+  mappings for each selected question. Snapshot and plan records follow the corresponding structures
+  in the result contract; they do not constitute a comparison export.
+- `prompts`: the prompt version, conversation mode, introduction text, and ordered
+  `{ questionId, content }` question messages, constructed from explicitly allowed fields.
+- `allCorrectPoints`: the sum in prepared question order. Preparation checks both this total and the
+  worst-case absolute score bound in that order, in addition to complete-definition validation;
+  reordered Number additions can round differently at the finite range boundary.
+- `plannedRequestCount`: N + 1 for shared mode or 2N for independent mode. This is a plan, not an
+  observed request count or measurement.
+
+For example, prepare a shared two-question subset and assemble its second request using supplied
+fixture replies:
+
+```javascript
+import { prepareExamination } from '../src/preparation.js'
+import { buildQuestionMessages } from '../src/formats/standard-1.js'
+
+const prepared = prepareExamination(sourceText, {
+    selection: { mode: 'ids', requestedIds: ['E4B921', 'B832F1'] },
+    conversation: 'shared'
+})
+const introductionMessages = [{ role: 'user', content: prepared.prompts.introduction }]
+const questionMessages = buildQuestionMessages(prepared.prompts, 1, 'Supplied introductory reply', [
+    'C'
+])
+```
+
+The example sends nothing. The future runner must obtain real replies and supply them for the
+correct model/run. `buildQuestionMessages` is stateless: it accepts a zero-based prepared question
+index, that conversation's actual introductory string reply, and preceding raw answer strings.
+Shared mode requires exactly one answer for every earlier prepared question. Independent mode
+requires no preceding answers and a fresh introductory reply for each question. Missing/non-string
+replies and incomplete, extra, or sparse answer lists are rejected; explicit empty strings are
+preserved. The function cannot verify reply provenance or perform the introductory exchange itself.
+
+To grade a reply, pass the corresponding snapshot question and prepared scoring to `gradeStandard`,
+with `allowSkip: prepared.plan.allowSkip` and
+`choiceOrder: prepared.plan.questions[index].choices.map(choice => choice.originalIndex)`. Reuse
+this concrete plan across compared models/repeats; calling preparation again draws new random
+orders. No request is constructed by serializing the entire preparation result.
 
 ## Introductory exchange
 
@@ -213,10 +276,10 @@ approved.
 The maintainer has approved structured-refusal failure handling, numeric processing bounds, the
 one-second pattern timeout with a named constant, and the default float rounding allowance. The
 plain-text introduction and question flow were also approved. The updated public float wording is
-recorded as prompt revision `standard-1-prompt-3`; its wording remains available for final
-inspection.
+recorded as prompt revision `standard-1-prompt-3`; its exact wording and offline construction are
+approved and implemented in the preparation increment.
 
 The proposed run scheduling and cancellation details remain subject to final contract review. Local
 endpoint connection details and usage conventions are deferred to adapter verification, not guessed.
-These documentation updates do not authorize Milestone 2, dependency installation, publication, or
-real model requests.
+Offline preparation does not authorize endpoint runs or publication. No live endpoint has been
+contacted for its verification.

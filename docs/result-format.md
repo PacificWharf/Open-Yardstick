@@ -1,9 +1,10 @@
 # Result JSON contract
 
-**Status:** Proposed `open-yardstick-results-1` contract for final Milestone 1 review. Not
-implemented. This document specifies JSON records, not a new dependency or a requirement to add JSON
-Schema infrastructure. Examples are illustrative structure or hand-derived fixture outcomes, not
-model benchmark evidence.
+**Status:** Proposed `open-yardstick-results-1` export contract. The offline preparation API
+implements the examination snapshot and presentation plan structures; complete comparison
+export/import is not implemented. This document specifies JSON records, not a new dependency or a
+requirement to add JSON Schema infrastructure. Examples are illustrative structure or hand-derived
+fixture outcomes, not model benchmark evidence.
 
 See [administration](administration.md), [test formats](test-formats.md), [prompts](prompts.md), and
 [methodology](methodology.md).

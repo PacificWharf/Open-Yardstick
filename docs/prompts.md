@@ -1,10 +1,10 @@
 # Prompt construction
 
-**Status:** Revised template `standard-1-prompt-3` for Milestone 1 review. Not implemented or sent
-to a model. This replaces the earlier JSON-packet proposal with plain-text conversation and an
-ungraded introductory exchange, as directed during maintainer review. Revision 3 additionally
-explains the approved default float rounding allowance. The literal wording below remains reviewable
-before implementation.
+**Status:** Approved template `standard-1-prompt-3`, implemented for offline construction and
+stateless conversation assembly. No model requests have been made for this implementation. The
+template uses plain-text conversation and an ungraded introductory exchange; revision 3 explains the
+approved default float rounding allowance. See the
+[preparation API](administration.md#offline-preparation-api) for calling conventions.
 
 See [format rules](test-formats.md), [administration](administration.md), and
 [result evidence](result-format.md). Changes to wording, roles, or history behavior require an
@@ -234,10 +234,15 @@ grade and does not disappear from run evidence. Separate introductory and questi
 measurements while including both in run totals; never count an acknowledgment as an examination
 item.
 
-## Review checks
+## Verification
 
-Review the plain-text wording, message roles, presentation order, and conflict precedence before
-implementation. With the unchanged smoke examination, verify a real introduction precedes the first
+Automated checks compare complete generated messages with the literal examples above, verify public
+answer-format wording, preserve authored text and raw supplied replies, reject invalid histories,
+and check that changes to private grading fields cannot alter messages. All four conversation/choice
+conditions are checked offline against the unchanged smoke examination and supplied correct answers.
+The preparation API records 11 planned requests for shared smoke and 20 for independent smoke.
+
+When endpoint execution is implemented and authorized, verify a real introduction precedes the first
 question, the actual reply is retained but never graded, and independent questions get fresh
 introductions. Inspect captured requests for answer-key leakage, effective scoring, prepared choice
 order, passages, and run-specific history. Verify 11 planned requests for shared smoke and 20 for

@@ -14,13 +14,16 @@ what conditions, and at what cost?**
 **Status:** Initial development. Milestone 2 implements a local examination loader, complete
 `standard-1` definition validation, and a browser inspector. The standard-1 grading core is also
 implemented and verified using supplied answers; see [grading implementation](docs/grading.md).
-Model connections, run administration, and result export remain future milestones. The broader scope
-below describes the intended application.
+Offline examination preparation and exact prompt construction are implemented as well; see the
+[preparation API](docs/administration.md#offline-preparation-api). Model connections, run execution,
+and result export remain future milestones. The broader scope below describes the intended
+application.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
-[result JSON](docs/result-format.md). Milestone 1 contracts have been reviewed and approved for this
-incremental implementation.
+[result JSON](docs/result-format.md). Definition validation, grading, preparation, and the exact
+`standard-1-prompt-3` template are approved for this incremental implementation. Run scheduling and
+cancellation details remain subject to review; the complete result export contract remains proposed.
 
 ## Benchmark highlights
 
@@ -534,8 +537,9 @@ inspection and comparison.
 The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
-work. The browser currently loads and inspects definitions. The grading core is available through
-the format handler and code checks; it is not yet connected to a runner or browser grading flow.
+work. The browser currently loads and inspects definitions. Grading, offline preparation, and prompt
+assembly are available through core modules and code checks; they are not yet connected to a runner
+or browser execution flow.
 
 ## License
 

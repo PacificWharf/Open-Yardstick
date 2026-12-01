@@ -1,4 +1,9 @@
 export { gradeStandard, presentChoices, GRADER_VERSION } from './standard-1/grading.js'
+export {
+    buildStandardPrompts,
+    buildQuestionMessages,
+    PROMPT_VERSION
+} from './standard-1/prompts.js'
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const pointer = (path, key) => `${path}/${String(key).replaceAll('~', '~0').replaceAll('/', '~1')}`
