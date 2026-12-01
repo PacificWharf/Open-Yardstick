@@ -2,7 +2,8 @@
 
 **Status:** Approved contract. Definition loading, validation, and standalone standard-1 answer
 grading are implemented, along with offline selection, presentation preparation, and prompt
-assembly. Run execution remains a subsequent milestone. See the [grading implementation](grading.md)
+assembly. Single-examination execution is implemented; browser execution controls remain future
+work. See the [grading implementation](grading.md)
 and [administration contracts](administration.md).
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.

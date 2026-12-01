@@ -3,8 +3,9 @@
 **Status:** Definition loading, validation, standalone grading, offline preparation, and prompt
 assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` template are
 approved for this increment. A standalone Chat Completions request adapter is implemented and
-verified with a controlled local stub. Run execution is not implemented. Scheduling and run-level
-cancellation details remain subject to review as identified below.
+verified with a controlled local stub. Single-examination execution and cancellation are approved
+and implemented for one model and one run, in either conversation mode. Multi-run scheduling and
+cancellation targets remain subject to review as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
@@ -114,7 +115,7 @@ const questionMessages = buildQuestionMessages(prepared.prompts, 1, 'Supplied in
 ])
 ```
 
-The example sends nothing. The future runner must obtain real replies and supply them for the
+The example sends nothing. The runner obtains real replies and supplies them for the
 correct model/run. `buildQuestionMessages` is stateless: it accepts a zero-based prepared question
 index, that conversation's actual introductory string reply, and preceding raw answer strings.
 Shared mode requires exactly one answer for every earlier prepared question. Independent mode
@@ -266,11 +267,97 @@ prepared smoke prompts and supplied replies (20 requests, 10 correct answers, 11
 outgoing bodies, partial-body failures, cancellation, timeouts, redirects, malformed responses,
 refusals, nullable usage, and credential echoes. These are harness verification results, not model
 benchmark results. Real-model requests still require separate authorization of endpoint, model, and
-request scope. The browser interface and examination runner are not connected to this API yet.
+request scope. The single-examination runner uses this API; browser execution controls are not
+connected yet. `prepareChatRequest` exposes the same pure validation and request-body construction
+without dispatch, allowing the runner to preflight settings and all prepared prompts.
 
-Request cancellation here only aborts a single transfer. The future runner still owns cancellation
-targets, committing grades, preventing late updates, and terminating or continuing scheduled runs.
-This implementation does not settle those pending run-level decisions.
+Request cancellation here only aborts a single transfer. The runner owns grade commits, preserving
+partial results, and preventing a cancelled run from accepting late grades. Multi-run scheduling
+and cancellation targets remain deferred.
+
+## Single-examination runner
+
+`createExaminationRun(options)` from `src/runner.js` creates a pending in-memory run for one
+prepared examination and one model. It accepts `prepared`, `url`, `model`, optional
+`generationParameters`, `requestTimeoutMs`, `apiKey`, and `patternTimeoutMs`. Defaults match the
+adapter and grader. Unknown fields, including repeat/scheduling settings, are rejected.
+
+Pass the original immutable object returned by `prepareExamination`. Preparation tracks these
+objects with a weak reference set; a parsed export, clone, or fabricated plan cannot execute through
+this API. A future saved-plan importer must validate its own evidence before supporting execution.
+The same original preparation may be reused by separate runs without reshuffling choices or sharing
+model history. Creation validates connection settings, grading limits, and all static prompt content
+before any request. Known credential material in the examination evidence is rejected too.
+
+The returned handle has three methods:
+
+- `start()` begins execution and returns a promise for the settled evidence snapshot. Repeated calls
+  return the same promise and never start another execution. Starting a previously cancelled pending
+  run returns its cancelled snapshot without dispatch.
+- `getSnapshot()` returns a detached copy of current evidence and progress. Editing it cannot alter
+  the run, configuration, or original preparation. A running snapshot has elapsed time and an
+  `active` record identifying the introduction, question transfer, or grading phase.
+- `cancel()` returns true only when it changes a pending/running run to cancelled. It immediately
+  fixes terminal status and time, aborts an active request, and prevents further grade commits.
+  Calling it after failure, completion, or cancellation has no effect.
+
+Use only after authorizing the destination and examination scope:
+
+```javascript
+import { prepareExamination } from '../src/preparation.js'
+import { createExaminationRun } from '../src/runner.js'
+
+const prepared = prepareExamination(sourceText, { conversation: 'independent' })
+const handle = createExaminationRun({ prepared, url: endpointUrl, model: modelId })
+const completion = handle.start()
+// Poll handle.getSnapshot() for progress, or call handle.cancel() to stop this run.
+const evidence = await completion
+```
+
+Execution is sequential. Independent questions obtain fresh introductory replies; shared mode
+retains its single introduction and actual preceding answers. Empty introductions are accepted,
+never graded. Answers use the prepared mappings and effective scoring without feedback or retries.
+Transport/protocol failures and grading processing failures terminate the run, retaining prior
+grades, request evidence, available measurements, and unanswered IDs. Unexpected exceptions become
+generic application failures without copying exception messages into records.
+
+Cancellation and grade commitment are serialized. If cancellation wins while a transfer or grader is
+pending, retain available answer/request evidence but leave that question's grading, outcome, and
+points null. Earlier committed grades remain. A pattern worker may finish or reach its configured
+deadline before cleanup settles; its late grade is discarded. The `start()` promise waits for cleanup
+and evidence collection. Thus request evidence can finish arriving after `cancel()` changes the
+status, but the terminal state/time and committed scores cannot change. A cancelled-before-start run
+has null start time/duration and no request attempts. Failed/cancelled runs always have null final
+scores; partial points remain visible.
+
+Evidence snapshots contain `configuration`, the examination `snapshot`, `plan`, `run`, `active`,
+`gradingConditions`, `redactions`, `annotations`, and `publicationSuitable`. The configuration
+records adapter/grader/prompt versions and actual limits, but never the API key. The runner clears
+its retained credential reference after termination. Request attempts appear when the adapter
+settles; during a transfer, `active` and the summary's attempted-request denominator reflect that
+in-flight request without inventing a response or timing measurement. Settled snapshots retain
+separate ungraded introductions, one record per planned question, and the termination location.
+
+`src/run-summary.js` derives counts, points, rates, usage coverage, and timing from retained evidence.
+Introduction and question measurements contribute to combined totals and separate phase summaries.
+Failed attempts contribute available usage, never grades. Missing usage and cost stay unavailable;
+known zero remains distinct. Integer token totals that exceed the safe range and nonfinite duration
+sums become null with diagnostic annotations. Median durations include measured failed attempts.
+Elapsed time includes grading; it is distinct from summed request duration. Cost calculation remains
+unimplemented and all cost summaries indicate unavailable measurements.
+
+These are internal execution snapshots, not complete `open-yardstick-results-1` comparison exports.
+Diagnostic annotations currently contain `target`, `code`, and `message`; an exporter must map them
+to publication annotation records. Redactions are rebased to their actual run-attempt locations.
+The publication flag remains the adapter's credential-completeness indicator, not publication
+approval. There is no persistence, resume, browser integration, scheduler, or automatic follow-up.
+
+The optional second function argument supplies trusted request/grader substitutes for deterministic
+lifecycle checks. It is not user configuration and must never come from imported content. Production
+calls use the built-in adapter and grader. Automated verification exercises all four
+conversation/choice conditions through a controlled HTTP stub, plus failures and cancellation before
+dispatch, during HTTP transfer, and while a grade is pending. No real-model runs are part of the
+automated suite.
 
 ## Scoring, measurements, and safeguards
 
@@ -350,7 +437,9 @@ plain-text introduction and question flow were also approved. The updated public
 recorded as prompt revision `standard-1-prompt-3`; its exact wording and offline construction are
 approved and implemented in the preparation increment.
 
-The proposed run scheduling and cancellation details remain subject to final contract review. Local
+Single-run cancellation is approved: preserve committed grades, leave interrupted questions
+ungraded, and omit a final score for cancelled runs. Scheduling and cancellation across multiple
+runs remain subject to final contract review. Local
 endpoint connection details and usage conventions are deferred to adapter verification, not guessed.
 Offline preparation does not authorize endpoint runs or publication. No live endpoint has been
 contacted for its verification.

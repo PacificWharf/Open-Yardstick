@@ -17,14 +17,18 @@ implemented and verified using supplied answers; see [grading implementation](do
 Offline examination preparation and exact prompt construction are implemented as well; see the
 [preparation API](docs/administration.md#offline-preparation-api). A standalone Chat Completions
 adapter now sends individual requests and records response evidence; see the
-[adapter API](docs/administration.md#adapter-api). Run execution, browser connection controls, and
-result export remain future milestones. The broader scope below describes the intended application.
+[adapter API](docs/administration.md#adapter-api). The
+[single-examination runner](docs/administration.md#single-examination-runner) now conducts one run,
+retains partial evidence, supports cancellation, and summarizes outcomes and measurements. Browser
+execution controls, comparison scheduling, and result export remain future work. The broader scope
+below describes the intended application.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
 [result JSON](docs/result-format.md). Definition validation, grading, preparation, and the exact
-`standard-1-prompt-3` template are approved for this incremental implementation. Run scheduling and
-cancellation details remain subject to review; the complete result export contract remains proposed.
+`standard-1-prompt-3` template are approved for this incremental implementation. Single-run execution
+and cancellation are also approved. Scheduling and cancellation across multiple runs remain subject
+to review; the complete result export contract remains proposed.
 
 ## Benchmark highlights
 
@@ -539,8 +543,8 @@ The [test-format specification](docs/test-formats.md) records scoring, SKIP, mat
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
 work. The browser currently loads and inspects definitions. Grading, offline preparation, prompt
-assembly, and individual endpoint requests are available through core modules and code checks; they
-are not yet connected to a runner or browser execution flow.
+assembly, and endpoint requests are connected through the single-examination runner. Browser setup,
+progress, and result views are not yet connected to that execution flow.
 
 ## License
 

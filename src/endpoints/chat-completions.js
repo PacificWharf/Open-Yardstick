@@ -46,8 +46,8 @@ const validateParameters = (parameters) => {
     }
 }
 
-// Each call is one attempt. No examination definitions, credentials in evidence, or run state.
-export const requestChatCompletion = async ({
+// Pure preflight shared with the runner. Returned data contains no authorization token.
+export const prepareChatRequest = ({
     url,
     model,
     messages,
@@ -109,6 +109,13 @@ export const requestChatCompletion = async ({
     const wireBody = JSON.stringify(requestBody)
     if (apiKey && containsCredential(wireBody, apiKey))
         throw new TypeError('Request body contains credential material.')
+    return { endpoint: endpoint.href, requestBody, wireBody, requestTimeoutMs }
+}
+
+// Each call is one attempt. No examination definitions, credentials in evidence, or run state.
+export const requestChatCompletion = async (options) => {
+    const { apiKey = null, signal } = options
+    const { endpoint, requestBody, wireBody, requestTimeoutMs } = prepareChatRequest(options)
     if (signal?.aborted)
         return {
             rawAnswer: null,

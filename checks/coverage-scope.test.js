@@ -13,6 +13,8 @@ for (const entry of entries) {
         if (
             relative === 'examinations.js' ||
             relative === 'preparation.js' ||
+            relative === 'runner.js' ||
+            relative === 'run-summary.js' ||
             relative.startsWith('formats/') ||
             relative.startsWith('endpoints/')
         ) {

@@ -242,7 +242,9 @@ and check that changes to private grading fields cannot alter messages. All four
 conditions are checked offline against the unchanged smoke examination and supplied correct answers.
 The preparation API records 11 planned requests for shared smoke and 20 for independent smoke.
 
-When endpoint execution is implemented and authorized, verify a real introduction precedes the first
+The single-examination runner also verifies these flows through the adapter and a controlled local
+server, retaining separate introduction measurements and inclusive totals. When real-model
+execution is authorized, verify a real introduction precedes the first
 question, the actual reply is retained but never graded, and independent questions get fresh
 introductions. Inspect captured requests for answer-key leakage, effective scoring, prepared choice
 order, passages, and run-specific history. Verify 11 planned requests for shared smoke and 20 for

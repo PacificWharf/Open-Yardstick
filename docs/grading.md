@@ -37,14 +37,14 @@ const result = await gradeStandard({
 must be a boolean. Optional `patternTimeoutMs` defaults to `PATTERN_MATCH_TIMEOUT_MS` (1000 ms) and
 must be an integer from 1 through 2147483647, the native timer's maximum delay. Larger values are
 rejected rather than allowing timer overflow to shorten the deadline. The actual limit is recorded
-in the returned conditions. Invalid call configuration throws a `TypeError`; the future runner must
-validate its settings before model requests and treat unexpected grading exceptions as application
-failures.
+in the returned conditions. Invalid call configuration throws a `TypeError`; the
+[single-examination runner](administration.md#single-examination-runner) validates its settings before
+model requests and treats unexpected grading exceptions as application failures.
 
 For choices, optional `choiceOrder` is a complete permutation of zero-based authored option indices.
 Omission means authored order. `presentChoices(question, choiceOrder)` returns the exact ordered
 `{ label, originalIndex, text }` mapping, including labels beyond Z. Invalid, duplicate, sparse, or
-incomplete permutations throw. The future runner must use the same order to construct the prompt and
+incomplete permutations throw. The runner uses the prepared order both to construct the prompt and
 grade its reply. Neither function randomizes choices.
 
 The grader receives extracted text, not provider response objects. Textual refusals and answers
@@ -70,9 +70,9 @@ The returned object contains:
 - `choices`: the actual presentation mapping, or an empty array for non-choice questions.
 
 This object supplies evidence for the [result format](result-format.md); it is not a complete run
-export. The future runner must place conditions and choices into the appropriate configuration and
-plan fields, derive float comparison source from whether the answer has an explicit tolerance, and
-attach question IDs, attempts, timestamps, and run termination information.
+export. The runner retains conditions, prepared choices, question IDs, attempts, timestamps, and
+termination information in its internal evidence snapshot. A future comparison exporter must map
+this evidence into the complete export contract, including explicit/default float comparison source.
 
 Ordinary mismatches and invalid answer syntax earn incorrect points. Explicit empty text is also
 incorrect. A valid allowed SKIP earns only skip points, even if its tentative answer is correct.
@@ -81,7 +81,7 @@ Malformed or disabled reserved SKIP syntax cannot fall through to a pattern matc
 Failure codes are `missing-content`, `invalid-content`, `numeric-token-limit`,
 `numeric-exponent-limit`, `pattern-timeout`, `pattern-worker-error`, and `pattern-worker-exit`.
 Failures retain available text but leave `grading`, `outcome`, and `points` null, including when a
-tentative guess could not be graded. The future runner must terminate the affected run without a
+tentative guess could not be graded. The runner terminates the affected run without a
 final score; this standalone function does not own run state or accumulate totals.
 
 ## Arithmetic and bounded matching

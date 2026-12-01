@@ -2,6 +2,10 @@ import { randomInt, randomUUID, createHash } from 'node:crypto'
 import { inspectExamination } from './examinations.js'
 import { presentChoices, buildStandardPrompts } from './formats/standard-1.js'
 
+const preparedExaminations = new WeakSet()
+// Imported results need their own validator; execution accepts only locally validated preparations.
+export const isPreparedExamination = (value) => preparedExaminations.has(value)
+
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const requireKeys = (value, keys) => {
     if (!object(value) || Object.keys(value).some((key) => !keys.includes(key)))
@@ -148,11 +152,13 @@ export const prepareExamination = (sourceText, settings = {}) => {
         questionSequence,
         questions
     }
-    return freeze({
+    const prepared = freeze({
         snapshot,
         plan,
         prompts: buildStandardPrompts(examination, plan),
         allCorrectPoints,
         plannedRequestCount: conversation === 'shared' ? questions.length + 1 : questions.length * 2
     })
+    preparedExaminations.add(prepared)
+    return prepared
 }

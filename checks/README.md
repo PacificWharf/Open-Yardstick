@@ -18,7 +18,8 @@ coverage falls below any required threshold.
 
 ## Coverage policy and scope
 
-Coverage includes `src/examinations.js`, `src/preparation.js`, and all JavaScript modules under
+Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`, `src/run-summary.js`,
+and all JavaScript modules under
 `src/formats/` and `src/endpoints/`, including grading helpers, prompts, pattern workers, and
 endpoint request/evidence handling. Require **100% lines, branches, and functions** in this scope;
 `npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
@@ -46,6 +47,11 @@ Browser JavaScript, Express routes, server startup, and filesystem library disco
 the automated coverage scope and are checked manually. Verify the complete loading, administration,
 and result-inspection flows before relying on model comparisons.
 
+Runner checks cover pending/running/terminal states, isolated histories, scoring, failed and
+cancelled partial results, and cancellation winning against late responses or pending grades. All
+four conversation/choice combinations run through the real adapter and a controlled local server.
+Summary checks cover rate denominators, measurement coverage, phase totals, and numeric overflow.
+
 ## Organization
 
 - `examinations.test.js` checks parsing, format dispatch, and examination summaries.
@@ -56,6 +62,8 @@ and result-inspection flows before relying on model comparisons.
 - `formats/standard-1-pattern.test.js` checks worker lifecycle handling and deadline behavior.
 - `formats/standard-1-prompts.test.js` checks exact message content and conversation assembly.
 - `endpoints/chat-completions.test.js` checks the adapter, evidence handling, and local stub flow.
+- `runner.test.js` checks single-run execution, preflight, cancellation, and adapter integration.
+- `run-summary.test.js` checks scoring summaries and measurement aggregation.
 - `coverage-scope.test.js` is coverage setup. It imports every module in the configured core scope
   so an otherwise unimported module cannot disappear from the coverage report. It does not call
   those modules' functions or replace behavioral checks. It runs as an ordinary discovered test
