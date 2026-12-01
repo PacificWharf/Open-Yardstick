@@ -12,9 +12,10 @@ what conditions, and at what cost?**
 **Project identifier:** `open-yardstick` — the intended repository and npm package name.
 
 **Status:** Initial development. Milestone 2 implements a local examination loader, complete
-`standard-1` definition validation, and a browser inspector. Model connections, administration,
-grading, and result export remain future milestones. The broader scope below describes the intended
-application.
+`standard-1` definition validation, and a browser inspector. The standard-1 grading core is also
+implemented and verified using supplied answers; see [grading implementation](docs/grading.md).
+Model connections, run administration, and result export remain future milestones. The broader scope
+below describes the intended application.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
@@ -533,7 +534,8 @@ inspection and comparison.
 The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
-work. Milestone 2 implements definition validation only; it does not grade answers or run models.
+work. The browser currently loads and inspects definitions. The grading core is available through
+the format handler and code checks; it is not yet connected to a runner or browser grading flow.
 
 ## License
 

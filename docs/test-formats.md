@@ -1,8 +1,8 @@
 # Test formats
 
-**Status:** Approved contract. Milestone 2 implements definition loading and validation. Answer
-grading and administration remain subsequent implementation milestones; their rules are specified
-below and in the [administration contracts](administration.md).
+**Status:** Approved contract. Definition loading, validation, and standalone standard-1 answer
+grading are implemented. Run administration remains a subsequent milestone. See the
+[grading implementation](grading.md) and [administration contracts](administration.md).
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.
 This document defines the test-file contract and the administration behavior necessary to interpret
@@ -522,7 +522,8 @@ This example illustrates the core format. It is not a calibrated examination or 
 The [administration contract](administration.md) defines defaults, endpoint outcomes, remaining
 review decisions, and smoke acceptance checks. The [prompt contract](prompts.md) is a versioned
 proposal for model-visible messages. The [result contract](result-format.md) specifies the separate
-export format. These documents must receive final Milestone 1 review before implementation begins.
+export format. Grading follows the approved Milestone 1 rules; outstanding scheduling and endpoint
+decisions remain documented in the administration contract.
 
 The README summarizes the agreed requirements. Changes to grading or administration meaning require
 an identifiable contract/grader or prompt revision and disclosure in results; never silently

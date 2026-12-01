@@ -10,11 +10,7 @@ for (const entry of entries) {
     if (entry.isFile() && entry.name.endsWith('.js')) {
         const path = join(entry.parentPath, entry.name)
         const relative = path.slice(sourceDirectory.length).replaceAll('\\', '/')
-        if (
-            relative === 'examinations.js' ||
-            relative.startsWith('formats/') ||
-            relative.startsWith('grading/')
-        ) {
+        if (relative === 'examinations.js' || relative.startsWith('formats/')) {
             await import(pathToFileURL(path).href)
         }
     }
