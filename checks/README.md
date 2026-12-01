@@ -19,12 +19,12 @@ coverage falls below any required threshold.
 ## Coverage policy and scope
 
 Coverage includes `src/examinations.js`, `src/preparation.js`, and all JavaScript modules under
-`src/formats/`, including format-owned grading helpers, prompts, and pattern workers. Require **100%
-lines, branches, and functions** in this scope; `npm test` exits unsuccessfully if any threshold is
-missed. `checks/coverage-scope.test.js` imports every module in that scope so a new, otherwise
-unimported module cannot silently disappear from the report. It is coverage setup, not a behavioral
-test. No coverage-ignore annotations are used. The coverage feature is currently enabled with Node's
-experimental coverage flag.
+`src/formats/` and `src/endpoints/`, including grading helpers, prompts, pattern workers, and
+endpoint request/evidence handling. Require **100% lines, branches, and functions** in this scope;
+`npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
+every module in that scope so a new, otherwise unimported module cannot silently disappear from the
+report. It is coverage setup, not a behavioral test. No coverage-ignore annotations are used. The
+coverage feature is currently enabled with Node's experimental coverage flag.
 
 The current behavioral checks cover parsing, format dispatch, definition validation, resources,
 answer-key constraints, scoring configuration, and summary totals. Grading checks cover supplied
@@ -35,6 +35,12 @@ preservation, and grading against prepared choices in all four conversation/choi
 use the smoke examination and small original definitions, including malformed inputs and numeric
 boundaries. Coverage demonstrates execution, not correctness by itself; assertions must verify the
 documented outcomes.
+
+Endpoint checks use an ephemeral loopback HTTP stub with supplied responses and deliberate failures.
+They never contact a configured real model. Checks cover request validation, response
+classification, nullable usage, timeout/cancellation, partial bodies, redirect rejection, and
+credential handling, plus the prepared smoke flow with supplied replies. This is client-side adapter
+verification; application Express routes remain manually checked.
 
 Browser JavaScript, Express routes, server startup, and filesystem library discovery remain outside
 the automated coverage scope and are checked manually. Verify the complete loading, administration,
@@ -49,6 +55,7 @@ and result-inspection flows before relying on model comparisons.
 - `formats/standard-1-grading.test.js` checks answer grading and supplied-answer smoke totals.
 - `formats/standard-1-pattern.test.js` checks worker lifecycle handling and deadline behavior.
 - `formats/standard-1-prompts.test.js` checks exact message content and conversation assembly.
+- `endpoints/chat-completions.test.js` checks the adapter, evidence handling, and local stub flow.
 - `coverage-scope.test.js` is coverage setup. It imports every module in the configured core scope
   so an otherwise unimported module cannot disappear from the coverage report. It does not call
   those modules' functions or replace behavioral checks. It runs as an ordinary discovered test

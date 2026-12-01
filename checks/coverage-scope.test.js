@@ -13,7 +13,8 @@ for (const entry of entries) {
         if (
             relative === 'examinations.js' ||
             relative === 'preparation.js' ||
-            relative.startsWith('formats/')
+            relative.startsWith('formats/') ||
+            relative.startsWith('endpoints/')
         ) {
             await import(pathToFileURL(path).href)
         }

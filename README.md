@@ -15,9 +15,10 @@ what conditions, and at what cost?**
 `standard-1` definition validation, and a browser inspector. The standard-1 grading core is also
 implemented and verified using supplied answers; see [grading implementation](docs/grading.md).
 Offline examination preparation and exact prompt construction are implemented as well; see the
-[preparation API](docs/administration.md#offline-preparation-api). Model connections, run execution,
-and result export remain future milestones. The broader scope below describes the intended
-application.
+[preparation API](docs/administration.md#offline-preparation-api). A standalone Chat Completions
+adapter now sends individual requests and records response evidence; see the
+[adapter API](docs/administration.md#adapter-api). Run execution, browser connection controls, and
+result export remain future milestones. The broader scope below describes the intended application.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
@@ -537,9 +538,9 @@ inspection and comparison.
 The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
-work. The browser currently loads and inspects definitions. Grading, offline preparation, and prompt
-assembly are available through core modules and code checks; they are not yet connected to a runner
-or browser execution flow.
+work. The browser currently loads and inspects definitions. Grading, offline preparation, prompt
+assembly, and individual endpoint requests are available through core modules and code checks; they
+are not yet connected to a runner or browser execution flow.
 
 ## License
 

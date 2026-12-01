@@ -2,8 +2,9 @@
 
 **Status:** Definition loading, validation, standalone grading, offline preparation, and prompt
 assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` template are
-approved for this increment. Endpoint communication and run execution are not implemented.
-Scheduling and cancellation details remain subject to review as identified below.
+approved for this increment. A standalone Chat Completions request adapter is implemented and
+verified with a controlled local stub. Run execution is not implemented. Scheduling and run-level
+cancellation details remain subject to review as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
@@ -200,6 +201,76 @@ not merely receipt of headers. Grade only after a successful complete response. 
 serialized with result commits: grades committed before cancellation remain; if cancellation wins
 before a question's result commit, retain evidence but leave its grade and points null. Terminal
 states cannot be overwritten by late responses. Closing a browser tab does not itself cancel a run.
+
+## Adapter API
+
+`requestChatCompletion` from `src/endpoints/chat-completions.js` implements `chat-completions-1`,
+adapter version `1`. It accepts one configuration object:
+
+- `url`: the complete HTTP(S) endpoint URL. Paths are used as supplied, without appending a route.
+  Embedded credentials, credential query fields, known API-key material, and fragments are rejected;
+  nonsecret query parameters are supported.
+- `model`: a nonempty requested model identifier.
+- `messages`: a nonempty array of prepared `{ role, content }` records, with `user` or `assistant`
+  roles and string content. Do not pass examination definitions or provider response objects.
+- `generationParameters`: optional JSON object, default `{}`. No generation defaults are inserted.
+  Reserved request, tool, streaming, audio, and credential fields are rejected, including in nested
+  parameter objects. `n`, if provided, must be 1. Nonfinite and non-JSON values are rejected.
+- `apiKey`: optional transient bearer token, default null. It is used only in the authorization
+  header and must not occur in the URL or request body. Header dumps are never recorded.
+- `requestTimeoutMs`: positive finite integer, default `DEFAULT_REQUEST_TIMEOUT_MS` (300000). The
+  deadline covers complete body receipt. Delays above the native timer range are scheduled in chunks
+  rather than overflowing to an immediate timeout.
+- `signal`: optional native `AbortSignal` for cancelling this individual request.
+
+Configuration errors throw `TypeError` before dispatch. Endpoint, protocol, timeout, and
+cancellation failures resolve to an evidence object with an `error`, rather than throwing a raw
+network exception. There is one POST, no redirect following, no retry, and no protocol fallback. The
+outgoing JSON is copied before dispatch so later caller edits cannot change its recorded body.
+
+The result contains `rawAnswer`, `attempt`, `error`, `redactions`, and `publicationSuitable`:
+
+- `rawAnswer` is the exact extracted string on successful text/empty-text responses, otherwise null.
+  The caller decides whether it is an ungraded introduction or an answer to grade. The adapter never
+  grades a response or interprets a textual refusal semantically.
+- `attempt` contains the attempt number, UTC timestamps, monotonic duration, exact nonsecret
+  `requestBody`, response classification and evidence, usage, unavailable cost, and error. A signal
+  already aborted before dispatch returns `attempt: null` and a cancellation error; it creates no
+  fictitious network attempt. Record adapter identity and the actual timeout with the future model
+  configuration; they are separate from the HTTP body.
+- `error` is null on successful text (including empty text), otherwise a stable classification code
+  and generic message. It never contains raw exceptions or a caller's abort reason. The same error
+  is retained on an existing attempt. Partial bodies are never used as graded answers.
+- `redactions` records removal of known token echoes and credential-named fields. Raw body text is
+  retained exactly when safe; when secret removal is required it is omitted, not reconstructed and
+  mislabeled as raw. Sanitized provider metadata and usage remain available. Targets refer to this
+  returned object, with source JSON locations in the reason text; a future exporter must rebase
+  targets under the attempt's final location.
+- `publicationSuitable` is false when any evidence was redacted. This is a conservative credential
+  completeness flag, not a publication approval or a general privacy guarantee. If removal affects
+  completion or usage evidence, the response cannot produce a grade and becomes a protocol failure.
+
+Usage maps finite nonnegative safe-integer `prompt_tokens` and `completion_tokens` to input/output
+counts. Missing or invalid values remain null. When both counts and a reported `total_tokens` are
+present but inconsistent, both normalized counts remain unavailable with an explanatory mapping;
+provider usage remains evidence. Cached/reasoning breakdowns stay unmapped until their semantics are
+verified for the endpoint. No counts are added twice. Cost remains unavailable because this
+increment has no pricing calculation.
+
+The adapter is organized into a public request module, `completion.js` for response classification
+and usage, and `evidence.js` for the credential boundary. These helpers belong to this endpoint
+implementation. They do not define a general endpoint framework or a result importer/exporter.
+
+Automated checks use an ephemeral loopback HTTP stub, never a configured real model. They include
+prepared smoke prompts and supplied replies (20 requests, 10 correct answers, 11 points), exact
+outgoing bodies, partial-body failures, cancellation, timeouts, redirects, malformed responses,
+refusals, nullable usage, and credential echoes. These are harness verification results, not model
+benchmark results. Real-model requests still require separate authorization of endpoint, model, and
+request scope. The browser interface and examination runner are not connected to this API yet.
+
+Request cancellation here only aborts a single transfer. The future runner still owns cancellation
+targets, committing grades, preventing late updates, and terminating or continuing scheduled runs.
+This implementation does not settle those pending run-level decisions.
 
 ## Scoring, measurements, and safeguards
 
