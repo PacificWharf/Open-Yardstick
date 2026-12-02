@@ -595,14 +595,20 @@ a duplicate choice, missing resource reference, or unsupported format identifier
 specific validation error and no loaded examination. Load the original again to confirm recovery.
 Also try malformed JSON. No model requests are involved in these checks.
 
-The initial functional examination is `tests/smoke.json`; the interface also accepts local JSON
-files. Default administration is all questions, authored choices, default question order,
-independent context, and SKIP disabled. Each setup creates one run for one model, with sequential
-questions and no automatic repeats or comparison scheduler. Generation settings are omitted unless
-explicitly selected. Model discovery and chat runs are explicit actions; loading the setup page does
-not contact the model server. See the
-[manual checks](checks/README.md#manual-browser-and-route-checks) for discovery, execution, and
-inspection verification.
+The library includes `tests/smoke.json` for harness checks and
+[`tests/grade-5-mathematics.json`](tests/grade-5-mathematics.json), an original 100-question
+elementary mathematics examination through US grade 5. The mathematics exam contains 40 direct
+problems, 40 word problems, and 20 conceptual questions, with explicit answer formats and 1 point
+per correct answer (0 for incorrect answers or permitted skips). Its metadata documents coverage,
+standards references, limitations, and the question guide. The interface also accepts local JSON
+files.
+
+Default administration is all questions, authored choices, default question order, independent
+context, and SKIP disabled. Each setup creates one run for one model, with sequential questions and
+no automatic repeats or comparison scheduler. Generation settings are omitted unless explicitly
+selected. Model discovery and chat runs are explicit actions; loading the setup page does not
+contact the model server. See the [manual checks](checks/README.md#manual-browser-and-route-checks)
+for discovery, execution, and inspection verification.
 
 ## Development and contributions
 

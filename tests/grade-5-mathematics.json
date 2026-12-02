@@ -1,0 +1,1633 @@
+{
+    "formatVersion": "standard-1",
+    "id": "grade-5-mathematics",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Elementary Mathematics: Through Grade 5",
+        "description": "100 original questions covering US elementary mathematics through the end of grade 5, including earlier-grade foundations: 40 direct mathematical problems, 40 word problems, and 20 conceptual questions. Covers whole numbers and place value, decimals, fractions, expressions and patterns, measurement and data, geometry and volume.",
+        "level": "US end of grade 5",
+        "language": "en-US",
+        "source": "Original questions drafted with AI assistance and reviewed by the Open Yardstick maintainer. Common Core State Standards informed coverage; no official examination questions, standards text, or third-party example passages are reproduced.",
+        "references": [
+            {
+                "title": "Common Core State Standards for Mathematics",
+                "url": "https://www.thecorestandards.org/assets/CCSSI_Math%20Standards.pdf"
+            },
+            {
+                "title": "Grade 5: Number and Operations in Base Ten",
+                "url": "https://www.thecorestandards.org/Math/Content/5/NBT/"
+            },
+            {
+                "title": "Grade 5: Number and Operations—Fractions",
+                "url": "https://www.thecorestandards.org/Math/Content/5/NF/"
+            },
+            {
+                "title": "Grade 5: Operations and Algebraic Thinking",
+                "url": "https://www.thecorestandards.org/Math/Content/5/OA/"
+            },
+            {
+                "title": "Grade 5: Measurement and Data",
+                "url": "https://www.thecorestandards.org/Math/Content/5/MD/"
+            },
+            {
+                "title": "Grade 5: Geometry",
+                "url": "https://www.thecorestandards.org/Math/Content/5/G/"
+            },
+            {
+                "title": "Grade 4: Operations and Algebraic Thinking",
+                "url": "https://www.thecorestandards.org/Math/Content/4/OA/"
+            },
+            {
+                "title": "Grade 4: Number and Operations—Fractions",
+                "url": "https://www.thecorestandards.org/Math/Content/4/NF/"
+            },
+            {
+                "title": "Grade 4: Measurement and Data",
+                "url": "https://www.thecorestandards.org/Math/Content/4/MD/"
+            },
+            {
+                "title": "Grade 3: Measurement and Data",
+                "url": "https://www.thecorestandards.org/Math/Content/3/MD/"
+            }
+        ],
+        "limitations": [
+            "This is an original standards-informed sample, not an official or endorsed examination, a complete assessment of every standard, or a validated grade-equivalency credential. No human-normed proficiency or passing threshold is established.",
+            "Text-only questions and tables do not fully assess constructing graphs, drawing figures, using a protractor, or other visual and hands-on skills.",
+            "Answer-only grading assesses the submitted result and required representation, not written explanations or intermediate methods. No partial credit is awarded.",
+            "Correct solutions use nonnegative quantities. Negative-number arithmetic and general fraction-by-fraction division are outside this examination's scope.",
+            "The six topic allocations and 40/40/20 category balance are authoring choices. Draft numbers in the question guide support review, not a required administration order."
+        ],
+        "answerPolicy": {
+            "wholeNumbers": "Exact integer matching under standard-1, including its optional plus sign and leading-zero allowances; decimal points, fractions, units, commas, and prose are rejected.",
+            "decimals": "Exact decimal representation patterns; optional plus sign, leading zeros, omitted zero before the decimal point, and trailing fractional zeros are accepted. Whole results may omit the decimal point. Fractions, exponents, prose, and any numerical rounding error are rejected.",
+            "fractions": "Exact reduced a/b text without internal spaces; improper fractions for non-whole values above one. Whole-valued fraction questions use standard-1 integer matching. Equivalent unreduced fractions, mixed numbers, and decimal representations are rejected.",
+            "choices": "Underlying option text identifies the correct answer; standard-1 resolves case-insensitive display labels after authored or shuffled presentation."
+        },
+        "coverage": [
+            {
+                "topic": "Whole numbers and place value",
+                "draftNumbers": [1, 16],
+                "direct": 8,
+                "word": 6,
+                "conceptual": 2,
+                "total": 16
+            },
+            {
+                "topic": "Decimals",
+                "draftNumbers": [17, 34],
+                "direct": 8,
+                "word": 6,
+                "conceptual": 4,
+                "total": 18
+            },
+            {
+                "topic": "Fractions",
+                "draftNumbers": [35, 58],
+                "direct": 10,
+                "word": 10,
+                "conceptual": 4,
+                "total": 24
+            },
+            {
+                "topic": "Expressions and patterns",
+                "draftNumbers": [59, 70],
+                "direct": 6,
+                "word": 2,
+                "conceptual": 4,
+                "total": 12
+            },
+            {
+                "topic": "Measurement and data",
+                "draftNumbers": [71, 84],
+                "direct": 4,
+                "word": 8,
+                "conceptual": 2,
+                "total": 14
+            },
+            {
+                "topic": "Geometry and volume",
+                "draftNumbers": [85, 100],
+                "direct": 4,
+                "word": 8,
+                "conceptual": 4,
+                "total": 16
+            }
+        ],
+        "questionGuide": {
+            "AE3779": {
+                "draftNumber": 1,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Multi-digit addition with regrouping"
+            },
+            "AC6EF2": {
+                "draftNumber": 2,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Subtraction with regrouping across zeros"
+            },
+            "AAA66B": {
+                "draftNumber": 3,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Basic multiplication facts"
+            },
+            "A8DDE4": {
+                "draftNumber": 4,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Multi-digit multiplication"
+            },
+            "A7155D": {
+                "draftNumber": 5,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Division by a two-digit number"
+            },
+            "A54CD6": {
+                "draftNumber": 6,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Division with a zero within the quotient"
+            },
+            "A3844F": {
+                "draftNumber": 7,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Powers of ten"
+            },
+            "A1BBC8": {
+                "draftNumber": 8,
+                "topic": "Whole numbers and place value",
+                "category": "direct",
+                "skill": "Finding a multiple within a stated boundary"
+            },
+            "AFF341": {
+                "draftNumber": 9,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Finding a starting quantity"
+            },
+            "AE2ABA": {
+                "draftNumber": 10,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Comparing quantities"
+            },
+            "AC6233": {
+                "draftNumber": 11,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Finding a total from equal groups"
+            },
+            "AA99AC": {
+                "draftNumber": 12,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Sharing equally"
+            },
+            "A8D125": {
+                "draftNumber": 13,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Interpreting a remainder"
+            },
+            "A7089E": {
+                "draftNumber": 14,
+                "topic": "Whole numbers and place value",
+                "category": "word",
+                "skill": "Using factors"
+            },
+            "A54017": {
+                "draftNumber": 15,
+                "topic": "Whole numbers and place value",
+                "category": "conceptual",
+                "skill": "Connecting multiplication and division"
+            },
+            "A37790": {
+                "draftNumber": 16,
+                "topic": "Whole numbers and place value",
+                "category": "conceptual",
+                "skill": "Understanding place value"
+            },
+            "A1AF09": {
+                "draftNumber": 17,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Converting expanded form to decimal notation"
+            },
+            "AFE682": {
+                "draftNumber": 18,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Identifying hundredths"
+            },
+            "AE1DFB": {
+                "draftNumber": 19,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Comparing decimals with different numbers of digits"
+            },
+            "AC5574": {
+                "draftNumber": 20,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Rounding decimals"
+            },
+            "AA8CED": {
+                "draftNumber": 21,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Decimal addition with regrouping"
+            },
+            "A8C466": {
+                "draftNumber": 22,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Decimal subtraction with regrouping"
+            },
+            "A6FBDF": {
+                "draftNumber": 23,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Multiplying decimals"
+            },
+            "A53358": {
+                "draftNumber": 24,
+                "topic": "Decimals",
+                "category": "direct",
+                "skill": "Dividing by a decimal"
+            },
+            "A36AD1": {
+                "draftNumber": 25,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Rounding a measurement"
+            },
+            "A1A24A": {
+                "draftNumber": 26,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Combining amounts"
+            },
+            "AFD9C3": {
+                "draftNumber": 27,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Finding an amount removed"
+            },
+            "AE113C": {
+                "draftNumber": 28,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Finding a total cost"
+            },
+            "AC48B5": {
+                "draftNumber": 29,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Sharing a decimal quantity equally"
+            },
+            "AA802E": {
+                "draftNumber": 30,
+                "topic": "Decimals",
+                "category": "word",
+                "skill": "Finding the number of pieces"
+            },
+            "A8B7A7": {
+                "draftNumber": 31,
+                "topic": "Decimals",
+                "category": "conceptual",
+                "skill": "Understanding decimal notation"
+            },
+            "A6EF20": {
+                "draftNumber": 32,
+                "topic": "Decimals",
+                "category": "conceptual",
+                "skill": "Understanding equivalent decimals"
+            },
+            "A52699": {
+                "draftNumber": 33,
+                "topic": "Decimals",
+                "category": "conceptual",
+                "skill": "Understanding multiplication by a number below one"
+            },
+            "A35E12": {
+                "draftNumber": 34,
+                "topic": "Decimals",
+                "category": "conceptual",
+                "skill": "Checking decimal division"
+            },
+            "A1958B": {
+                "draftNumber": 35,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Equivalent fractions and simplification"
+            },
+            "AFCD04": {
+                "draftNumber": 36,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Comparing fractions with different denominators"
+            },
+            "AE047D": {
+                "draftNumber": 37,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Adding fractions with different denominators"
+            },
+            "AC3BF6": {
+                "draftNumber": 38,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Subtracting fractions with different denominators"
+            },
+            "AA736F": {
+                "draftNumber": 39,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Mixed-number subtraction requiring regrouping"
+            },
+            "A8AAE8": {
+                "draftNumber": 40,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Multiplying a whole number by a fraction"
+            },
+            "A6E261": {
+                "draftNumber": 41,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Multiplying fractions and simplifying"
+            },
+            "A519DA": {
+                "draftNumber": 42,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Interpreting division as a fraction"
+            },
+            "A35153": {
+                "draftNumber": 43,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Dividing a unit fraction by a whole number"
+            },
+            "A188CC": {
+                "draftNumber": 44,
+                "topic": "Fractions",
+                "category": "direct",
+                "skill": "Dividing a whole number by a unit fraction"
+            },
+            "AFC045": {
+                "draftNumber": 45,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Comparing fractional quantities"
+            },
+            "ADF7BE": {
+                "draftNumber": 46,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Combining lengths"
+            },
+            "AC2F37": {
+                "draftNumber": 47,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Finding a remaining quantity"
+            },
+            "AA66B0": {
+                "draftNumber": 48,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Finding an amount still needed"
+            },
+            "A89E29": {
+                "draftNumber": 49,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Combining mixed-number quantities"
+            },
+            "A6D5A2": {
+                "draftNumber": 50,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Repeating a fractional quantity"
+            },
+            "A50D1B": {
+                "draftNumber": 51,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Finding a fraction of a fraction"
+            },
+            "A34494": {
+                "draftNumber": 52,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Sharing whole quantities"
+            },
+            "A17C0D": {
+                "draftNumber": 53,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Sharing a unit fraction"
+            },
+            "AFB386": {
+                "draftNumber": 54,
+                "topic": "Fractions",
+                "category": "word",
+                "skill": "Counting fractional servings"
+            },
+            "ADEAFF": {
+                "draftNumber": 55,
+                "topic": "Fractions",
+                "category": "conceptual",
+                "skill": "Understanding equivalent fractions"
+            },
+            "AC2278": {
+                "draftNumber": 56,
+                "topic": "Fractions",
+                "category": "conceptual",
+                "skill": "Recognizing an unreasonable sum"
+            },
+            "AA59F1": {
+                "draftNumber": 57,
+                "topic": "Fractions",
+                "category": "conceptual",
+                "skill": "Understanding multiplication by a fraction greater than one"
+            },
+            "A8916A": {
+                "draftNumber": 58,
+                "topic": "Fractions",
+                "category": "conceptual",
+                "skill": "Understanding division of a unit fraction"
+            },
+            "A6C8E3": {
+                "draftNumber": 59,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Evaluating an expression with parentheses"
+            },
+            "A5005C": {
+                "draftNumber": 60,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Applying grouping and order of operations"
+            },
+            "A337D5": {
+                "draftNumber": 61,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Evaluating nested grouping symbols"
+            },
+            "A16F4E": {
+                "draftNumber": 62,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Translating instructions into an expression"
+            },
+            "AFA6C7": {
+                "draftNumber": 63,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Completing a number sequence"
+            },
+            "ADDE40": {
+                "draftNumber": 64,
+                "topic": "Expressions and patterns",
+                "category": "direct",
+                "skill": "Connecting two sequences"
+            },
+            "AC15B9": {
+                "draftNumber": 65,
+                "topic": "Expressions and patterns",
+                "category": "word",
+                "skill": "Combining multiplication and subtraction"
+            },
+            "AA4D32": {
+                "draftNumber": 66,
+                "topic": "Expressions and patterns",
+                "category": "word",
+                "skill": "Combining two products"
+            },
+            "A884AB": {
+                "draftNumber": 67,
+                "topic": "Expressions and patterns",
+                "category": "conceptual",
+                "skill": "Understanding the effect of parentheses"
+            },
+            "A6BC24": {
+                "draftNumber": 68,
+                "topic": "Expressions and patterns",
+                "category": "conceptual",
+                "skill": "Interpreting an expression without calculating"
+            },
+            "A4F39D": {
+                "draftNumber": 69,
+                "topic": "Expressions and patterns",
+                "category": "conceptual",
+                "skill": "Recognizing a property of a sequence"
+            },
+            "A32B16": {
+                "draftNumber": 70,
+                "topic": "Expressions and patterns",
+                "category": "conceptual",
+                "skill": "Understanding a relationship between patterns"
+            },
+            "A1628F": {
+                "draftNumber": 71,
+                "topic": "Measurement and data",
+                "category": "direct",
+                "skill": "Metric length conversion"
+            },
+            "AF9A08": {
+                "draftNumber": 72,
+                "topic": "Measurement and data",
+                "category": "direct",
+                "skill": "US customary length conversion"
+            },
+            "ADD181": {
+                "draftNumber": 73,
+                "topic": "Measurement and data",
+                "category": "direct",
+                "skill": "Converting and combining time units"
+            },
+            "AC08FA": {
+                "draftNumber": 74,
+                "topic": "Measurement and data",
+                "category": "direct",
+                "skill": "Comparing fractional data and finding a difference"
+            },
+            "AA4073": {
+                "draftNumber": 75,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Converting before subtracting"
+            },
+            "A877EC": {
+                "draftNumber": 76,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Combining quantities and converting units"
+            },
+            "A6AF65": {
+                "draftNumber": 77,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Converting and making equal groups"
+            },
+            "A4E6DE": {
+                "draftNumber": 78,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Finding elapsed time"
+            },
+            "A31E57": {
+                "draftNumber": 79,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Combining durations"
+            },
+            "A155D0": {
+                "draftNumber": 80,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Using a measurement frequency table"
+            },
+            "AF8D49": {
+                "draftNumber": 81,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Redistributing measured quantities"
+            },
+            "ADC4C2": {
+                "draftNumber": 82,
+                "topic": "Measurement and data",
+                "category": "word",
+                "skill": "Interpreting a chart's scale"
+            },
+            "ABFC3B": {
+                "draftNumber": 83,
+                "topic": "Measurement and data",
+                "category": "conceptual",
+                "skill": "Understanding frequencies"
+            },
+            "AA33B4": {
+                "draftNumber": 84,
+                "topic": "Measurement and data",
+                "category": "conceptual",
+                "skill": "Choosing an appropriate measurement unit"
+            },
+            "A86B2D": {
+                "draftNumber": 85,
+                "topic": "Geometry and volume",
+                "category": "direct",
+                "skill": "Calculating perimeter"
+            },
+            "A6A2A6": {
+                "draftNumber": 86,
+                "topic": "Geometry and volume",
+                "category": "direct",
+                "skill": "Finding a missing angle"
+            },
+            "A4DA1F": {
+                "draftNumber": 87,
+                "topic": "Geometry and volume",
+                "category": "direct",
+                "skill": "Identifying a coordinate"
+            },
+            "A31198": {
+                "draftNumber": 88,
+                "topic": "Geometry and volume",
+                "category": "direct",
+                "skill": "Calculating volume"
+            },
+            "A14911": {
+                "draftNumber": 89,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Finding an area to cover"
+            },
+            "AF808A": {
+                "draftNumber": 90,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Finding a missing dimension"
+            },
+            "ADB803": {
+                "draftNumber": 91,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Combining turns"
+            },
+            "ABEF7C": {
+                "draftNumber": 92,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Using coordinates on a map"
+            },
+            "AA26F5": {
+                "draftNumber": 93,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Finding a container's capacity"
+            },
+            "A85E6E": {
+                "draftNumber": 94,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Counting unit cubes in layers"
+            },
+            "A695E7": {
+                "draftNumber": 95,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Finding a container's height"
+            },
+            "A4CD60": {
+                "draftNumber": 96,
+                "topic": "Geometry and volume",
+                "category": "word",
+                "skill": "Combining two volumes"
+            },
+            "A304D9": {
+                "draftNumber": 97,
+                "topic": "Geometry and volume",
+                "category": "conceptual",
+                "skill": "Distinguishing area from perimeter"
+            },
+            "A13C52": {
+                "draftNumber": 98,
+                "topic": "Geometry and volume",
+                "category": "conceptual",
+                "skill": "Classifying shapes"
+            },
+            "AF73CB": {
+                "draftNumber": 99,
+                "topic": "Geometry and volume",
+                "category": "conceptual",
+                "skill": "Interpreting an ordered pair"
+            },
+            "ADAB44": {
+                "draftNumber": 100,
+                "topic": "Geometry and volume",
+                "category": "conceptual",
+                "skill": "Understanding combined volume"
+            }
+        }
+    },
+    "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions. Follow each question's required whole-number, decimal, fraction, or choice-letter format. Mixed numbers in questions, such as 2 1/3, mean a whole number plus a fraction.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "questions": {
+        "AE3779": {
+            "question": "What is 4,876 + 2,358?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 7234
+            }
+        },
+        "AC6EF2": {
+            "question": "What is 7,004 − 2,687?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4317
+            }
+        },
+        "AAA66B": {
+            "question": "What is 9 × 6?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 54
+            }
+        },
+        "A8DDE4": {
+            "question": "What is 326 × 24?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 7824
+            }
+        },
+        "A7155D": {
+            "question": "What is 1,872 ÷ 24?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 78
+            }
+        },
+        "A54CD6": {
+            "question": "What is 3,456 ÷ 32?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 108
+            }
+        },
+        "A3844F": {
+            "question": "What is 46 × 10²?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4600
+            }
+        },
+        "A1BBC8": {
+            "question": "What is the smallest whole-number multiple of 8 that is greater than 50?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 56
+            }
+        },
+        "AFF341": {
+            "question": "A school library received a donation of 175 books. Immediately afterward, it had 620 books. How many books did it have immediately before the donation?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 445
+            }
+        },
+        "AE2ABA": {
+            "question": "One school collected 1,248 cans for recycling. Another school collected 967 cans. How many more cans did the first school collect than the second?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 281
+            }
+        },
+        "AC6233": {
+            "question": "A teacher buys 18 boxes of pencils. Each box contains 24 pencils. How many pencils does the teacher buy altogether?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 432
+            }
+        },
+        "AA99AC": {
+            "question": "A district distributes 1,512 activity cards equally among 24 classrooms. How many cards does each classroom receive?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 63
+            }
+        },
+        "A8D125": {
+            "question": "A school needs to transport 157 students. Each van has seats for 12 students. What is the fewest number of vans needed to transport all the students in one trip?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 14
+            }
+        },
+        "A7089E": {
+            "question": "A student arranges all 28 tiles into equal rows, with no tiles left over. Each row contains more than 4 tiles but fewer than 9 tiles. How many tiles are in each row?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 7
+            }
+        },
+        "A54017": {
+            "question": "Which multiplication equation shows that 96 ÷ 8 = 12 is correct?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["96 × 8 = 12", "12 × 8 = 96", "12 × 96 = 8", "8 × 8 = 96"],
+            "answer": {
+                "type": "choice",
+                "value": "12 × 8 = 96"
+            }
+        },
+        "A37790": {
+            "question": "In the number 55,000, how does the value represented by the leftmost 5 compare with the value represented by the other 5?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The leftmost 5 represents the same value.",
+                "The leftmost 5 represents one-tenth as much.",
+                "The leftmost 5 represents ten times as much.",
+                "The leftmost 5 represents one hundred times as much."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The leftmost 5 represents ten times as much."
+            }
+        },
+        "A1AF09": {
+            "question": "Write 5 + 3/10 + 8/100 + 2/1000 as a decimal.",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*5\\.3820*"
+            }
+        },
+        "AFE682": {
+            "question": "In 12.475, what value does the digit 7 represent? Express your answer as a decimal.",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*\\.070*"
+            }
+        },
+        "AE1DFB": {
+            "question": "Which number is greater: 0.608 or 0.68?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*\\.680*"
+            }
+        },
+        "AC5574": {
+            "question": "Round 9.746 to the nearest hundredth.",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*9\\.750*"
+            }
+        },
+        "AA8CED": {
+            "question": "What is 18.47 + 6.85?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*25\\.320*"
+            }
+        },
+        "A8C466": {
+            "question": "What is 20 − 7.68?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*12\\.320*"
+            }
+        },
+        "A6FBDF": {
+            "question": "What is 2.4 × 0.3?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*\\.720*"
+            }
+        },
+        "A53358": {
+            "question": "What is 6.72 ÷ 0.8?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*8\\.40*"
+            }
+        },
+        "A36AD1": {
+            "question": "A ribbon measures 2.368 meters. Its length must be recorded to the nearest hundredth of a meter. What number should be recorded?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*2\\.370*"
+            }
+        },
+        "A1A24A": {
+            "question": "A class collected $12.75 on Monday and $8.60 on Tuesday. How much money did it collect over the two days?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*21\\.350*"
+            }
+        },
+        "AFD9C3": {
+            "question": "A bag contained 5.25 kilograms of rice. After some rice was used, 1.85 kilograms remained. How many kilograms of rice were used?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*3\\.40*"
+            }
+        },
+        "AE113C": {
+            "question": "Each notebook costs $2.35. What is the total cost of 4 notebooks before tax?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*9\\.40*"
+            }
+        },
+        "AC48B5": {
+            "question": "Eight students share 3.6 liters of juice equally. How many liters does each student receive?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*\\.450*"
+            }
+        },
+        "AA802E": {
+            "question": "A rope is 4.5 meters long. It is cut into pieces that are each 0.75 meter long, with no rope wasted. How many pieces are made?",
+            "instructions": "Respond in decimal notation, such as 0.5. Equivalent decimal forms such as .5, 0.5, and 0.50 are accepted, as are leading zeros and an optional plus sign. If the answer is whole, the decimal point may be omitted. Do not use a fraction, exponent notation, commas, units, or currency symbols.",
+            "answer": {
+                "type": "pattern",
+                "value": "\\+?0*6(?:\\.0*)?"
+            }
+        },
+        "A8B7A7": {
+            "question": "Which expression has the same value as 3.406?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "3 + 4/10 + 6/100",
+                "3 + 4/100 + 6/1000",
+                "3 + 4/10 + 6/1000",
+                "3 + 4/100 + 6/100"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "3 + 4/10 + 6/1000"
+            }
+        },
+        "A6EF20": {
+            "question": "Which statement correctly compares 0.6 and 0.60?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "0.60 is greater because it has more decimal places.",
+                "They are equal because 6 tenths and 60 hundredths represent the same amount.",
+                "0.6 is greater because tenths are larger than hundredths.",
+                "0.60 is ten times as large because 60 is ten times 6."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They are equal because 6 tenths and 60 hundredths represent the same amount."
+            }
+        },
+        "A52699": {
+            "question": "Without calculating the exact product, how does 7.5 × 0.4 compare with 7.5?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The product is greater than 7.5.",
+                "The product equals 7.5.",
+                "There is not enough information to compare them.",
+                "The product is less than 7.5."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The product is less than 7.5."
+            }
+        },
+        "A35E12": {
+            "question": "Which multiplication equation can be used to check that 4.2 ÷ 0.6 = 7 is correct?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["7 × 0.6 = 4.2", "7 × 4.2 = 0.6", "4.2 × 0.6 = 7", "0.6 × 0.6 = 4.2"],
+            "answer": {
+                "type": "choice",
+                "value": "7 × 0.6 = 4.2"
+            }
+        },
+        "A1958B": {
+            "question": "Express 18/24 in simplest form.",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "3/4"
+            }
+        },
+        "AFCD04": {
+            "question": "Which fraction is greater: 5/8 or 2/3?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "2/3"
+            }
+        },
+        "AE047D": {
+            "question": "What is 3/4 + 2/5?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "23/20"
+            }
+        },
+        "AC3BF6": {
+            "question": "What is 7/8 − 1/3?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "13/24"
+            }
+        },
+        "AA736F": {
+            "question": "What is 4 1/6 − 1 3/4?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "29/12"
+            }
+        },
+        "A8AAE8": {
+            "question": "What is 7 × 3/8?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "21/8"
+            }
+        },
+        "A6E261": {
+            "question": "What is 2/3 × 9/10?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "3/5"
+            }
+        },
+        "A519DA": {
+            "question": "Express the result of 5 ÷ 8 as a fraction.",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "5/8"
+            }
+        },
+        "A35153": {
+            "question": "What is (1/4) ÷ 3?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "1/12"
+            }
+        },
+        "A188CC": {
+            "question": "What is 6 ÷ (1/3)?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "integer",
+                "value": 18
+            }
+        },
+        "AFC045": {
+            "question": "Two tanks have the same capacity. One is 5/6 full, and the other is 7/9 full. Which fraction describes the tank containing more water?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "5/6"
+            }
+        },
+        "ADF7BE": {
+            "question": "A craft project uses two pieces of ribbon: one measuring 2/3 meter and another measuring 3/8 meter. What is their combined length in meters?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "25/24"
+            }
+        },
+        "AC2F37": {
+            "question": "A container holds 7/10 liter of water. Someone pours out 1/4 liter. How many liters remain?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "9/20"
+            }
+        },
+        "AA66B0": {
+            "question": "A student plans to walk 3/4 mile. The student has already walked 5/12 mile. How many more miles must the student walk to reach the planned distance?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "1/3"
+            }
+        },
+        "A89E29": {
+            "question": "A cook uses 2 2/3 cups of flour for bread and 1 5/6 cups for muffins. How many cups of flour does the cook use altogether?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "9/2"
+            }
+        },
+        "A6D5A2": {
+            "question": "Each cushion requires 1 3/5 meters of fabric. How many meters of fabric are needed to make 4 cushions?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "32/5"
+            }
+        },
+        "A50D1B": {
+            "question": "Vegetables occupy 3/4 of a garden's area. Carrots occupy 2/5 of the vegetable area. What fraction of the entire garden's area is occupied by carrots?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "3/10"
+            }
+        },
+        "A34494": {
+            "question": "Seven identical loaves of bread are shared equally among 4 families. How many loaves does each family receive?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "7/4"
+            }
+        },
+        "A17C0D": {
+            "question": "A gardener divides 1/2 kilogram of seeds equally among 5 bags. How many kilograms of seeds go into each bag?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "1/10"
+            }
+        },
+        "AFB386": {
+            "question": "A pitcher contains 3 liters of juice. Each serving is 1/4 liter. How many servings can be poured?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "integer",
+                "value": 12
+            }
+        },
+        "ADEAFF": {
+            "question": "Why do 2/3 and 8/12 represent the same amount of the same whole?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Adding the same number to a numerator and denominator always preserves a fraction's value.",
+                "Dividing each third into four equal pieces turns two thirds into eight twelfths without changing the amount.",
+                "Any two fractions with even numerators represent the same amount.",
+                "The number of selected pieces determines the amount, regardless of their size."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Dividing each third into four equal pieces turns two thirds into eight twelfths without changing the amount."
+            }
+        },
+        "AC2278": {
+            "question": "A student claims that 5/6 + 3/8 = 8/14. Which statement correctly explains why that answer cannot be right?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Adding any two positive fractions always produces a number greater than 1.",
+                "Fractions with different denominators cannot be added.",
+                "Adding a positive amount to 5/6 must give a result greater than 5/6, but 8/14 is smaller than 5/6.",
+                "A fraction's numerator must always be smaller than its denominator."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Adding a positive amount to 5/6 must give a result greater than 5/6, but 8/14 is smaller than 5/6."
+            }
+        },
+        "AA59F1": {
+            "question": "Without calculating the exact product, how does 8 × 5/4 compare with 8?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It is greater than 8 because 5/4 is greater than 1.",
+                "It is less than 8 because multiplying by any fraction makes a number smaller.",
+                "It equals 8 because multiplying by a fraction only changes how a number is written.",
+                "It cannot be compared with 8 without calculating the exact product."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It is greater than 8 because 5/4 is greater than 1."
+            }
+        },
+        "A8916A": {
+            "question": "Which situation is represented by (1/3) ÷ 4?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Finding how many 1/3-liter servings are in 4 liters.",
+                "Sharing 4 liters equally among 3 people.",
+                "Finding the total amount in 4 containers that each hold 1/3 liter.",
+                "Sharing 1/3 liter equally among 4 people."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Sharing 1/3 liter equally among 4 people."
+            }
+        },
+        "A6C8E3": {
+            "question": "What is 6 × (8 + 5)?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 78
+            }
+        },
+        "A5005C": {
+            "question": "What is 48 ÷ (10 − 4) + 7?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 15
+            }
+        },
+        "A337D5": {
+            "question": "What is 5 × [18 − (3 × 4)]?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 30
+            }
+        },
+        "A16F4E": {
+            "question": "Which expression means \"subtract 4 from 15, then multiply the result by 3\"?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["15 − 4 × 3", "(15 − 4) × 3", "15 − (4 + 3)", "15 × 4 − 3"],
+            "answer": {
+                "type": "choice",
+                "value": "(15 − 4) × 3"
+            }
+        },
+        "AFA6C7": {
+            "question": "The numbers in this sequence increase by the same amount each step. What number belongs in the blank?\n\n1, 4, 7, 10, ___, 16, 19, …",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 13
+            }
+        },
+        "ADDE40": {
+            "question": "Pattern A starts with 0 and adds 3 each step. Pattern B starts with 0 and adds 8 each step. Both patterns take the same number of steps. When Pattern A reaches 15, what number does Pattern B reach?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 40
+            }
+        },
+        "AC15B9": {
+            "question": "A teacher has 6 packets of pencils, with 12 pencils in each packet. The teacher gives 17 pencils to students. How many pencils remain?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 55
+            }
+        },
+        "AA4D32": {
+            "question": "A school buys 4 boxes containing 18 markers each and 3 boxes containing 12 markers each. How many markers does the school buy altogether?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 108
+            }
+        },
+        "A884AB": {
+            "question": "Why do 4 × (7 + 3) and 4 × 7 + 3 have different values?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Multiplication must be performed before addition even inside parentheses.",
+                "Parentheses change the order in which the numbers are written.",
+                "The first expression multiplies the entire sum by 4; the second multiplies only 7 by 4 before adding 3.",
+                "The first expression adds 4 to both 7 and 3; the second adds 4 only to 7."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The first expression multiplies the entire sum by 4; the second multiplies only 7 by 4 before adding 3."
+            }
+        },
+        "A6BC24": {
+            "question": "Which statement describes 3 × (245 + 18)?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Three times the sum of 245 and 18.",
+                "Three more than the sum of 245 and 18.",
+                "The sum of 245 and three times 18.",
+                "Three times 245, followed by adding 18."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Three times the sum of 245 and 18."
+            }
+        },
+        "A4F39D": {
+            "question": "A sequence starts with 1 and adds 4 to get each new term. Which statement is true of every term in this sequence?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Every term is a multiple of 4.",
+                "Every term is even.",
+                "Every term after the first is twice the preceding term.",
+                "Every term is odd."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Every term is odd."
+            }
+        },
+        "A32B16": {
+            "question": "Pattern A starts with 3 and adds 3 each step. Pattern B starts with 6 and adds 6 each step. Compare their starting numbers and the numbers reached after the same number of steps. Which statement is always true?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Pattern B's number is 3 greater than Pattern A's number.",
+                "Pattern B's number is twice Pattern A's number.",
+                "The two patterns have the same number.",
+                "Pattern B's number is three times Pattern A's number."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Pattern B's number is twice Pattern A's number."
+            }
+        },
+        "A1628F": {
+            "question": "How many meters are equal to 3.4 kilometers?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 3400
+            }
+        },
+        "AF9A08": {
+            "question": "How many inches are equal to 5 feet?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 60
+            }
+        },
+        "ADD181": {
+            "question": "How many seconds are equal to 3 minutes and 25 seconds?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 205
+            }
+        },
+        "AC08FA": {
+            "question": "A set of length measurements, in inches, is 1/4, 3/8, 1/2, 3/8. What is the difference between the greatest and least measurements?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "1/4"
+            }
+        },
+        "AA4073": {
+            "question": "A rope is 2.4 meters long. A piece measuring 85 centimeters is cut off. How many centimeters of rope remain?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 155
+            }
+        },
+        "A877EC": {
+            "question": "Three bottles each contain 0.75 liter of water. How many milliliters of water do they contain altogether?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 2250
+            }
+        },
+        "A6AF65": {
+            "question": "A shop has 3 pounds of dried fruit. It packs all the fruit into bags containing 6 ounces each. How many bags does it fill?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 8
+            }
+        },
+        "A4E6DE": {
+            "question": "A bus leaves at 9:35 a.m. and arrives at 10:20 a.m. on the same day. How many minutes does the journey take?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 45
+            }
+        },
+        "A31E57": {
+            "question": "A workshop consists of a film lasting 1 hour and 35 minutes, a 20-minute break, and a 45-minute discussion. How many minutes does the entire workshop last?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 160
+            }
+        },
+        "A155D0": {
+            "question": "A student has the following pieces of ribbon:\n\nLength of each piece | Number of pieces\n1/8 meter | 3\n1/4 meter | 2\n3/8 meter | 1\n\nWhat is the combined length of all the ribbon pieces, in meters?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "5/4"
+            }
+        },
+        "AF8D49": {
+            "question": "Four jars contain 1/4, 1/2, 3/4, and 1/2 cup of water. All the water is poured together and then divided equally among the four jars, with none lost. How many cups of water does each jar receive?",
+            "instructions": "Respond with only a fraction in simplest form, written as a/b with no spaces. Use an improper fraction if the answer exceeds 1. If the answer is whole, respond with only the whole number. Do not use decimal notation or include units.",
+            "answer": {
+                "type": "pattern",
+                "value": "1/2"
+            }
+        },
+        "ADC4C2": {
+            "question": "The chart shows how many books two classes collected. Each X represents 4 books.\n\nClass | Books collected\nElm | XXX\nOak | XXXXX\n\nHow many more books did Oak collect than Elm?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 8
+            }
+        },
+        "ABFC3B": {
+            "question": "A table describes a collection of ribbons:\n\nLength of each ribbon | Number of ribbons\n1/4 meter | 2\n1/2 meter | 3\n3/4 meter | 1\n\nA student adds 1/4 + 1/2 + 3/4 and says the result is the total length of all the ribbons. What is the student's mistake?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Measurements expressed as fractions cannot be added.",
+                "Lengths must be converted to centimeters before they can be added.",
+                "The student counted each listed length once instead of accounting for how many ribbons have that length.",
+                "The student should have added only the numbers in the \"Number of ribbons\" column."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The student counted each listed length once instead of accounting for how many ribbons have that length."
+            }
+        },
+        "AA33B4": {
+            "question": "Which unit is appropriate for measuring the amount of water a drinking bottle can hold?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Grams", "Milliliters", "Centimeters", "Square centimeters"],
+            "answer": {
+                "type": "choice",
+                "value": "Milliliters"
+            }
+        },
+        "A86B2D": {
+            "question": "A rectangle has a length of 9 centimeters and a width of 4 centimeters. What is its perimeter in centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 26
+            }
+        },
+        "A6A2A6": {
+            "question": "A 90-degree angle is divided into two smaller angles. One measures 34 degrees. How many degrees does the other measure?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 56
+            }
+        },
+        "A4DA1F": {
+            "question": "A point has coordinates (6, 9). What is its y-coordinate?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 9
+            }
+        },
+        "A31198": {
+            "question": "A rectangular prism measures 7 centimeters long, 3 centimeters wide, and 4 centimeters high. What is its volume in cubic centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 84
+            }
+        },
+        "A14911": {
+            "question": "A rectangular classroom floor is 8 meters long and 5 meters wide. How many square meters of carpet are needed to cover the floor completely, with no extra material?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 40
+            }
+        },
+        "AF808A": {
+            "question": "A rectangular garden has a perimeter of 50 meters. Its length is 15 meters. What is its width in meters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            }
+        },
+        "ADB803": {
+            "question": "A robot turns left through 35 degrees and then turns left through another 50 degrees. Through how many degrees has it turned altogether?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 85
+            }
+        },
+        "ABEF7C": {
+            "question": "On a neighborhood map, east is the direction of increasing x-coordinates and north is the direction of increasing y-coordinates. Each coordinate unit represents one block. The school is at (2, 3), and the library is at (7, 3).\n\nHow many blocks must a student walk straight east from the school to reach the library?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 5
+            }
+        },
+        "AA26F5": {
+            "question": "A rectangular container has inside dimensions of 8 centimeters long, 5 centimeters wide, and 4 centimeters high. What volume can it hold, in cubic centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 160
+            }
+        },
+        "A85E6E": {
+            "question": "A solid rectangular block is built from cubes with edges of 1 centimeter. Each layer contains 3 rows of 5 cubes. There are 4 identical layers, with no gaps between the cubes.\n\nWhat is the block's volume in cubic centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 60
+            }
+        },
+        "A695E7": {
+            "question": "A rectangular box has an inside volume of 120 cubic centimeters. Its inside length is 6 centimeters, and its inside width is 5 centimeters. What is its inside height in centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            }
+        },
+        "A4CD60": {
+            "question": "A model is made by joining two solid rectangular blocks without overlap.\n\nThe first block measures 4 centimeters by 3 centimeters by 2 centimeters.\nThe second block measures 2 centimeters by 3 centimeters by 5 centimeters.\n\nWhat is the model's total volume in cubic centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 54
+            }
+        },
+        "A304D9": {
+            "question": "Two rectangles have the same perimeter. Which statement is necessarily true?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They must have the same area.",
+                "They must have the same length and the same width.",
+                "Their areas may be equal or different, depending on their dimensions.",
+                "They must both be squares."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Their areas may be equal or different, depending on their dimensions."
+            }
+        },
+        "A13C52": {
+            "question": "Which statement is true?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Every square is a rectangle because it is a quadrilateral with four right angles.",
+                "Every rectangle is a square because it has four sides.",
+                "Every quadrilateral is a rectangle because it has four sides.",
+                "Every quadrilateral with four equal sides must have four right angles."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Every square is a rectangle because it is a quadrilateral with four right angles."
+            }
+        },
+        "AF73CB": {
+            "question": "On a coordinate grid, x increases to the right and y increases upward. Starting at the origin, which movement takes you to (4, 7)?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Move 7 units right, then 4 units up.",
+                "Move 4 units right, then 7 units up.",
+                "Move 4 units right, then another 7 units right.",
+                "Move 4 units up, then another 7 units up."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Move 4 units right, then 7 units up."
+            }
+        },
+        "ADAB44": {
+            "question": "Two solid rectangular prisms have volumes of 18 cubic centimeters and 24 cubic centimeters. They are joined without overlap. Which calculation gives their combined volume, and why?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "18 × 24, because joining two solids multiplies their volumes.",
+                "24 − 18, because the smaller solid's volume must be removed.",
+                "(18 + 24) ÷ 2, because the combined volume is the average of the two volumes.",
+                "18 + 24, because both non-overlapping parts contribute their full volume."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "18 + 24, because both non-overlapping parts contribute their full volume."
+            }
+        }
+    }
+}
