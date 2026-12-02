@@ -7,24 +7,32 @@
         <title>Results · Open Yardstick</title>
         <link rel="stylesheet" href="/styles/app.css" />
         <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/session-runs.js"></script>
     </head>
     <body>
         <main>
             <section class="intro">
-                <p class="eyebrow" id="page-label">PAGE PREVIEW</p>
-                <h1 id="page-title">Results</h1>
+                <p class="eyebrow" id="page-label">LOCAL WORKSPACE</p>
+                <h1 id="page-title">Session runs</h1>
                 <p class="lede" id="page-description">
-                    Review saved evidence from completed examinations.
+                    Open a run to inspect its progress, answers, and measurements.
                 </p>
             </section>
             <section class="route-panel">
-                <h2 id="panel-title">Not implemented yet</h2>
+                <h2 id="panel-title">Runs on this server</h2>
                 <p id="panel-description">
-                    This page will let you open a saved result file for inspection. No results have
-                    been loaded.
+                    Pending, running, and finished runs remain available until the server restarts.
+                    Saving and importing result files are not available yet.
                 </p>
-                <a class="route-link" href="/examinations">Browse examinations →</a>
+                <div class="actions">
+                    <a class="route-link" href="/runs/new">Set up a run</a
+                    ><button id="refresh-runs" class="secondary" type="button">Refresh list</button>
+                </div>
             </section>
+            <div id="feedback" class="feedback" role="status">
+                <p id="status">Loading session runs…</p>
+            </div>
+            <div id="session-runs"></div>
             <noscript><p>Enable JavaScript to use the examination interface.</p></noscript>
             <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
         </main>

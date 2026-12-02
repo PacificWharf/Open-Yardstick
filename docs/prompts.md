@@ -243,10 +243,9 @@ conditions are checked offline against the unchanged smoke examination and suppl
 The preparation API records 11 planned requests for shared smoke and 20 for independent smoke.
 
 The single-examination runner also verifies these flows through the adapter and a controlled local
-server, retaining separate introduction measurements and inclusive totals. When real-model
-execution is authorized, verify a real introduction precedes the first
-question, the actual reply is retained but never graded, and independent questions get fresh
-introductions. Inspect captured requests for answer-key leakage, effective scoring, prepared choice
-order, passages, and run-specific history. Verify 11 planned requests for shared smoke and 20 for
-independent smoke, plus separate introduction measurements and inclusive totals. No model requests
-are authorized by this document revision.
+server, retaining separate introduction measurements and inclusive totals. When real-model execution
+is authorized, verify a real introduction precedes the first question, the actual reply is retained
+but never graded, and independent questions get fresh introductions. Inspect captured requests for
+answer-key leakage, effective scoring, prepared choice order, passages, and run-specific history.
+Verify 11 planned requests for shared smoke and 20 for independent smoke, plus separate introduction
+measurements and inclusive totals. No model requests are authorized by this document revision.

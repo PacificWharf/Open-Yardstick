@@ -1,0 +1,226 @@
+import { select, element, api, feedback } from './run-ui.js'
+import { resetModels, updateEndpoint, chatEndpoint } from './model-connection.js'
+
+const connectionStorageKey = 'open-yardstick.last-connection.v1'
+const restoreConnection = () => {
+    try {
+        const saved = JSON.parse(window.localStorage.getItem(connectionStorageKey))
+        if (typeof saved?.url === 'string') {
+            const endpoint = new URL(saved.url)
+            select('server-url').value =
+                typeof saved.server === 'string' ? saved.server : endpoint.origin
+            select('endpoint').value = endpoint.pathname + endpoint.search
+            select('manual-endpoint').checked =
+                typeof saved.manualEndpoint === 'boolean'
+                    ? saved.manualEndpoint
+                    : endpoint.pathname !== '/v1/chat/completions' || Boolean(endpoint.search)
+        }
+    } catch {
+        select('connection-memory').textContent =
+            'Browser storage is unavailable or unreadable. You can still enter a connection and run.'
+    }
+}
+const rememberConnection = () => {
+    try {
+        // Remember the endpoint, but rediscover models after server changes.
+        window.localStorage.setItem(
+            connectionStorageKey,
+            JSON.stringify({
+                url: chatEndpoint(),
+                server: select('server-url').value.trim(),
+                manualEndpoint: select('manual-endpoint').checked
+            })
+        )
+    } catch {
+        // Storage restrictions must not prevent reviewing or starting a run.
+    }
+}
+select('forget-connection').addEventListener('click', () => {
+    if (
+        !window.confirm(
+            'Forget the saved connection and reset the server address to localhost:8080?'
+        )
+    )
+        return
+    try {
+        window.localStorage.removeItem(connectionStorageKey)
+        select('server-url').value = 'localhost:8080'
+        select('manual-endpoint').checked = false
+        select('discovery-url').value = ''
+        updateEndpoint()
+        select('model').value = ''
+        resetModels()
+        select('connection-memory').textContent = 'Saved connection forgotten in this browser.'
+    } catch {
+        select('connection-memory').textContent = 'Unable to clear browser storage.'
+    }
+})
+restoreConnection()
+updateEndpoint()
+
+const timeoutFields = () => {
+    const custom = select('custom-timeout').checked
+    select('timeout-field').hidden = !custom
+    select('timeout').disabled = !custom
+    if (!custom) select('timeout').value = '300'
+}
+select('custom-timeout').addEventListener('change', timeoutFields)
+timeoutFields()
+
+let examination = null
+let source = null
+let loading = 0
+const selectionFields = () => {
+    select('id-selection').hidden = select('selection').value !== 'ids'
+    select('sample-field').hidden = select('selection').value !== 'sample'
+    select('sample-size').disabled = select('selection').value !== 'sample'
+}
+select('selection').addEventListener('change', selectionFields)
+const showExamination = (result) => {
+    if (!result.valid)
+        throw new Error(result.errors.map(({ path, message }) => `${path}: ${message}`).join('\n'))
+    ;({ examination } = result)
+    select('exam-description').textContent =
+        `${examination.metadata.title} · ${Object.keys(examination.questions).length} questions · ${examination.metadata.description}`
+    select('sample-size').max = Object.keys(examination.questions).length
+    select('question-selection').replaceChildren()
+    Object.entries(examination.questions).forEach(([questionId, question], index) => {
+        const label = element('label', undefined, 'check-row')
+        const input = element('input')
+        input.type = 'checkbox'
+        input.value = questionId
+        input.id = `question-${index}`
+        label.append(input, element('span', `${questionId || '(empty ID)'} — ${question.question}`))
+        select('question-selection').append(label)
+    })
+    select('review-run').disabled = false
+    feedback('Examination validated. Choose the connection and conditions, then review your run.')
+}
+const load = async () => {
+    loading += 1
+    const current = loading
+    source = null
+    examination = null
+    select('review-run').disabled = true
+    select('exam-description').textContent = ''
+    select('question-selection').replaceChildren()
+    select('library-field').hidden = select('source-kind').value !== 'library'
+    select('upload-field').hidden = select('source-kind').value !== 'upload'
+    feedback('Loading examination…')
+    try {
+        let result
+        let chosen
+        if (select('source-kind').value === 'library') {
+            const filename = select('library').value
+            if (!filename) {
+                feedback('Choose a library examination or upload a file.')
+                return
+            }
+            result = await api(`/api/examinations/${encodeURIComponent(filename)}`)
+            chosen = { filename }
+        } else {
+            const file = select('upload').files[0]
+            if (!file) {
+                feedback('Choose a UTF-8 JSON examination file.')
+                return
+            }
+            if (file.size > 5 * 1024 * 1024) throw new Error('Examination exceeds the 5 MiB limit.')
+            const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+                await file.arrayBuffer()
+            )
+            const response = await fetch('/api/examinations/validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: text
+            })
+            result = await response.json()
+            if (!response.ok && !result.errors) throw new Error('Unable to validate this file.')
+            chosen = { text }
+        }
+        if (current !== loading) return
+        showExamination(result)
+        source = chosen
+    } catch (error) {
+        if (current === loading) feedback(error.message, true)
+    }
+}
+for (const id of ['source-kind', 'library', 'upload']) select(id).addEventListener('change', load)
+select('run-form').addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (!source || !examination || select('run-settings').hidden) return
+    if (!updateEndpoint()) {
+        select('server-url').reportValidity()
+        return
+    }
+    select('setup-fields').disabled = true
+    feedback('Preparing your run. No model requests have been sent.')
+    try {
+        const mode = select('selection').value
+        const selection = { mode }
+        if (mode === 'sample') selection.sampleSize = Number(select('sample-size').value)
+        if (mode === 'ids')
+            selection.requestedIds = [
+                ...select('question-selection').querySelectorAll('input:checked')
+            ].map(({ value }) => value)
+        let generationParameters
+        try {
+            generationParameters = JSON.parse(select('generation').value)
+        } catch {
+            throw new Error('Generation settings must be a JSON object.')
+        }
+        const result = await api('/api/runs', {
+            source,
+            settings: {
+                selection,
+                conversation: select('conversation').value,
+                questionOrder: select('question-order').value,
+                choiceOrder: select('choice-order').value,
+                allowSkip: select('allow-skip').checked
+            },
+            connection: {
+                url: chatEndpoint(),
+                model: select('model').value.trim(),
+                generationParameters,
+                requestTimeoutMs: select('custom-timeout').checked
+                    ? Number(select('timeout').value) * 1000
+                    : 300000
+            },
+            apiKey: select('api-key').value || null
+        })
+        rememberConnection()
+        select('api-key').value = ''
+        location.assign(`/runs/${encodeURIComponent(result.runId)}`)
+    } catch (error) {
+        feedback(`${error.message} No run was started. Re-enter an API key if needed.`, true)
+        select('setup-fields').disabled = false
+    } finally {
+        select('api-key').value = ''
+    }
+})
+// A restored history entry must not restore a password field.
+window.addEventListener('pageshow', (event) => {
+    select('api-key').value = ''
+    select('setup-fields').disabled = false
+    if (event.persisted) resetModels()
+})
+window.addEventListener('pagehide', () => {
+    select('api-key').value = ''
+})
+const initialize = async () => {
+    try {
+        const { examinations } = await api('/api/examinations')
+        for (const item of examinations) {
+            const option = element('option', item.title)
+            option.value = item.filename
+            select('library').append(option)
+        }
+        await load()
+    } catch {
+        feedback(
+            'Unable to load the library. You can choose an upload, or reload when the server is available.',
+            true
+        )
+    }
+}
+selectionFields()
+initialize()

@@ -1,8 +1,9 @@
 # Benchmark methodology
 
-**Status:** Milestone 1 methodology alignment for final review. No benchmark runs have been
-published yet. This document establishes the reporting and comparison principles before results are
-collected. It does not assert that the application already implements them.
+**Status:** Reporting and comparison methodology; no benchmark results have been published yet.
+Single-examination execution and browser inspection are implemented. Comparison scheduling,
+saved-result export/import, and publication tooling remain future work. This document defines the
+comparison principles without claiming that every reporting capability is implemented.
 
 See the [project README](../README.md) for the project's purpose and scope, the
 [test-format specification](test-formats.md) for the technical administration and grading contract,
@@ -228,5 +229,5 @@ and any grading limits. Later changes to prompts, graders, or limits must remain
 Before publication, inspect exports for secrets, authorization headers, private addresses or other
 sensitive material. Any necessary redactions must be identified without altering answers, automated
 grades, or measurement evidence. Do not publish an export if its essential evidence cannot be shared
-safely. The proposed [result-export contract](result-format.md) is part of Milestone 1 review,
-before implementation.
+safely. The [result-export contract](result-format.md) remains proposed and unimplemented; current
+browser inspection exposes session evidence rather than complete comparison exports.

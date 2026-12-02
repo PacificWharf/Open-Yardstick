@@ -2,9 +2,9 @@
 
 **Status:** Approved contract. Definition loading, validation, and standalone standard-1 answer
 grading are implemented, along with offline selection, presentation preparation, and prompt
-assembly. Single-examination execution is implemented; browser execution controls remain future
-work. See the [grading implementation](grading.md)
-and [administration contracts](administration.md).
+assembly. Single-examination execution and browser setup, progress, cancellation, and session
+inspection are implemented. See the [grading implementation](grading.md) and
+[administration contracts](administration.md).
 
 See the [project README](../README.md) for the purpose, scope, and philosophy of Open Yardstick.
 This document defines the test-file contract and the administration behavior necessary to interpret
@@ -522,9 +522,9 @@ This example illustrates the core format. It is not a calibrated examination or 
 ## Related contracts and review boundary
 
 The [administration contract](administration.md) defines defaults, endpoint outcomes, remaining
-review decisions, and smoke acceptance checks. The [prompt contract](prompts.md) is a versioned
-proposal for model-visible messages. The [result contract](result-format.md) specifies the separate
-export format. Grading follows the approved Milestone 1 rules; outstanding scheduling and endpoint
+review decisions, and smoke acceptance checks. The [prompt contract](prompts.md) defines the
+approved, implemented model-visible template. The [result contract](result-format.md) specifies the
+proposed separate export format. Grading follows the approved rules; outstanding scheduling
 decisions remain documented in the administration contract.
 
 The README summarizes the agreed requirements. Changes to grading or administration meaning require

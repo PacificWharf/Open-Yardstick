@@ -7,24 +7,103 @@
         <title>Run progress · Open Yardstick</title>
         <link rel="stylesheet" href="/styles/app.css" />
         <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/run-progress.js"></script>
     </head>
     <body>
         <main>
             <section class="intro">
-                <p class="eyebrow" id="page-label">PAGE PREVIEW</p>
+                <p class="eyebrow" id="page-label">EXAMINATION RUN</p>
                 <h1 id="page-title">Run progress</h1>
                 <p class="lede" id="page-description">
                     Follow an examination as it is administered.
                 </p>
             </section>
-            <section class="route-panel">
-                <h2 id="panel-title">Not implemented yet</h2>
-                <p id="panel-description">
-                    This page will display an actual run and its progress. No run is loaded or
-                    executing.
-                </p>
-                <a class="route-link" href="/examinations">Browse examinations →</a>
-            </section>
+            <div id="feedback" class="feedback" role="status"><p id="status">Loading run…</p></div>
+            <div class="actions">
+                <button id="refresh-run" class="secondary" type="button">Refresh</button
+                ><a href="/results">Session runs</a><a href="/runs/new">New run</a>
+            </div>
+            <div id="run-content" hidden>
+                <section class="route-panel">
+                    <div class="section-heading">
+                        <h2 id="run-state">Pending</h2>
+                        <span id="scope" class="type-badge"></span>
+                    </div>
+                    <p id="destination"></p>
+                    <p id="model-identity"></p>
+                    <p id="conditions"></p>
+                    <p id="request-plan"></p>
+                    <progress
+                        id="progress"
+                        value="0"
+                        max="1"
+                        aria-label="Graded questions"
+                    ></progress>
+                    <p id="progress-text"></p>
+                    <div class="actions">
+                        <button id="start-run" type="button" hidden>Start run</button
+                        ><button id="cancel-run" class="secondary" type="button" hidden>
+                            Cancel run
+                        </button>
+                    </div>
+                    <p id="start-note" class="muted" hidden>
+                        Starting sends this examination’s instructions, questions, and conversation
+                        history to the endpoint shown above.
+                    </p>
+                    <p class="muted">
+                        Runs are held in memory until the server restarts. Closing this page does
+                        not cancel a run.
+                    </p>
+                </section>
+                <div class="metrics">
+                    <div>
+                        <strong id="points">—</strong><span id="points-label">Points</span
+                        ><span id="all-correct"></span>
+                    </div>
+                    <div>
+                        <strong id="correct">—</strong><span>Correct / planned questions</span>
+                    </div>
+                    <div>
+                        <strong id="elapsed">—</strong><span>Elapsed time, including grading</span>
+                    </div>
+                </div>
+                <p id="counts"></p>
+                <p id="termination" class="error-text" hidden></p>
+                <section class="route-panel">
+                    <h2>Measurements</h2>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Phase</th>
+                                    <th scope="col">Input tokens</th>
+                                    <th scope="col">Output tokens</th>
+                                    <th scope="col">Summed request time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="measurement-rows"></tbody>
+                        </table>
+                    </div>
+                    <p id="timing-detail"></p>
+                    <p class="muted">
+                        Unavailable measurements are not zero. Cost is unavailable; no price
+                        calculation is configured.
+                    </p>
+                    <p id="evidence-note" class="error-text" hidden></p>
+                    <div id="configuration"></div>
+                </section>
+                <section class="run-section">
+                    <h2>Questions and outcomes</h2>
+                    <div id="run-questions"></div>
+                </section>
+                <section class="run-section">
+                    <h2>Introductions</h2>
+                    <p class="muted">
+                        These replies establish conversation context and are never graded.
+                    </p>
+                    <div id="run-introductions"></div>
+                </section>
+            </div>
             <noscript><p>Enable JavaScript to use the examination interface.</p></noscript>
             <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
         </main>

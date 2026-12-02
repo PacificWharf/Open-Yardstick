@@ -2,6 +2,7 @@ import express from 'express'
 import { fileURLToPath } from 'node:url'
 import { inspectExamination } from './examinations.js'
 import { listExaminations, loadExamination } from './library.js'
+import { runRoutes } from './run-routes.js'
 
 export const MAX_EXAMINATION_BYTES = 5 * 1024 * 1024
 export const app = express()
@@ -59,6 +60,7 @@ app.post(
         response.status(result.valid ? 200 : 422).json(result)
     }
 )
+app.use('/api/runs', runRoutes)
 const pages = [
     ['/', 'home.html'],
     ['/examinations', 'examination-library.html'],

@@ -11,24 +11,23 @@ what conditions, and at what cost?**
 
 **Project identifier:** `open-yardstick` — the intended repository and npm package name.
 
-**Status:** Initial development. Milestone 2 implements a local examination loader, complete
-`standard-1` definition validation, and a browser inspector. The standard-1 grading core is also
-implemented and verified using supplied answers; see [grading implementation](docs/grading.md).
-Offline examination preparation and exact prompt construction are implemented as well; see the
-[preparation API](docs/administration.md#offline-preparation-api). A standalone Chat Completions
-adapter now sends individual requests and records response evidence; see the
-[adapter API](docs/administration.md#adapter-api). The
-[single-examination runner](docs/administration.md#single-examination-runner) now conducts one run,
-retains partial evidence, supports cancellation, and summarizes outcomes and measurements. Browser
-execution controls, comparison scheduling, and result export remain future work. The broader scope
-below describes the intended application.
+**Status:** Initial development. Examination loading, `standard-1` validation and grading, offline
+preparation, prompt construction, and single-examination execution are implemented. The browser
+supports model discovery, run setup, progress, cancellation, and inspection of session evidence.
+Comparison scheduling and saved-result export/import remain future work. The broader scope below
+describes the intended application.
+
+See the [grading implementation](docs/grading.md),
+[preparation API](docs/administration.md#offline-preparation-api),
+[endpoint adapter](docs/administration.md#adapter-api), and
+[browser run API](docs/administration.md#browser-run-api).
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
 [result JSON](docs/result-format.md). Definition validation, grading, preparation, and the exact
-`standard-1-prompt-3` template are approved for this incremental implementation. Single-run execution
-and cancellation are also approved. Scheduling and cancellation across multiple runs remain subject
-to review; the complete result export contract remains proposed.
+`standard-1-prompt-3` template are approved for this incremental implementation. Single-run
+execution and cancellation are also approved. Scheduling and cancellation across multiple runs
+remain subject to review; the complete result export contract remains proposed.
 
 ## Benchmark highlights
 
@@ -436,9 +435,9 @@ are sufficient to begin publishing results.
 
 ## Local execution and persistence
 
-Run state can live in application memory. Nonsecret preferences may be stored in browser local
-storage or cookies. Users can explicitly save results as local JSON files for later review or
-sharing.
+Runs and uploaded examinations currently live in application server memory. Restarting the server
+clears all pending, active, and finished runs. The browser stores only the last reviewed connection
+preferences in local storage. Saving and reopening result JSON files is planned, not implemented.
 
 API keys, authorization headers, and other credentials must remain transient. Exclude them from
 browser persistence, saved configurations, logs, and exported result files.
@@ -448,7 +447,8 @@ applicable instructions, questions, and conversation context to that endpoint.
 
 ## Running locally
 
-The current interface loads and inspects examinations without contacting a model endpoint.
+Examination inspection works without a model endpoint. Model discovery contacts the configured
+server only when requested; examination requests begin only after **Start run**.
 
 ### Prerequisites
 
@@ -464,10 +464,66 @@ The current interface loads and inspects examinations without contacting a model
 2. Install the locked dependencies with `npm ci` if they are not already installed.
 3. Use `npm start` or `npm run dev` (Node watch mode).
 4. The listener defaults to `127.0.0.1:3636`, with explicit `HOST` and `PORT` environment overrides.
-   See [administration](docs/administration.md).
+   See [administration](docs/administration.md). When using a private reverse proxy, set
+   `ALLOWED_HOSTS` to its comma-separated hostnames (without schemes or ports) to permit run API
+   access through those names. This does not change the listener address; run-control requests still
+   require the matching browser origin.
 5. Open `http://127.0.0.1:3636`, then choose **Examinations**. Load the smoke examination or choose
    a local JSON file.
 6. Inspect validation errors or the complete question list, resources, answer keys, and scoring.
+
+### Set up and run an examination
+
+1. Open **Run setup**. Model connection is first: enter the chat server address and optional API
+   key, then click **Load Models**. The default address is `localhost:8080`; an omitted scheme means
+   HTTP. Explicit HTTPS is preserved. Localhost refers to the computer running Open Yardstick,
+   including when the browser is on a phone.
+2. Discovery reveals the remaining controls. One model is selected automatically; multiple models
+   require a choice. **Refresh models** replaces the main button after successful discovery. Use it
+   after switching the model on the server. Discovery lists models; it does not establish a lasting
+   connection or prove that chat completion will succeed.
+3. Choose a library examination or upload a JSON file. Select all questions, specific question IDs,
+   or a random sample; choose conversation mode, question and choice ordering, and whether to allow
+   SKIP. Optional generation settings are a JSON object sent as configured.
+4. Click **Review run**. This validates and prepares a pending run without sending examination
+   requests. Inspect the endpoint, model, question scope, presentation, and request count, then
+   click **Start run**. Ten smoke questions use 20 requests in independent mode or 11 in shared
+   mode, including ungraded introductions.
+5. Inspect progress, scores, raw replies, grading details, request/response evidence, token
+   coverage, and timing. **Cancel run** stops a pending or active run while preserving committed
+   grades and partial evidence. Failed and cancelled runs have no final score. Closing the page does
+   not cancel execution. **Session runs** links back to pending, active, and finished runs until
+   server restart.
+
+The application infers `/v1/chat/completions` and `/v1/models` from the server address. The address
+must not contain a path, credentials, query, or fragment. **Use a custom chat endpoint** reveals a
+path override, and **Custom model discovery path** provides the discovery override. Both paths use
+the entered scheme, hostname, and port; changing the server updates both destinations. Merely
+revealing the chat override leaves the model list intact if the effective endpoint is unchanged.
+
+Discovery status and errors appear directly below **Load Models**, with failures in the error color.
+Other settings remain hidden until discovery succeeds. After failure, **Connection options** opens
+custom paths and manual model entry without claiming a successful connection. Manual entry clears
+and disables the model dropdown but keeps it visible; unchecking it re-enables the loaded options.
+Editing the server address or API key hides settings and clears the model selection. Editing
+endpoint paths also invalidates the selection and restores **Load Models**.
+
+The request timeout defaults to **300 seconds per complete response**, separately for introductions
+and questions, not for the whole run. **Use a custom request timeout** reveals a seconds input;
+unchecking it restores 300 seconds. Discovery has a separate fixed 10-second deadline.
+
+Successfully reviewing a run remembers the server address, resolved chat endpoint, and override
+checkbox in browser local storage. Old saved endpoint URLs migrate into these fields. Model names,
+API keys, discovery path overrides, timeouts, and examination settings are not saved. New setup
+pages require fresh discovery or manual model entry. **Forget saved connection** asks for
+confirmation before clearing the preference and restoring `localhost:8080`. Storage is specific to
+the browser and application address; blocking it does not prevent runs.
+
+The progress page distinguishes the requested model from names reported in responses, including
+missing reports and mismatches. These are server claims, not independently verified identities; name
+differences do not change grades. Session-list model labels identify the requested model. Cost
+remains unavailable; missing usage is distinct from zero. Session evidence is not yet a saved
+comparison export.
 
 ### Browser routes
 
@@ -476,9 +532,9 @@ The current interface loads and inspects examinations without contacting a model
 | `/`                            | Home and workspace navigation     | Available                                                    |
 | `/examinations`                | Examination library and upload    | Directory discovery, upload, validation, and inspection      |
 | `/examinations/:examinationId` | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
-| `/runs/new`                    | Run configuration                 | Placeholder                                                  |
-| `/runs/:runId`                 | Run progress                      | Placeholder                                                  |
-| `/results`                     | Open saved results                | Placeholder                                                  |
+| `/runs/new`                    | Run configuration                 | Discovery, selection, and review                             |
+| `/runs/:runId`                 | Run progress                      | Start, cancel, and inspect evidence                          |
+| `/results`                     | Session runs                      | In-memory run list                                           |
 | `/results/:resultId`           | Individual result inspection      | Placeholder                                                  |
 
 These are ordinary browser routes supporting direct navigation and refresh. Placeholder routes do
@@ -488,8 +544,9 @@ not execute any examination. Each route serves a named HTML file in `public/`: `
 logo, title, and navigation in one place, and share `styles/app.css`. The examination loader alone
 loads `scripts/app.js`.
 
-Placeholder routes do not create runs, resolve identifiers, or load results. Identifier storage and
-resolution will be implemented with the corresponding features.
+The individual examination and saved-result placeholder routes do not resolve their identifiers. Run
+IDs are resolved from server memory, and `/runs/:runId` remains the inspection route after a run
+finishes. `/results` lists session runs; it does not load saved result files.
 
 The library discovers regular `.json` files directly inside `tests/`, sorted by filename. It does
 not recurse into subdirectories or list symbolic links. Add a file and reload the page to discover
@@ -500,7 +557,8 @@ unreadable files remain listed with a filename fallback and an explanatory label
 validates the current file again and displays any errors.
 
 `GET /api/examinations` lists objects containing `filename`, `title`, and `description`.
-`GET /api/examinations/:filename` loads an exact listed filename (URL-encoded), and
+`GET /api/examinations/:filename` loads an exact listed filename (URL-encoded), returning the
+inspection result and decoded `sourceText` used to prepare the original examination snapshot;
 `POST /api/examinations/validate` validates an upload. Both loading paths use the same examination
 validator. Missing library entries return 404; invalid definitions return 422. Arbitrary paths are
 not accepted by the library endpoint.
@@ -510,18 +568,20 @@ an application upload limit, not a `standard-1` format restriction. Uploaded fil
 the server does not save them. All interface assets are local, with system font fallbacks and no
 external font or analytics requests. JSON parsing uses the documented last-member-wins behavior.
 
-To verify this milestone manually, load the smoke examination and confirm **10 questions**, **11
-all-correct points**, and **2 resources**. Expand a resource and answer key. Upload a copy with a
-duplicate choice, missing resource reference, or unsupported format identifier: it should show a
+To verify examination inspection manually, load the smoke examination and confirm **10 questions**,
+**11 all-correct points**, and **2 resources**. Expand a resource and answer key. Upload a copy with
+a duplicate choice, missing resource reference, or unsupported format identifier: it should show a
 specific validation error and no loaded examination. Load the original again to confirm recovery.
 Also try malformed JSON. No model requests are involved in these checks.
 
 The initial functional examination is `tests/smoke.json`; the interface also accepts local JSON
 files. Default administration is all questions, authored choices, default question order,
-independent context, SKIP disabled, one repeat, and concurrency one. Request timeout defaults to 300
-seconds, configurable and recorded. Generation settings are omitted unless explicitly selected.
-Initial real-endpoint verification will use a user-configured local llama.cpp server after separate
-authorization; no server URL or model identifier has been assumed.
+independent context, and SKIP disabled. Each setup creates one run for one model, with sequential
+questions and no automatic repeats or comparison scheduler. Generation settings are omitted unless
+explicitly selected. Model discovery and chat runs are explicit actions; loading the setup page does
+not contact the model server. See the
+[manual checks](checks/README.md#manual-browser-and-route-checks) for discovery, execution, and
+inspection verification.
 
 ## Development and contributions
 
@@ -542,9 +602,9 @@ inspection and comparison.
 The [test-format specification](docs/test-formats.md) records scoring, SKIP, matching, selection,
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
-work. The browser currently loads and inspects definitions. Grading, offline preparation, prompt
-assembly, and endpoint requests are connected through the single-examination runner. Browser setup,
-progress, and result views are not yet connected to that execution flow.
+work. The browser loads definitions, discovers models, prepares and executes individual runs, and
+inspects session evidence through the single-examination runner. Comparison scheduling and saved
+result import/export remain deferred.
 
 ## License
 

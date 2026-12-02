@@ -4,8 +4,9 @@
 assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` template are
 approved for this increment. A standalone Chat Completions request adapter is implemented and
 verified with a controlled local stub. Single-examination execution and cancellation are approved
-and implemented for one model and one run, in either conversation mode. Multi-run scheduling and
-cancellation targets remain subject to review as identified below.
+and implemented for one model and one run, in either conversation mode. Browser setup, discovery,
+execution controls, and session inspection use that runner. Multi-run scheduling and cancellation
+targets remain subject to review as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
@@ -18,11 +19,17 @@ server owns validation, prepared plans, endpoint communication, execution, gradi
 browser owns configuration and inspection. Format handlers own format-specific rules; endpoint
 adapters never receive answer keys. Module names are responsibility boundaries, not mandatory files.
 
-Bind to `127.0.0.1` by default. Permit explicit listening address and port configuration; proposed
-settings are `HOST` and `PORT`, with port `3636` by default. Listening settings are distinct from
-the model endpoint URL. The initial verification target is a user-configured local llama.cpp server;
-its URL, model identifier, serving configuration, and supported parameters must be supplied/verified
-before an authorized run. No endpoint has been contacted as part of contract preparation.
+The app listener defaults to `127.0.0.1:3636`. `HOST` and `PORT` configure its listening address and
+port; these are distinct from the model server address. The browser proposes `localhost:8080` for
+the model server, but does not contact it automatically. Verify the destination and scope before
+starting real-model requests.
+
+`ALLOWED_HOSTS` optionally lists comma-separated hostnames, without schemes or ports, for run API
+access through a private reverse proxy. It adds accepted Host names without changing the listener or
+configuring a proxy. Run routes also accept localhost, loopback, the socket's local address, and
+`HOST`. POST requests require `X-Open-Yardstick: 1` and `Content-Type: application/json`; when an
+Origin header is present it must equal the request protocol and Host. These checks are not an
+account system or authentication service.
 
 Project documentation, examples, and committed artifacts must use generic endpoint descriptions, not
 personal machine names, private network addresses, or user-specific filesystem paths. Keep actual
@@ -45,12 +52,16 @@ connection details in local run configuration and inspect exports before publica
 | History management    | None                     | No shortening, summarizing, restart, or resume        |
 | Retries               | None                     | No retry of introduction or question requests         |
 
-Validate the entire examination and all settings before issuing any requests. Reject unknown,
-repeated, or empty selected IDs, empty selections, noninteger sample sizes, and samples outside 1
-through the examination's question count. Explicit ID selection defines membership, not custom
-ordering. Filter the ingested `Object.keys(questions)` sequence, then shuffle only if requested.
-Classify scope as full when every question is selected, regardless of selection method; otherwise
-classify it as a subset. Retain the method separately.
+Repeats, model concurrency, and battery scheduling describe the proposed comparison contract; the
+implemented setup creates one run and exposes no scheduler or repeat controls.
+
+Validate the entire examination and all settings before issuing any examination requests. Model
+discovery is separate and may precede examination selection. Reject unknown, repeated, or empty
+selected IDs, empty selections, noninteger sample sizes, and samples outside 1 through the
+examination's question count. Explicit ID selection defines membership, not custom ordering. Filter
+the ingested `Object.keys(questions)` sequence, then shuffle only if requested. Classify scope as
+full when every question is selected, regardless of selection method; otherwise classify it as a
+subset. Retain the method separately.
 
 Use unbiased Fisher-Yates shuffling with native random integers. Sampling uses a shuffle without
 replacement; default ordering then follows the filtered object iteration sequence. Save the concrete
@@ -115,13 +126,13 @@ const questionMessages = buildQuestionMessages(prepared.prompts, 1, 'Supplied in
 ])
 ```
 
-The example sends nothing. The runner obtains real replies and supplies them for the
-correct model/run. `buildQuestionMessages` is stateless: it accepts a zero-based prepared question
-index, that conversation's actual introductory string reply, and preceding raw answer strings.
-Shared mode requires exactly one answer for every earlier prepared question. Independent mode
-requires no preceding answers and a fresh introductory reply for each question. Missing/non-string
-replies and incomplete, extra, or sparse answer lists are rejected; explicit empty strings are
-preserved. The function cannot verify reply provenance or perform the introductory exchange itself.
+The example sends nothing. The runner obtains real replies and supplies them for the correct
+model/run. `buildQuestionMessages` is stateless: it accepts a zero-based prepared question index,
+that conversation's actual introductory string reply, and preceding raw answer strings. Shared mode
+requires exactly one answer for every earlier prepared question. Independent mode requires no
+preceding answers and a fresh introductory reply for each question. Missing/non-string replies and
+incomplete, extra, or sparse answer lists are rejected; explicit empty strings are preserved. The
+function cannot verify reply provenance or perform the introductory exchange itself.
 
 To grade a reply, pass the corresponding snapshot question and prepared scoring to `gradeStandard`,
 with `allowSkip: prepared.plan.allowSkip` and
@@ -267,13 +278,13 @@ prepared smoke prompts and supplied replies (20 requests, 10 correct answers, 11
 outgoing bodies, partial-body failures, cancellation, timeouts, redirects, malformed responses,
 refusals, nullable usage, and credential echoes. These are harness verification results, not model
 benchmark results. Real-model requests still require separate authorization of endpoint, model, and
-request scope. The single-examination runner uses this API; browser execution controls are not
-connected yet. `prepareChatRequest` exposes the same pure validation and request-body construction
-without dispatch, allowing the runner to preflight settings and all prepared prompts.
+request scope. The single-examination runner and browser execution controls use this API.
+`prepareChatRequest` exposes the same pure validation and request-body construction without
+dispatch, allowing the runner to preflight settings and all prepared prompts.
 
 Request cancellation here only aborts a single transfer. The runner owns grade commits, preserving
-partial results, and preventing a cancelled run from accepting late grades. Multi-run scheduling
-and cancellation targets remain deferred.
+partial results, and preventing a cancelled run from accepting late grades. Multi-run scheduling and
+cancellation targets remain deferred.
 
 ## Single-examination runner
 
@@ -324,11 +335,11 @@ generic application failures without copying exception messages into records.
 Cancellation and grade commitment are serialized. If cancellation wins while a transfer or grader is
 pending, retain available answer/request evidence but leave that question's grading, outcome, and
 points null. Earlier committed grades remain. A pattern worker may finish or reach its configured
-deadline before cleanup settles; its late grade is discarded. The `start()` promise waits for cleanup
-and evidence collection. Thus request evidence can finish arriving after `cancel()` changes the
-status, but the terminal state/time and committed scores cannot change. A cancelled-before-start run
-has null start time/duration and no request attempts. Failed/cancelled runs always have null final
-scores; partial points remain visible.
+deadline before cleanup settles; its late grade is discarded. The `start()` promise waits for
+cleanup and evidence collection. Thus request evidence can finish arriving after `cancel()` changes
+the status, but the terminal state/time and committed scores cannot change. A cancelled-before-start
+run has null start time/duration and no request attempts. Failed/cancelled runs always have null
+final scores; partial points remain visible.
 
 Evidence snapshots contain `configuration`, the examination `snapshot`, `plan`, `run`, `active`,
 `gradingConditions`, `redactions`, `annotations`, and `publicationSuitable`. The configuration
@@ -338,19 +349,20 @@ settles; during a transfer, `active` and the summary's attempted-request denomin
 in-flight request without inventing a response or timing measurement. Settled snapshots retain
 separate ungraded introductions, one record per planned question, and the termination location.
 
-`src/run-summary.js` derives counts, points, rates, usage coverage, and timing from retained evidence.
-Introduction and question measurements contribute to combined totals and separate phase summaries.
-Failed attempts contribute available usage, never grades. Missing usage and cost stay unavailable;
-known zero remains distinct. Integer token totals that exceed the safe range and nonfinite duration
-sums become null with diagnostic annotations. Median durations include measured failed attempts.
-Elapsed time includes grading; it is distinct from summed request duration. Cost calculation remains
-unimplemented and all cost summaries indicate unavailable measurements.
+`src/run-summary.js` derives counts, points, rates, usage coverage, and timing from retained
+evidence. Introduction and question measurements contribute to combined totals and separate phase
+summaries. Failed attempts contribute available usage, never grades. Missing usage and cost stay
+unavailable; known zero remains distinct. Integer token totals that exceed the safe range and
+nonfinite duration sums become null with diagnostic annotations. Median durations include measured
+failed attempts. Elapsed time includes grading; it is distinct from summed request duration. Cost
+calculation remains unimplemented and all cost summaries indicate unavailable measurements.
 
 These are internal execution snapshots, not complete `open-yardstick-results-1` comparison exports.
 Diagnostic annotations currently contain `target`, `code`, and `message`; an exporter must map them
-to publication annotation records. Redactions are rebased to their actual run-attempt locations.
-The publication flag remains the adapter's credential-completeness indicator, not publication
-approval. There is no persistence, resume, browser integration, scheduler, or automatic follow-up.
+to publication annotation records. Redactions are rebased to their actual run-attempt locations. The
+publication flag remains the adapter's credential-completeness indicator, not publication approval.
+Browser integration uses these snapshots. There is no persistence, resume, scheduler, or automatic
+follow-up.
 
 The optional second function argument supplies trusted request/grader substitutes for deterministic
 lifecycle checks. It is not user configuration and must never come from imported content. Production
@@ -439,7 +451,102 @@ approved and implemented in the preparation increment.
 
 Single-run cancellation is approved: preserve committed grades, leave interrupted questions
 ungraded, and omit a final score for cancelled runs. Scheduling and cancellation across multiple
-runs remain subject to final contract review. Local
-endpoint connection details and usage conventions are deferred to adapter verification, not guessed.
-Offline preparation does not authorize endpoint runs or publication. No live endpoint has been
-contacted for its verification.
+runs remain subject to final contract review. Endpoint-specific parameters and usage conventions
+require verification for the selected server. Offline preparation does not authorize endpoint
+requests or publication. Automated verification uses controlled local stubs, not real models.
+
+## Browser run API
+
+`src/run-routes.js` connects the browser to preparation and execution. Runs are held in a
+process-local collection without persistence, resume, import/export, or automatic scheduling. All
+routes use the host and POST guards described above.
+
+| Method and route               | Behavior                                                                                                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/runs`               | Validate and create a pending run; return 201 with `{ runId }`. No examination request is sent.                                               |
+| `GET /api/runs`                | Return `{ runs }`, newest created first, with IDs, title, requested model, status, finalization-failure flag, points, counts, and start time. |
+| `GET /api/runs/:runId`         | Return the current runner evidence snapshot, including progress and summary.                                                                  |
+| `POST /api/runs/:runId/start`  | Begin execution and return 202 with `{ accepted: true }`. Repeated starts do not create another execution.                                    |
+| `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                          |
+| `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                             |
+
+Creation accepts `source`, optional `settings`, `connection`, and optional `apiKey`:
+
+- `source` is exactly `{ filename }` for an existing library file or `{ text }` for uploaded JSON
+  source. Library content is read and validated again when preparing the run.
+- `settings` uses the [offline preparation options](#offline-preparation-api): selection,
+  conversation, question order, choice order, and `allowSkip`.
+- `connection` supplies `url` and `model`, with optional `generationParameters` and
+  `requestTimeoutMs`, using the runner's defaults. The browser sends the resolved full chat URL.
+- `apiKey` is a transient bearer token or null; it is not part of stored configuration or evidence.
+
+Run creation limits source text to 5 MiB measured as UTF-8, for library and uploaded sources alike.
+The route's JSON envelope limit is 30 MiB plus 64 KiB to accommodate escaped source text; this does
+not increase the source limit. Upload validation separately accepts at most 5 MiB of raw UTF-8 JSON.
+Malformed envelopes return 400; forbidden host/origin/header requests return 403; missing runs or
+library files return 404; size limits return 413; unsupported content types/encodings return 415;
+invalid definitions or configuration return 422. Unexpected processing failures return generic 500
+errors. A model failure after starting is recorded in run evidence, not treated as invalid setup.
+Snapshots are internal records, not `open-yardstick-results-1` exports.
+
+The pending review page displays the destination, model, conditions, scope, planned request count,
+and prepared questions. **Start run** sends the examination; **Cancel run** can also cancel a
+pending run without dispatch. While running, the browser polls for evidence. A page/network failure
+does not cancel server execution. Missing run IDs, including after restart, return a clear error.
+Completed and interrupted runs remain inspectable through `/runs/:runId` and **Session runs** until
+restart. Restarting the app clears all session records, including pending runs.
+
+## Browser model discovery and identity
+
+`POST /api/runs/models` accepts `{ url, apiKey? }` and returns `{ models: [id, ...] }`. The server
+issues one GET to the supplied HTTP(S) URL with optional transient bearer authorization, refuses
+redirects, and limits response receipt to 10 seconds and 1 MiB. Credentials in URLs are rejected.
+The response must contain a `data` array of nonempty string `id` values; duplicate IDs are collapsed
+in response order. IDs containing the supplied credential are rejected. Only identifiers are
+returned to the browser; discovery response bodies and authorization headers are not retained. An
+empty array is a successful empty list; HTTP failures, malformed responses, oversized responses, and
+timeouts return generic 502 errors, with HTTP status included for unsuccessful HTTP responses.
+Invalid discovery configuration returns 422. Manual entry remains available.
+
+The setup page accepts a server address, defaulting to `localhost:8080`, and prepends `http://` when
+the scheme is omitted. Explicit HTTPS is preserved. The server field requires an HTTP(S) origin
+without credentials, paths, query parameters, or fragments. It infers `/v1/chat/completions` and
+`/v1/models`. Both paths can be overridden separately and always resolve against the entered server
+origin, so hostname or port edits update both destinations. Full URLs, network-path references,
+backslashes, and fragments are rejected in path fields. Localhost is resolved by the application
+server, not the browsing device. The underlying API still accepts complete URLs; path inference and
+the common-origin restriction are browser setup behavior.
+
+**Load Models** explicitly requests discovery. Status/errors appear directly below the button;
+errors use the error color. Remaining settings stay hidden and disabled until successful discovery,
+including an empty list, or until the user opens **Connection options** following failure. That
+fallback allows custom paths and manual model entry without claiming successful discovery. A
+successful list replaces the main button with **Refresh models** beside the selector. A single model
+is selected automatically; multiple models require a choice. Discovery does not test chat completion
+or establish a persistent connection.
+
+Editing the server address or API key hides settings and invalidates the previous selection. Editing
+endpoint paths also invalidates the selection. Stale discovery responses cannot restore it. Toggling
+the custom chat checkbox preserves models when the effective endpoint is unchanged. Manual model
+entry clears and disables the visible dropdown without discarding its options; unchecking it
+re-enables selection. Manual input is shown directly beneath its checkbox.
+
+The browser saves the server address, resolved chat endpoint, and override toggle in local storage
+only after successful review. Previously saved endpoint URLs migrate to this setup; model names are
+not restored. Discovery path overrides, API keys, timeouts, and examination settings are not saved.
+Forgetting the connection requires confirmation and resets the server to `localhost:8080`. Storage
+restrictions do not prevent runs. API-key inputs are cleared after review submission and when
+navigating away or returning to the page. The runner retains a supplied key for a pending or active
+run and clears its reference at termination.
+
+The browser's request timeout is 300 seconds per complete introduction/question response. A checkbox
+reveals a custom seconds value; disabling it restores 300 seconds. This is separate from the fixed
+discovery deadline. Generation parameters default to an empty object and add no inferred model
+settings.
+
+Run configuration `model` remains the requested identifier. Each request attempt's
+`response.returnedModel` retains the sanitized server-reported name or null. The progress page lists
+distinct reported names, reporting coverage, and any mismatch with the requested identifier. Missing
+names are unavailable, not inferred from the request. Mismatches never alter grades or stop
+execution; names are server claims, not independently verified model identities. Historical records
+are not relabeled. Session-list model labels identify the requested model.

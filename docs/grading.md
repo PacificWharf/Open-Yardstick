@@ -38,8 +38,8 @@ must be a boolean. Optional `patternTimeoutMs` defaults to `PATTERN_MATCH_TIMEOU
 must be an integer from 1 through 2147483647, the native timer's maximum delay. Larger values are
 rejected rather than allowing timer overflow to shorten the deadline. The actual limit is recorded
 in the returned conditions. Invalid call configuration throws a `TypeError`; the
-[single-examination runner](administration.md#single-examination-runner) validates its settings before
-model requests and treats unexpected grading exceptions as application failures.
+[single-examination runner](administration.md#single-examination-runner) validates its settings
+before model requests and treats unexpected grading exceptions as application failures.
 
 For choices, optional `choiceOrder` is a complete permutation of zero-based authored option indices.
 Omission means authored order. `presentChoices(question, choiceOrder)` returns the exact ordered
@@ -81,8 +81,8 @@ Malformed or disabled reserved SKIP syntax cannot fall through to a pattern matc
 Failure codes are `missing-content`, `invalid-content`, `numeric-token-limit`,
 `numeric-exponent-limit`, `pattern-timeout`, `pattern-worker-error`, and `pattern-worker-exit`.
 Failures retain available text but leave `grading`, `outcome`, and `points` null, including when a
-tentative guess could not be graded. The runner terminates the affected run without a
-final score; this standalone function does not own run state or accumulate totals.
+tentative guess could not be graded. The runner terminates the affected run without a final score;
+this standalone function does not own run state or accumulate totals.
 
 ## Arithmetic and bounded matching
 

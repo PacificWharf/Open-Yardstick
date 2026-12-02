@@ -18,14 +18,14 @@ coverage falls below any required threshold.
 
 ## Coverage policy and scope
 
-Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`, `src/run-summary.js`,
-and all JavaScript modules under
-`src/formats/` and `src/endpoints/`, including grading helpers, prompts, pattern workers, and
-endpoint request/evidence handling. Require **100% lines, branches, and functions** in this scope;
-`npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
-every module in that scope so a new, otherwise unimported module cannot silently disappear from the
-report. It is coverage setup, not a behavioral test. No coverage-ignore annotations are used. The
-coverage feature is currently enabled with Node's experimental coverage flag.
+Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`,
+`src/run-summary.js`, and all JavaScript modules under `src/formats/` and `src/endpoints/`,
+including grading helpers, prompts, pattern workers, and endpoint request/evidence handling. Require
+**100% lines, branches, and functions** in this scope; `npm test` exits unsuccessfully if any
+threshold is missed. `checks/coverage-scope.test.js` imports every module in that scope so a new,
+otherwise unimported module cannot silently disappear from the report. It is coverage setup, not a
+behavioral test. No coverage-ignore annotations are used. The coverage feature is currently enabled
+with Node's experimental coverage flag.
 
 The current behavioral checks cover parsing, format dispatch, definition validation, resources,
 answer-key constraints, scoring configuration, and summary totals. Grading checks cover supplied
@@ -51,6 +51,48 @@ Runner checks cover pending/running/terminal states, isolated histories, scoring
 cancelled partial results, and cancellation winning against late responses or pending grades. All
 four conversation/choice combinations run through the real adapter and a controlled local server.
 Summary checks cover rate denominators, measurement coverage, phase totals, and numeric overflow.
+
+## Manual browser and route checks
+
+These are verification procedures, not claims that every browser/device combination has passed. Use
+a controlled loopback server with supplied model lists and replies. Real-model requests require
+separate authorization of the destination and request scope. Keep route and browser checks manual;
+do not add them to the core coverage denominator.
+
+- Verify the initial setup shows only server address, optional API key, and **Load Models**.
+  Exercise one model, multiple models, an empty list, authentication failure, malformed discovery, a
+  timeout, and an oversized response. Check error color and placement, **Connection options**, and
+  manual entry. Discovery must send GET requests only, with no examination content or completion
+  calls.
+- After discovery, verify **Refresh models**, selection, and the manual dropdown's disabled/visible
+  state. Toggle the chat override without editing it: the list should remain. Change hostname or
+  port with custom paths set: both full URLs must use the new server. Reject absolute URLs in path
+  inputs. Edit settings while discovery is pending and ensure a stale reply cannot restore models.
+- Check saved-connection restoration, migration from an older saved URL, confirmation cancel/accept,
+  and unavailable browser storage. Verify no API key or model name is saved. Check that timeout is
+  300 seconds by default and after disabling its custom checkbox. Inspect desktop and mobile layout.
+- Review both a library definition and an upload; cover invalid source, malformed generation JSON,
+  subsets, samples, and shuffled choices. Confirm review creates only a pending run and sends no
+  completion requests. Validate route error statuses, POST guards, and unknown run IDs.
+- Start supplied-answer smoke runs in both conversation modes. All-correct fixtures should produce
+  ten correct, 11 points, and 20 independent or 11 shared requests. Repeating Start must not create
+  another execution. Check exact request evidence excludes answer keys.
+- Verify pending and in-progress cancellation, endpoint failure, missing usage, and interrupted runs
+  retaining earlier grades without a final score. Inspect raw replies, grading reasons, phase
+  measurements, and unavailable cost. A mismatched reported model must be visible without changing
+  grades; missing names must remain unavailable. Known credential echoes must not appear in
+  evidence.
+- Reopen runs through **Session runs** and direct URLs. Closing a page must not cancel execution;
+  restarting the app should clear session runs while preserving browser connection preferences.
+
+## Browser integration organization
+
+`src/run-routes.js` owns the in-memory HTTP run collection and discovery route; `src/app.js` mounts
+it. The browser's `run-setup.js` handles examination/configuration review and preferences,
+`model-connection.js` handles model discovery and endpoint controls, `run-progress.js` renders
+snapshots, and `session-runs.js` lists session records. `run-ui.js` supplies shared DOM, HTTP, and
+measurement-formatting helpers. These modules reuse the existing preparation, adapter, runner, and
+grading contracts.
 
 ## Organization
 

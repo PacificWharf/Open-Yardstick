@@ -7,24 +7,249 @@
         <title>Run setup · Open Yardstick</title>
         <link rel="stylesheet" href="/styles/app.css" />
         <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/run-setup.js"></script>
     </head>
     <body>
         <main>
             <section class="intro">
-                <p class="eyebrow" id="page-label">PAGE PREVIEW</p>
+                <p class="eyebrow" id="page-label">ONE EXAMINATION · ONE MODEL</p>
                 <h1 id="page-title">Run setup</h1>
                 <p class="lede" id="page-description">
                     Choose what to test and under which conditions.
                 </p>
             </section>
-            <section class="route-panel">
-                <h2 id="panel-title">Not implemented yet</h2>
-                <p id="panel-description">
-                    This page will configure examinations or batteries, the model endpoint, and
-                    administration settings. No run can be started yet.
-                </p>
-                <a class="route-link" href="/examinations">Browse examinations →</a>
-            </section>
+            <form id="run-form" autocomplete="off">
+                <fieldset id="setup-fields" class="setup-fields">
+                    <legend class="sr-only">Configure an examination run</legend>
+                    <section class="route-panel connection-panel">
+                        <h2>Model connection</h2>
+                        <label
+                            >Chat server URL<input
+                                id="server-url"
+                                type="text"
+                                required
+                                value="localhost:8080"
+                                placeholder="localhost:8080"
+                                spellcheck="false"
+                                autocapitalize="none"
+                            />
+                        </label>
+                        <label
+                            >API key (optional)<input
+                                id="api-key"
+                                type="password"
+                                autocomplete="off"
+                                spellcheck="false"
+                            /><span class="field-hint"
+                                >Used for discovery and this run only. Never saved.</span
+                            ></label
+                        >
+                        <div id="load-models-action" class="actions centered-actions">
+                            <button id="connect-models" type="button">Load Models</button>
+                        </div>
+                        <p id="discovery-status" role="status" class="field-hint"></p>
+                        <button id="connection-options" type="button" class="secondary" hidden>
+                            Connection options
+                        </button>
+                        <fieldset
+                            id="connection-settings"
+                            class="setup-fields connection-settings"
+                            hidden
+                            disabled
+                        >
+                            <legend class="sr-only">Connection options</legend>
+                            <label class="check-row"
+                                ><input id="manual-endpoint" type="checkbox" /><span
+                                    >Use a custom chat endpoint</span
+                                ></label
+                            >
+                            <p id="endpoint-preview" class="field-hint"></p>
+                            <label id="endpoint-field" hidden
+                                >Chat endpoint path<input
+                                    id="endpoint"
+                                    type="text"
+                                    required
+                                    disabled
+                                    spellcheck="false"
+                                    placeholder="/v1/chat/completions"
+                            /></label>
+                            <details>
+                                <summary>Custom model discovery path</summary>
+                                <label
+                                    >Discovery path (optional)<input
+                                        id="discovery-url"
+                                        type="text"
+                                        placeholder="/v1/models"
+                                /></label>
+                                <p class="field-hint">
+                                    Defaults to /v1/models. Both endpoint paths use the chat server
+                                    address above.
+                                </p>
+                            </details>
+                            <div class="model-picker">
+                                <label id="models-field"
+                                    >Model<select id="models" required></select
+                                ></label>
+                                <button
+                                    id="refresh-models"
+                                    class="secondary compact-button"
+                                    type="button"
+                                    hidden
+                                >
+                                    Refresh models
+                                </button>
+                            </div>
+                            <label class="check-row"
+                                ><input id="manual-model" type="checkbox" /><span
+                                    >Enter a model identifier manually</span
+                                ></label
+                            >
+                            <label id="manual-field" hidden
+                                >Model identifier<input
+                                    id="model"
+                                    type="text"
+                                    required
+                                    disabled
+                                    spellcheck="false"
+                                    placeholder="Model name served by your endpoint"
+                            /></label>
+                            <label class="check-row"
+                                ><input id="custom-timeout" type="checkbox" /><span
+                                    >Use a custom request timeout (default: 300 seconds)</span
+                                ></label
+                            >
+                            <label id="timeout-field" hidden
+                                >Request timeout (seconds)<input
+                                    id="timeout"
+                                    type="number"
+                                    required
+                                    disabled
+                                    min="1"
+                                    step="1"
+                                    value="300"
+                            /></label>
+                            <div class="connection-preferences">
+                                <p id="connection-memory" class="field-hint" role="status">
+                                    Reviewing a valid run remembers the server and chat endpoint
+                                    override in this browser. Load models again to check the current
+                                    model.
+                                </p>
+                                <div class="actions centered-actions">
+                                    <button id="forget-connection" class="secondary" type="button">
+                                        Forget saved connection
+                                    </button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </section>
+                    <fieldset id="run-settings" class="setup-fields" hidden disabled>
+                        <legend class="sr-only">Examination settings</legend>
+                        <section class="route-panel">
+                            <h2>Examination</h2>
+                            <div class="form-grid">
+                                <label
+                                    >Source<select id="source-kind">
+                                        <option value="library">Examination library</option>
+                                        <option value="upload">Upload JSON</option>
+                                    </select></label
+                                >
+                                <label id="library-field"
+                                    >Examination<select id="library"></select
+                                ></label>
+                                <label id="upload-field" hidden
+                                    >Examination file<input
+                                        id="upload"
+                                        type="file"
+                                        accept=".json,application/json"
+                                    /><span class="field-hint"
+                                        >UTF-8 JSON, up to 5 MiB. Kept in memory only.</span
+                                    ></label
+                                >
+                            </div>
+                            <p id="exam-description"></p>
+                            <div class="form-grid">
+                                <label
+                                    >Questions<select id="selection">
+                                        <option value="all">All questions</option>
+                                        <option value="ids">Choose specific questions</option>
+                                        <option value="sample">Random sample</option>
+                                    </select></label
+                                >
+                                <label id="sample-field" hidden
+                                    >Sample size<input
+                                        id="sample-size"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        value="1"
+                                /></label>
+                            </div>
+                            <fieldset id="id-selection" hidden>
+                                <legend>Select questions</legend>
+                                <div id="question-selection" class="question-selection"></div>
+                            </fieldset>
+                        </section>
+                        <section class="route-panel">
+                            <h2>Administration</h2>
+                            <div class="form-grid">
+                                <label
+                                    >Conversation<select id="conversation">
+                                        <option value="independent">Independent questions</option>
+                                        <option value="shared">Shared conversation</option></select
+                                    ><span class="field-hint"
+                                        >Independent: a fresh introduction per question. Shared:
+                                        retain earlier answers.</span
+                                    ></label
+                                >
+                                <label
+                                    >Question order<select id="question-order">
+                                        <option value="default">Default order</option>
+                                        <option value="shuffled">Shuffled</option>
+                                    </select></label
+                                >
+                                <label
+                                    >Choice order<select id="choice-order">
+                                        <option value="authored">Authored order</option>
+                                        <option value="shuffled">Shuffled</option>
+                                    </select></label
+                                >
+                            </div>
+                            <label class="check-row"
+                                ><input id="allow-skip" type="checkbox" /><span
+                                    >Allow SKIP responses using the examination’s skip
+                                    scoring.</span
+                                ></label
+                            >
+                            <details>
+                                <summary>Generation settings</summary>
+                                <label
+                                    >Explicit parameters (JSON object)<textarea
+                                        id="generation"
+                                        rows="5"
+                                        spellcheck="false"
+                                    >
+{}</textarea>
+                                </label>
+                                <p class="field-hint">
+                                    Leave {} to use server defaults. Parameters are sent exactly as
+                                    configured.
+                                </p>
+                            </details>
+                        </section>
+                        <div class="actions">
+                            <button id="review-run" type="submit" disabled>Review run</button
+                            ><a href="/results">View session runs</a>
+                        </div>
+                        <p class="muted">
+                            Review the destination and prepared questions before starting. Runs
+                            remain available until this server restarts.
+                        </p>
+                    </fieldset>
+                </fieldset>
+            </form>
+            <div id="feedback" class="feedback" role="status" hidden>
+                <p id="status">Loading examination library…</p>
+            </div>
             <noscript><p>Enable JavaScript to use the examination interface.</p></noscript>
             <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
         </main>

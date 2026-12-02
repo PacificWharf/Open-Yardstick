@@ -28,7 +28,7 @@ export const loadExamination = async (filename) => {
                 errors: [{ path: '/', message: 'File must contain valid UTF-8 text.' }]
             }
         }
-        return inspectExamination(source)
+        return { ...inspectExamination(source), sourceText: source }
     } catch (error) {
         if (error.code === 'ENOENT') return null
         throw error

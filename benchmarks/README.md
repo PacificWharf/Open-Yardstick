@@ -6,9 +6,9 @@ achieve those results. This is an index of comparisons, not a universal intellig
 See the [project README](../README.md), [benchmark methodology](../docs/methodology.md), and
 [test-format specification](../docs/test-formats.md).
 
-**No benchmark results have been published yet.** The application and result export contract are at
-the Milestone 1 contract-review stage; no runner exists yet. There are no measured model scores to
-report at this time.
+**No benchmark results have been published yet.** The single-examination runner and browser workflow
+are implemented; saved comparison export/import remains unimplemented. Session smoke runs are
+functional checks, not published benchmark comparisons.
 
 ## Published comparisons
 
@@ -29,9 +29,9 @@ The [Smoke Test v1.0.0](../tests/smoke.json) is the first available examination.
 straightforward questions for exercising endpoint communication, answer matching, shared resources,
 choice presentation, and scoring. Its all-correct total is 11 points. These are properties of the
 test definition, not measured model results. Hand-derived matching and scoring examples are in the
-[administration contract](../docs/administration.md#smoke-acceptance-examples). The planned first
-real verification endpoint is a user-configured local llama.cpp server, subject to separate
-authorization; no such run is claimed by these documents.
+[administration contract](../docs/administration.md#smoke-acceptance-examples). Controlled
+verification uses supplied answers and local stubs. Real-model verification requires authorization
+for the endpoint and request scope; this index publishes no scores from those trials.
 
 Smoke runs may be documented as functional verification. They will not be presented as evidence of
 academic or professional proficiency or mixed into substantive benchmark comparisons.
@@ -70,10 +70,10 @@ benchmarks/
     └── ...
 ```
 
-The `results/` directory is reserved for JSON exports once actual runs exist. Detailed Markdown
-reports may be added beneath `benchmarks/` as comparisons accumulate. The proposed
-[result JSON contract](../docs/result-format.md) defines the evidence format for review before
-implementation. Report filenames may be chosen when evidence exists; no additional service,
+The `results/` directory is reserved for JSON exports when comparison exports are available for
+publication. Detailed Markdown reports may be added beneath `benchmarks/` as comparisons accumulate.
+The proposed [result JSON contract](../docs/result-format.md) defines the evidence format for review
+before implementation. Report filenames may be chosen when evidence exists; no additional service,
 database, or automated report generator is required.
 
 Preserve original exports and link every published score to its evidence. Do not edit historical

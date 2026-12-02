@@ -19,7 +19,7 @@ header.append(brand, badge)
 const links = [
     ['/examinations', 'Examinations'],
     ['/runs/new', 'Run setup'],
-    ['/results', 'Results']
+    ['/results', 'Session runs']
 ]
 const navigation = document.createElement('nav')
 navigation.className = 'site-navigation'

@@ -1,0 +1,232 @@
+import { select, element, detail, api, feedback, seconds, tokens } from './run-ui.js'
+
+const runId = location.pathname.split('/').at(-1)
+const endpoint = `/api/runs/${encodeURIComponent(runId)}`
+const questions = new Map()
+const introductions = new Map()
+let initialized = false
+let timer
+let fetching = false
+let acting = false
+const updateText = (node, text) => {
+    if (node.textContent !== text) node.textContent = text
+}
+const makeQuestion = (record, evidence) => {
+    const original = evidence.snapshot.definition.questions[record.questionId]
+    const card = element('article', undefined, 'question')
+    const heading = element('div', undefined, 'section-heading')
+    const outcome = element('span', 'Unanswered', 'type-badge')
+    heading.append(element('h3', record.questionId || '(empty ID)'), outcome)
+    const answer = element('pre')
+    const grading = detail('Grading details')
+    const attempts = detail('Exact request and response evidence')
+    const prepared = detail('Prepared question and scoring')
+    const item = evidence.plan.questions.find(({ questionId }) => questionId === record.questionId)
+    prepared.content.textContent = JSON.stringify(
+        {
+            question: original.question,
+            instructions: original.instructions,
+            resources: (original.resources ?? []).map(
+                (id) => evidence.snapshot.definition.resources[id]
+            ),
+            choices: item.choices,
+            scoring: item.scoring,
+            answerKey: original.answer
+        },
+        null,
+        2
+    )
+    card.append(
+        heading,
+        element('p', original.question),
+        element('h4', 'Raw answer'),
+        answer,
+        grading.node,
+        attempts.node,
+        prepared.node
+    )
+    select('run-questions').append(card)
+    return { outcome, answer, grading: grading.content, attempts: attempts.content }
+}
+const replyText = (value, missing, empty) => {
+    if (value === null) return missing
+    return value === '' ? empty : value
+}
+const render = (evidence) => {
+    const { run, plan, configuration, active } = evidence
+    const { summary } = run
+    const pending = run.status === 'pending'
+    const running = run.status === 'running'
+    const settledAttempts = [...run.introductions, ...run.questions].flatMap(
+        (record) => record.attempts
+    )
+    const reported = settledAttempts
+        .map((attempt) => attempt.response.returnedModel)
+        .filter((model) => typeof model === 'string' && model.trim())
+    const models = [...new Set(reported)]
+    const mismatch = models.some((model) => model !== configuration.model)
+    select('model-identity').textContent =
+        `Requested model: ${configuration.model}. Server-reported models: ${models.join(', ') || 'Unavailable'}. Reported on ${reported.length}/${settledAttempts.length} settled requests.${mismatch ? ' Model names differ; check server aliases or the loaded model. Grades are unchanged.' : ''} Server-reported names are not independently verified.`
+    select('model-identity').classList.toggle('error-text', mismatch)
+    if (!initialized) {
+        select('page-title').textContent = evidence.snapshot.definition.metadata.title
+        select('page-description').textContent =
+            `${evidence.snapshot.id} · Version ${evidence.snapshot.version} · ${configuration.model}`
+        select('destination').textContent = `Endpoint: ${configuration.url}`
+        select('conditions').textContent =
+            `${plan.conversation === 'shared' ? 'Shared conversation' : 'Independent questions'} · ${plan.questionOrder} question order · ${plan.choiceOrder} choices · SKIP ${plan.allowSkip ? 'enabled' : 'disabled'}`
+        const plannedRequests =
+            plan.conversation === 'shared' ? plan.questions.length + 1 : plan.questions.length * 2
+        select('request-plan').textContent =
+            `${plan.questions.length} questions · ${plannedRequests} requests planned · ${configuration.requestTimeoutMs / 1000} s timeout per request · No retries`
+        select('scope').textContent = plan.scope === 'full' ? 'Full examination' : 'Selected subset'
+        const config = detail('Recorded configuration')
+        config.content.textContent = JSON.stringify(configuration, null, 2)
+        select('configuration').append(config.node)
+        initialized = true
+    }
+    select('run-content').hidden = false
+    select('run-state').textContent = run.status[0].toUpperCase() + run.status.slice(1)
+    select('start-run').hidden = !pending
+    select('start-note').hidden = !pending
+    select('cancel-run').hidden = !(pending || running)
+    const graded = summary.counts.planned - summary.counts.unanswered
+    select('progress').max = summary.counts.planned
+    select('progress').value = graded
+    select('progress-text').textContent =
+        `${graded} of ${summary.counts.planned} questions graded${active ? ` · ${active.phase}${active.questionId === null ? '' : `: ${active.questionId}`}` : ''}`
+    select('points').textContent =
+        summary.points.finalScore === null
+            ? String(summary.points.accumulated)
+            : String(summary.points.finalScore)
+    select('points-label').textContent = summary.points.partial
+        ? 'Partial points · no final score'
+        : 'Final points'
+    select('all-correct').textContent = `${summary.points.allCorrect} all-correct points`
+    select('correct').textContent = `${summary.counts.correct} / ${summary.counts.planned}`
+    select('elapsed').textContent = seconds(summary.timing.elapsedMs)
+    select('counts').textContent =
+        `${summary.counts.correct} correct · ${summary.counts.incorrect} incorrect · ${summary.counts.skipped} skipped · ${summary.counts.unanswered} unanswered`
+    select('termination').hidden = run.termination === null
+    select('termination').textContent = run.termination
+        ? `${run.termination.message}${run.termination.questionId === null ? '' : ` Question: ${run.termination.questionId}`}`
+        : ''
+    select('measurement-rows').replaceChildren()
+    for (const [label, metrics] of [
+        ['Total', summary],
+        ['Introductions', summary.requestPhases.introduction],
+        ['Questions', summary.requestPhases.question]
+    ]) {
+        const row = element('tr')
+        row.append(
+            element('th', label),
+            element('td', tokens(metrics.usage.inputTokens)),
+            element('td', tokens(metrics.usage.outputTokens)),
+            element('td', seconds(metrics.timing.requestDurationSumMs))
+        )
+        select('measurement-rows').append(row)
+    }
+    select('timing-detail').textContent =
+        `${summary.timing.measuredAttempts}/${summary.timing.attemptedRequests} requests timed · Median request time: ${seconds(summary.timing.medianRequestDurationMs)}`
+    const notes = [...evidence.annotations.map(({ message }) => message)]
+    if (!evidence.publicationSuitable)
+        notes.push(
+            'Credential material was removed from response evidence; this record is incomplete for publication.'
+        )
+    select('evidence-note').hidden = notes.length === 0
+    select('evidence-note').textContent = notes.join(' ')
+    for (const record of run.questions) {
+        if (!questions.has(record.questionId))
+            questions.set(record.questionId, makeQuestion(record, evidence))
+        const card = questions.get(record.questionId)
+        updateText(
+            card.outcome,
+            record.outcome === null ? 'Unanswered' : `${record.outcome} · ${record.points} points`
+        )
+        updateText(
+            card.answer,
+            replyText(record.rawAnswer, 'No answer received.', '(Empty response.)')
+        )
+        updateText(
+            card.grading,
+            record.grading === null ? 'No grade recorded.' : JSON.stringify(record.grading, null, 2)
+        )
+        updateText(
+            card.attempts,
+            record.attempts.length
+                ? JSON.stringify(record.attempts, null, 2)
+                : 'No settled request attempt.'
+        )
+    }
+    for (const record of run.introductions) {
+        if (!introductions.has(record.introductionId)) {
+            const card = element('article', undefined, 'question')
+            const reply = element('pre')
+            const attempts = detail('Exact introduction request and response')
+            card.append(
+                element(
+                    'h3',
+                    record.questionId === null
+                        ? 'Shared introduction'
+                        : `Introduction for ${record.questionId}`
+                ),
+                reply,
+                attempts.node
+            )
+            select('run-introductions').append(card)
+            introductions.set(record.introductionId, { reply, attempts: attempts.content })
+        }
+        const card = introductions.get(record.introductionId)
+        updateText(
+            card.reply,
+            replyText(record.rawReply, 'No reply received.', '(Empty reply; not graded.)')
+        )
+        updateText(card.attempts, JSON.stringify(record.attempts, null, 2))
+    }
+    let message = `Run ${run.status}. Evidence remains available in this server session.`
+    if (pending) message = 'Ready for review. No model requests have been sent.'
+    else if (running) message = 'Run in progress. This page updates automatically.'
+    else if (active) message = 'Run stopped. Waiting for request or grading cleanup.'
+    feedback(message, run.status === 'failed')
+    return running || active !== null
+}
+const refresh = async () => {
+    if (fetching) return
+    clearTimeout(timer)
+    fetching = true
+    try {
+        const repeat = render(await api(endpoint))
+        if (repeat) timer = setTimeout(refresh, 750)
+    } catch (error) {
+        feedback(
+            `${error.message} Use Refresh to check again. A connection problem does not cancel a run.`,
+            true
+        )
+    } finally {
+        fetching = false
+    }
+}
+const action = async (name) => {
+    if (acting) return
+    acting = true
+    select('start-run').disabled = true
+    select('cancel-run').disabled = true
+    try {
+        await api(`${endpoint}/${name}`, {})
+        await refresh()
+    } catch (error) {
+        feedback(
+            `${error.message} Use Refresh to check the current state before trying again.`,
+            true
+        )
+    } finally {
+        acting = false
+        select('start-run').disabled = false
+        select('cancel-run').disabled = false
+    }
+}
+select('start-run').addEventListener('click', () => action('start'))
+select('cancel-run').addEventListener('click', () => action('cancel'))
+select('refresh-run').addEventListener('click', refresh)
+window.addEventListener('pagehide', () => clearTimeout(timer))
+window.addEventListener('pageshow', refresh)
