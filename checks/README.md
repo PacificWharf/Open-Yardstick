@@ -19,13 +19,13 @@ coverage falls below any required threshold.
 ## Coverage policy and scope
 
 Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`,
-`src/run-summary.js`, and all JavaScript modules under `src/formats/` and `src/endpoints/`,
-including grading helpers, prompts, pattern workers, and endpoint request/evidence handling. Require
-**100% lines, branches, and functions** in this scope; `npm test` exits unsuccessfully if any
-threshold is missed. `checks/coverage-scope.test.js` imports every module in that scope so a new,
-otherwise unimported module cannot silently disappear from the report. It is coverage setup, not a
-behavioral test. No coverage-ignore annotations are used. The coverage feature is currently enabled
-with Node's experimental coverage flag.
+`src/run-summary.js`, and all JavaScript modules under `src/formats/`, `src/endpoints/`, and
+`src/history/`, including grading helpers, prompts, pattern workers, and endpoint request/evidence
+handling. Require **100% lines, branches, and functions** in this scope; `npm test` exits
+unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports every module in
+that scope so a new, otherwise unimported module cannot silently disappear from the report. It is
+coverage setup, not a behavioral test. No coverage-ignore annotations are used. The coverage feature
+is currently enabled with Node's experimental coverage flag.
 
 The current behavioral checks cover parsing, format dispatch, definition validation, resources,
 answer-key constraints, scoring configuration, and summary totals. Grading checks cover supplied
@@ -82,15 +82,19 @@ do not add them to the core coverage denominator.
   measurements, and unavailable cost. A mismatched reported model must be visible without changing
   grades; missing names must remain unavailable. Known credential echoes must not appear in
   evidence.
-- Reopen runs through **Session runs** and direct URLs. Closing a page must not cancel execution;
-  restarting the app should clear session runs while preserving browser connection preferences.
+- Reopen runs through **Run history** and direct URLs. Closing a page must not cancel execution.
+  Verify end-only and N-question saving, checkpoint recovery after restart, read-only historical
+  controls, download, confirmed deletion, corrupt-file warnings, and visible save errors. Browser
+  connection preferences persist; save policy returns to end-only on new setup.
 
 ## Browser integration organization
 
-`src/run-routes.js` owns the in-memory HTTP run collection and discovery route; `src/app.js` mounts
-it. The browser's `run-setup.js` handles examination/configuration review and preferences,
-`model-connection.js` handles model discovery and endpoint controls, `run-progress.js` renders
-snapshots, and `session-runs.js` lists session records. `run-ui.js` supplies shared DOM, HTTP, and
+`src/run-routes.js` exposes run history and discovery routes; `src/app.js` mounts them.
+`src/history/record.js` validates single-run artifacts; `store.js` owns filesystem access and atomic
+replacement; `runs.js` coordinates live execution, save policy, and recovery. The browser's
+`run-setup.js` handles examination/configuration review and preferences, `model-connection.js`
+handles model discovery and endpoint controls, `run-progress.js` renders snapshots, and
+`session-runs.js` lists live and historical records. `run-ui.js` supplies shared DOM, HTTP, and
 measurement-formatting helpers. These modules reuse the existing preparation, adapter, runner, and
 grading contracts.
 
@@ -106,6 +110,9 @@ grading contracts.
 - `endpoints/chat-completions.test.js` checks the adapter, evidence handling, and local stub flow.
 - `runner.test.js` checks single-run execution, preflight, cancellation, and adapter integration.
 - `run-summary.test.js` checks scoring summaries and measurement aggregation.
+- `history.test.js` checks record validation, exact save boundaries, cancellation cleanup,
+  checkpoint/final-save failures, recovery, ownership, atomic replacement, and deletion using
+  isolated temporary directories and supplied answers. No real model is contacted.
 - `coverage-scope.test.js` is coverage setup. It imports every module in the configured core scope
   so an otherwise unimported module cannot disappear from the coverage report. It does not call
   those modules' functions or replace behavioral checks. It runs as an ordinary discovered test

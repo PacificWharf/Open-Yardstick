@@ -13,9 +13,13 @@ what conditions, and at what cost?**
 
 **Status:** Initial development. Examination loading, `standard-1` validation and grading, offline
 preparation, prompt construction, and single-examination execution are implemented. The browser
-supports model discovery, run setup, progress, cancellation, and inspection of session evidence.
-Comparison scheduling and saved-result export/import remain future work. The broader scope below
+supports model discovery, run setup, progress, cancellation, local history, and single-run JSON
+download. Comparison scheduling and result import remain future work. The broader scope below
 describes the intended application.
+
+See [local run history and download](docs/local-run-history.md) for end-of-run saving by default,
+optional checkpoints every N questions, interrupted-run recovery, retained history, confirmed
+deletion, and the single-run JSON format.
 
 See the [grading implementation](docs/grading.md),
 [preparation API](docs/administration.md#offline-preparation-api),
@@ -435,9 +439,22 @@ are sufficient to begin publishing results.
 
 ## Local execution and persistence
 
-Runs and uploaded examinations currently live in application server memory. Restarting the server
-clears all pending, active, and finished runs. The browser stores only the last reviewed connection
-preferences in local storage. Saving and reopening result JSON files is planned, not implemented.
+Live runs remain in memory and save to a per-user application-data folder when completed, failed, or
+cancelled. Optional **Save every N questions** checkpoints retain partial progress; the default is
+end-only saving. A crash loses everything after the last successful save, or the entire run if none
+exists. Recovered running checkpoints appear as **Interrupted** and cannot resume. Saved records
+remain until explicitly deleted. **Download JSON** also works for unsaved evidence.
+
+Defaults are `%LOCALAPPDATA%/Open Yardstick/runs` on Windows,
+`~/Library/Application Support/Open Yardstick/runs` on macOS, and
+`$XDG_DATA_HOME/open-yardstick/runs` (or `~/.local/share/open-yardstick/runs`) on Linux. Set
+`YARDSTICK_RUNS_DIR` to an absolute path to override this. Run history shows the resolved folder.
+Only one app process can own a local history directory at a time. Storage failures are visible; a
+failed checkpoint stops further model requests. See the
+[storage contract](docs/local-run-history.md).
+
+The browser stores only the last reviewed connection preferences in local storage. Save policy
+defaults to end-only on every setup. Importing downloaded result files is deferred.
 
 API keys, authorization headers, and other credentials must remain transient. Exclude them from
 browser persistence, saved configurations, logs, and exported result files.
@@ -484,7 +501,8 @@ server only when requested; examination requests begin only after **Start run**.
    connection or prove that chat completion will succeed.
 3. Choose a library examination or upload a JSON file. Select all questions, specific question IDs,
    or a random sample; choose conversation mode, question and choice ordering, and whether to allow
-   SKIP. Optional generation settings are a JSON object sent as configured.
+   SKIP. Optional generation settings are a JSON object sent as configured. Leave saving at its
+   end-only default, or enable **Save every N questions** and enter a positive integer interval.
 4. Click **Review run**. This validates and prepares a pending run without sending examination
    requests. Inspect the endpoint, model, question scope, presentation, and request count, then
    click **Start run**. Ten smoke questions use 20 requests in independent mode or 11 in shared
@@ -492,8 +510,9 @@ server only when requested; examination requests begin only after **Start run**.
 5. Inspect progress, scores, raw replies, grading details, request/response evidence, token
    coverage, and timing. **Cancel run** stops a pending or active run while preserving committed
    grades and partial evidence. Failed and cancelled runs have no final score. Closing the page does
-   not cancel execution. **Session runs** links back to pending, active, and finished runs until
-   server restart.
+   not cancel execution. **Run history** lists live and saved runs. Inspect the save status,
+   download JSON, or delete a settled run after confirmation. Unsaved pending runs do not survive
+   restart.
 
 The application infers `/v1/chat/completions` and `/v1/models` from the server address. The address
 must not contain a path, credentials, query, or fragment. **Use a custom chat endpoint** reveals a
@@ -521,9 +540,9 @@ the browser and application address; blocking it does not prevent runs.
 
 The progress page distinguishes the requested model from names reported in responses, including
 missing reports and mismatches. These are server claims, not independently verified identities; name
-differences do not change grades. Session-list model labels identify the requested model. Cost
-remains unavailable; missing usage is distinct from zero. Session evidence is not yet a saved
-comparison export.
+differences do not change grades. History model labels identify the requested model. Cost remains
+unavailable; missing usage is distinct from zero. The single-run download is not a comparison
+export.
 
 ### Browser routes
 
@@ -534,7 +553,7 @@ comparison export.
 | `/examinations/:examinationId` | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
 | `/runs/new`                    | Run configuration                 | Discovery, selection, and review                             |
 | `/runs/:runId`                 | Run progress                      | Start, cancel, and inspect evidence                          |
-| `/results`                     | Session runs                      | In-memory run list                                           |
+| `/results`                     | Run history                       | Live and saved runs, including interrupted checkpoints       |
 | `/results/:resultId`           | Individual result inspection      | Placeholder                                                  |
 
 These are ordinary browser routes supporting direct navigation and refresh. Placeholder routes do
@@ -545,8 +564,9 @@ logo, title, and navigation in one place, and share `styles/app.css`. The examin
 loads `scripts/app.js`.
 
 The individual examination and saved-result placeholder routes do not resolve their identifiers. Run
-IDs are resolved from server memory, and `/runs/:runId` remains the inspection route after a run
-finishes. `/results` lists session runs; it does not load saved result files.
+IDs resolve to live runs or validated local history, and `/runs/:runId` remains the inspection route
+after a run finishes or the server restarts. `/results` includes unreadable-file warnings; saved
+records never offer Start or Resume.
 
 The library discovers regular `.json` files directly inside `tests/`, sorted by filename. It does
 not recurse into subdirectories or list symbolic links. Add a file and reload the page to discover
@@ -564,9 +584,10 @@ validator. Missing library entries return 404; invalid definitions return 422. A
 not accepted by the library endpoint.
 
 Uploads must be UTF-8 JSON without a byte-order mark and are limited to 5 MiB per request. This is
-an application upload limit, not a `standard-1` format restriction. Uploaded files stay in memory;
-the server does not save them. All interface assets are local, with system font fallbacks and no
-external font or analytics requests. JSON parsing uses the documented last-member-wins behavior.
+an application upload limit, not a `standard-1` format restriction. Upload inspection stays in
+memory; when used in a run, its exact source is included in saved/downloaded evidence. All interface
+assets are local, with system font fallbacks and no external font or analytics requests. JSON
+parsing uses the documented last-member-wins behavior.
 
 To verify examination inspection manually, load the smoke examination and confirm **10 questions**,
 **11 all-correct points**, and **2 resources**. Expand a resource and answer key. Upload a copy with
@@ -603,8 +624,8 @@ The [test-format specification](docs/test-formats.md) records scoring, SKIP, mat
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
 work. The browser loads definitions, discovers models, prepares and executes individual runs, and
-inspects session evidence through the single-examination runner. Comparison scheduling and saved
-result import/export remain deferred.
+inspects live and saved evidence through the single-examination runner and local history. Comparison
+scheduling, comparison exports, and result import remain deferred.
 
 ## License
 

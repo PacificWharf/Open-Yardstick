@@ -1,6 +1,8 @@
 import express from 'express'
 import { prepareExamination } from './preparation.js'
-import { createExaminationRun } from './runner.js'
+import { readFile } from 'node:fs/promises'
+import { historyDirectory, openHistoryStore } from './history/store.js'
+import { createRunHistory } from './history/runs.js'
 import { loadExamination } from './library.js'
 import { prepareChatRequest } from './endpoints/chat-completions.js'
 import { containsCredential } from './endpoints/evidence.js'
@@ -8,9 +10,27 @@ import { containsCredential } from './endpoints/evidence.js'
 const SOURCE_LIMIT = 5 * 1024 * 1024
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
-// One process-local collection. No disk persistence, credential configuration store, or scheduler.
 export const runRoutes = express.Router()
-const runs = new Map()
+let history
+export const initializeRunHistory = async () => {
+    const store = await openHistoryStore(historyDirectory())
+    try {
+        const { name, version } = JSON.parse(
+            await readFile(new URL('../package.json', import.meta.url), 'utf8')
+        )
+        history = await createRunHistory(store, {
+            name,
+            version,
+            runtime: process.version,
+            sourceRevision: null,
+            sourceDirty: null
+        })
+    } catch (error) {
+        await store.close()
+        throw error
+    }
+    return store
+}
 runRoutes.use((request, response, next) => {
     const hostname = request.hostname.toLowerCase()
     const localAddress = request.socket.localAddress?.replace('::ffff:', '')
@@ -111,7 +131,7 @@ runRoutes.post('/', async (request, response) => {
     if (
         !object(body) ||
         Object.keys(body).some(
-            (key) => !['source', 'settings', 'connection', 'apiKey'].includes(key)
+            (key) => !['source', 'settings', 'connection', 'apiKey', 'savePolicy'].includes(key)
         ) ||
         !object(body.source) ||
         !object(body.connection)
@@ -161,13 +181,14 @@ runRoutes.post('/', async (request, response) => {
     }
     try {
         const prepared = prepareExamination(sourceText, body.settings)
-        const handle = createExaminationRun({
-            prepared,
-            ...body.connection,
-            apiKey: body.apiKey ?? null
-        })
-        const { runId } = handle.getSnapshot().run
-        runs.set(runId, { handle, finalizationFailed: false })
+        const runId = await history.create(
+            {
+                prepared,
+                ...body.connection,
+                apiKey: body.apiKey ?? null
+            },
+            body.savePolicy
+        )
         response.status(201).json({ runId })
     } catch (error) {
         if (!(error instanceof TypeError)) throw error
@@ -178,55 +199,60 @@ runRoutes.post('/', async (request, response) => {
     }
 })
 runRoutes.get('/', (_request, response) => {
+    const { runs, directory, unreadable } = history.list()
     response.json({
-        runs: [...runs.values()]
-            .map(({ handle, finalizationFailed }) => {
-                const { run, snapshot, configuration } = handle.getSnapshot()
-                return {
-                    runId: run.runId,
-                    title: snapshot.definition.metadata.title,
-                    model: configuration.model,
-                    status: run.status,
-                    finalizationFailed,
-                    points: run.summary.points,
-                    counts: run.summary.counts,
-                    startedAt: run.startedAt
-                }
-            })
-            .reverse()
+        directory,
+        unreadable,
+        runs: runs.map(({ run, snapshot, configuration, history: saved }) => {
+            return {
+                runId: run.runId,
+                title: snapshot.definition.metadata.title,
+                model: configuration.model,
+                status: saved.status,
+                history: saved,
+                points: run.summary.points,
+                counts: run.summary.counts,
+                startedAt: run.startedAt
+            }
+        })
     })
 })
 runRoutes.use('/:runId', (request, response, next) => {
-    const entry = runs.get(request.params.runId)
+    const entry = history.get(request.params.runId)
     if (!entry) {
         response
             .status(404)
-            .json({ error: 'Run not found. Runs are kept only until the server restarts.' })
+            .json({ error: 'Run not found. It may have been deleted or never saved.' })
         return
     }
-    response.locals.entry = entry
+    response.locals.runId = request.params.runId
     next()
 })
 runRoutes.get('/:runId', (_request, response) => {
-    const { entry } = response.locals
-    if (entry.finalizationFailed) {
-        response.status(500).json({ error: 'Run evidence could not be finalized.' })
-        return
-    }
-    response.json(entry.handle.getSnapshot())
+    response.json(history.get(response.locals.runId))
 })
-runRoutes.post('/:runId/start', (_request, response) => {
-    const { entry } = response.locals
+runRoutes.post('/:runId/start', async (_request, response) => {
     // start() is idempotent; repeated clicks or a lost response cannot start another run.
-    void entry.handle.start().catch(() => {
-        entry.finalizationFailed = true
-    })
+    await history.start(response.locals.runId)
     response.status(202).json({ accepted: true })
 })
 runRoutes.post('/:runId/cancel', (_request, response) => {
-    response.json({ changed: response.locals.entry.handle.cancel() })
+    response.json({ changed: history.cancel(response.locals.runId) })
+})
+runRoutes.get('/:runId/download', (_request, response) => {
+    const record = history.download(response.locals.runId)
+    response.set('Content-Disposition', `attachment; filename="${record.runId}.json"`)
+    response.json(record)
+})
+runRoutes.post('/:runId/delete', async (_request, response) => {
+    await history.remove(response.locals.runId)
+    response.json({ deleted: true })
 })
 runRoutes.use((error, _request, response, _next) => {
+    if (error instanceof TypeError) {
+        response.status(409).json({ error: error.message })
+        return
+    }
     const status = [400, 413, 415].includes(error.status) ? error.status : 500
     const message = {
         400: 'Malformed JSON request.',

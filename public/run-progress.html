@@ -21,7 +21,7 @@
             <div id="feedback" class="feedback" role="status"><p id="status">Loading run…</p></div>
             <div class="actions">
                 <button id="refresh-run" class="secondary" type="button">Refresh</button
-                ><a href="/results">Session runs</a><a href="/runs/new">New run</a>
+                ><a href="/results">Run history</a><a href="/runs/new">New run</a>
             </div>
             <div id="run-content" hidden>
                 <section class="route-panel">
@@ -50,9 +50,19 @@
                         Starting sends this examination’s instructions, questions, and conversation
                         history to the endpoint shown above.
                     </p>
+                    <p id="save-policy" class="muted"></p>
+                    <p id="save-state" role="status"></p>
+                    <p id="recovery-note" class="muted" hidden></p>
+                    <div class="actions">
+                        <a id="download-run" class="route-link">Download JSON</a
+                        ><button id="delete-run" class="secondary" type="button" hidden>
+                            Delete run
+                        </button>
+                    </div>
                     <p class="muted">
-                        Runs are held in memory until the server restarts. Closing this page does
-                        not cancel a run.
+                        Closing this page does not cancel a run. Downloads include examination
+                        content and the model URL; review before sharing. Downloads taken before a
+                        run settles are incomplete inspection snapshots, not resumable jobs.
                     </p>
                 </section>
                 <div class="metrics">

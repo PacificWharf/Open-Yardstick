@@ -2,7 +2,11 @@ import { select, element, api, feedback } from './run-ui.js'
 const refresh = async () => {
     select('refresh-runs').disabled = true
     try {
-        const { runs } = await api('/api/runs')
+        const { runs, directory, unreadable } = await api('/api/runs')
+        select('history-location').textContent = `Saved on the server in: ${directory}`
+        select('unreadable-runs').replaceChildren(
+            ...unreadable.map((entry) => element('p', `${entry.filename}: ${entry.error}`))
+        )
         select('session-runs').replaceChildren()
         for (const run of runs) {
             const card = element('article', undefined, 'question')
@@ -12,20 +16,27 @@ const refresh = async () => {
             heading.append(link)
             card.append(
                 heading,
-                element(
-                    'p',
-                    `Requested model: ${run.model} · ${run.finalizationFailed ? 'Evidence unavailable' : run.status}`
-                ),
+                element('p', `Requested model: ${run.model} · ${run.status}`),
                 element(
                     'p',
                     `${run.counts.correct}/${run.counts.planned} correct · ${run.points.finalScore === null ? `${run.points.accumulated} partial points; no final score` : `${run.points.finalScore} final points`}`
+                )
+            )
+            card.append(
+                element(
+                    'p',
+                    run.history.error ??
+                        (run.history.savedAt
+                            ? `Saved through ${run.history.savedQuestions} graded questions${run.history.fullySaved ? ' · Final evidence saved' : ' · Partial checkpoint'}`
+                            : 'Not saved yet'),
+                    run.history.error ? 'error-text' : 'muted'
                 )
             )
             select('session-runs').append(card)
         }
         feedback(
             runs.length
-                ? `${runs.length} runs in this server session.`
+                ? `${runs.length} runs in local history and this session.`
                 : 'No runs yet. Set up an examination to get started.'
         )
     } catch (error) {

@@ -13,7 +13,7 @@
         <main>
             <section class="intro">
                 <p class="eyebrow" id="page-label">LOCAL WORKSPACE</p>
-                <h1 id="page-title">Session runs</h1>
+                <h1 id="page-title">Run history</h1>
                 <p class="lede" id="page-description">
                     Open a run to inspect its progress, answers, and measurements.
                 </p>
@@ -21,18 +21,21 @@
             <section class="route-panel">
                 <h2 id="panel-title">Runs on this server</h2>
                 <p id="panel-description">
-                    Pending, running, and finished runs remain available until the server restarts.
-                    Saving and importing result files are not available yet.
+                    Saved runs remain until you delete them. Open a run to inspect, download, or
+                    delete it. Unsaved progress is lost when the server stops. Importing downloaded
+                    files is not available yet.
                 </p>
+                <p id="history-location" class="muted"></p>
                 <div class="actions">
                     <a class="route-link" href="/runs/new">Set up a run</a
                     ><button id="refresh-runs" class="secondary" type="button">Refresh list</button>
                 </div>
             </section>
             <div id="feedback" class="feedback" role="status">
-                <p id="status">Loading session runs…</p>
+                <p id="status">Loading run history…</p>
             </div>
             <div id="session-runs"></div>
+            <div id="unreadable-runs" class="error-text"></div>
             <noscript><p>Enable JavaScript to use the examination interface.</p></noscript>
             <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
         </main>

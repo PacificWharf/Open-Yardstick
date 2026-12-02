@@ -22,7 +22,7 @@ import { summarizeRun } from './run-summary.js'
 // Dependencies are a trusted test seam, not user configuration or executable imported content.
 export const createExaminationRun = (
     options,
-    { request = requestChatCompletion, grade = gradeStandard } = {}
+    { request = requestChatCompletion, grade = gradeStandard, checkpoint = null } = {}
 ) => {
     const allowed = [
         'prepared',
@@ -282,6 +282,15 @@ export const createExaminationRun = (
                     points: result.points
                 })
                 answers.push(question.rawAnswer)
+                active = null
+                if (checkpoint !== null && index < run.questions.length - 1) {
+                    try {
+                        await checkpoint(getSnapshot())
+                    } catch {
+                        terminate('failed', 'storage_error', question.questionId, null)
+                    }
+                    if (terminal()) break
+                }
             }
             if (!terminal()) terminate('completed', null, null, null)
         } catch {

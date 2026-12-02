@@ -162,7 +162,8 @@
                                         type="file"
                                         accept=".json,application/json"
                                     /><span class="field-hint"
-                                        >UTF-8 JSON, up to 5 MiB. Kept in memory only.</span
+                                        >UTF-8 JSON, up to 5 MiB. Included in saved run
+                                        evidence.</span
                                     ></label
                                 >
                             </div>
@@ -220,6 +221,31 @@
                                     scoring.</span
                                 ></label
                             >
+                            <h3>Saving</h3>
+                            <p class="field-hint">
+                                Runs save when completed, failed, or cancelled. A server crash
+                                before saving loses the unsaved progress.
+                            </p>
+                            <label class="check-row"
+                                ><input id="checkpoint-enabled" type="checkbox" /><span
+                                    >Save every N questions</span
+                                ></label
+                            >
+                            <label id="checkpoint-field" hidden
+                                >Questions per checkpoint<input
+                                    id="checkpoint-interval"
+                                    type="number"
+                                    min="1"
+                                    max="9007199254740991"
+                                    step="1"
+                                    value="10"
+                                    disabled
+                            /></label>
+                            <p class="field-hint">
+                                Optional checkpoints retain progress through the last saved
+                                question. Correct, incorrect, and skipped answers all count.
+                                Interrupted runs cannot resume.
+                            </p>
                             <details>
                                 <summary>Generation settings</summary>
                                 <label
@@ -238,11 +264,10 @@
                         </section>
                         <div class="actions">
                             <button id="review-run" type="submit" disabled>Review run</button
-                            ><a href="/results">View session runs</a>
+                            ><a href="/results">View run history</a>
                         </div>
                         <p class="muted">
-                            Review the destination and prepared questions before starting. Runs
-                            remain available until this server restarts.
+                            Review the destination and prepared questions before starting.
                         </p>
                     </fieldset>
                 </fieldset>

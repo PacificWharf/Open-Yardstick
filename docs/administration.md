@@ -5,11 +5,15 @@ assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` 
 approved for this increment. A standalone Chat Completions request adapter is implemented and
 verified with a controlled local stub. Single-examination execution and cancellation are approved
 and implemented for one model and one run, in either conversation mode. Browser setup, discovery,
-execution controls, and session inspection use that runner. Multi-run scheduling and cancellation
+execution controls, and evidence inspection use that runner. Multi-run scheduling and cancellation
 targets remain subject to review as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
+
+The implemented [local history contract](local-run-history.md) specifies end-only saving, optional
+question-count checkpoints, storage failures, downloads, deletion, and recovery separately from the
+runner lifecycle below. Recovery labels interrupted checkpoints without changing execution evidence.
 
 ## Runtime and responsibilities
 
@@ -457,20 +461,27 @@ requests or publication. Automated verification uses controlled local stubs, not
 
 ## Browser run API
 
-`src/run-routes.js` connects the browser to preparation and execution. Runs are held in a
-process-local collection without persistence, resume, import/export, or automatic scheduling. All
-routes use the host and POST guards described above.
+`src/run-routes.js` connects the browser to preparation, execution, and `src/history/` persistence.
+The server initializes and validates local history before listening. There is no resume, import, or
+automatic scheduling. All routes use the host and POST guards described above.
 
-| Method and route               | Behavior                                                                                                                                      |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/runs`               | Validate and create a pending run; return 201 with `{ runId }`. No examination request is sent.                                               |
-| `GET /api/runs`                | Return `{ runs }`, newest created first, with IDs, title, requested model, status, finalization-failure flag, points, counts, and start time. |
-| `GET /api/runs/:runId`         | Return the current runner evidence snapshot, including progress and summary.                                                                  |
-| `POST /api/runs/:runId/start`  | Begin execution and return 202 with `{ accepted: true }`. Repeated starts do not create another execution.                                    |
-| `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                          |
-| `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                             |
+| Method and route               | Behavior                                                                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/runs`               | Validate and create a pending run; return 201 with `{ runId }`. No examination request is sent.                                                |
+| `GET /api/runs`                | Return `{ runs, directory, unreadable }` with IDs, titles, requested models, effective statuses, save states, points, counts, and start times. |
+| `GET /api/runs/:runId`         | Return runner evidence plus a separate `history` object with recovery/save state and permitted controls.                                       |
+| `POST /api/runs/:runId/start`  | Begin execution and return 202 with `{ accepted: true }`. Repeated starts do not create another execution.                                     |
+| `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                           |
+| `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                              |
 
-Creation accepts `source`, optional `settings`, `connection`, and optional `apiKey`:
+`GET /api/runs/:runId/download` returns an attachment in `open-yardstick-run-1` format.
+`POST /api/runs/:runId/delete` removes a settled run and its saved file. The browser confirms first;
+pending/running runs and runs still settling or saving reject deletion. Historical runs reject start
+and cancel. These lifecycle conflicts return 409. Storage failures return a generic 500 response
+without exposing filesystem error details.
+
+Creation accepts `source`, optional `settings`, `connection`, optional `apiKey`, and optional
+`savePolicy`:
 
 - `source` is exactly `{ filename }` for an existing library file or `{ text }` for uploaded JSON
   source. Library content is read and validated again when preparing the run.
@@ -479,6 +490,9 @@ Creation accepts `source`, optional `settings`, `connection`, and optional `apiK
 - `connection` supplies `url` and `model`, with optional `generationParameters` and
   `requestTimeoutMs`, using the runner's defaults. The browser sends the resolved full chat URL.
 - `apiKey` is a transient bearer token or null; it is not part of stored configuration or evidence.
+- `savePolicy` is `{ checkpointEveryQuestions: null }` by default; a positive safe integer enables
+  checkpoints at that many committed questions. Creation and start check known storage availability
+  without writing an initial run record.
 
 Run creation limits source text to 5 MiB measured as UTF-8, for library and uploaded sources alike.
 The route's JSON envelope limit is 30 MiB plus 64 KiB to accommodate escaped source text; this does
@@ -493,8 +507,10 @@ The pending review page displays the destination, model, conditions, scope, plan
 and prepared questions. **Start run** sends the examination; **Cancel run** can also cancel a
 pending run without dispatch. While running, the browser polls for evidence. A page/network failure
 does not cancel server execution. Missing run IDs, including after restart, return a clear error.
-Completed and interrupted runs remain inspectable through `/runs/:runId` and **Session runs** until
-restart. Restarting the app clears all session records, including pending runs.
+Saved runs remain inspectable through `/runs/:runId` and **Run history** after restart. Unsaved
+pending runs disappear. Running checkpoints become read-only interrupted history; there is no
+automatic continuation. Save errors identify newer evidence as memory-only and leave download
+available. Cancellation saves once after cleanup, including cancellation before start.
 
 ## Browser model discovery and identity
 

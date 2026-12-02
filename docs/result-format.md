@@ -3,10 +3,15 @@
 **Status:** Proposed `open-yardstick-results-1` export contract. The offline preparation API
 implements examination snapshots and presentation plans. The single-examination runner now retains
 run, introduction, question, and attempt evidence with summaries. Its internal snapshots are not
-complete comparison exports; export/import is not implemented. Browser inspection and the run API
-expose these session snapshots without converting them to this proposed export format. This document
+complete comparison exports; comparison export/import is not implemented. Browser inspection and the
+run API expose evidence without converting it to this proposed comparison format. This document
 specifies JSON records, not a new dependency or a requirement to add JSON Schema infrastructure.
 Examples are illustrative structure or hand-derived fixture outcomes, not model benchmark evidence.
+
+The implemented, separate [single-run history artifact](local-run-history.md),
+`open-yardstick-run-1`, supports end-of-run saves, optional checkpoints, and manual download. It
+preserves runner snapshots and interruption metadata without claiming this comparison export format
+is implemented.
 
 See [administration](administration.md), [test formats](test-formats.md), [prompts](prompts.md), and
 [methodology](methodology.md).

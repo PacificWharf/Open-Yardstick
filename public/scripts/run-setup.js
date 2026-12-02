@@ -185,7 +185,12 @@ select('run-form').addEventListener('submit', async (event) => {
                     ? Number(select('timeout').value) * 1000
                     : 300000
             },
-            apiKey: select('api-key').value || null
+            apiKey: select('api-key').value || null,
+            savePolicy: {
+                checkpointEveryQuestions: select('checkpoint-enabled').checked
+                    ? Number(select('checkpoint-interval').value)
+                    : null
+            }
         })
         rememberConnection()
         select('api-key').value = ''
@@ -199,6 +204,9 @@ select('run-form').addEventListener('submit', async (event) => {
 })
 // A restored history entry must not restore a password field.
 window.addEventListener('pageshow', (event) => {
+    select('checkpoint-enabled').checked = false
+    select('checkpoint-field').hidden = true
+    select('checkpoint-interval').disabled = true
     select('api-key').value = ''
     select('setup-fields').disabled = false
     if (event.persisted) resetModels()
@@ -223,4 +231,8 @@ const initialize = async () => {
     }
 }
 selectionFields()
+select('checkpoint-enabled').addEventListener('change', () => {
+    select('checkpoint-field').hidden = !select('checkpoint-enabled').checked
+    select('checkpoint-interval').disabled = !select('checkpoint-enabled').checked
+})
 initialize()

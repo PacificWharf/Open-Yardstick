@@ -15,6 +15,7 @@ for (const entry of entries) {
             relative === 'preparation.js' ||
             relative === 'runner.js' ||
             relative === 'run-summary.js' ||
+            relative.startsWith('history/') ||
             relative.startsWith('formats/') ||
             relative.startsWith('endpoints/')
         ) {

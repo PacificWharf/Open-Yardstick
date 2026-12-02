@@ -53,10 +53,10 @@ const replyText = (value, missing, empty) => {
     return value === '' ? empty : value
 }
 const render = (evidence) => {
-    const { run, plan, configuration, active } = evidence
+    const { run, plan, configuration, active, history } = evidence
     const { summary } = run
-    const pending = run.status === 'pending'
-    const running = run.status === 'running'
+    const pending = !history.readOnly && run.status === 'pending'
+    const running = !history.readOnly && run.status === 'running'
     const settledAttempts = [...run.introductions, ...run.questions].flatMap(
         (record) => record.attempts
     )
@@ -86,7 +86,24 @@ const render = (evidence) => {
         initialized = true
     }
     select('run-content').hidden = false
-    select('run-state').textContent = run.status[0].toUpperCase() + run.status.slice(1)
+    select('run-state').textContent = history.status[0].toUpperCase() + history.status.slice(1)
+    const interval = history.savePolicy.checkpointEveryQuestions
+    select('save-policy').textContent =
+        interval === null
+            ? 'Save at end. Unsaved progress is lost if the server stops.'
+            : `Save every ${interval} graded questions and at the end. Only the last successful checkpoint survives an interruption.`
+    let savedMessage = 'No saved record yet.'
+    if (history.savedAt)
+        savedMessage = `Saved ${history.savedQuestions} graded questions at ${new Date(history.savedAt).toLocaleString()}.${history.fullySaved ? ' Final evidence saved.' : ' Partial checkpoint.'}`
+    if (history.saving) savedMessage = 'Saving…'
+    select('save-state').textContent = history.error ?? savedMessage
+    select('save-state').classList.toggle('error-text', history.error !== null)
+    select('download-run').href = `${endpoint}/download`
+    select('delete-run').hidden = !history.deletable
+    select('recovery-note').hidden = history.recovery === null
+    select('recovery-note').textContent = history.recovery
+        ? `Interruption detected ${new Date(history.recovery.detectedAt).toLocaleString()}. Showing the last checkpoint; later activity is unknown. This run cannot resume.`
+        : ''
     select('start-run').hidden = !pending
     select('start-note').hidden = !pending
     select('cancel-run').hidden = !(pending || running)
@@ -183,12 +200,12 @@ const render = (evidence) => {
         )
         updateText(card.attempts, JSON.stringify(record.attempts, null, 2))
     }
-    let message = `Run ${run.status}. Evidence remains available in this server session.`
+    let message = `Run ${history.status}.`
     if (pending) message = 'Ready for review. No model requests have been sent.'
     else if (running) message = 'Run in progress. This page updates automatically.'
-    else if (active) message = 'Run stopped. Waiting for request or grading cleanup.'
+    else if (history.settling) message = 'Run stopped. Waiting for cleanup and saving.'
     feedback(message, run.status === 'failed')
-    return running || active !== null
+    return !history.readOnly && (running || history.settling || history.saving)
 }
 const refresh = async () => {
     if (fetching) return
@@ -228,5 +245,22 @@ const action = async (name) => {
 select('start-run').addEventListener('click', () => action('start'))
 select('cancel-run').addEventListener('click', () => action('cancel'))
 select('refresh-run').addEventListener('click', refresh)
+select('delete-run').addEventListener('click', async () => {
+    if (
+        !window.confirm(
+            `Delete “${select('page-title').textContent}” (${runId}) from local history? There is no undo. Downloaded copies are unaffected.`
+        )
+    )
+        return
+    select('delete-run').disabled = true
+    try {
+        await api(`${endpoint}/delete`, {})
+        location.assign('/results')
+    } catch (error) {
+        feedback(`Deletion failed. ${error.message}`, true)
+    } finally {
+        select('delete-run').disabled = false
+    }
+})
 window.addEventListener('pagehide', () => clearTimeout(timer))
 window.addEventListener('pageshow', refresh)
