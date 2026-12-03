@@ -476,6 +476,11 @@ automatic scheduling. All routes use the host and POST guards described above.
 | `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                                                                     |
 | `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                                                                        |
 
+Each `GET /api/runs` entry also includes `examination: { id, version, formatVersion }` from its
+recorded snapshot. The comparison picker uses this identity to filter runs without loading the
+examination library. Full definition and grading compatibility are still checked by the comparison
+endpoint; see [saved run comparison](run-comparison.md).
+
 `GET /api/runs/:runId/download` returns an attachment in `open-yardstick-run-1` format.
 `POST /api/runs/:runId/delete` removes a settled run and its saved file. The browser confirms first;
 pending/running runs and runs still settling or saving reject deletion. Historical runs reject start

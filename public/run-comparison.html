@@ -24,8 +24,23 @@
                     Select two or more runs of the same examination. Models and test settings may
                     differ.
                 </p>
-                <div id="comparison-run-list" class="comparison-run-list"></div>
+                <label for="comparison-examination">Examination</label>
+                <select id="comparison-examination"></select>
                 <p id="comparison-selection-note" class="muted" role="status"></p>
+                <h2>Available runs</h2>
+                <div id="comparison-run-list" class="comparison-run-list"></div>
+                <section class="run-section" aria-labelledby="comparison-order-heading">
+                    <h2 id="comparison-order-heading">Comparison order</h2>
+                    <p id="comparison-order-help" class="sr-only">
+                        Drag the card to reorder. With a keyboard, focus the Run label and use the
+                        arrow keys.
+                    </p>
+                    <p id="comparison-order-empty" class="muted">
+                        Select runs above to add them here.
+                    </p>
+                    <ol id="comparison-order" class="comparison-order"></ol>
+                    <p id="comparison-order-status" class="sr-only" role="status"></p>
+                </section>
                 <p id="comparison-unreadable" class="error-text" hidden></p>
                 <div class="actions">
                     <button id="compare-selected" type="button" disabled>

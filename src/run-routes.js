@@ -208,6 +208,11 @@ runRoutes.get('/', (_request, response) => {
             return {
                 runId: run.runId,
                 title: snapshot.definition.metadata.title,
+                examination: {
+                    id: snapshot.id,
+                    version: snapshot.version,
+                    formatVersion: snapshot.formatVersion
+                },
                 model: configuration.model,
                 status: saved.status,
                 history: saved,

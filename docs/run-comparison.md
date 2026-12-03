@@ -11,25 +11,36 @@ differences as context, without treating the display as a controlled experiment 
 
 Opening `/results/compare` without `run` query parameters shows a dedicated selection page, reached
 through **Compare runs** in the header navigation. Run history retains its original inspection cards
-with no selection checkboxes or comparison button. The selection page lists readable runs newest
-first, with model, examination, score, question count, mode, date, and status. Checkboxes and a
-**Compare selected** action show the selected count. Require at least two readable, settled runs.
-Allow more than two, including completed subsets and failed, cancelled, or interrupted runs. Pending
-and active runs are outside this first increment. Preserve selection order as column order and label
-columns Run 1, Run 2, and so on, with each run's model, date, and link available in its header.
-Repeated runs of the same model remain separate columns.
+with no selection checkboxes or comparison button. An examination dropdown lists only examinations
+represented by readable runs, identified internally by ID, version, and format. Show only the exam
+title; append the version only when multiple entries have the same title. Do not display exam IDs.
+The first examination in title order is selected initially. Changing examinations clears the run
+selection. The filtered list shows runs newest first, with model, score, question count, mode, date,
+and status. Checkboxes add runs to a numbered **Comparison order** list. Drag anywhere on a card
+except its X button with a mouse, pen, or touch to set column order; a line previews the drop
+location, and dragging near the viewport edges scrolls the page. Keep the drag symbol beside the Run
+label, without visible instructions below the section heading. The label also supports Up/Down and
+Home/End keys, with screen-reader instructions. Escape or a cancelled pointer gesture leaves the
+order unchanged. An X button at the right of each Run heading removes that run and clears its
+checkbox. New selections append to the list. **Compare selected** shows the selected count. Require
+at least two readable, settled runs. Allow more than two, including completed subsets and failed,
+cancelled, or interrupted runs. Pending and active runs are outside this first increment. Preserve
+the arranged order as column order and label columns Run 1, Run 2, and so on, with each run's model,
+date, and link available in its header. Repeated runs of the same model remain separate columns.
 
 Disable selection for pending, active, saving, and settling runs. If fewer than two runs are
-available, explain that more settled runs are needed. Identify unreadable files without silently
-treating them as selectable results. The **Choose runs** link on a comparison returns to the
-selection page. No polling or model calls are performed while choosing runs.
+available for the chosen examination, explain that more settled runs are needed. Keep examinations
+with just one run selectable. Identify unreadable files without silently treating them as selectable
+results. The **Choose runs** link on a comparison returns to the selection page. No polling or model
+calls are performed while choosing runs.
 
-Validate examination compatibility before displaying results. Require the same examination ID,
-content version, format, and parsed examination definition. Compare values without treating JSON
-whitespace or object-property order as content differences; preserve array order and exact string
-values. Matching names, versions, or question IDs alone is insufficient. Changed definitions should
-produce an explanation, without repairing or merging historical evidence. This conservative first
-version also requires matching metadata, including categories.
+The dropdown groups by recorded identity, not title alone; full compatibility is still checked when
+opening a comparison. Validate examination compatibility before displaying results. Require the same
+examination ID, content version, format, and parsed examination definition. Compare values without
+treating JSON whitespace or object-property order as content differences; preserve array order and
+exact string values. Matching names, versions, or question IDs alone is insufficient. Changed
+definitions should produce an explanation, without repairing or merging historical evidence. This
+conservative first version also requires matching metadata, including categories.
 
 Require the same recorded grader version and grading limits/defaults, so per-question outcomes use
 the same grading implementation. Model identity, generation parameters, timeout, prompt version,

@@ -80,12 +80,19 @@ do not add them to the core coverage denominator.
 - Verify Run history retains its original cards and links, with no checkboxes or comparison button.
   Open Compare runs from the header and confirm `/results/compare` without run parameters shows the
   dedicated picker. Check empty/one-run states, unreadable files, loading failures, and the return
-  link from a comparison. Select at least four settled runs, including a smaller subset. Confirm
-  selection order becomes column order, repeated models remain distinct, and active/saving runs
-  cannot be selected. Check `/results/compare` and `/api/runs/compare` with valid, missing,
-  duplicate, insufficient, unsettled, incompatible-exam, and incompatible-grader selections. No
-  column may silently disappear. The API must retain the existing local run-access restrictions and
-  make no inference calls.
+  link from a comparison. Select at least four settled runs, including a smaller subset. Confirm the
+  examination dropdown lists only recorded examinations, separates IDs/versions/formats internally,
+  shows titles without IDs and versions only for duplicate titles, and filters available runs.
+  Switching examinations clears selections; an examination with one run explains the minimum without
+  disappearing. Check mouse/touch dragging from card text, padding, and the Run label, with no drag
+  starting on the X button. Check drop markers, edge scrolling, pointer cancellation and Escape,
+  arrow/Home/End keyboard reordering and focus, the right-aligned X clearing the checkbox,
+  reselection appending, and the final URL order. Confirm arranged order becomes column order,
+  repeated models remain distinct, and active/saving runs cannot be selected. Check
+  `/results/compare` and `/api/runs/compare` with valid, missing, duplicate, insufficient,
+  unsettled, incompatible-exam, and incompatible-grader selections. No column may silently
+  disappear. The API must retain the existing local run-access restrictions and make no inference
+  calls.
 - Verify comparison category order, alphabetical IDs, colored symbols and accessible state labels,
   blank omitted/ungraded cells labeled No result, no Ungraded legend or marker, and no Incorrect /
   graded column. Check every pattern filter, empty states, preserved expansion, and full run scores

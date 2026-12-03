@@ -28,9 +28,9 @@ See the [grading implementation](docs/grading.md),
 
 See [saved run comparison](docs/run-comparison.md) to compare multiple runs of the same examination,
 including different models, administration conditions, and question subsets. Open **Compare runs**
-in the header, select runs, then choose **Compare selected**. Run history retains its
-inspection-only cards. Questions are grouped by category and ordered by ID, with colored outcome
-symbols and filters for recurring or mixed outcomes.
+in the header, choose an examination, select and arrange runs, then choose **Compare selected**. Run
+history retains its inspection-only cards. Questions are grouped by category and ordered by ID, with
+colored outcome symbols and filters for recurring or mixed outcomes.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
