@@ -132,7 +132,9 @@ For subset runs, category results use only the questions selected for that run. 
 membership and recorded outcomes; never store redundant coverage counts. Empty categories in a
 particular run need not be shown. Categories affect neither question order nor scoring, and their
 array order is only a reporting presentation order. Overlapping learning objectives are not part of
-this contract. Category result summaries and filtering are a subsequent interface increment.
+this contract. The run page derives live category summaries and can group questions by category,
+with outcome filtering in either category or ask order, using the recorded snapshot and included
+questions.
 
 ```json
 "categories": [

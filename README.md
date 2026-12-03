@@ -134,7 +134,9 @@ structured references, and limitations describe the examination without entering
 Optional categories assign question IDs to exclusive reporting groups; unknown or duplicate
 assignments are invalid, and unassigned questions are Uncategorized. Category counts are derived
 rather than authored. See the [metadata contract](docs/test-formats.md#metadata) for field shapes
-and validation. Category result summaries are not yet displayed by the browser.
+and validation. Run results include a collapsed category breakdown with live outcome counts.
+Questions can be displayed in ask order or grouped by category, with an outcome filter in either
+view.
 
 ### Format selection
 

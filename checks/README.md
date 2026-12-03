@@ -113,15 +113,14 @@ do not add them to the core coverage denominator.
   earned/all-correct points with a final or partial percentage label. Verify weighted and fractional
   points, negative scores, scores above 100%, and an unavailable percentage for a zero denominator.
 - Check elapsed time at the one-minute and one-hour boundaries, including a multi-hour run. Precise
-  seconds remain in Measurement details and the tooltip; exported timing stays unchanged.
+  seconds remain in the tooltip; exported timing stays unchanged.
 - Confirm the Run results heading sits outside a single panel containing outcome counters, score,
-  elapsed time, token totals, measurement notices, and expandable measurement details, with dividers
-  instead of nested boxes. Score/time are largest, tokens smaller, and the token explanation is
-  collapsed. A compact status/control row precedes results. Completion appears once; Download JSON
-  and Repeat run follow results. Refresh appears after fetch/action errors and hides after recovery.
-  Verify save and request failures remain visible, progress hides on settled runs, and collapsed Run
-  configuration below results retains setup, model reporting, save details, recorded configuration,
-  and Delete controls.
+  elapsed time, token totals, measurement notices, and expandable category results, with dividers
+  instead of nested boxes. Score/time are largest and tokens smaller. A compact status/control row
+  precedes results. Completion appears once; Download JSON and Repeat run follow results. Refresh
+  appears after fetch/action errors and hides after recovery. Verify save and request failures
+  remain visible, progress hides on settled runs, and collapsed Run configuration below results
+  retains setup, model reporting, save details, recorded configuration, and Delete controls.
 - Repeat a live or saved run and verify setup copies the original source (including uploads and
   changed/deleted library files), endpoint, recorded model, generation parameters, timeout,
   selection, conversation mode, ordering, SKIP, and checkpoint policy. Verify blank API keys,
@@ -138,18 +137,26 @@ do not add them to the core coverage denominator.
   settled runs keep only the sharing reminder.
 - Check input/output token totals with complete, partial, absent, zero, and mixed reporting, before
   dispatch and during execution. Complete totals need no notice; incomplete totals must stay visibly
-  identified. Coverage and median timing belong in collapsed Measurement details. Confirm duplicate
-  phase rows and prominent summed request time are gone while JSON retains timing evidence.
-- Verify the Questions heading and outcome dropdown share one row with space between them and
-  vertical centering on desktop and mobile. The dropdown defaults to All and shows counts matching
-  the full run summary. Check every filter, including zero-count empty states, before/during/after
-  runs. Remaining includes in-flight and terminal ungraded questions. Live grading must update
-  counts/visibility without resetting the selected filter; hidden rows retain their expanded
-  question/evidence states and original order. If a focused row becomes hidden, focus returns to the
-  dropdown. Verify keyboard operation, selected option, mobile sizing, reload-to-All, and unchanged
-  source evidence. Check smooth collapse/fade and expansion/fade when filtering, including expanded
-  rows and rapid filter changes. Exiting rows must immediately stop accepting focus or interaction.
-  Reduced motion and unsupported browsers should filter instantly.
+  identified. Confirm Measurement details, coverage counts, duplicate phase rows, and additional
+  request timing are absent while JSON retains the detailed measurements.
+- Verify collapsed Results by category matches recorded outcomes for the included questions only.
+  Check authored order, omitted empty categories, partial selections, and generated Uncategorized
+  with missing/empty categories or unassigned IDs. The category counts must sum to the run counts,
+  update live, and stay unchanged by filtering. Category descriptions and names render as text.
+- Verify the Questions heading, sort dropdown, and outcome dropdown align on desktop and wrap on
+  mobile without overflow. Defaults are Ask order and All outcomes. Category mode shows category
+  headings in authored order, then Uncategorized, preserving ask order within groups. Hide headings
+  without matching questions. Check shuffled runs, partial selections, absent categories, and
+  switching back to the exact ask order. Sorting retains expanded question/evidence states and does
+  not change data. Outcome counts always reflect the full run. Check both sort modes with every
+  outcome, including zero-count empty states, before/during/after runs. Remaining includes in-flight
+  and terminal ungraded questions. Live grading must update counts/visibility without resetting the
+  selected filter; hidden rows retain their expanded question/evidence states and original order. If
+  a focused row becomes hidden, focus returns to the dropdown. Verify keyboard operation, selected
+  options, mobile sizing, reload defaults, and unchanged source evidence. Check smooth collapse/fade
+  and expansion/fade when filtering, including expanded rows and rapid filter changes. Exiting rows
+  must immediately stop accepting focus or interaction. Reduced motion and unsupported browsers
+  should filter instantly.
 - Verify question rows start collapsed with only ID and outcome visible. The entire header toggles
   with click/tap or keyboard activation and has a visible focus indicator. Correct is green;
   incorrect retains yellow. Expanded rows show question, instructions, referenced text, and choices

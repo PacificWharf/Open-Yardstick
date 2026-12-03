@@ -12,6 +12,67 @@ const updateText = (node, text) => {
     if (node.textContent !== text) node.textContent = text
 }
 let selectedQuestionFilter = 'all'
+let selectedQuestionOrder = 'ask'
+const categoryGroups = []
+const outcomeCounts = (cards) => {
+    const counts = { planned: 0, correct: 0, incorrect: 0, skipped: 0, unanswered: 0 }
+    for (const card of cards) {
+        counts.planned += 1
+        counts[card.recordedOutcome ?? 'unanswered'] += 1
+    }
+    return counts
+}
+const initializeCategories = (evidence) => {
+    const planned = new Set(evidence.run.questions.map(({ questionId }) => questionId))
+    const assigned = new Set()
+    const authored = evidence.snapshot.definition.metadata.categories ?? []
+    const groups = authored.map((category) => {
+        const members = new Set(category.questionIds)
+        const ids = [...planned].filter((id) => members.has(id))
+        for (const id of ids) assigned.add(id)
+        return { ...category, ids }
+    })
+    groups.push({
+        name: 'Uncategorized',
+        ids: [...planned].filter((id) => !assigned.has(id))
+    })
+    for (const group of groups.filter(({ ids }) => ids.length > 0)) {
+        const row = element('div', undefined, 'category-result')
+        row.append(element('h3', group.name))
+        if (group.description) row.append(element('p', group.description, 'muted'))
+        const counts = element('dl', undefined, 'category-counts')
+        const values = new Map()
+        for (const [key, label] of [
+            ['correct', 'Correct'],
+            ['incorrect', 'Incorrect'],
+            ['skipped', 'Skipped'],
+            ['unanswered', 'Remaining']
+        ]) {
+            const cell = element('div')
+            const value = element('dd', '0', `outcome-${key}`)
+            cell.append(element('dt', label), value)
+            counts.append(cell)
+            values.set(key, value)
+        }
+        row.append(counts)
+        select('category-summaries').append(row)
+        const heading = element('h3', group.name, 'question-category-heading')
+        heading.hidden = true
+        categoryGroups.push({ ...group, values, heading })
+    }
+}
+const arrangeQuestions = () => {
+    const container = select('run-questions')
+    if (selectedQuestionOrder === 'category') {
+        for (const group of categoryGroups) {
+            container.append(group.heading)
+            for (const id of group.ids) container.append(questions.get(id).node)
+        }
+    } else {
+        for (const group of categoryGroups) group.heading.hidden = true
+        for (const card of questions.values()) container.append(card.node)
+    }
+}
 const questionFilters = [
     { value: 'all', label: 'All', count: 'planned', empty: 'No questions to show.' },
     { value: 'incorrect', label: 'Incorrect', count: 'incorrect', empty: 'No incorrect answers.' },
@@ -30,8 +91,12 @@ const questionFilters = [
     return { ...filter, option }
 })
 select('question-filter').value = selectedQuestionFilter
+select('question-order').value = selectedQuestionOrder
 const applyQuestionFilter = () => {
     const active = questionFilters.find(({ value }) => value === selectedQuestionFilter)
+    const counts = outcomeCounts(questions.values())
+    for (const filter of questionFilters)
+        updateText(filter.option, `${filter.label} (${counts[filter.count]})`)
     let visible = 0
     for (const card of questions.values()) {
         const matches =
@@ -46,11 +111,20 @@ const applyQuestionFilter = () => {
         if (matches) visible += 1
     }
     select('question-filter').value = selectedQuestionFilter
+    for (const group of categoryGroups)
+        group.heading.hidden =
+            selectedQuestionOrder !== 'category' ||
+            !group.ids.some((id) => !questions.get(id).node.hidden)
     updateText(select('question-filter-empty'), visible ? '' : active.empty)
     select('question-filter-empty').hidden = visible > 0
 }
 select('question-filter').addEventListener('change', () => {
     selectedQuestionFilter = select('question-filter').value
+    applyQuestionFilter()
+})
+select('question-order').addEventListener('change', () => {
+    selectedQuestionOrder = select('question-order').value
+    arrangeQuestions()
     applyQuestionFilter()
 })
 const summarizeAttempt = (attempt) => {
@@ -334,6 +408,7 @@ const render = (evidence) => {
     const models = [...new Set(reported)]
     const mismatch = models.some((model) => model !== configuration.model)
     if (!initialized) {
+        initializeCategories(evidence)
         select('page-title').textContent = evidence.snapshot.definition.metadata.title
         select('page-description').textContent = configuration.model
         initialized = true
@@ -417,16 +492,12 @@ const render = (evidence) => {
     select('elapsed').title = seconds(summary.timing.elapsedMs)
     renderTermination(run)
     const tokenNotes = []
-    const tokenCoverage = []
     for (const [id, label, metric] of [
         ['input-tokens', 'Input', summary.usage.inputTokens],
         ['output-tokens', 'Output', summary.usage.outputTokens]
     ]) {
         select(id).textContent =
             metric.knownTotal === null ? 'Unavailable' : metric.knownTotal.toLocaleString()
-        tokenCoverage.push(
-            `${label}: ${metric.reportedAttempts}/${metric.attemptedRequests} requests reported.`
-        )
         if (metric.attemptedRequests > 0 && !metric.complete)
             tokenNotes.push(
                 metric.knownTotal === null
@@ -436,9 +507,6 @@ const render = (evidence) => {
     }
     select('token-note').textContent = tokenNotes.join(' ')
     select('token-note').hidden = tokenNotes.length === 0
-    select('token-coverage').textContent = tokenCoverage.join(' ')
-    select('timing-detail').textContent =
-        `Elapsed time: ${seconds(summary.timing.elapsedMs)} | ${summary.timing.measuredAttempts}/${summary.timing.attemptedRequests} requests timed · Median request time: ${seconds(summary.timing.medianRequestDurationMs)}`
     const notes = [...evidence.annotations.map(({ message }) => message)]
     if (mismatch)
         notes.push(
@@ -450,14 +518,20 @@ const render = (evidence) => {
         )
     select('evidence-note').hidden = notes.length === 0
     select('evidence-note').textContent = notes.join(' ')
+    let questionsAdded = false
     for (const record of run.questions) {
-        if (!questions.has(record.questionId))
+        if (!questions.has(record.questionId)) {
             questions.set(record.questionId, makeQuestion(record, evidence))
+            questionsAdded = true
+        }
         const card = questions.get(record.questionId)
         renderQuestion(card, record, evidence)
     }
-    for (const filter of questionFilters)
-        updateText(filter.option, `${filter.label} (${summary.counts[filter.count]})`)
+    if (questionsAdded) arrangeQuestions()
+    for (const group of categoryGroups) {
+        const counts = outcomeCounts(group.ids.map((id) => questions.get(id)))
+        for (const [key, node] of group.values) updateText(node, String(counts[key]))
+    }
     applyQuestionFilter()
     select('feedback').hidden = true
     select('refresh-controls').hidden = true

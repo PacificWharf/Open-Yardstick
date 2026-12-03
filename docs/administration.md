@@ -546,17 +546,14 @@ points, not the count of correct answers, and display at most one decimal place.
 or nonfinite ratio shows `percentage unavailable`; never clamp negative scores or scores above 100%.
 The `Elapsed time` label covers the full recorded duration, including grading. Display seconds to
 two decimals below one minute, whole minutes and seconds below one hour, and whole hours and minutes
-thereafter. Exact seconds remain in Measurement details and the value tooltip; JSON timing is
-unchanged.
+thereafter. Exact seconds remain in the value tooltip; JSON timing is unchanged.
 
-Measurements show input and output token totals once, side by side. A short explanation of server
-reporting belongs inside collapsed Measurement details. Omit the duplicate Total/Questions phase
-rows, prominent summed request time, and unavailable-cost boilerplate. Measurement details remain
-collapsed by default and contain reporting coverage and median request time. Missing totals display
-`Unavailable`; incomplete reporting on attempted requests adds a visible notice identifying the
-affected token total. Complete reporting has no extra notice. Summed request time and individual
-attempt durations remain in JSON evidence; this presentation change does not change measurement
-collection or exported data.
+Measurements show input and output token totals once, side by side. Omit the Measurement details
+disclosure, reporting coverage counts, duplicate phase rows, additional request timing, and
+unavailable-cost boilerplate. Missing totals display `Unavailable`; incomplete reporting on
+attempted requests adds a visible notice identifying the affected token total. Complete reporting
+has no extra notice. Summed request time and individual attempt durations remain in JSON evidence;
+this presentation change does not change measurement collection or exported data.
 
 Repeat run links to `/runs/new?repeat=<runId>`. Setup reads the compact record from the local
 download endpoint and validates its retained examination source using the current validator. It
@@ -574,18 +571,30 @@ versions; the current preparation and execution contracts apply. A missing run o
 source shows an error and disables review until a valid examination is chosen. The source run is
 never modified. Fresh setup pages retain their normal defaults and saved-connection behavior.
 
-Above the question list, the Questions heading and labeled outcome dropdown share a vertically
-centered row, with space between them. The dropdown offers All, Incorrect, Correct, Skipped, and
-Remaining with counts from the current run summary. All is selected on page load. Remaining means
-recorded unanswered questions, including in-flight requests and ungraded questions after a stopped
-run. Filtering changes only which existing rows are visible, preserves their order and expanded
-states, and never changes the run summary or evidence. The selected filter and counts persist
-through live updates; a question moves out of Remaining once graded. Zero-count filters stay
-selectable and show an explicit empty-state message. If a live update hides the focused row, focus
-moves to the outcome dropdown. Rows briefly collapse/fade out or expand/fade in when visibility
-changes in supporting browsers; reduced-motion preferences and unsupported browsers keep instant
-filtering. Hidden rows become noninteractive immediately, including during their exit transition.
-Reloading returns the filter to All.
+Collapsed **Results by category** shows correct, incorrect, skipped, and remaining counts for the
+questions included in this run. Use snapshot category order, omit categories with no included
+questions, and append Uncategorized when any included questions are unassigned. If no categories are
+authored, all included questions are Uncategorized. Counts update with recorded outcomes and remain
+independent of the question filters; no new counts are stored in the result file. Category numbers
+use green for correct, yellow for incorrect, blue for skipped, and muted gray for remaining. Text
+labels remain visible so color is not the only distinction.
+
+Above the question list, the Questions heading and labeled sort and outcome dropdowns share a
+vertically centered row, wrapping the controls below the heading on narrow screens. Sort defaults to
+Ask order, the run's recorded question sequence. Category mode groups questions under category-name
+headings in snapshot category order, followed by Uncategorized when needed. Within each group, keep
+the run's ask order. Hide headings with no questions matching the outcome filter. Sorting changes
+only the display; it does not change administration order or recorded evidence. The outcome dropdown
+offers All, Incorrect, Correct, Skipped, and Remaining with full-run counts, and defaults to All on
+page load. Remaining means recorded unanswered questions, including in-flight requests and ungraded
+questions after a stopped run. Filtering changes only which existing rows are visible and preserves
+their expanded states, as does switching sort order. It never changes the run summary or evidence.
+Both selections persist through live updates; a question moves out of Remaining once graded.
+Zero-count filters stay selectable and show an explicit empty-state message. If a live update hides
+the focused row, focus moves to the outcome dropdown. Rows briefly collapse/fade out or expand/fade
+in when visibility changes in supporting browsers; reduced-motion preferences and unsupported
+browsers keep instant filtering. Hidden rows become noninteractive immediately, including during
+their exit transition. Reloading returns to Ask order and All outcomes.
 
 Each question is a collapsed, keyboard-accessible disclosure showing only its lookup ID and outcome.
 Correct outcomes use green text; incorrect outcomes retain yellow text. Expanded rows show the

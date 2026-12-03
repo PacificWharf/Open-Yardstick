@@ -72,16 +72,11 @@
                             </div>
                         </div>
                         <div class="run-results-details">
-                            <p id="token-note" class="error-text" hidden></p>
-                            <details>
-                                <summary>Measurement details</summary>
-                                <p class="muted">
-                                    Reported by the server. Input includes instructions and
-                                    conversation history; output may include reasoning.
-                                </p>
-                                <p id="token-coverage" class="muted"></p>
-                                <p id="timing-detail" class="muted"></p>
+                            <details id="category-results">
+                                <summary>Results by category</summary>
+                                <div id="category-summaries"></div>
                             </details>
+                            <p id="token-note" class="error-text" hidden></p>
                             <p id="evidence-note" class="error-text" hidden></p>
                         </div>
                     </div>
@@ -111,6 +106,11 @@
                     <div class="questions-heading">
                         <h2>Questions</h2>
                         <div class="question-filters">
+                            <label for="question-order" class="sr-only">Sort questions</label>
+                            <select id="question-order">
+                                <option value="ask">Ask order</option>
+                                <option value="category">Category</option>
+                            </select>
                             <label for="question-filter" class="sr-only"
                                 >Filter questions by outcome</label
                             >
