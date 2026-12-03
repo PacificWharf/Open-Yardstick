@@ -11,98 +11,102 @@
     </head>
     <body>
         <main>
-            <section class="intro">
-                <p class="eyebrow" id="page-label">EXAMINATION RUN</p>
+            <section class="intro run-intro">
                 <h1 id="page-title">Run progress</h1>
                 <p class="lede" id="page-description">
                     Follow an examination as it is administered.
                 </p>
             </section>
             <div id="feedback" class="feedback" role="status"><p id="status">Loading run…</p></div>
-            <div class="actions">
-                <button id="refresh-run" class="secondary" type="button">Refresh</button
-                ><a href="/results">Run history</a><a href="/runs/new">New run</a>
+            <div id="refresh-controls" class="actions" hidden>
+                <button id="refresh-run" class="secondary" type="button">Refresh</button>
             </div>
             <div id="run-content" hidden>
-                <section class="route-panel">
-                    <div class="section-heading">
-                        <h2 id="run-state">Pending</h2>
-                        <span id="scope" class="type-badge"></span>
+                <div class="run-controls">
+                    <div class="run-toolbar">
+                        <span id="run-state" class="type-badge">Pending</span>
+                        <p id="save-state" role="status"></p>
+                        <div class="actions">
+                            <button id="start-run" type="button" hidden>Start run</button>
+                            <button id="cancel-run" class="secondary" type="button" hidden>
+                                Cancel run
+                            </button>
+                        </div>
                     </div>
-                    <p id="destination"></p>
-                    <p id="model-identity"></p>
-                    <p id="conditions"></p>
-                    <p id="request-plan"></p>
-                    <progress
-                        id="progress"
-                        value="0"
-                        max="1"
-                        aria-label="Graded questions"
-                    ></progress>
-                    <p id="progress-text"></p>
-                    <div class="actions">
-                        <button id="start-run" type="button" hidden>Start run</button
-                        ><button id="cancel-run" class="secondary" type="button" hidden>
-                            Cancel run
-                        </button>
+                    <div id="run-progress-status">
+                        <progress
+                            id="progress"
+                            value="0"
+                            max="1"
+                            aria-label="Graded questions"
+                        ></progress>
+                        <p id="progress-text"></p>
                     </div>
                     <p id="start-note" class="muted" hidden>
-                        Starting sends this examination’s instructions, questions, and conversation
-                        history to the endpoint shown above.
+                        Review the destination and settings in Run details below before starting.
+                        Starting sends the examination to that endpoint.
                     </p>
-                    <p id="save-policy" class="muted"></p>
-                    <p id="save-state" role="status"></p>
                     <p id="recovery-note" class="muted" hidden></p>
-                    <div class="actions">
-                        <a id="download-run" class="route-link">Download JSON</a
-                        ><button id="delete-run" class="secondary" type="button" hidden>
-                            Delete run
-                        </button>
+                    <p id="termination" class="error-text" hidden></p>
+                    <p id="server-error" class="error-text" hidden></p>
+                </div>
+                <section class="run-section" aria-labelledby="run-results-heading">
+                    <h2 id="run-results-heading">Run results</h2>
+                    <div class="route-panel run-results-panel">
+                        <div class="metrics run-totals run-headline">
+                            <div>
+                                <strong id="points">—</strong><span id="points-label">Score</span>
+                            </div>
+                            <div><strong id="elapsed">—</strong><span>Elapsed time</span></div>
+                        </div>
+                        <div class="metrics run-counts" aria-label="Question outcomes">
+                            <div><strong id="correct">—</strong><span>Correct</span></div>
+                            <div><strong id="incorrect">—</strong><span>Incorrect</span></div>
+                            <div><strong id="skipped">—</strong><span>Skipped</span></div>
+                            <div><strong id="remaining">—</strong><span>Remaining</span></div>
+                        </div>
+                        <div class="metrics run-totals run-tokens">
+                            <div><strong id="input-tokens">—</strong><span>Input tokens</span></div>
+                            <div>
+                                <strong id="output-tokens">—</strong><span>Output tokens</span>
+                            </div>
+                        </div>
+                        <div class="run-results-details">
+                            <p id="token-note" class="error-text" hidden></p>
+                            <details>
+                                <summary>Measurement details</summary>
+                                <p class="muted">
+                                    Reported by the server. Input includes instructions and
+                                    conversation history; output may include reasoning.
+                                </p>
+                                <p id="token-coverage" class="muted"></p>
+                                <p id="timing-detail" class="muted"></p>
+                            </details>
+                            <p id="evidence-note" class="error-text" hidden></p>
+                        </div>
                     </div>
+                </section>
+                <div class="actions run-result-actions">
+                    <a id="download-run">Download JSON</a>
+                    <a href="/runs/new">New run</a>
+                </div>
+                <details id="run-details" class="run-section">
+                    <summary>Run details</summary>
+                    <details>
+                        <summary>Recorded configuration</summary>
+                        <pre id="configuration"></pre>
+                    </details>
                     <p class="muted">
                         Closing this page does not cancel a run. Downloads include examination
                         content and the model URL; review before sharing. Downloads taken before a
                         run settles are incomplete inspection snapshots, not resumable jobs.
                     </p>
-                </section>
-                <div class="metrics">
-                    <div>
-                        <strong id="points">—</strong><span id="points-label">Points</span
-                        ><span id="all-correct"></span>
+                    <div class="actions">
+                        <button id="delete-run" class="secondary" type="button" hidden>
+                            Delete run
+                        </button>
                     </div>
-                    <div>
-                        <strong id="correct">—</strong><span>Correct / planned questions</span>
-                    </div>
-                    <div>
-                        <strong id="elapsed">—</strong><span>Elapsed time, including grading</span>
-                    </div>
-                </div>
-                <p id="counts"></p>
-                <p id="termination" class="error-text" hidden></p>
-                <p id="server-error" class="error-text" hidden></p>
-                <section class="route-panel">
-                    <h2>Measurements</h2>
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Phase</th>
-                                    <th scope="col">Input tokens</th>
-                                    <th scope="col">Output tokens</th>
-                                    <th scope="col">Summed request time</th>
-                                </tr>
-                            </thead>
-                            <tbody id="measurement-rows"></tbody>
-                        </table>
-                    </div>
-                    <p id="timing-detail"></p>
-                    <p class="muted">
-                        Unavailable measurements are not zero. Cost is unavailable; no price
-                        calculation is configured.
-                    </p>
-                    <p id="evidence-note" class="error-text" hidden></p>
-                    <div id="configuration"></div>
-                </section>
+                </details>
                 <section class="run-section">
                     <h2>Questions and outcomes</h2>
                     <div id="run-questions"></div>

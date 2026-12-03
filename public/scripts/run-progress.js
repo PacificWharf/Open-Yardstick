@@ -1,4 +1,4 @@
-import { select, element, detail, api, feedback, seconds, tokens } from './run-ui.js'
+import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
 
 const runId = location.pathname.split('/').at(-1)
 const endpoint = `/api/runs/${encodeURIComponent(runId)}`
@@ -92,37 +92,56 @@ const render = (evidence) => {
         .filter((model) => typeof model === 'string' && model.trim())
     const models = [...new Set(reported)]
     const mismatch = models.some((model) => model !== configuration.model)
-    select('model-identity').textContent =
-        `Requested model: ${configuration.model}. Server-reported models: ${models.join(', ') || 'Unavailable'}. Reported on ${reported.length}/${settledAttempts.length} settled requests.${mismatch ? ' Model names differ; check server aliases or the loaded model. Grades are unchanged.' : ''} Server-reported names are not independently verified.`
-    select('model-identity').classList.toggle('error-text', mismatch)
     if (!initialized) {
         select('page-title').textContent = evidence.snapshot.definition.metadata.title
-        select('page-description').textContent =
-            `${evidence.snapshot.id} · Version ${evidence.snapshot.version} · ${configuration.model}`
-        select('destination').textContent = `Endpoint: ${configuration.url}`
-        select('conditions').textContent =
-            `${plan.conversation === 'shared' ? 'Shared conversation' : 'Independent questions'} · ${plan.questionOrder} question order · ${plan.choiceOrder} choices · SKIP ${plan.allowSkip ? 'enabled' : 'disabled'}`
-        const plannedRequests = plan.questions.length
-        select('request-plan').textContent =
-            `${plan.questions.length} questions · ${plannedRequests} requests planned · ${configuration.requestTimeoutMs / 1000} s timeout per request · No retries`
-        select('scope').textContent = plan.scope === 'full' ? 'Full examination' : 'Selected subset'
-        const config = detail('Recorded configuration')
-        config.content.textContent = JSON.stringify(configuration, null, 2)
-        select('configuration').append(config.node)
+        select('page-description').textContent = configuration.model
         initialized = true
     }
+    updateText(
+        select('configuration'),
+        JSON.stringify(
+            {
+                ...configuration,
+                examination: {
+                    id: evidence.snapshot.id,
+                    version: evidence.snapshot.version,
+                    scope: plan.scope,
+                    selection: plan.selection,
+                    plannedQuestions: plan.questions.length
+                },
+                administration: {
+                    conversation: plan.conversation,
+                    questionOrder: plan.questionOrder,
+                    choiceOrder: plan.choiceOrder,
+                    allowSkip: plan.allowSkip,
+                    plannedRequests: plan.questions.length,
+                    retries: 0
+                },
+                modelReporting: {
+                    reportedModels: models,
+                    reportedRequests: reported.length,
+                    settledRequests: settledAttempts.length,
+                    mismatch,
+                    independentlyVerified: false
+                },
+                saving: {
+                    ...history.savePolicy,
+                    savedAt: history.savedAt,
+                    savedQuestions: history.savedQuestions,
+                    fullySaved: history.fullySaved
+                }
+            },
+            null,
+            2
+        )
+    )
     select('run-content').hidden = false
     select('run-state').textContent = history.status[0].toUpperCase() + history.status.slice(1)
-    const interval = history.savePolicy.checkpointEveryQuestions
-    select('save-policy').textContent =
-        interval === null
-            ? 'Save at end. Unsaved progress is lost if the server stops.'
-            : `Save every ${interval} graded questions and at the end. Only the last successful checkpoint survives an interruption.`
-    let savedMessage = 'No saved record yet.'
-    if (history.savedAt)
-        savedMessage = `Saved ${history.savedQuestions} graded questions at ${new Date(history.savedAt).toLocaleString()}.${history.fullySaved ? ' Final evidence saved.' : ' Partial checkpoint.'}`
-    if (history.saving) savedMessage = 'Saving…'
-    select('save-state').textContent = history.error ?? savedMessage
+    let saveStatus = 'Not saved yet.'
+    if (history.savedAt) saveStatus = 'Checkpoint saved.'
+    if (history.fullySaved) saveStatus = 'Results saved.'
+    if (history.saving) saveStatus = 'Saving…'
+    select('save-state').textContent = history.error ?? saveStatus
     select('save-state').classList.toggle('error-text', history.error !== null)
     select('download-run').href = `${endpoint}/download`
     select('delete-run').hidden = !history.deletable
@@ -133,41 +152,56 @@ const render = (evidence) => {
     select('start-run').hidden = !pending
     select('start-note').hidden = !pending
     select('cancel-run').hidden = !(pending || running)
+    select('run-progress-status').hidden = !(pending || running || history.settling)
     const graded = summary.counts.planned - summary.counts.unanswered
     select('progress').max = summary.counts.planned
     select('progress').value = graded
     select('progress-text').textContent =
         `${graded} of ${summary.counts.planned} questions graded${active ? ` · ${active.phase}${active.questionId === null ? '' : `: ${active.questionId}`}` : ''}`
-    select('points').textContent =
-        summary.points.finalScore === null
-            ? String(summary.points.accumulated)
-            : String(summary.points.finalScore)
-    select('points-label').textContent = summary.points.partial
-        ? 'Partial points · no final score'
-        : 'Final points'
-    select('all-correct').textContent = `${summary.points.allCorrect} all-correct points`
-    select('correct').textContent = `${summary.counts.correct} / ${summary.counts.planned}`
-    select('elapsed').textContent = seconds(summary.timing.elapsedMs)
-    select('counts').textContent =
-        `${summary.counts.correct} correct · ${summary.counts.incorrect} incorrect · ${summary.counts.skipped} skipped · ${summary.counts.unanswered} unanswered`
+    const score = summary.points.finalScore ?? summary.points.accumulated
+    const percentage =
+        summary.points.allCorrect === 0 ? NaN : (score / summary.points.allCorrect) * 100
+    const percentageText = Number.isFinite(percentage)
+        ? `${percentage.toLocaleString(undefined, { maximumFractionDigits: 1 })}%`
+        : 'percentage unavailable'
+    select('points').textContent = `${score}/${summary.points.allCorrect}`
+    select('points-label').textContent =
+        `${summary.points.partial ? 'Partial score' : 'Final score'} (${percentageText})`
+    select('correct').textContent = String(summary.counts.correct)
+    select('incorrect').textContent = String(summary.counts.incorrect)
+    select('skipped').textContent = String(summary.counts.skipped)
+    select('remaining').textContent = String(summary.counts.unanswered)
+    select('elapsed').textContent = elapsedTime(summary.timing.elapsedMs)
+    select('elapsed').title = seconds(summary.timing.elapsedMs)
     renderTermination(run)
-    select('measurement-rows').replaceChildren()
-    for (const [label, metrics] of [
-        ['Total', summary],
-        ['Questions', summary.requestPhases.question]
+    const tokenNotes = []
+    const tokenCoverage = []
+    for (const [id, label, metric] of [
+        ['input-tokens', 'Input', summary.usage.inputTokens],
+        ['output-tokens', 'Output', summary.usage.outputTokens]
     ]) {
-        const row = element('tr')
-        row.append(
-            element('th', label),
-            element('td', tokens(metrics.usage.inputTokens)),
-            element('td', tokens(metrics.usage.outputTokens)),
-            element('td', seconds(metrics.timing.requestDurationSumMs))
+        select(id).textContent =
+            metric.knownTotal === null ? 'Unavailable' : metric.knownTotal.toLocaleString()
+        tokenCoverage.push(
+            `${label}: ${metric.reportedAttempts}/${metric.attemptedRequests} requests reported.`
         )
-        select('measurement-rows').append(row)
+        if (metric.attemptedRequests > 0 && !metric.complete)
+            tokenNotes.push(
+                metric.knownTotal === null
+                    ? `${label} token total unavailable.`
+                    : `Partial ${label.toLowerCase()} token total; some requests have no reported count.`
+            )
     }
+    select('token-note').textContent = tokenNotes.join(' ')
+    select('token-note').hidden = tokenNotes.length === 0
+    select('token-coverage').textContent = tokenCoverage.join(' ')
     select('timing-detail').textContent =
-        `${summary.timing.measuredAttempts}/${summary.timing.attemptedRequests} requests timed · Median request time: ${seconds(summary.timing.medianRequestDurationMs)}`
+        `Elapsed time: ${seconds(summary.timing.elapsedMs)} | ${summary.timing.measuredAttempts}/${summary.timing.attemptedRequests} requests timed · Median request time: ${seconds(summary.timing.medianRequestDurationMs)}`
     const notes = [...evidence.annotations.map(({ message }) => message)]
+    if (mismatch)
+        notes.push(
+            'Server-reported model names differ from the requested model. Check Recorded configuration in Run details. Grades are unchanged.'
+        )
     if (!evidence.publicationSuitable)
         notes.push(
             'Credential material was removed from response evidence; this record is incomplete for publication.'
@@ -197,12 +231,14 @@ const render = (evidence) => {
                 : 'No settled request attempt.'
         )
     }
-    let message = `Run ${history.status}.`
-    if (pending) message = 'Ready for review. No model requests have been sent.'
-    else if (running) message = 'Run in progress. This page updates automatically.'
-    else if (history.settling) message = 'Run stopped. Waiting for cleanup and saving.'
-    feedback(message, run.status === 'failed')
+    select('feedback').hidden = true
+    select('refresh-controls').hidden = true
     return !history.readOnly && (running || history.settling || history.saving)
+}
+const reportIssue = (message) => {
+    feedback(message, true)
+    select('feedback').hidden = false
+    select('refresh-controls').hidden = false
 }
 const refresh = async () => {
     if (fetching) return
@@ -212,9 +248,8 @@ const refresh = async () => {
         const repeat = render(await api(endpoint))
         if (repeat) timer = setTimeout(refresh, 750)
     } catch (error) {
-        feedback(
-            `${error.message} Use Refresh to check again. A connection problem does not cancel a run.`,
-            true
+        reportIssue(
+            `${error.message} Use Refresh to check again. A connection problem does not cancel a run.`
         )
     } finally {
         fetching = false
@@ -229,10 +264,7 @@ const action = async (name) => {
         await api(`${endpoint}/${name}`, {})
         await refresh()
     } catch (error) {
-        feedback(
-            `${error.message} Use Refresh to check the current state before trying again.`,
-            true
-        )
+        reportIssue(`${error.message} Use Refresh to check the current state before trying again.`)
     } finally {
         acting = false
         select('start-run').disabled = false
@@ -254,7 +286,7 @@ select('delete-run').addEventListener('click', async () => {
         await api(`${endpoint}/delete`, {})
         location.assign('/results')
     } catch (error) {
-        feedback(`Deletion failed. ${error.message}`, true)
+        reportIssue(`Deletion failed. ${error.message}`)
     } finally {
         select('delete-run').disabled = false
     }

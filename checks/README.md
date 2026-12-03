@@ -89,6 +89,31 @@ do not add them to the core coverage denominator.
   measurements, and unavailable cost. A mismatched reported model must be visible without changing
   grades; missing names must remain unavailable. Known credential echoes must not appear in
   evidence.
+- Check the live Correct, Incorrect, Skipped, and Remaining counters before starting, during a run,
+  and after completion, failure, cancellation, or recovery. Their sum must equal planned questions;
+  an in-flight question stays Remaining until graded. Check the four-column desktop and two-column
+  mobile layouts, with points and elapsed time first and no duplicate count summary.
+- Check that score and elapsed time stay side by side and centered on mobile. Score shows
+  earned/all-correct points with a final or partial percentage label. Verify weighted and fractional
+  points, negative scores, scores above 100%, and an unavailable percentage for a zero denominator.
+- Check elapsed time at the one-minute and one-hour boundaries, including a multi-hour run. Precise
+  seconds remain in Measurement details and the tooltip; exported timing stays unchanged.
+- Confirm the Run results heading sits outside a single panel containing outcome counters, score,
+  elapsed time, token totals, measurement notices, and expandable measurement details, with dividers
+  instead of nested boxes. Score/time are largest, tokens smaller, and the token explanation is
+  collapsed. A compact status/control row precedes results. Completion appears once; Download JSON
+  and New run follow results. Refresh appears after fetch/action errors and hides after recovery.
+  Verify save and request failures remain visible, progress hides on settled runs, and collapsed Run
+  details below results retains setup, model reporting, save details, recorded configuration, and
+  Delete controls.
+- Within Run details, verify the technical setup appears once in Recorded configuration JSON,
+  including scope, selection, conversation mode, SKIP, timeout, model reporting, and save policy.
+  Check pending and settled runs, changing server-reported names and save status, missing names, and
+  model mismatch warnings. Render provider text literally and preserve downloaded evidence.
+- Check input/output token totals with complete, partial, absent, zero, and mixed reporting, before
+  dispatch and during execution. Complete totals need no notice; incomplete totals must stay visibly
+  identified. Coverage and median timing belong in collapsed Measurement details. Confirm duplicate
+  phase rows and prominent summed request time are gone while JSON retains timing evidence.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render

@@ -501,6 +501,48 @@ pending runs disappear. Running checkpoints become read-only interrupted history
 automatic continuation. Save errors identify newer evidence as memory-only and leave download
 available. Cancellation saves once after cleanup, including cancellation before start.
 
+Above the results, a compact row shows run status, save state, and the applicable Start and Cancel
+controls. Download appears below results. Progress stays visible while pending, running, or
+settling. Save failures, interruption notices, and termination/server errors remain outside
+collapsed details. Run details below the results is collapsed by default and contains the
+destination, model reporting, scope, settings, save policy and timestamp, explanatory text, and
+Delete action. Recorded configuration consolidates the technical details into one indented JSON
+display: existing configuration fields plus `examination`, `administration`, `modelReporting`, and
+`saving` groups. Model reporting and save information update with each snapshot. This is a display
+assembled from recorded evidence, not a change to the saved configuration or result-file schema.
+Model-name mismatches also retain a visible notice in the results panel. Before starting, the review
+note directs users to those destination and settings details.
+
+The progress page groups counters, score, elapsed time, and token totals in one panel beneath an
+external `Run results` heading, matching the heading treatment for Questions and outcomes. Subtle
+dividers separate metric groups. Score and elapsed time lead the panel in larger type, followed by
+Correct, Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
+snapshot. The header shows the examination title and model; examination ID and version remain in
+Recorded configuration. Completion is shown once with save status; ordinary successful snapshots do
+not add a separate feedback banner. Download JSON and New run follow the results, while Refresh
+appears when fetching or an action fails. Start, Cancel, progress, and failure notices remain above
+results when applicable. Remaining is the recorded unanswered count, including any question still
+being processed; it reaches zero only when every question has a committed grade. Failed, cancelled,
+and interrupted runs retain their ungraded remainder without implying that they will resume. The
+four counters appear in one row on larger screens and a two-column grid on mobile. Score and elapsed
+time occupy two centered columns on all screen sizes. Show points as earned/all-correct points, with
+a `Final score (percentage)` label; incomplete runs use `Partial score`. Calculate the percentage
+from points, not the count of correct answers, and display at most one decimal place. A zero
+denominator or nonfinite ratio shows `percentage unavailable`; never clamp negative scores or scores
+above 100%. The `Elapsed time` label covers the full recorded duration, including grading. Display
+seconds to two decimals below one minute, whole minutes and seconds below one hour, and whole hours
+and minutes thereafter. Exact seconds remain in Measurement details and the value tooltip; JSON
+timing is unchanged.
+
+Measurements show input and output token totals once, side by side. A short explanation of server
+reporting belongs inside collapsed Measurement details. Omit the duplicate Total/Questions phase
+rows, prominent summed request time, and unavailable-cost boilerplate. Measurement details remain
+collapsed by default and contain reporting coverage and median request time. Missing totals display
+`Unavailable`; incomplete reporting on attempted requests adds a visible notice identifying the
+affected token total. Complete reporting has no extra notice. Summed request time and individual
+attempt durations remain in JSON evidence; this presentation change does not change measurement
+collection or exported data.
+
 For a run stopped by an HTTP error, the progress page shows the status code, question number and ID,
 and the server's explanation from the attempt's sanitized provider metadata. Recognized message
 fields are `error.message`, a string `error`, and a top-level string `message`. Label this as a

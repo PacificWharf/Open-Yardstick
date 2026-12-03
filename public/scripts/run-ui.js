@@ -29,8 +29,12 @@ export const api = async (path, body) => {
     return result
 }
 export const seconds = (ms) => (ms === null ? 'Unavailable' : `${(ms / 1000).toFixed(2)} s`)
-export const tokens = (metric) =>
-    `${metric.knownTotal === null ? 'Unavailable' : metric.knownTotal.toLocaleString()} (${metric.reportedAttempts}/${metric.attemptedRequests} requests reported)`
+export const elapsedTime = (ms) => {
+    if (ms === null || ms < 60000) return seconds(ms)
+    const totalSeconds = Math.floor(ms / 1000)
+    if (totalSeconds < 3600) return `${Math.floor(totalSeconds / 60)}m ${totalSeconds % 60}s`
+    return `${Math.floor(totalSeconds / 3600)}h ${Math.floor((totalSeconds % 3600) / 60)}m`
+}
 export const feedback = (message, invalid = false) => {
     select('feedback').classList.toggle('invalid', invalid)
     select('status').textContent = message

@@ -294,6 +294,37 @@ input::file-selector-button {
     color: var(--muted);
     font-size: 13px;
 }
+.metrics.run-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.run-counts > div,
+.run-totals > div {
+    min-width: 0;
+    text-align: center;
+}
+.metrics.run-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.run-totals strong {
+    overflow-wrap: anywhere;
+}
+.route-panel.run-results-panel {
+    padding: 0;
+    overflow: hidden;
+}
+.run-results-panel > .metrics {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.run-results-panel > .metrics + .metrics,
+.run-results-details {
+    border-top: 1px solid var(--line);
+}
+.run-results-details {
+    padding: 0 22px 8px;
+}
 details {
     border-top: 1px solid var(--line);
     padding: 14px 0;
@@ -500,6 +531,28 @@ progress {
 .run-section {
     margin-top: 36px;
 }
+.run-controls {
+    margin-top: 8px;
+}
+.run-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+}
+.run-toolbar p,
+.run-toolbar .actions {
+    margin: 0;
+}
+.run-toolbar .actions {
+    margin-left: auto;
+}
+.run-controls .muted {
+    color: var(--muted);
+}
+#run-progress-status {
+    margin-top: 16px;
+}
 .table-scroll {
     overflow-x: auto;
 }
@@ -554,6 +607,21 @@ td {
         border-left: 0;
         border-top: 1px solid var(--line);
     }
+    #run-content .metrics.run-counts,
+    #run-content .metrics.run-totals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #run-content .run-counts > div + div,
+    #run-content .run-totals > div + div {
+        border-top: 0;
+    }
+    #run-content .run-counts > div:nth-child(even),
+    #run-content .run-totals > div:nth-child(even) {
+        border-left: 1px solid var(--line);
+    }
+    #run-content .run-counts > div:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
     .route-panel {
         padding: 22px;
     }
@@ -593,4 +661,34 @@ td {
         flex-direction: column;
         gap: 10px;
     }
+}
+
+/* Keep the result ahead of supporting metadata and actions on the run page. */
+.intro.run-intro {
+    padding: 28px 0 12px;
+}
+.run-intro h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 10px;
+}
+.run-intro .lede {
+    margin: 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+.run-controls + .run-section {
+    margin-top: 18px;
+}
+.run-results-panel .run-headline strong {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 650;
+}
+.run-results-panel .run-tokens strong {
+    font-size: clamp(22px, 3vw, 28px);
+}
+.run-results-details > details {
+    border-top: 0;
+}
+.run-result-actions {
+    margin-top: 20px;
 }
