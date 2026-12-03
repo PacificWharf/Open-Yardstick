@@ -23,6 +23,18 @@ server owns validation, prepared plans, endpoint communication, execution, gradi
 browser owns configuration and inspection. Format handlers own format-specific rules; endpoint
 adapters never receive answer keys. Module names are responsibility boundaries, not mandatory files.
 
+The shared header contains examination, run setup, and run history links. Wide displays show them
+inline beside the brand; viewports at 760px or narrower use a labeled hamburger button. On mobile, a
+full-height navigation drawer slides in from the right over 300ms, accompanied by a fading dim
+backdrop. It overlays the page without moving content. A close button, backdrop click, Escape, link
+selection, page restoration, or breakpoint change dismisses it. Reduced motion disables animation.
+
+The open mobile drawer has dialog semantics, moves focus to its close button, keeps Tab navigation
+inside, and makes background content inert while locking page scrolling. Closing restores background
+interaction and returns focus to a visible header control. The collapsed drawer is inert and hidden
+from assistive technology immediately, including during its closing transition. Resizing restores
+ordinary desktop links, and current-page links retain their active indication.
+
 The app listener defaults to `127.0.0.1:3636`. `HOST` and `PORT` configure its listening address and
 port; these are distinct from the model server address. The browser proposes `localhost:8080` for
 the model server, but does not contact it automatically. Verify the destination and scope before

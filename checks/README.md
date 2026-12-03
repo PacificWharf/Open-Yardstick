@@ -66,6 +66,15 @@ a controlled loopback server with supplied model lists and replies. Real-model r
 separate authorization of the destination and request scope. Keep route and browser checks manual;
 do not add them to the core coverage denominator.
 
+- Check shared header navigation on all pages: inline links on wide displays and a centered
+  hamburger at 760px and below. Mobile opens a full-height right drawer with a dimmed backdrop,
+  preserving page layout. Verify current-page highlighting, 44px controls, close button, backdrop
+  dismissal, Escape, link selection, and page restoration. Focus enters the drawer and Tab/Shift+Tab
+  stay inside; background content is inert and page scrolling is locked. Closing restores focus and
+  background interaction immediately. Resize across the breakpoint in both directions, including
+  while open: desktop links stay reachable and focus never remains on a hidden control. Check smooth
+  open/close and rapid reversals, reduced motion, and short-viewport menu scrolling.
+
 - Verify the initial setup shows only server address, optional API key, and **Load Models**.
   Exercise one model, multiple models, an empty list, authentication failure, malformed discovery, a
   timeout, and an oversized response. Check error color and placement, **Connection options**, and
