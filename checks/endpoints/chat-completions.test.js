@@ -58,36 +58,26 @@ describe('Chat Completions request boundary', () => {
         assert.equal(result.error, null)
     })
 
-    test('connects prepared smoke introductions, answers and grading through the local stub', async (context) => {
+    test('connects prepared smoke system instructions, answers and grading through the local stub', async (context) => {
         const source = await readFile(new URL('../../tests/smoke.json', import.meta.url), 'utf8')
         const prepared = prepareExamination(source)
         const answers = ['Abraham Lincoln', 'Na', 'grey', 'C', 'A', 'D', '-5', '6', '1.75', '2.5']
         let call = 0
         const stub = await startStub(context, (_request, response) => {
-            const answer =
-                call % 2 === 0 ? ' Fixture acknowledgment\n' : answers[Math.floor(call / 2)]
+            const answer = answers[call]
             call += 1
             jsonResponse(response, reply(answer))
         })
         let points = 0
         for (const [index, question] of prepared.plan.questions.entries()) {
-            const intro = await requestChatCompletion({
-                model: settings.model,
-                url: stub.url,
-                messages: [{ role: 'user', content: prepared.prompts.introduction }]
-            })
-            assert.equal(intro.error, null)
             const result = await requestChatCompletion({
                 model: settings.model,
                 url: stub.url,
-                messages: buildQuestionMessages(prepared.prompts, index, intro.rawAnswer)
+                messages: buildQuestionMessages(prepared.prompts, index)
             })
             assert.equal(result.error, null)
-            assert.equal(
-                result.attempt.requestBody.messages[1].content,
-                ' Fixture acknowledgment\n'
-            )
-            assert.equal(result.attempt.requestBody.messages.length, 3)
+            assert.equal(result.attempt.requestBody.messages[0].content, prepared.prompts.system)
+            assert.equal(result.attempt.requestBody.messages.length, 2)
             const grade = await gradeStandard({
                 question: prepared.snapshot.definition.questions[question.questionId],
                 scoring: question.scoring,
@@ -377,7 +367,7 @@ describe('Chat Completions request boundary', () => {
             { messages: [] },
             { messages: new Array(1) },
             { messages: [null] },
-            { messages: [{ role: 'system', content: 'unsupported' }] },
+            { messages: [{ role: 'tool', content: 'unsupported' }] },
             { messages: [{ role: 'user', content: [] }] },
             { messages: [{ role: 'user', content: 'text', answer: 'key' }] },
             { generationParameters: [] },

@@ -93,23 +93,13 @@ export const summarizeRun = (run, allCorrectPoints, inFlightPhase = null) => {
             }
         }
     }
-    const introductions = run.introductions.flatMap(({ attempts }) => attempts)
     const questions = run.questions.flatMap(({ attempts }) => attempts)
-    const introMetrics = measurements(
-        introductions,
-        Number(inFlightPhase === 'introduction'),
-        '/run/summary/requestPhases/introduction'
-    )
     const questionMetrics = measurements(
         questions,
         Number(inFlightPhase === 'question'),
         '/run/summary/requestPhases/question'
     )
-    const overall = measurements(
-        [...introductions, ...questions],
-        Number(inFlightPhase !== null),
-        '/run/summary'
-    )
+    const overall = measurements(questions, Number(inFlightPhase !== null), '/run/summary')
     const completed = run.status === 'completed'
     return {
         summary: {
@@ -129,7 +119,7 @@ export const summarizeRun = (run, allCorrectPoints, inFlightPhase = null) => {
             },
             ...overall,
             timing: { ...overall.timing, elapsedMs: run.durationMs },
-            requestPhases: { introduction: introMetrics, question: questionMetrics }
+            requestPhases: { question: questionMetrics }
         },
         annotations
     }

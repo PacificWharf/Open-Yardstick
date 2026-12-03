@@ -2,16 +2,18 @@
 
 **Status:** Proposed `open-yardstick-results-1` export contract. The offline preparation API
 implements examination snapshots and presentation plans. The single-examination runner now retains
-run, introduction, question, and attempt evidence with summaries. Its internal snapshots are not
-complete comparison exports; comparison export/import is not implemented. Browser inspection and the
-run API expose evidence without converting it to this proposed comparison format. This document
-specifies JSON records, not a new dependency or a requirement to add JSON Schema infrastructure.
-Examples are illustrative structure or hand-derived fixture outcomes, not model benchmark evidence.
+run, question, and attempt evidence with summaries. Its internal snapshots are not complete
+comparison exports; comparison export/import is not implemented. Browser inspection and the run API
+expose evidence without converting it to this proposed comparison format. This document specifies
+JSON records, not a new dependency or a requirement to add JSON Schema infrastructure. Examples are
+illustrative structure or hand-derived fixture outcomes, not model benchmark evidence.
 
 The implemented, separate [single-run history artifact](local-run-history.md),
 `open-yardstick-run-1`, supports end-of-run saves, optional checkpoints, and manual download. It
-preserves runner snapshots and interruption metadata without claiming this comparison export format
-is implemented.
+preserves runner evidence and interruption metadata in a compact layout without claiming this
+comparison export format is implemented. Its exact schema is specified in the linked local-history
+contract: it stores messages and configuration once and reconstructs expanded request evidence on
+load. The proposed comparison structures below are not the current single-run download layout.
 
 See [administration](administration.md), [test formats](test-formats.md), [prompts](prompts.md), and
 [methodology](methodology.md).
@@ -184,17 +186,10 @@ grading defaults for a shared plan. Import validation checks this consistency.
 | `termination`                        | Termination object below, or null                              |
 | `summary`                            | Summary object below                                           |
 
-Each run also requires `introductions`, an array of introduction records in execution order. Each
-record contains `introductionId` (UUID), `questionId` (null for the one shared introduction; the
-associated selected ID for an independent introduction), `attempts` (zero or one standard attempt),
-and `rawReply` (the exact returned string or null). No grading, outcome, or points fields exist on
-an introduction. Record empty replies as empty strings, not null. Create a record when its exchange
-begins; a not-yet-started exchange need not have a record.
-
-A question record contains `introductionId` (reference to its introduction, or null before that
-exchange begins), `questionId`, `attempts` (array of zero or one attempt), `rawAnswer` (string or
-null), `gradingInput` (trimmed string or null), `grading` (object or null), `outcome` (`correct`,
-`incorrect`, `skipped`, or null), and `points` (finite number or null).
+A question record contains `questionId`, `attempts` (zero or one attempt), `rawAnswer` (string or
+null), `gradingInput` (trimmed string or null), `grading` (object or null), `outcome` (correct,
+incorrect, skipped, or null), and `points` (finite number or null). There are no introduction
+records or introduction references.
 
 A grading object contains `rule` (`pattern`, `integer`, `float`, `choice`, `empty-answer`, or
 `skip`), `reason` (stable code such as `match`, `mismatch`, `invalid-syntax`, `disabled-skip`,
@@ -230,14 +225,8 @@ no end. Nonterminal exports are snapshots for inspection, not resumable jobs or 
 | `cost`                 | Cost object below                                                              |
 | `error`                | `{ "code": string, "message": string }` or null                                |
 
-Attempt records have the same evidence and measurement fields for introductions and questions. Their
-parent record identifies the phase. Introductory replies never enter the grading fields. For a
-failed/cancelled introduction, run termination additionally records `introductionId`; use null for
-that field on a question-phase termination. Its `questionId` is null for a shared introduction and
-the associated question ID for an independent introduction. Question attempts remain empty if
-failure occurs before the question is sent. Successful completed runs require one successful
-introduction in shared mode or one per selected question in independent mode, with matching history
-references. A successfully received empty introductory string is not an incorrect grade.
+Each attempt belongs to a question. Its request starts with system instructions, followed by the
+question and, in shared mode, prior question/answer history. No acknowledgment is generated.
 
 The response object contains:
 
@@ -273,12 +262,10 @@ categories. Exclude duplicate token charges.
 
 ## Summary and invariants
 
-All run-level request, timing, usage, and cost aggregates include both introduction and question
-attempts. Grade counts and rates include examination questions only. Each summary additionally
-contains `requestPhases`, an object with `introduction` and `question` entries. Each entry contains
-`usage`, `timing`, and `cost` using the same metric fields and coverage rules as the run summary;
-phase timing omits `elapsedMs`, which belongs to the entire run. Thus setup overhead is separately
-inspectable and is not silently excluded or counted twice in total consumption.
+Run-level request, timing, usage, and cost aggregates include question attempts only.
+`requestPhases` contains a single `question` entry with usage, timing, and cost measurements. Phase
+timing omits `elapsedMs`, which belongs to the entire run. System instruction tokens are included in
+each request's usage; there is no separate setup completion.
 
 A run summary contains:
 

@@ -3,7 +3,6 @@ import { select, element, detail, api, feedback, seconds, tokens } from './run-u
 const runId = location.pathname.split('/').at(-1)
 const endpoint = `/api/runs/${encodeURIComponent(runId)}`
 const questions = new Map()
-const introductions = new Map()
 let initialized = false
 let timer
 let fetching = false
@@ -52,14 +51,42 @@ const replyText = (value, missing, empty) => {
     if (value === null) return missing
     return value === '' ? empty : value
 }
+const renderTermination = (run) => {
+    const { termination } = run
+    const notice = select('termination')
+    const serverMessage = select('server-error')
+    notice.hidden = termination === null
+    notice.textContent = ''
+    serverMessage.hidden = true
+    serverMessage.textContent = ''
+    if (termination === null) return
+    const index = run.questions.findIndex(({ questionId }) => questionId === termination.questionId)
+    const question =
+        termination.questionId === null
+            ? ''
+            : ` Question${index < 0 ? '' : ` ${index + 1}`} (${termination.questionId}).`
+    notice.textContent = `${termination.message}${question}`
+    if (termination.code !== 'http_error') return
+    const response = run.questions[index]?.attempts.at(-1)?.response
+    if (response?.classification !== 'http_error') return
+    notice.textContent = `The server returned an error (HTTP ${response.httpStatus}). Examination stopped.${question}`
+    // These fields have already passed the adapter's credential sanitization boundary.
+    const metadata = response.providerMetadata
+    const message = [metadata.error?.message, metadata.error, metadata.message].find(
+        (value) => typeof value === 'string' && value.trim()
+    )
+    const text = message?.trim()
+    serverMessage.textContent = text
+        ? `Server message: ${text.slice(0, 1000)}${text.length > 1000 ? '… (truncated; see exact response evidence below)' : ''}`
+        : 'No readable server error message was available. See the question’s exact request and response evidence below.'
+    serverMessage.hidden = false
+}
 const render = (evidence) => {
     const { run, plan, configuration, active, history } = evidence
     const { summary } = run
     const pending = !history.readOnly && run.status === 'pending'
     const running = !history.readOnly && run.status === 'running'
-    const settledAttempts = [...run.introductions, ...run.questions].flatMap(
-        (record) => record.attempts
-    )
+    const settledAttempts = run.questions.flatMap((record) => record.attempts)
     const reported = settledAttempts
         .map((attempt) => attempt.response.returnedModel)
         .filter((model) => typeof model === 'string' && model.trim())
@@ -75,8 +102,7 @@ const render = (evidence) => {
         select('destination').textContent = `Endpoint: ${configuration.url}`
         select('conditions').textContent =
             `${plan.conversation === 'shared' ? 'Shared conversation' : 'Independent questions'} · ${plan.questionOrder} question order · ${plan.choiceOrder} choices · SKIP ${plan.allowSkip ? 'enabled' : 'disabled'}`
-        const plannedRequests =
-            plan.conversation === 'shared' ? plan.questions.length + 1 : plan.questions.length * 2
+        const plannedRequests = plan.questions.length
         select('request-plan').textContent =
             `${plan.questions.length} questions · ${plannedRequests} requests planned · ${configuration.requestTimeoutMs / 1000} s timeout per request · No retries`
         select('scope').textContent = plan.scope === 'full' ? 'Full examination' : 'Selected subset'
@@ -124,14 +150,10 @@ const render = (evidence) => {
     select('elapsed').textContent = seconds(summary.timing.elapsedMs)
     select('counts').textContent =
         `${summary.counts.correct} correct · ${summary.counts.incorrect} incorrect · ${summary.counts.skipped} skipped · ${summary.counts.unanswered} unanswered`
-    select('termination').hidden = run.termination === null
-    select('termination').textContent = run.termination
-        ? `${run.termination.message}${run.termination.questionId === null ? '' : ` Question: ${run.termination.questionId}`}`
-        : ''
+    renderTermination(run)
     select('measurement-rows').replaceChildren()
     for (const [label, metrics] of [
         ['Total', summary],
-        ['Introductions', summary.requestPhases.introduction],
         ['Questions', summary.requestPhases.question]
     ]) {
         const row = element('tr')
@@ -174,31 +196,6 @@ const render = (evidence) => {
                 ? JSON.stringify(record.attempts, null, 2)
                 : 'No settled request attempt.'
         )
-    }
-    for (const record of run.introductions) {
-        if (!introductions.has(record.introductionId)) {
-            const card = element('article', undefined, 'question')
-            const reply = element('pre')
-            const attempts = detail('Exact introduction request and response')
-            card.append(
-                element(
-                    'h3',
-                    record.questionId === null
-                        ? 'Shared introduction'
-                        : `Introduction for ${record.questionId}`
-                ),
-                reply,
-                attempts.node
-            )
-            select('run-introductions').append(card)
-            introductions.set(record.introductionId, { reply, attempts: attempts.content })
-        }
-        const card = introductions.get(record.introductionId)
-        updateText(
-            card.reply,
-            replyText(record.rawReply, 'No reply received.', '(Empty reply; not graded.)')
-        )
-        updateText(card.attempts, JSON.stringify(record.attempts, null, 2))
     }
     let message = `Run ${history.status}.`
     if (pending) message = 'Ready for review. No model requests have been sent.'

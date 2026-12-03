@@ -44,19 +44,20 @@ checkpoints. Set the policy before starting and keep it fixed for that run. Each
 to end-only; this preference is not saved in browser storage in this increment.
 
 Count questions with committed outcomes, including correct, incorrect, and skipped answers.
-Introductions, attempts, unanswered questions, and grading-processing failures do not count. At each
-multiple of N, save a complete accumulated snapshot before dispatching another request. Always save
-the settled terminal snapshot even if the next threshold has not been reached. If the last question
-also reaches a threshold, coalesce that checkpoint into the terminal save. For a completed
-1,000-question run with N equal to 100, this means ten run snapshots; with the default policy it
-means one. An interval exceeding the question count results in only the terminal save.
+Attempts, unanswered questions, and grading-processing failures do not count. At each multiple of N,
+save a complete accumulated snapshot before dispatching another request. Always save the settled
+terminal snapshot even if the next threshold has not been reached. If the last question also reaches
+a threshold, coalesce that checkpoint into the terminal save. For a completed 1,000-question run
+with N equal to 100, this means ten run snapshots; with the default policy it means one. An interval
+exceeding the question count results in only the terminal save.
 
-Each save serializes the in-memory snapshot without rereading the previous file. It replaces the
-whole accumulated record, including growing shared-conversation evidence; it is not an incremental
-write. Serialize saves so an older snapshot cannot replace a newer one. Write a temporary sibling
-file, flush and close it, then atomically replace the run file. Preserve the last complete file when
-replacement fails. Temporary files are not history records. Atomic replacement reduces partial-file
-risk; it does not guarantee zero loss on power failure or disk failure.
+Each save serializes a compact form of the in-memory evidence without rereading the previous file.
+It replaces the whole accumulated record; it is not an incremental write. Shared conversation
+messages are stored once rather than repeated inside later requests. Serialize saves so an older
+snapshot cannot replace a newer one. Write a temporary sibling file, flush and close it, then
+atomically replace the run file. Preserve the last complete file when replacement fails. Temporary
+files are not history records. Atomic replacement reduces partial-file risk; it does not guarantee
+zero loss on power failure or disk failure.
 
 Check storage configuration before allowing a run to start and reject known-unavailable storage. Do
 not create an initial run checkpoint merely to test writability. Preflight checks cannot guarantee
@@ -114,21 +115,84 @@ the still-proposed `open-yardstick-results-1` comparison envelope: a local histo
 pretend to contain a comparison schedule or publication metadata that was never collected. The same
 single-run format is used for history and manual downloads.
 
-| Field                | Meaning                                                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `resultFormat`       | Exact string `open-yardstick-run-1`                                                                                                                                             |
-| `runId`              | UUID matching `evidence.run.runId`                                                                                                                                              |
-| `recordedAt`         | UTC timestamp when this record was assembled; not proof that a write succeeded                                                                                                  |
-| `checkpointSequence` | Nonnegative safe integer, increasing for each new record for this run                                                                                                           |
-| `savePolicy`         | `{ checkpointEveryQuestions: null }` for end-only, or a positive safe integer interval                                                                                          |
-| `application`        | Name, version, runtime version, and nullable source revision/dirty-state metadata                                                                                               |
-| `evidence`           | Complete sanitized runner snapshot: configuration, examination snapshot, plan, run, active phase, grading conditions, annotations, redactions, and publication-suitability flag |
-| `recovery`           | Null, or `{ kind: "interrupted", detectedAt, checkpointSequence }` identifying the last running checkpoint recovered                                                            |
+This is an approved early-development reset of that identifier. Previous expanded-snapshot files are
+incompatible and are not migrated, regraded, or silently reinterpreted. Leave them untouched and
+report them through the same unreadable-history mechanism as other incompatible files. Examination
+definitions remain `standard-1`; compaction does not change prompt wording, administration, or
+grades.
+
+The file presents the recorded summary near the top and stores the supporting evidence once. Object
+order is for readability; consumers must address fields by name.
+
+| Field                | Meaning                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `resultFormat`       | Exact string `open-yardstick-run-1`                                                                                  |
+| `runId`              | UUID identifying the run                                                                                             |
+| `summary`            | Recorded counts, points, rates, token usage, timing, and cost; no duplicate question-phase summary                   |
+| `recordedAt`         | UTC assembly time; not proof that a write succeeded                                                                  |
+| `checkpointSequence` | Nonnegative safe integer, increasing for each new record                                                             |
+| `savePolicy`         | `{ checkpointEveryQuestions: null }` for end-only, or a positive safe integer interval                               |
+| `application`        | Name, version, runtime version, and nullable source revision/dirty-state metadata                                    |
+| `evidence`           | Compact configuration, examination source, plan, messages, question records, grading settings, and diagnostics       |
+| `recovery`           | Null, or `{ kind: "interrupted", detectedAt, checkpointSequence }` identifying the last running checkpoint recovered |
+
+Within `evidence`:
+
+- `configuration` records the model, endpoint, generation parameters, adapter/prompt/grader
+  identifiers, and limits once. No attempt repeats these settings.
+- `snapshot` retains the exact `sourceText`, fingerprint, identity, and source metadata. It does not
+  repeat a parsed `definition`; loading parses the retained source. No external exam file is needed.
+- `plan` retains selection and administration settings. Its ordered questions and question sequence
+  are recovered from the ordered run question records instead of stored again.
+- `prompts.system` stores the system instructions once. Each ordered `run.questions` record stores
+  its exact rendered `prompt` and `presentation` (prepared choices and effective scoring), as well
+  as its ID, raw answer, grading input, grading outcome, points, and attempts. Pending or unanswered
+  questions retain their prepared prompt but never acquire invented answer/attempt evidence.
+- Run identity references come from the enclosing record, configuration, and plan. The unanswered
+  question list is derived from null outcomes rather than duplicated. Run lifecycle, timestamps,
+  duration, and termination remain recorded evidence.
+- `gradingDefaults` contains grading-condition properties common to all recorded conditions.
+  `gradingProfiles` stores distinct differences; each question's `gradingProfile` is a profile index
+  or null when no grading conditions were recorded. Expanding a profile restores the original
+  conditions and question reference without grading the answer again.
+- `usageMappings` contains distinct adapter interpretation strings. Each attempt's `usage.mapping`
+  is an index into that list. Nullable normalized measurements remain recorded values; loading does
+  not reinterpret provider counts under new adapter rules.
+- Active phase, annotations, redactions, and publication-suitability state remain explicit.
+
+An attempt retains its status, timing, error, original `response.bodyText`, body-completeness flag,
+selected normalized response fields, normalized usage, and cost. It does not store `requestBody`,
+copied `response.providerMetadata`, or copied `usage.providerUsage` by default. Provider metadata
+and provider usage are available by parsing the retained body for inspection. When those original
+sanitized fields cannot be recovered exactly from the body, an optional `providerEvidence` object
+retains `providerMetadata` and `providerUsage`. This includes the case where credential handling
+omitted the raw body but retained safe parsed evidence. Never restore redacted credentials to make
+reconstruction possible.
+
+Keep each original response body once, including malformed or partial text. Body text is exact only
+after the existing credential-handling boundary: where that policy omits unsafe raw text, retain
+null and the redaction record. Do not serialize parsed JSON and label it the original body.
+Extracted answers and normalized measurements intentionally coexist with raw bodies so results
+remain readable without understanding a provider's response format.
+
+### Reconstructing inspection evidence
+
+For each settled attempt, reconstruct its request from the saved configuration, system instructions,
+exact question prompt, and conversation mode. Independent requests contain system instructions and
+the current user question. Shared requests additionally contain each preceding question and its
+actual answer in order. Do not regenerate question text using the current prompt template,
+substitute an answer key, or summarize previous replies. The serializer must verify that this
+reconstruction matches the recorded request before discarding the repeated request body.
+
+Loading expands this compact representation into the existing inspection snapshot. Parse the
+examination source and provider bodies as data only; restore references, prepared plans, grading
+conditions, and the question-only phase summary. Expansion never changes a recorded grade, sends a
+request, or converts an inspection snapshot into a runnable preparation.
 
 Effective history status is `interrupted` when recovery is present; otherwise it is the saved
-execution status. Recovery does not mutate `evidence.run.status`. Within `evidence`, diagnostic and
-redaction targets retain their existing snapshot-relative meanings. Application metadata must use
-null for unavailable source revision information rather than guessing it.
+execution status. Recovery does not mutate `evidence.run.status`. Diagnostic and redaction targets
+retain their existing meanings relative to the **expanded inspection snapshot**, not the compact
+file's JSON paths. Application metadata must use null for unavailable source revision information.
 
 Validate the exact identifier, field types, IDs/references, examination fingerprint, presentation
 mappings, lifecycle, and count/point consistency before displaying saved records as valid. Preserve
@@ -160,11 +224,16 @@ failure without removing the visible entry. A previously downloaded copy is unaf
 
 Use supplied-answer fixtures and controlled local endpoints, not paid or real-model runs. Verify
 zero run-file writes before termination under the default policy, exact N-question boundaries, skip
-counting, non-counted introductions and failed processing, final-threshold coalescing, invalid
-intervals, and intervals exceeding examination length. Verify checkpoint recovery, absence of
-history before the first save, cancellation cleanup, unavailable storage, checkpoint and
-terminal-save failures, stale-write prevention, corrupt/unsupported files, credential exclusion, and
-deletion failures. Validate download round trips through the file validator without adding a browser
-import feature. Exercise replacement behavior on the supported Windows runtime. Core serialization
-and persistence checks use Node's built-in test runner; Express-route and browser verification
-remain manual under the existing testing policy.
+counting, non-counted failed processing, final-threshold coalescing, invalid intervals, and
+intervals exceeding examination length. Verify checkpoint recovery, absence of history before the
+first save, cancellation cleanup, unavailable storage, checkpoint and terminal-save failures,
+stale-write prevention, corrupt/unsupported files, credential exclusion, and deletion failures.
+Validate download round trips through the file validator without adding a browser import feature.
+Verify that reconstructed requests have exactly the original messages and generation settings in
+both conversation modes, including shuffled presentations and raw prior answers. Preserve original
+response text exactly after credential handling, including malformed JSON and incomplete bodies.
+Check that snapshot parsing and evidence expansion do not regenerate prompts or regrade results.
+Reject unknown fields, incompatible layouts, invalid references, and inconsistent summaries.
+Exercise replacement behavior on the supported Windows runtime. Core serialization and persistence
+checks use Node's built-in test runner; Express-route and browser verification remain manual under
+the existing testing policy.

@@ -1,5 +1,5 @@
 import { createExaminationRun } from '../runner.js'
-import { createRecord, validateSavePolicy } from './record.js'
+import { createRecord, expandRecord, validateSavePolicy } from './record.js'
 
 export const createRunHistory = async (store, application, dependencies = {}) => {
     const entries = new Map()
@@ -28,18 +28,14 @@ export const createRunHistory = async (store, application, dependencies = {}) =>
             saving: false,
             settling: false,
             saved: saved.recordedAt,
-            savedQuestions:
-                saved.evidence.run.summary.counts.planned -
-                saved.evidence.run.summary.counts.unanswered
+            savedQuestions: saved.summary.counts.planned - saved.summary.counts.unanswered
         })
     }
     const get = (id) => {
         const entry = entries.get(id)
         if (!entry) return null
         const evidence =
-            entry.handle === null
-                ? structuredClone(entry.record.evidence)
-                : entry.handle.getSnapshot()
+            entry.handle === null ? expandRecord(entry.record).evidence : entry.handle.getSnapshot()
         const terminal = !['pending', 'running'].includes(evidence.run.status)
         return {
             ...evidence,
@@ -81,9 +77,9 @@ export const createRunHistory = async (store, application, dependencies = {}) =>
         }
         const persist = async (evidence) => {
             entry.saving = true
-            const record = createRecord(evidence, entry.policy, entry.sequence, application)
-            entry.sequence += 1
             try {
+                const record = createRecord(evidence, entry.policy, entry.sequence, application)
+                entry.sequence += 1
                 await store.save(record)
                 entry.saved = record.recordedAt
                 entry.savedQuestions = evidence.run.questions.filter(

@@ -232,16 +232,14 @@ Label subset results explicitly and retain the actual question selection and seq
 
 ### Conversation context
 
-- **Independent:** Each question starts a fresh introductory exchange, followed by the question with
-  that introduction and actual ungraded reply as context. No earlier examination questions or
-  answers are included.
-- **Shared conversation:** One introductory exchange precedes the questions. Questions are asked
-  sequentially, retaining the introduction, its ungraded reply, earlier questions, and the model's
-  own answers.
+- **Independent:** Every request contains system instructions and the current question, with no
+  previous question or answer.
+- **Shared conversation:** Every request contains system instructions, earlier questions and actual
+  model answers, then the current question.
 
-Messages use the [plain-text prompt template](docs/prompts.md). Introductory replies are preserved
-but never graded for agreement or understanding. Include introduction requests in total time, token
-usage, and available cost, with separate introduction measurements.
+Messages use the [plain-text prompt template](docs/prompts.md). No preliminary acknowledgment is
+requested. Each question uses one completion request; system instructions contribute to that
+request's input tokens. The endpoint's chat template must support system messages.
 
 Shared-conversation runs must not feed grades, corrected answers, or reviewer observations back to
 the model. Each model accumulates its own response history.
@@ -327,15 +325,15 @@ full examination.
 
 Correctness is one part of a result. Record the resources required to achieve it.
 
-| Measurement                 | Intended record                                                           |
-| --------------------------- | ------------------------------------------------------------------------- |
-| Response time               | Elapsed time from sending a request to receiving its complete response.   |
-| Input tokens                | Provider-reported input usage for each request.                           |
-| Output tokens               | Provider-reported generated-token usage for each request.                 |
-| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them.                      |
-| Request attempts            | Introduction and question calls, recorded separately; neither is retried. |
-| Completion status           | Normal completion, applicable limits, or request errors.                  |
-| Estimated cost              | An estimate based on available usage and a declared price schedule.       |
+| Measurement                 | Intended record                                                         |
+| --------------------------- | ----------------------------------------------------------------------- |
+| Response time               | Elapsed time from sending a request to receiving its complete response. |
+| Input tokens                | Provider-reported input usage for each request.                         |
+| Output tokens               | Provider-reported generated-token usage for each request.               |
+| Reasoning and cached tokens | Separate breakdowns when the endpoint supplies them.                    |
+| Request attempts            | One completion per question, including system instructions; no retries. |
+| Completion status           | Normal completion, applicable limits, or request errors.                |
+| Estimated cost              | An estimate based on available usage and a declared price schedule.     |
 
 Preserve available endpoint response data for inspection, including usage and completion metadata.
 Normalize usage without double-counting nested breakdowns. Missing measurements remain unavailable;
@@ -456,6 +454,15 @@ failed checkpoint stops further model requests. See the
 The browser stores only the last reviewed connection preferences in local storage. Save policy
 defaults to end-only on every setup. Importing downloaded result files is deferred.
 
+Saved history and downloads use one self-contained JSON file with a summary near the top. The file
+stores the original examination source, run configuration, and system instructions once, followed by
+ordered question evidence. Exact question prompts and actual answers reconstruct the submitted
+conversation without repeating earlier messages inside every request. Original response bodies,
+including malformed or partial bodies, remain available alongside extracted answers and normalized
+measurements. No answer is regraded when a file is opened. This early-development format change does
+not migrate previous result files; incompatible files remain untouched and appear as unreadable
+history entries.
+
 API keys, authorization headers, and other credentials must remain transient. Exclude them from
 browser persistence, saved configurations, logs, and exported result files.
 
@@ -505,8 +512,7 @@ server only when requested; examination requests begin only after **Start run**.
    end-only default, or enable **Save every N questions** and enter a positive integer interval.
 4. Click **Review run**. This validates and prepares a pending run without sending examination
    requests. Inspect the endpoint, model, question scope, presentation, and request count, then
-   click **Start run**. Ten smoke questions use 20 requests in independent mode or 11 in shared
-   mode, including ungraded introductions.
+   click **Start run**. Ten smoke questions use ten requests in either conversation mode.
 5. Inspect progress, scores, raw replies, grading details, request/response evidence, token
    coverage, and timing. **Cancel run** stops a pending or active run while preserving committed
    grades and partial evidence. Failed and cancelled runs have no final score. Closing the page does
@@ -527,9 +533,9 @@ and disables the model dropdown but keeps it visible; unchecking it re-enables t
 Editing the server address or API key hides settings and clears the model selection. Editing
 endpoint paths also invalidates the selection and restores **Load Models**.
 
-The request timeout defaults to **300 seconds per complete response**, separately for introductions
-and questions, not for the whole run. **Use a custom request timeout** reveals a seconds input;
-unchecking it restores 300 seconds. Discovery has a separate fixed 10-second deadline.
+The request timeout defaults to **300 seconds per complete response**, for each question, not for
+the whole run. **Use a custom request timeout** reveals a seconds input; unchecking it restores 300
+seconds. Discovery has a separate fixed 10-second deadline.
 
 Successfully reviewing a run remembers the server address, resolved chat endpoint, and override
 checkbox in browser local storage. Old saved endpoint URLs migrate into these fields. Model names,

@@ -12,11 +12,10 @@ const question = (outcome, points, attempts = [], tentative = null) => ({
     attempts,
     grading: outcome === null ? null : { tentative }
 })
-const run = (questions, introductions = [], status = 'completed') => ({
+const run = (questions, extraAttempts = [], status = 'completed') => ({
     status,
     durationMs: 20,
-    questions,
-    introductions: introductions.map((item) => ({ attempts: [item] }))
+    questions: [...questions, ...extraAttempts.map((item) => question(null, null, [item]))]
 })
 
 describe('Run summaries', () => {
@@ -95,10 +94,7 @@ describe('Run summaries', () => {
         assert.equal(summary.timing.requestDurationSumMs, 18)
         assert.equal(summary.timing.medianRequestDurationMs, 6)
         assert.equal(summary.timing.elapsedMs, 20)
-        assert.equal(summary.requestPhases.question.timing.medianRequestDurationMs, 8)
-        assert.equal(summary.requestPhases.introduction.usage.inputTokens.knownTotal, 0)
-        assert.equal(summary.requestPhases.introduction.usage.inputTokens.complete, true)
-        assert.ok(!Object.hasOwn(summary.requestPhases.introduction.timing, 'elapsedMs'))
+        assert.equal(summary.requestPhases.question.timing.medianRequestDurationMs, 6)
         assert.deepEqual(summary.cost, {
             knownAmount: null,
             currency: null,
@@ -117,7 +113,6 @@ describe('Run summaries', () => {
         assert.equal(summary.timing.medianRequestDurationMs, null)
         assert.equal(summary.timing.measuredAttempts, 0)
         assert.equal(summary.requestPhases.question.timing.attemptedRequests, 1)
-        assert.equal(summary.requestPhases.introduction.timing.attemptedRequests, 0)
     })
     test('annotates token precision overflow and duration overflow without invalid JSON', () => {
         const state = run([

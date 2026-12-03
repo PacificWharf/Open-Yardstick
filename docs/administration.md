@@ -54,7 +54,7 @@ connection details in local run configuration and inspect exports before publica
 | Request timeout       | `300000` ms              | Positive finite integer, configurable and recorded    |
 | Generation parameters | Omitted                  | Send only explicitly selected parameters; record them |
 | History management    | None                     | No shortening, summarizing, restart, or resume        |
-| Retries               | None                     | No retry of introduction or question requests         |
+| Retries               | None                     | No retry of question requests                         |
 
 Repeats, model concurrency, and battery scheduling describe the proposed comparison contract; the
 implemented setup creates one run and exposes no scheduler or repeat controls.
@@ -105,13 +105,13 @@ The return value and its nested records are frozen:
   sequence, conversation/SKIP settings, randomization description, and effective scoring and choice
   mappings for each selected question. Snapshot and plan records follow the corresponding structures
   in the result contract; they do not constitute a comparison export.
-- `prompts`: the prompt version, conversation mode, introduction text, and ordered
+- `prompts`: the prompt version, conversation mode, system instructions text, and ordered
   `{ questionId, content }` question messages, constructed from explicitly allowed fields.
 - `allCorrectPoints`: the sum in prepared question order. Preparation checks both this total and the
   worst-case absolute score bound in that order, in addition to complete-definition validation;
   reordered Number additions can round differently at the finite range boundary.
-- `plannedRequestCount`: N + 1 for shared mode or 2N for independent mode. This is a plan, not an
-  observed request count or measurement.
+- `plannedRequestCount`: N in either conversation mode. This is a plan, not an observed request
+  count or measurement.
 
 For example, prepare a shared two-question subset and assemble its second request using supplied
 fixture replies:
@@ -124,19 +124,14 @@ const prepared = prepareExamination(sourceText, {
     selection: { mode: 'ids', requestedIds: ['E4B921', 'B832F1'] },
     conversation: 'shared'
 })
-const introductionMessages = [{ role: 'user', content: prepared.prompts.introduction }]
-const questionMessages = buildQuestionMessages(prepared.prompts, 1, 'Supplied introductory reply', [
-    'C'
-])
+const questionMessages = buildQuestionMessages(prepared.prompts, 1, ['C'])
 ```
 
-The example sends nothing. The runner obtains real replies and supplies them for the correct
-model/run. `buildQuestionMessages` is stateless: it accepts a zero-based prepared question index,
-that conversation's actual introductory string reply, and preceding raw answer strings. Shared mode
-requires exactly one answer for every earlier prepared question. Independent mode requires no
-preceding answers and a fresh introductory reply for each question. Missing/non-string replies and
-incomplete, extra, or sparse answer lists are rejected; explicit empty strings are preserved. The
-function cannot verify reply provenance or perform the introductory exchange itself.
+The example sends nothing. The runner supplies actual preceding answers for this model/run.
+`buildQuestionMessages(prompts, questionIndex, previousAnswers = [])` is stateless. Shared mode
+requires exactly one raw string for each earlier question; independent mode requires an empty list.
+Incomplete, extra, non-string, and sparse answer lists are rejected. Empty strings are preserved.
+Every request starts with `prompts.system` as a system message.
 
 To grade a reply, pass the corresponding snapshot question and prepared scoring to `gradeStandard`,
 with `allowSkip: prepared.plan.allowSkip` and
@@ -144,25 +139,13 @@ with `allowSkip: prepared.plan.allowSkip` and
 this concrete plan across compared models/repeats; calling preparation again draws new random
 orders. No request is constructed by serializing the entire preparation result.
 
-## Introductory exchange
+## System instructions and questions
 
-Use the [plain-text prompt template](prompts.md). Shared runs send one introduction before the first
-question. Independent runs send a fresh introduction before every question. Each question request
-explicitly includes its introduction and actual assistant reply; shared requests also include
-preceding questions and answers. Every model and repeat obtains its own replies.
-
-Introduction replies are ungraded, including unexpected text, textual refusals, empty strings, and
-output-limited text. Never assess whether the model understood or agreed. Preserve actual replies in
-history and evidence; do not synthesize or reuse acknowledgments. Only the later question answer is
-graded. Transport/protocol failures still stop the run without retry, and a structured refusal
-without answer content fails the run with no grade or points.
-
-For N completed questions, shared mode makes N + 1 requests and independent mode makes 2N. Record
-introduction attempts separately, include their time/usage/cost in run totals, and do not count them
-as questions or affect score denominators. Use the same configured model parameters and 300-second
-default configurable request timeout for both phases; do not add an unrecorded setup budget. Failed
-introductions retain their evidence, leave the associated question(s) unanswered, and terminate the
-run. Cancellation also applies during introductions.
+Use the [plain-text prompt template](prompts.md). Send general rules as a system message and the
+question as a user message in the same request. Shared mode also includes earlier questions and
+actual assistant answers. Independent mode has no prior answers. There is no acknowledgment request,
+and N completed questions require N requests in either mode. Endpoints must support the system role;
+unsupported roles fail normally without a silent user-role fallback.
 
 ## Chat Completions adapter
 
@@ -183,8 +166,7 @@ containing an assistant message. Preserve returned model identifiers, `finish_re
 available provider metadata. Do not infer a model revision from its requested name. Unexpected
 message shapes or non-string content are protocol failures, not text obtained by string coercion.
 
-The grading actions in the following table apply to question responses. For a successful
-introduction, string content is retained without grading; the failure classifications still apply.
+The grading actions in the following table apply to question responses.
 
 | Observed response                                           | Classification and action                                                     |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -247,8 +229,8 @@ outgoing JSON is copied before dispatch so later caller edits cannot change its 
 The result contains `rawAnswer`, `attempt`, `error`, `redactions`, and `publicationSuitable`:
 
 - `rawAnswer` is the exact extracted string on successful text/empty-text responses, otherwise null.
-  The caller decides whether it is an ungraded introduction or an answer to grade. The adapter never
-  grades a response or interprets a textual refusal semantically.
+  The runner grades the answer. The adapter never grades a response or interprets a textual refusal
+  semantically.
 - `attempt` contains the attempt number, UTC timestamps, monotonic duration, exact nonsecret
   `requestBody`, response classification and evidence, usage, unavailable cost, and error. A signal
   already aborted before dispatch returns `attempt: null` and a cancellation error; it creates no
@@ -278,7 +260,7 @@ and usage, and `evidence.js` for the credential boundary. These helpers belong t
 implementation. They do not define a general endpoint framework or a result importer/exporter.
 
 Automated checks use an ephemeral loopback HTTP stub, never a configured real model. They include
-prepared smoke prompts and supplied replies (20 requests, 10 correct answers, 11 points), exact
+prepared smoke prompts and supplied replies (10 requests, 10 correct answers, 11 points), exact
 outgoing bodies, partial-body failures, cancellation, timeouts, redirects, malformed responses,
 refusals, nullable usage, and credential echoes. These are harness verification results, not model
 benchmark results. Real-model requests still require separate authorization of endpoint, model, and
@@ -311,7 +293,7 @@ The returned handle has three methods:
   run returns its cancelled snapshot without dispatch.
 - `getSnapshot()` returns a detached copy of current evidence and progress. Editing it cannot alter
   the run, configuration, or original preparation. A running snapshot has elapsed time and an
-  `active` record identifying the introduction, question transfer, or grading phase.
+  `active` record identifying the question transfer or grading phase.
 - `cancel()` returns true only when it changes a pending/running run to cancelled. It immediately
   fixes terminal status and time, aborts an active request, and prevents further grade commits.
   Calling it after failure, completion, or cancellation has no effect.
@@ -329,12 +311,12 @@ const completion = handle.start()
 const evidence = await completion
 ```
 
-Execution is sequential. Independent questions obtain fresh introductory replies; shared mode
-retains its single introduction and actual preceding answers. Empty introductions are accepted,
-never graded. Answers use the prepared mappings and effective scoring without feedback or retries.
-Transport/protocol failures and grading processing failures terminate the run, retaining prior
-grades, request evidence, available measurements, and unanswered IDs. Unexpected exceptions become
-generic application failures without copying exception messages into records.
+Execution is sequential. Every request includes the system instructions. Shared mode retains actual
+preceding answers; independent mode isolates each question. Answers use the prepared mappings and
+effective scoring without feedback or retries. Transport/protocol failures and grading processing
+failures terminate the run, retaining prior grades, request evidence, available measurements, and
+unanswered IDs. Unexpected exceptions become generic application failures without copying exception
+messages into records.
 
 Cancellation and grade commitment are serialized. If cancellation wins while a transfer or grader is
 pending, retain available answer/request evidence but leave that question's grading, outcome, and
@@ -345,28 +327,35 @@ the status, but the terminal state/time and committed scores cannot change. A ca
 run has null start time/duration and no request attempts. Failed/cancelled runs always have null
 final scores; partial points remain visible.
 
-Evidence snapshots contain `configuration`, the examination `snapshot`, `plan`, `run`, `active`,
-`gradingConditions`, `redactions`, `annotations`, and `publicationSuitable`. The configuration
-records adapter/grader/prompt versions and actual limits, but never the API key. The runner clears
-its retained credential reference after termination. Request attempts appear when the adapter
-settles; during a transfer, `active` and the summary's attempted-request denominator reflect that
-in-flight request without inventing a response or timing measurement. Settled snapshots retain
-separate ungraded introductions, one record per planned question, and the termination location.
+Evidence snapshots contain `configuration`, the examination `snapshot`, `plan`, exact prepared
+`prompts`, `run`, `active`, `gradingConditions`, `redactions`, `annotations`, and
+`publicationSuitable`. The configuration records adapter/grader/prompt versions and actual limits,
+but never the API key. The runner clears its retained credential reference after termination.
+Request attempts appear when the adapter settles; during a transfer, `active` and the summary's
+attempted-request denominator reflect that in-flight request without inventing a response or timing
+measurement. Settled snapshots retain one record per planned question and the termination location.
 
 `src/run-summary.js` derives counts, points, rates, usage coverage, and timing from retained
-evidence. Introduction and question measurements contribute to combined totals and separate phase
-summaries. Failed attempts contribute available usage, never grades. Missing usage and cost stay
-unavailable; known zero remains distinct. Integer token totals that exceed the safe range and
-nonfinite duration sums become null with diagnostic annotations. Median durations include measured
-failed attempts. Elapsed time includes grading; it is distinct from summed request duration. Cost
-calculation remains unimplemented and all cost summaries indicate unavailable measurements.
+evidence. Question measurements contribute to run totals and the question phase summary. Failed
+attempts contribute available usage, never grades. Missing usage and cost stay unavailable; known
+zero remains distinct. Integer token totals that exceed the safe range and nonfinite duration sums
+become null with diagnostic annotations. Median durations include measured failed attempts. Elapsed
+time includes grading; it is distinct from summed request duration. Cost calculation remains
+unimplemented and all cost summaries indicate unavailable measurements.
 
 These are internal execution snapshots, not complete `open-yardstick-results-1` comparison exports.
 Diagnostic annotations currently contain `target`, `code`, and `message`; an exporter must map them
 to publication annotation records. Redactions are rebased to their actual run-attempt locations. The
 publication flag remains the adapter's credential-completeness indicator, not publication approval.
-Browser integration uses these snapshots. There is no persistence, resume, scheduler, or automatic
-follow-up.
+Browser integration and local history use these snapshots. There is no resume, scheduler, or
+automatic follow-up.
+
+The [single-run file format](local-run-history.md#single-run-file-and-manual-download) stores this
+evidence compactly rather than copying the expanded inspection snapshot verbatim. It retains exact
+rendered messages, source text, raw response bodies, recorded grades, and normalized measurements.
+Loading reconstructs request bodies from the recorded configuration, system instructions, question
+messages, and actual answers; it does not run the current prompt template or grade answers again.
+The live/read-only inspection API continues to expose expanded evidence for the browser.
 
 The optional second function argument supplies trusted request/grader substitutes for deterministic
 lifecycle checks. It is not user configuration and must never come from imported content. Production
@@ -449,9 +438,9 @@ approved.
 
 The maintainer has approved structured-refusal failure handling, numeric processing bounds, the
 one-second pattern timeout with a named constant, and the default float rounding allowance. The
-plain-text introduction and question flow were also approved. The updated public float wording is
-recorded as prompt revision `standard-1-prompt-3`; its exact wording and offline construction are
-approved and implemented in the preparation increment.
+system-instructions and question flow is approved as an early-development reset. The prompt
+identifier remains `standard-1-prompt-3`; previous acknowledgment-based result files are
+incompatible. Examination definitions and grading rules remain unchanged.
 
 Single-run cancellation is approved: preserve committed grades, leave interrupted questions
 ungraded, and omit a final score for cancelled runs. Scheduling and cancellation across multiple
@@ -512,6 +501,14 @@ pending runs disappear. Running checkpoints become read-only interrupted history
 automatic continuation. Save errors identify newer evidence as memory-only and leave download
 available. Cancellation saves once after cleanup, including cancellation before start.
 
+For a run stopped by an HTTP error, the progress page shows the status code, question number and ID,
+and the server's explanation from the attempt's sanitized provider metadata. Recognized message
+fields are `error.message`, a string `error`, and a top-level string `message`. Label this as a
+server message, not a model answer. Display it as plain text, limiting the notice to 1000 characters
+with an explicit truncation label; the original retained evidence stays unchanged. If no readable
+message is available, point to the question's exact request and response evidence. Other termination
+types retain their recorded explanation. This presentation also applies to saved runs.
+
 ## Browser model discovery and identity
 
 `POST /api/runs/models` accepts `{ url, apiKey? }` and returns `{ models: [id, ...] }`. The server
@@ -555,14 +552,13 @@ restrictions do not prevent runs. API-key inputs are cleared after review submis
 navigating away or returning to the page. The runner retains a supplied key for a pending or active
 run and clears its reference at termination.
 
-The browser's request timeout is 300 seconds per complete introduction/question response. A checkbox
-reveals a custom seconds value; disabling it restores 300 seconds. This is separate from the fixed
-discovery deadline. Generation parameters default to an empty object and add no inferred model
-settings.
+The browser's request timeout is 300 seconds per complete question response. A checkbox reveals a
+custom seconds value; disabling it restores 300 seconds. This is separate from the fixed discovery
+deadline. Generation parameters default to an empty object and add no inferred model settings.
 
 Run configuration `model` remains the requested identifier. Each request attempt's
 `response.returnedModel` retains the sanitized server-reported name or null. The progress page lists
 distinct reported names, reporting coverage, and any mismatch with the requested identifier. Missing
 names are unavailable, not inferred from the request. Mismatches never alter grades or stop
 execution; names are server claims, not independently verified model identities. Historical records
-are not relabeled. Session-list model labels identify the requested model.
+are not relabeled. Run-history model labels identify the requested model.

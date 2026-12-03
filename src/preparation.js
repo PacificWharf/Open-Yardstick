@@ -157,7 +157,7 @@ export const prepareExamination = (sourceText, settings = {}) => {
         plan,
         prompts: buildStandardPrompts(examination, plan),
         allCorrectPoints,
-        plannedRequestCount: conversation === 'shared' ? questions.length + 1 : questions.length * 2
+        plannedRequestCount: questions.length
     })
     preparedExaminations.add(prepared)
     return prepared

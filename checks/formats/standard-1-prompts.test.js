@@ -13,10 +13,10 @@ const fromDefinition = (examination, settings) =>
     prepareExamination(JSON.stringify(examination), settings)
 
 describe('standard-1 prompt construction', () => {
-    test('matches the complete approved introduction and question examples byte for byte', () => {
+    test('matches the complete approved system instructions and question examples byte for byte', () => {
         assert.equal(examples.length, 4)
         const { prompts } = prepareExamination(source)
-        assert.equal(prompts.introduction, examples[0])
+        assert.equal(prompts.system, examples[0])
         assert.equal(
             prompts.questions.find(({ questionId }) => questionId === 'E4B921').content,
             examples[2]
@@ -27,7 +27,7 @@ describe('standard-1 prompt construction', () => {
         )
         const enabled = prepareExamination(source, { allowSkip: true }).prompts
         assert.equal(
-            enabled.introduction,
+            enabled.system,
             examples[0].replace(
                 'Skipping is disabled. Commit to an answer for each question. A SKIP response is incorrect and receives the applicable incorrect points.',
                 examples[1]
@@ -63,11 +63,7 @@ describe('standard-1 prompt construction', () => {
         examination.resources.D63A80.value = ' passage\r\n '
         question.choices[0] = ' 36\r\n '
         const { prompts } = fromDefinition(examination)
-        assert.ok(
-            prompts.introduction.includes(
-                `Test-wide instructions:\n${examination.instructions}\n\n`
-            )
-        )
+        assert.ok(prompts.system.includes(`Test-wide instructions:\n${examination.instructions}`))
         const { content } = prompts.questions.find(({ questionId }) => questionId === 'E4B921')
         assert.ok(content.startsWith('Question instructions:\n \r\n \n\n'))
         assert.ok(
@@ -85,7 +81,7 @@ describe('standard-1 prompt construction', () => {
         question.instructions = ''
         question.resources = []
         const empty = fromDefinition(examination).prompts
-        assert.ok(empty.introduction.includes('Test-wide instructions:\n\nThis message'))
+        assert.ok(empty.system.endsWith('Test-wide instructions:'))
         const { content } = empty.questions.find(({ questionId }) => questionId === 'B71E42')
         assert.ok(content.startsWith('Answer format:'))
         assert.ok(!content.includes('Passage'))
@@ -121,7 +117,7 @@ describe('standard-1 prompt construction', () => {
         const after = fromDefinition(examination)
         assert.deepEqual(after.prompts, before)
         assert.ok(JSON.stringify(after.snapshot).includes('PRIVATE_REGEX'))
-        const messages = buildQuestionMessages(after.prompts, 0, 'Actual acknowledgment')
+        const messages = buildQuestionMessages(after.prompts, 0)
         assert.ok(!JSON.stringify(messages).includes('PRIVATE_'))
         for (const message of messages) assert.deepEqual(Object.keys(message), ['role', 'content'])
     })
@@ -131,43 +127,37 @@ describe('standard-1 conversation assembly', () => {
     const subset = { selection: { mode: 'ids', requestedIds: ['E4B921', 'B832F1'] } }
     test('assembles shared history exactly, including incorrect and empty replies', () => {
         const { prompts } = prepareExamination(source, { ...subset, conversation: 'shared' })
-        const intro = ' No agreement\r\n '
         const answer = ' SKIP (wrong)\n '
-        assert.deepEqual(buildQuestionMessages(prompts, 1, intro, [answer]), [
-            { role: 'user', content: prompts.introduction },
-            { role: 'assistant', content: intro },
+        assert.deepEqual(buildQuestionMessages(prompts, 1, [answer]), [
+            { role: 'system', content: prompts.system },
             { role: 'user', content: prompts.questions[0].content },
             { role: 'assistant', content: answer },
             { role: 'user', content: prompts.questions[1].content }
         ])
-        const empty = buildQuestionMessages(prompts, 1, '', [''])
-        assert.equal(empty[1].content, '')
-        assert.equal(empty[3].content, '')
-        assert.equal(buildQuestionMessages(prompts, 0, '').length, 3)
+        const empty = buildQuestionMessages(prompts, 1, [''])
+        assert.equal(empty[2].content, '')
+        assert.equal(buildQuestionMessages(prompts, 0).length, 2)
     })
-    test('independent questions use only their supplied introduction reply and share no mutable history', () => {
+    test('independent questions use system instructions and share no mutable history', () => {
         const { prompts } = prepareExamination(source, subset)
-        const first = buildQuestionMessages(prompts, 0, 'first model reply')
-        const second = buildQuestionMessages(prompts, 1, 'fresh reply')
+        const first = buildQuestionMessages(prompts, 0)
+        const second = buildQuestionMessages(prompts, 1)
         assert.deepEqual(second, [
-            { role: 'user', content: prompts.introduction },
-            { role: 'assistant', content: 'fresh reply' },
+            { role: 'system', content: prompts.system },
             { role: 'user', content: prompts.questions[1].content }
         ])
         first[0].content = 'changed'
-        assert.equal(second[0].content, prompts.introduction)
-        assert.equal(buildQuestionMessages(prompts, 0, 'another model')[1].content, 'another model')
+        assert.equal(second[0].content, prompts.system)
+        assert.equal(buildQuestionMessages(prompts, 0)[0].content, prompts.system)
         assert.throws(
             () => buildQuestionMessages(prompts, 1, 'fresh reply', ['prior answer']),
             /preceding raw answers/
         )
     })
-    test('rejects invalid positions, absent acknowledgments and incomplete or nontext histories', () => {
+    test('rejects invalid positions and incomplete or nontext histories', () => {
         const { prompts } = prepareExamination(source, { ...subset, conversation: 'shared' })
         for (const index of [-1, 2, 0.5, '0', NaN])
-            assert.throws(() => buildQuestionMessages(prompts, index, 'ok'), /Question index/)
-        for (const reply of [undefined, null, 0, { content: 'text' }])
-            assert.throws(() => buildQuestionMessages(prompts, 0, reply), /introductory string/)
+            assert.throws(() => buildQuestionMessages(prompts, index), /Question index/)
         for (const answers of [
             null,
             'text',
@@ -177,9 +167,6 @@ describe('standard-1 conversation assembly', () => {
             [{ rawAnswer: 'text', grade: 'correct' }],
             new Array(1)
         ])
-            assert.throws(
-                () => buildQuestionMessages(prompts, 1, 'ok', answers),
-                /preceding raw answers/
-            )
+            assert.throws(() => buildQuestionMessages(prompts, 1, answers), /preceding raw answers/)
     })
 })

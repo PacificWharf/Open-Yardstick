@@ -95,12 +95,12 @@ export const prepareChatRequest = ({
         Array.from(messages).some(
             (message) =>
                 !object(message) ||
-                !['user', 'assistant'].includes(message.role) ||
+                !['system', 'user', 'assistant'].includes(message.role) ||
                 typeof message.content !== 'string' ||
                 Object.keys(message).some((key) => !['role', 'content'].includes(key))
         )
     )
-        throw new TypeError('Supply only prepared user/assistant text messages.')
+        throw new TypeError('Supply only prepared system/user/assistant text messages.')
     if (!object(generationParameters))
         throw new TypeError('Generation parameters must be an object.')
     const parameters = jsonCopy(generationParameters)

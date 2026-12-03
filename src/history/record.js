@@ -4,6 +4,7 @@ import { inspectExamination } from '../examinations.js'
 import { presentChoices } from '../formats/standard-1.js'
 import { summarizeRun } from '../run-summary.js'
 import { prepareChatRequest } from '../endpoints/chat-completions.js'
+import { compactEvidence, expandEvidence, reconstructRequest } from './codec.js'
 
 export const RESULT_FORMAT = 'open-yardstick-run-1'
 export const isRunId = (value) =>
@@ -38,7 +39,7 @@ export const validateSavePolicy = (policy) => {
 }
 
 // Structural and accounting validation only. Historical answers are never regraded.
-export const validateRecord = (record) => {
+const validateExpandedRecord = (record) => {
     keys(
         record,
         'resultFormat runId recordedAt checkpointSequence savePolicy application evidence recovery'
@@ -58,9 +59,19 @@ export const validateRecord = (record) => {
     const { evidence } = record
     keys(
         evidence,
-        'configuration snapshot plan run active redactions annotations gradingConditions publicationSuitable'
+        'configuration snapshot plan prompts run active redactions annotations gradingConditions publicationSuitable'
     )
     const { configuration, snapshot, plan, run, active } = evidence
+    keys(evidence.prompts, 'system questions')
+    text(evidence.prompts.system)
+    assert.deepEqual(
+        evidence.prompts.questions.map(({ questionId }) => questionId),
+        plan.questionSequence
+    )
+    for (const prompt of evidence.prompts.questions) {
+        keys(prompt, 'questionId content')
+        text(prompt.content)
+    }
     keys(snapshot, 'snapshotId id version formatVersion sourceText definition fingerprint source')
     assert.ok(isRunId(snapshot.snapshotId))
     text(snapshot.sourceText)
@@ -159,7 +170,7 @@ export const validateRecord = (record) => {
     }
     keys(
         run,
-        'runId configurationId planId repeat status startedAt endedAt durationMs termination introductions questions unansweredQuestionIds summary'
+        'runId configurationId planId repeat status startedAt endedAt durationMs termination questions unansweredQuestionIds summary'
     )
     assert.equal(run.runId, record.runId)
     assert.equal(run.configurationId, configuration.configurationId)
@@ -177,7 +188,7 @@ export const validateRecord = (record) => {
         timestamp(run.endedAt)
         if (run.status === 'completed') assert.equal(run.termination, null)
         else {
-            keys(run.termination, 'kind code message questionId introductionId at')
+            keys(run.termination, 'kind code message questionId at')
             assert.equal(run.termination.kind, run.status === 'cancelled' ? 'cancelled' : 'error')
             text(run.termination.code)
             text(run.termination.message)
@@ -187,12 +198,10 @@ export const validateRecord = (record) => {
     if (run.status === 'pending') {
         assert.equal(run.startedAt, null)
         assert.equal(run.durationMs, null)
-        assert.deepEqual(run.introductions, [])
     } else if (run.status !== 'cancelled') timestamp(run.startedAt)
     if (run.startedAt === null) {
         assert.ok(['pending', 'cancelled'].includes(run.status))
         assert.equal(run.durationMs, null)
-        assert.deepEqual(run.introductions, [])
         assert.equal(active, null)
         for (const question of run.questions) {
             assert.equal(question.outcome, null)
@@ -203,44 +212,11 @@ export const validateRecord = (record) => {
         run.questions.map(({ questionId }) => questionId),
         plan.questionSequence
     )
-    const introductionIds = new Set()
-    for (const intro of run.introductions) {
-        keys(intro, 'introductionId questionId attempts rawReply')
-        assert.ok(isRunId(intro.introductionId))
-        assert.ok(!introductionIds.has(intro.introductionId))
-        introductionIds.add(intro.introductionId)
-        if (plan.conversation === 'shared') assert.equal(intro.questionId, null)
-        else assert.ok(membership.has(intro.questionId))
-        nullableText(intro.rawReply)
-    }
-    if (plan.conversation === 'shared') assert.ok(run.introductions.length <= 1)
-    else
-        assert.equal(
-            new Set(run.introductions.map(({ questionId }) => questionId)).size,
-            run.introductions.length
-        )
-    if (run.termination !== null) {
-        if (run.termination.questionId !== null)
-            assert.ok(membership.has(run.termination.questionId))
-        if (run.termination.introductionId !== null)
-            assert.ok(introductionIds.has(run.termination.introductionId))
-    }
+    if (run.termination !== null && run.termination.questionId !== null)
+        assert.ok(membership.has(run.termination.questionId))
     let unanswered = false
     for (const [index, question] of run.questions.entries()) {
-        keys(
-            question,
-            'introductionId questionId attempts rawAnswer gradingInput grading outcome points'
-        )
-        if (question.introductionId !== null) {
-            assert.ok(introductionIds.has(question.introductionId))
-            const intro = run.introductions.find(
-                ({ introductionId }) => introductionId === question.introductionId
-            )
-            assert.equal(
-                intro.questionId,
-                plan.conversation === 'shared' ? null : question.questionId
-            )
-        }
+        keys(question, 'questionId attempts rawAnswer gradingInput grading outcome points')
         nullableText(question.rawAnswer)
         assert.equal(
             question.gradingInput,
@@ -253,7 +229,6 @@ export const validateRecord = (record) => {
         } else {
             assert.equal(unanswered, false)
             assert.ok(['correct', 'incorrect', 'skipped'].includes(question.outcome))
-            assert.ok(introductionIds.has(question.introductionId))
             text(question.rawAnswer)
             keys(question.grading, 'rule reason tentative')
             text(question.grading.rule)
@@ -277,12 +252,11 @@ export const validateRecord = (record) => {
     )
     if (run.status === 'completed') assert.equal(unanswered, false)
     if (active !== null) {
-        keys(active, 'phase questionId introductionId')
-        assert.ok(['introduction', 'question', 'grading'].includes(active.phase))
+        keys(active, 'phase questionId')
+        assert.ok(['question', 'grading'].includes(active.phase))
         if (active.questionId !== null) assert.ok(membership.has(active.questionId))
-        if (active.introductionId !== null) assert.ok(introductionIds.has(active.introductionId))
     }
-    for (const item of [...run.introductions, ...run.questions]) {
+    for (const [index, item] of run.questions.entries()) {
         assert.ok(Array.isArray(item.attempts))
         assert.ok(item.attempts.length <= 1)
         for (const attempt of item.attempts) {
@@ -297,6 +271,9 @@ export const validateRecord = (record) => {
             object(attempt.requestBody)
             assert.equal(attempt.requestBody.model, configuration.model)
             assert.equal(attempt.requestBody.stream, false)
+            assert.equal(attempt.requestBody.messages[0].role, 'system')
+            assert.equal(attempt.requestBody.messages.at(-1).role, 'user')
+            assert.deepEqual(attempt.requestBody, reconstructRequest(evidence, index))
             assert.deepEqual(
                 attempt.requestBody,
                 prepareChatRequest({
@@ -306,7 +283,7 @@ export const validateRecord = (record) => {
             )
             for (const message of attempt.requestBody.messages) {
                 keys(message, 'role content')
-                assert.ok(['user', 'assistant'].includes(message.role))
+                assert.ok(['system', 'user', 'assistant'].includes(message.role))
                 text(message.content)
             }
             keys(
@@ -372,13 +349,37 @@ export const validateRecord = (record) => {
     return record
 }
 
-export const createRecord = (evidence, savePolicy, checkpointSequence, application) => ({
-    resultFormat: RESULT_FORMAT,
-    runId: evidence.run.runId,
-    recordedAt: new Date().toISOString(),
-    checkpointSequence,
-    savePolicy: structuredClone(savePolicy),
-    application: structuredClone(application),
-    evidence,
-    recovery: null
-})
+export const createRecord = (evidence, savePolicy, checkpointSequence, application) => {
+    const compact = compactEvidence(evidence)
+    return {
+        resultFormat: RESULT_FORMAT,
+        runId: evidence.run.runId,
+        summary: compact.summary,
+        recordedAt: new Date().toISOString(),
+        checkpointSequence,
+        savePolicy: structuredClone(savePolicy),
+        application: structuredClone(application),
+        recovery: null,
+        evidence: compact.evidence
+    }
+}
+
+export const expandRecord = (record) => {
+    const { summary, evidence, ...metadata } = record
+    return { ...metadata, evidence: expandEvidence(evidence, summary, record.runId) }
+}
+
+export const validateRecord = (record) => {
+    keys(
+        record,
+        'resultFormat runId summary evidence recordedAt checkpointSequence savePolicy application recovery'
+    )
+    const expanded = expandRecord(record)
+    validateExpandedRecord(expanded)
+    // Canonical round-trip rejects unknown fields, stale copies, invalid references and unused profiles.
+    assert.deepEqual(compactEvidence(expanded.evidence), {
+        summary: record.summary,
+        evidence: record.evidence
+    })
+    return record
+}

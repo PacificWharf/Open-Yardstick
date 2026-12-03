@@ -2,7 +2,7 @@
 
 **Status:** Approved contract. Definition loading, validation, and standalone standard-1 answer
 grading are implemented, along with offline selection, presentation preparation, and prompt
-assembly. Single-examination execution and browser setup, progress, cancellation, and session
+assembly. Single-examination execution and browser setup, progress, cancellation, and saved-run
 inspection are implemented. See the [grading implementation](grading.md) and
 [administration contracts](administration.md).
 
@@ -387,13 +387,11 @@ and distinguish their scores from complete-test results.
 Defaults and endpoint classification are specified in [administration contracts](administration.md).
 The [versioned prompt template](prompts.md) defines the actual model-visible material.
 
-Every conversation begins with the ungraded introductory exchange specified in the prompt contract.
-In independent mode, retain only that question's fresh introduction and actual introductory reply;
-do not include previous examination questions or answers. In shared mode, retain the introduction
-and actual introductory reply, then administer sequentially, retaining actual prior questions and
-model responses, including mistakes. Each model accumulates its own conversation. Do not inject
-scores, answer keys, or reviewer comments. Do not silently truncate, summarize, or restart history
-in order to continue a test.
+Every request begins with the system instructions specified in the prompt contract. Independent mode
+includes only those instructions and the current question. Shared mode also retains actual prior
+questions and answers, including mistakes. Do not inject scores, answer keys, or reviewer comments.
+Do not silently truncate, summarize, or restart history to continue a test. The exam definition
+format is unchanged by this administration policy.
 
 ### Execution failures
 

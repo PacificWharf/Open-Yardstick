@@ -109,12 +109,10 @@ incorrect answer or a skip.
 Human review may identify a defective question, a failure of instruction following, or other
 observations. It cannot change the recorded automated grade.
 
-Introductory exchanges are experimental conditions, not scored questions. Shared mode uses one per
-run; independent mode uses one fresh exchange per question. Preserve the actual introductory replies
-in each conversation without grading understanding or agreement. Record introduction timing, usage,
-and cost separately and include them in full run totals. Report the extra request counts when
-comparing modes. Introductory failures remain failed runs with unanswered questions, not omitted
-connection checks. See the [plain-text prompt contract](prompts.md).
+System-message instructions and conversation mode are experimental conditions. Each question uses
+one request, without an acknowledgment exchange. Independent questions carry no previous answers;
+shared questions retain actual prior history. Include all request tokens and timing. See the
+[plain-text prompt contract](prompts.md).
 
 ## Score reporting
 
@@ -229,5 +227,6 @@ and any grading limits. Later changes to prompts, graders, or limits must remain
 Before publication, inspect exports for secrets, authorization headers, private addresses or other
 sensitive material. Any necessary redactions must be identified without altering answers, automated
 grades, or measurement evidence. Do not publish an export if its essential evidence cannot be shared
-safely. The [result-export contract](result-format.md) remains proposed and unimplemented; current
-browser inspection exposes session evidence rather than complete comparison exports.
+safely. The [comparison-export contract](result-format.md) remains proposed and unimplemented.
+Browser inspection and [single-run downloads](local-run-history.md) expose live and saved run
+evidence; they do not constitute complete comparison exports.

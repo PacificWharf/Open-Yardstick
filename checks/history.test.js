@@ -12,7 +12,13 @@ import { prepareExamination } from '../src/preparation.js'
 import { createExaminationRun } from '../src/runner.js'
 import { prepareChatRequest } from '../src/endpoints/chat-completions.js'
 import { createRunHistory } from '../src/history/runs.js'
-import { createRecord, validateRecord, validateSavePolicy, isRunId } from '../src/history/record.js'
+import {
+    createRecord,
+    expandRecord,
+    validateRecord,
+    validateSavePolicy,
+    isRunId
+} from '../src/history/record.js'
 import { openHistoryStore, historyDirectory } from '../src/history/store.js'
 
 const source = await readFile(new URL('../tests/smoke.json', import.meta.url), 'utf8')
@@ -42,7 +48,13 @@ const response = (options, text = 'ack', code = null) => {
             requestBody,
             response: {
                 httpStatus: 200,
-                bodyText: JSON.stringify({ content: text }),
+                bodyText: JSON.stringify({
+                    model: 'fixture-model',
+                    choices: [
+                        { message: { role: 'assistant', content: text }, finish_reason: 'stop' }
+                    ],
+                    usage: { prompt_tokens: 2, completion_tokens: 1 }
+                }),
                 bodyComplete: true,
                 classification: code ?? 'text',
                 finishReason: 'stop',
@@ -114,7 +126,7 @@ const fixtureRecord = async (settings = {}) => {
 test('end-only saves once, never at creation or dispatch; download does not save; final threshold coalesces', async () => {
     for (const interval of [null, 1, 2, 10]) {
         const store = memoryStore()
-        const stub = scripted(['ack', '-5', 'ack', '0'])
+        const stub = scripted(['-5', '0'])
         const history = await createRunHistory(store, application, { request: stub.request })
         const id = await history.create(options(), { checkpointEveryQuestions: interval })
         assert.equal(history.get('missing'), null)
@@ -127,7 +139,7 @@ test('end-only saves once, never at creation or dispatch; download does not save
         const second = await history.start(id)
         assert.equal(first.completion, second.completion)
         await first.completion
-        assert.equal(stub.calls.length, 4)
+        assert.equal(stub.calls.length, 2)
         assert.equal(store.saved.length, interval === 1 ? 2 : 1)
         assert.equal(store.saved.at(-1).evidence.run.status, 'completed')
         assert.equal(history.get(id).history.fullySaved, true)
@@ -151,12 +163,12 @@ test('checkpoint waits before next dispatch; cancellation during save prevents a
             await release.promise
         }
     }
-    const stub = scripted(['ack', '-5'])
+    const stub = scripted(['-5'])
     const history = await createRunHistory(store, application, { request: stub.request })
     const id = await history.create(options(), { checkpointEveryQuestions: 1 })
     const { completion } = await history.start(id)
     await reached.promise
-    assert.equal(stub.calls.length, 2)
+    assert.equal(stub.calls.length, 1)
     assert.equal(history.get(id).history.saving, true)
     assert.equal(history.cancel(id), true)
     assert.equal(history.cancel(id), false)
@@ -165,8 +177,8 @@ test('checkpoint waits before next dispatch; cancellation during save prevents a
     await completion
     assert.equal(store.saved.length, 2)
     assert.equal(store.saved[1].evidence.run.status, 'cancelled')
-    assert.equal(store.saved[1].evidence.run.summary.counts.unanswered, 1)
-    assert.equal(stub.calls.length, 2)
+    assert.equal(store.saved[1].summary.counts.unanswered, 1)
+    assert.equal(stub.calls.length, 1)
 })
 
 test('failed checkpoints stop dispatch without retry; terminal save failures preserve outcomes', async () => {
@@ -177,7 +189,7 @@ test('failed checkpoints stop dispatch without retry; terminal save failures pre
             writes += 1
             throw new Error('fixture private storage error')
         }
-        const stub = scripted(['ack', '-5', 'ack', '0'])
+        const stub = scripted(['-5', '0'])
         const history = await createRunHistory(store, application, { request: stub.request })
         const id = await history.create(options(), { checkpointEveryQuestions: interval })
         await (
@@ -189,10 +201,42 @@ test('failed checkpoints stop dispatch without retry; terminal save failures pre
         assert.equal(current.history.fullySaved, false)
         assert.ok(current.history.error)
         assert.equal(current.history.savedAt, null)
-        assert.equal(stub.calls.length, interval === 1 ? 2 : 4)
+        assert.equal(stub.calls.length, interval === 1 ? 1 : 2)
         if (interval === 1) assert.equal(current.run.termination.code, 'storage_error')
         assert.ok(!JSON.stringify(history.download(id)).includes('fixture private'))
         validateRecord(history.download(id))
+    }
+})
+
+test('serialization failures settle saving state and retain the conflicting evidence in memory', async () => {
+    for (const interval of [1, null]) {
+        const store = memoryStore()
+        let calls = 0
+        const history = await createRunHistory(store, application, {
+            request: async (requestOptions) => {
+                calls += 1
+                const result = response(requestOptions, '-5')
+                result.attempt.requestBody.temperature = 0.25
+                return result
+            }
+        })
+        const id = await history.create(options(), { checkpointEveryQuestions: interval })
+        await (
+            await history.start(id)
+        ).completion
+        const current = history.get(id)
+        assert.equal(store.saved.length, 0)
+        assert.equal(calls, interval === 1 ? 1 : 2)
+        assert.equal(current.run.status, interval === 1 ? 'failed' : 'completed')
+        assert.equal(current.run.questions[0].rawAnswer, '-5')
+        assert.equal(current.run.questions[0].attempts[0].requestBody.temperature, 0.25)
+        assert.equal(current.history.fullySaved, false)
+        assert.equal(current.history.saving, false)
+        assert.equal(current.history.settling, false)
+        assert.equal(current.history.deletable, true)
+        assert.ok(current.history.error)
+        assert.equal(current.history.savedAt, null)
+        assert.throws(() => history.download(id))
     }
 })
 
@@ -222,7 +266,7 @@ test('pending cancellation saves once; failure to delete retains the entry; pref
 test('recovery preserves evidence and detection time, never executes; failed recovery remains visible', async () => {
     const store = memoryStore()
     const handle = createExaminationRun(options(), {
-        request: scripted(['ack', '-5', 'ack', '0']).request,
+        request: scripted(['-5', '0']).request,
         checkpoint: async (evidence) => {
             await store.save(
                 createRecord(evidence, { checkpointEveryQuestions: 1 }, 0, application)
@@ -241,7 +285,7 @@ test('recovery preserves evidence and detection time, never executes; failed rec
         const history = await createRunHistory(disk, application)
         const id = original.runId
         assert.equal(history.get(id).history.status, 'interrupted')
-        assert.deepEqual(history.get(id).run, original.evidence.run)
+        assert.deepEqual(history.get(id).run, expandRecord(original).evidence.run)
         assert.equal(history.get(id).history.readOnly, true)
         assert.equal(Boolean(history.get(id).history.error), fail)
         await assert.rejects(history.start(id), /Historical/)
@@ -272,7 +316,7 @@ test('records validate all conversation/presentation modes, skipped counts and s
                     allowSkip: true
                 })
                 validateRecord(record)
-                assert.equal(record.evidence.run.summary.counts.skipped, 10)
+                assert.equal(record.summary.counts.skipped, 10)
             }
         }
     }
@@ -286,7 +330,7 @@ test('records validate all conversation/presentation modes, skipped counts and s
             value.runId = '../escape'
         },
         (value) => {
-            value.evidence.run.summary.points.finalScore = 999
+            value.summary.points.finalScore = 999
         },
         (value) => {
             value.evidence.snapshot.fingerprint.value = 'wrong'
@@ -295,7 +339,7 @@ test('records validate all conversation/presentation modes, skipped counts and s
             value.evidence.snapshot.sourceText = '{}'
         },
         (value) => {
-            value.evidence.plan.questions[0].scoring.correct = 100
+            value.evidence.run.questions[0].presentation.scoring.correct = 100
         },
         (value) => {
             value.evidence.run.questions[0].points = 100
@@ -304,7 +348,7 @@ test('records validate all conversation/presentation modes, skipped counts and s
             value.evidence.configuration.apiKey = 'not allowed'
         },
         (value) => {
-            value.evidence.plan.questionSequence.reverse()
+            value.evidence.run.questions.reverse()
         }
     ]) {
         const record = structuredClone(valid)
@@ -397,8 +441,8 @@ test('failed filesystem writes retain previous checkpoint, close handles, clean 
     await store.close()
 })
 
-test('in-progress downloads round trip during introductions, questions, grading and cancellation cleanup', async () => {
-    for (const phase of ['introduction', 'question', 'grading']) {
+test('in-progress downloads round trip during questions, grading and cancellation cleanup', async () => {
+    for (const phase of ['question', 'grading']) {
         const reached = deferred()
         const release = deferred()
         const store = memoryStore()
@@ -406,10 +450,7 @@ test('in-progress downloads round trip during introductions, questions, grading 
         const history = await createRunHistory(store, application, {
             request: async (request) => {
                 calls += 1
-                if (
-                    (phase === 'introduction' && calls === 1) ||
-                    (phase === 'question' && calls === 2)
-                ) {
+                if (phase === 'question' && calls === 1) {
                     reached.resolve()
                     await release.promise
                 }
@@ -432,7 +473,7 @@ test('in-progress downloads round trip during introductions, questions, grading 
         release.resolve()
         await completion
         assert.equal(store.saved.length, 1)
-        assert.equal(store.saved[0].evidence.run.summary.counts.unanswered, 2)
+        assert.equal(store.saved[0].summary.counts.unanswered, 2)
         assert.equal(store.saved[0].evidence.active, null)
     }
 })
@@ -440,7 +481,7 @@ test('in-progress downloads round trip during introductions, questions, grading 
 test('skips count toward checkpoints; failed processing and failed attempts do not', async () => {
     const store = memoryStore()
     const history = await createRunHistory(store, application, {
-        request: scripted(['ack', 'SKIP (-5)', 'ack', '0']).request
+        request: scripted(['SKIP (-5)', '0']).request
     })
     const id = await history.create(
         { prepared: selected(undefined, { allowSkip: true }), ...connection },
@@ -450,7 +491,7 @@ test('skips count toward checkpoints; failed processing and failed attempts do n
         await history.start(id)
     ).completion
     assert.equal(store.saved.length, 2)
-    assert.equal(store.saved[0].evidence.run.summary.counts.skipped, 1)
+    assert.equal(store.saved[0].summary.counts.skipped, 1)
     for (const failure of ['request', 'grade']) {
         const disk = memoryStore()
         const failed = await createRunHistory(disk, application, {
@@ -473,7 +514,7 @@ test('skips count toward checkpoints; failed processing and failed attempts do n
             await failed.start(runId)
         ).completion
         assert.equal(disk.saved.length, 1)
-        assert.equal(disk.saved[0].evidence.run.summary.counts.unanswered, 2)
+        assert.equal(disk.saved[0].summary.counts.unanswered, 2)
         assert.equal(disk.saved[0].evidence.run.status, 'failed')
     }
 })
@@ -482,6 +523,7 @@ test('failed cleanup cannot overwrite a previous checkpoint or hide the primary 
     const directory = await fs.mkdtemp(join(tmpdir(), 'yardstick-cleanup-'))
     context.after(() => fs.rm(directory, { recursive: true, force: true }))
     const store = await openHistoryStore(directory, {
+        ownership: async () => async () => {},
         io: {
             ...fs,
             open: async () => {
@@ -518,4 +560,19 @@ test('history directories use platform application data and require absolute pat
         historyDirectory({ XDG_DATA_HOME: root }, 'linux', root),
         join(root, 'open-yardstick', 'runs')
     )
+})
+
+test('development reset rejects acknowledgment-era and expanded request records', async () => {
+    const record = await fixtureRecord()
+    const legacy = structuredClone(record)
+    legacy.evidence.run.introductions = []
+    assert.throws(() => validateRecord(legacy))
+    const legacyQuestion = structuredClone(record)
+    legacyQuestion.evidence.run.questions[0].introductionId = null
+    assert.throws(() => validateRecord(legacyQuestion))
+    const wrongRole = structuredClone(record)
+    wrongRole.evidence.run.questions[0].attempts[0].requestBody = {
+        messages: [{ role: 'user', content: 'legacy' }]
+    }
+    assert.throws(() => validateRecord(wrongRole))
 })

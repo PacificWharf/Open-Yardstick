@@ -37,7 +37,7 @@ describe('Examination preparation', () => {
         assert.equal(plan.conversation, 'independent')
         assert.deepEqual(plan.randomization, { method: 'none', seed: null })
         assert.equal(prepared.allCorrectPoints, 11)
-        assert.equal(prepared.plannedRequestCount, 20)
+        assert.equal(prepared.plannedRequestCount, 10)
         assert.equal(prompts.promptVersion, 'standard-1-prompt-3')
         assert.equal(prompts.questions.length, 10)
         assert.throws(() => plan.questionSequence.reverse(), TypeError)
@@ -74,7 +74,7 @@ describe('Examination preparation', () => {
         assert.equal(prepared.plan.scope, 'subset')
         assert.equal(prepared.plan.allowSkip, true)
         assert.equal(prepared.allCorrectPoints, 3)
-        assert.equal(prepared.plannedRequestCount, 3)
+        assert.equal(prepared.plannedRequestCount, 2)
         assert.deepEqual(prepared.plan.questions[1].scoring, {
             correct: 2,
             incorrect: -0.5,
@@ -98,7 +98,7 @@ describe('Examination preparation', () => {
             conversation: 'shared'
         })
         assert.equal(prepared.plan.scope, 'full')
-        assert.equal(prepared.plannedRequestCount, 11)
+        assert.equal(prepared.plannedRequestCount, 10)
         assert.deepEqual(prepared.plan.questionSequence, Object.keys(definition().questions))
     })
 
@@ -323,10 +323,9 @@ describe('Examination preparation', () => {
                     const messages = buildQuestionMessages(
                         prepared.prompts,
                         index,
-                        ' supplied acknowledgment \n',
                         conversation === 'shared' ? answers : []
                     )
-                    assert.equal(messages.length, conversation === 'shared' ? 3 + index * 2 : 3)
+                    assert.equal(messages.length, conversation === 'shared' ? 2 + index * 2 : 2)
                     assert.equal(messages.at(-1).content, prepared.prompts.questions[index].content)
                     for (const choice of item.choices)
                         assert.ok(

@@ -52,6 +52,13 @@ cancelled partial results, and cancellation winning against late responses or pe
 four conversation/choice combinations run through the real adapter and a controlled local server.
 Summary checks cover rate denominators, measurement coverage, phase totals, and numeric overflow.
 
+History serialization checks must verify that compact records reconstruct the original requests in
+both conversation modes, preserve raw answers, grades, source text, and raw response bodies, and
+retain malformed/partial response evidence. Check pending, active, completed, failed, cancelled, and
+recovered records. Reject inconsistent or incompatible artifacts instead of silently dropping
+fields. Use a shared-conversation fixture to check that earlier messages are not copied into every
+stored attempt; any size comparison must use supplied-answer fixtures, not invented model results.
+
 ## Manual browser and route checks
 
 These are verification procedures, not claims that every browser/device combination has passed. Use
@@ -75,13 +82,18 @@ do not add them to the core coverage denominator.
   subsets, samples, and shuffled choices. Confirm review creates only a pending run and sends no
   completion requests. Validate route error statuses, POST guards, and unknown run IDs.
 - Start supplied-answer smoke runs in both conversation modes. All-correct fixtures should produce
-  ten correct, 11 points, and 20 independent or 11 shared requests. Repeating Start must not create
-  another execution. Check exact request evidence excludes answer keys.
+  ten correct, 11 points, and ten requests in either mode. Repeating Start must not create another
+  execution. Check exact request evidence excludes answer keys.
 - Verify pending and in-progress cancellation, endpoint failure, missing usage, and interrupted runs
   retaining earlier grades without a final score. Inspect raw replies, grading reasons, phase
   measurements, and unavailable cost. A mismatched reported model must be visible without changing
   grades; missing names must remain unavailable. Known credential echoes must not appear in
   evidence.
+- For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
+  both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
+  non-string messages, omitted raw bodies, and long-message truncation. Server text must render
+  literally, including HTML-like text; cancellation and grading failures must not show a stale
+  server message. Full retained evidence remains available in the question details.
 - Reopen runs through **Run history** and direct URLs. Closing a page must not cancel execution.
   Verify end-only and N-question saving, checkpoint recovery after restart, read-only historical
   controls, download, confirmed deletion, corrupt-file warnings, and visible save errors. Browser
@@ -90,13 +102,13 @@ do not add them to the core coverage denominator.
 ## Browser integration organization
 
 `src/run-routes.js` exposes run history and discovery routes; `src/app.js` mounts them.
-`src/history/record.js` validates single-run artifacts; `store.js` owns filesystem access and atomic
-replacement; `runs.js` coordinates live execution, save policy, and recovery. The browser's
-`run-setup.js` handles examination/configuration review and preferences, `model-connection.js`
-handles model discovery and endpoint controls, `run-progress.js` renders snapshots, and
-`session-runs.js` lists live and historical records. `run-ui.js` supplies shared DOM, HTTP, and
-measurement-formatting helpers. These modules reuse the existing preparation, adapter, runner, and
-grading contracts.
+`src/history/record.js` validates single-run artifacts; `codec.js` compacts and reconstructs
+recorded evidence; `store.js` owns filesystem access and atomic replacement; `runs.js` coordinates
+live execution, save policy, and recovery. The browser's `run-setup.js` handles
+examination/configuration review and preferences, `model-connection.js` handles model discovery and
+endpoint controls, `run-progress.js` renders snapshots, and `session-runs.js` lists live and
+historical records. `run-ui.js` supplies shared DOM, HTTP, and measurement-formatting helpers. These
+modules reuse the existing preparation, adapter, runner, and grading contracts.
 
 ## Organization
 

@@ -75,7 +75,7 @@ const scripted = (texts) => {
 describe('Single-examination runner', () => {
     test('starts pending, exposes detached snapshots, and records nonsecret configuration', async () => {
         const prepared = selected(['B71E42'])
-        const stub = scripted(['ack', '-5'])
+        const stub = scripted(['-5'])
         const generationParameters = { temperature: 0 }
         const handle = createExaminationRun(
             { prepared, ...connection, generationParameters, apiKey: 'fixture-secret-987' },
@@ -102,7 +102,7 @@ describe('Single-examination runner', () => {
         assert.equal(done.configuration.generationParameters.temperature, 0)
         assert.equal(done.configuration.requestTimeoutMs, 300000)
         assert.equal(done.configuration.gradingLimits.patternTimeoutMs, 1000)
-        assert.equal(stub.calls.length, 2)
+        assert.equal(stub.calls.length, 1)
         assert.equal(stub.calls[0].apiKey, 'fixture-secret-987')
         assert.ok(!JSON.stringify(done).includes('fixture-secret-987'))
         assert.equal(done.run.configurationId, done.configuration.configurationId)
@@ -129,12 +129,11 @@ describe('Single-examination runner', () => {
         assert.equal(result.run.durationMs, null)
         assert.ok(result.run.endedAt)
         assert.equal(result.run.termination.questionId, null)
-        assert.equal(result.run.termination.introductionId, null)
         assert.equal(result.run.summary.points.accumulated, 0)
         assert.equal(result.run.summary.points.finalScore, null)
         assert.equal(result.run.summary.usage.inputTokens.knownTotal, null)
         assert.equal(result.run.summary.cost.knownAmount, null)
-        assert.equal(result.run.introductions.length, 0)
+        assert.ok(!Object.hasOwn(result.run, 'introductions'))
         assert.equal(stub.calls.length, 0)
     })
 
@@ -191,63 +190,47 @@ describe('Single-examination runner', () => {
         assert.equal(requests, 0)
     })
 
-    test('shared history retains actual wrong answers and never includes grade feedback', async () => {
+    test('shared history retains actual wrong answers without grade feedback', async () => {
         const prepared = selected(undefined, { conversation: 'shared' })
-        const stub = scripted([' I refuse to agree\n', 'wrong answer', '6'])
-        const handle = createExaminationRun({ prepared, ...connection }, { request: stub.request })
-        const result = await handle.start()
-        assert.equal(result.run.status, 'completed')
-        assert.equal(stub.calls.length, 3)
-        assert.deepEqual(
-            stub.calls[2].messages.map(({ role }) => role),
-            ['user', 'assistant', 'user', 'assistant', 'user']
-        )
-        assert.equal(stub.calls[2].messages[1].content, ' I refuse to agree\n')
-        assert.equal(stub.calls[2].messages[3].content, 'wrong answer')
-        assert.equal(result.run.summary.points.finalScore, 1.75)
-        assert.equal(result.run.introductions.length, 1)
-        assert.equal(result.run.introductions[0].questionId, null)
-        assert.ok(!Object.hasOwn(result.run.introductions[0], 'outcome'))
-        assert.equal(result.run.questions[0].introductionId, result.run.questions[1].introductionId)
-        assert.deepEqual(result.run.summary.requestPhases.introduction.usage.inputTokens, {
-            knownTotal: 2,
-            reportedAttempts: 1,
-            attemptedRequests: 1,
-            complete: true
-        })
-        assert.equal(result.run.summary.requestPhases.question.usage.inputTokens.knownTotal, 4)
-        assert.equal(result.run.summary.usage.inputTokens.knownTotal, 6)
-        assert.equal(result.run.summary.timing.requestDurationSumMs, 6)
-    })
-
-    test('independent histories accept empty acknowledgments and remain isolated across runs', async () => {
-        const prepared = selected()
-        const stub = scripted(['', '-5', 'fresh intro', '6'])
+        const stub = scripted(['wrong answer', '6'])
         const result = await createExaminationRun(
             { prepared, ...connection },
             { request: stub.request }
         ).start()
-        assert.equal(stub.calls[1].messages.length, 3)
-        assert.equal(stub.calls[1].messages[1].content, '')
-        assert.equal(stub.calls[3].messages.length, 3)
-        assert.equal(stub.calls[3].messages[1].content, 'fresh intro')
-        assert.equal(result.run.introductions[0].rawReply, '')
-        assert.notEqual(
-            result.run.questions[0].introductionId,
-            result.run.questions[1].introductionId
+        assert.equal(stub.calls.length, 2)
+        assert.deepEqual(
+            stub.calls[1].messages.map(({ role }) => role),
+            ['system', 'user', 'assistant', 'user']
         )
-        const otherStub = scripted(['other model', '-5', '', '6'])
-        const other = await createExaminationRun(
-            { prepared, ...connection, model: 'other-model' },
-            { request: otherStub.request }
+        assert.equal(stub.calls[1].messages[0].content, prepared.prompts.system)
+        assert.equal(stub.calls[1].messages[2].content, 'wrong answer')
+        assert.equal(result.run.summary.points.finalScore, 1.75)
+        assert.equal(result.run.summary.usage.inputTokens.knownTotal, 4)
+        assert.equal(result.run.summary.timing.requestDurationSumMs, 4)
+    })
+    test('independent requests contain only system instructions and their own question', async () => {
+        const prepared = selected()
+        const stub = scripted(['-5', '6'])
+        const result = await createExaminationRun(
+            { prepared, ...connection },
+            { request: stub.request }
         ).start()
-        assert.equal(otherStub.calls[1].messages[1].content, 'other model')
+        assert.equal(stub.calls.length, 2)
+        for (const [index, call] of stub.calls.entries())
+            assert.deepEqual(call.messages, [
+                { role: 'system', content: prepared.prompts.system },
+                { role: 'user', content: prepared.prompts.questions[index].content }
+            ])
+        const other = await createExaminationRun(
+            { prepared, ...connection },
+            { request: scripted(['-5', '6']).request }
+        ).start()
         assert.notEqual(result.run.runId, other.run.runId)
         assert.equal(result.plan.planId, other.plan.planId)
     })
 
     for (const conversation of ['independent', 'shared']) {
-        test(`intro failure stops ${conversation} runs without a question attempt`, async () => {
+        test(`first-question failure stops ${conversation} runs without grading`, async () => {
             let calls = 0
             const result = await createExaminationRun(
                 { prepared: selected(undefined, { conversation }), ...connection },
@@ -261,15 +244,8 @@ describe('Single-examination runner', () => {
             assert.equal(calls, 1)
             assert.equal(result.run.status, 'failed')
             assert.equal(result.run.summary.counts.unanswered, 2)
-            assert.equal(result.run.questions[0].attempts.length, 0)
-            assert.equal(
-                result.run.termination.questionId,
-                conversation === 'shared' ? null : 'B71E42'
-            )
-            assert.equal(
-                result.run.termination.introductionId,
-                result.run.introductions[0].introductionId
-            )
+            assert.equal(result.run.questions[0].attempts.length, 1)
+            assert.equal(result.run.termination.questionId, 'B71E42')
             assert.equal(result.run.summary.usage.inputTokens.knownTotal, 2)
             assert.equal(result.run.summary.points.finalScore, null)
         })
@@ -282,9 +258,9 @@ describe('Single-examination runner', () => {
             {
                 request: async (options) => {
                     calls += 1
-                    return calls === 3
+                    return calls === 2
                         ? response(options, null, 'timeout')
-                        : response(options, calls === 1 ? 'ack' : '-5')
+                        : response(options, '-5')
                 }
             }
         ).start()
@@ -295,13 +271,12 @@ describe('Single-examination runner', () => {
         assert.equal(result.run.questions[1].points, null)
         assert.deepEqual(result.run.unansweredQuestionIds, ['B832F1'])
         assert.equal(result.run.termination.questionId, 'B832F1')
-        assert.equal(result.run.termination.introductionId, null)
-        assert.equal(result.run.summary.usage.inputTokens.knownTotal, 6)
-        assert.equal(calls, 3)
+        assert.equal(result.run.summary.usage.inputTokens.knownTotal, 4)
+        assert.equal(calls, 2)
     })
 
     test('grading processing failures preserve raw text without assigning points', async () => {
-        const stub = scripted(['ack', '9'.repeat(4097)])
+        const stub = scripted(['9'.repeat(4097)])
         const result = await createExaminationRun(
             { prepared: selected(['B71E42']), ...connection },
             { request: stub.request }
@@ -317,7 +292,7 @@ describe('Single-examination runner', () => {
 
     test('unexpected request or grading exceptions are application failures without private exception text', async () => {
         for (const phase of ['request', 'grade']) {
-            const stub = scripted(['ack', '-5'])
+            const stub = scripted(['-5'])
             const throws = async () => {
                 throw new Error('secret machine path')
             }
@@ -335,25 +310,6 @@ describe('Single-examination runner', () => {
         }
     })
 
-    test('an unexpected shared introduction exception identifies the introduction, not a question', async () => {
-        const result = await createExaminationRun(
-            { prepared: selected(undefined, { conversation: 'shared' }), ...connection },
-            {
-                request: async () => {
-                    throw new Error('private transport detail')
-                }
-            }
-        ).start()
-        assert.equal(result.run.status, 'failed')
-        assert.equal(result.run.termination.questionId, null)
-        assert.equal(
-            result.run.termination.introductionId,
-            result.run.introductions[0].introductionId
-        )
-        assert.equal(result.run.summary.points.finalScore, null)
-        assert.ok(!JSON.stringify(result).includes('private transport detail'))
-    })
-
     test('a real pattern deadline stops the run and retains the ungraded answer', async () => {
         const examination = JSON.parse(source)
         examination.questions = {
@@ -363,7 +319,7 @@ describe('Single-examination runner', () => {
             }
         }
         const input = `${'a'.repeat(100)}!`
-        const stub = scripted(['ack', input])
+        const stub = scripted([input])
         const result = await createExaminationRun(
             {
                 prepared: prepareExamination(JSON.stringify(examination)),
@@ -386,16 +342,8 @@ describe('Single-examination runner', () => {
             request.resume()
             await once(request, 'end')
             calls += 1
-            if (calls === 1)
-                responseStream.end(
-                    JSON.stringify({
-                        choices: [{ message: { role: 'assistant', content: 'ack' } }]
-                    })
-                )
-            else {
-                responseStream.write('{"partial":')
-                arrived.resolve()
-            }
+            responseStream.write('{"partial":')
+            arrived.resolve()
         })
         server.listen(0, '127.0.0.1')
         await once(server, 'listening')
@@ -417,12 +365,12 @@ describe('Single-examination runner', () => {
         assert.equal(result.run.questions[0].attempts[0].response.classification, 'cancelled')
         assert.equal(result.run.questions[0].attempts[0].response.bodyComplete, false)
         assert.equal(result.run.questions[0].grading, null)
-        assert.equal(result.run.summary.timing.attemptedRequests, 2)
+        assert.equal(result.run.summary.timing.attemptedRequests, 1)
         assert.equal(result.run.summary.points.finalScore, null)
-        assert.equal(calls, 2)
+        assert.equal(calls, 1)
     })
 
-    test('cancelling an introduction wins over late success and later application exceptions', async () => {
+    test('cancelling the first question wins over late success and later application exceptions', async () => {
         for (const lateThrow of [false, true]) {
             const pending = deferred()
             let requestOptions
@@ -433,14 +381,14 @@ describe('Single-examination runner', () => {
                         requestOptions = options
                         await pending.promise
                         if (lateThrow) throw new Error('late exception')
-                        return response(options, 'late ack')
+                        return response(options, 'late answer')
                     }
                 }
             )
             const finished = handle.start()
             const running = handle.getSnapshot()
             assert.equal(running.run.status, 'running')
-            assert.equal(running.active.phase, 'introduction')
+            assert.equal(running.active.phase, 'question')
             assert.equal(running.run.summary.timing.attemptedRequests, 1)
             assert.equal(running.run.summary.timing.measuredAttempts, 0)
             assert.equal(running.run.summary.usage.inputTokens.complete, false)
@@ -452,12 +400,9 @@ describe('Single-examination runner', () => {
             const done = await finished
             assert.equal(done.run.status, 'cancelled')
             assert.equal(done.run.endedAt, cancelled.run.endedAt)
-            assert.equal(done.run.questions[0].attempts.length, 0)
+            assert.equal(done.run.questions[0].attempts.length, lateThrow ? 0 : 1)
             assert.equal(done.run.summary.points.finalScore, null)
-            assert.equal(
-                done.run.termination.introductionId,
-                done.run.introductions[0].introductionId
-            )
+            assert.equal(done.run.termination.questionId, 'B71E42')
         }
     })
 
@@ -471,7 +416,6 @@ describe('Single-examination runner', () => {
             {
                 request: async (options) => {
                     calls += 1
-                    if (calls === 1) return response(options)
                     started.resolve()
                     await pending.promise
                     return response(options, '-5')
@@ -494,13 +438,12 @@ describe('Single-examination runner', () => {
         assert.equal(done.run.questions[0].rawAnswer, '-5')
         assert.equal(done.run.questions[0].grading, null)
         assert.equal(done.run.termination.questionId, 'B71E42')
-        assert.equal(done.run.termination.introductionId, null)
         assert.equal(grades, 0)
-        assert.equal(calls, 2)
+        assert.equal(calls, 1)
     })
 
     test('cancellation during grading preserves earlier commits and rejects the pending grade', async () => {
-        const stub = scripted(['ack', '-5', '6'])
+        const stub = scripted(['-5', '6'])
         const started = deferred()
         const pending = deferred()
         let grades = 0
@@ -524,7 +467,7 @@ describe('Single-examination runner', () => {
         const before = handle.getSnapshot()
         assert.equal(before.active.phase, 'grading')
         assert.equal(before.run.summary.points.accumulated, 1)
-        assert.equal(before.run.summary.timing.attemptedRequests, 3)
+        assert.equal(before.run.summary.timing.attemptedRequests, 2)
         handle.cancel()
         pending.resolve()
         const done = await finished
@@ -551,18 +494,16 @@ describe('Single-examination runner', () => {
             }
         ).start()
         assert.equal(result.run.status, 'cancelled')
-        assert.equal(result.run.introductions[0].attempts.length, 0)
+        assert.equal(result.run.questions[0].attempts.length, 0)
         assert.equal(result.run.summary.timing.attemptedRequests, 0)
     })
 
     test('rebases redactions to actual attempt locations and preserves publication limitations', async () => {
-        let calls = 0
         const result = await createExaminationRun(
             { prepared: selected(['B71E42']), ...connection },
             {
                 request: async (options) => {
-                    calls += 1
-                    const value = response(options, calls === 1 ? 'ack' : '-5')
+                    const value = response(options, '-5')
                     value.redactions = [
                         {
                             target: '/attempt/response/bodyText',
@@ -578,16 +519,13 @@ describe('Single-examination runner', () => {
         assert.equal(result.publicationSuitable, false)
         assert.deepEqual(
             result.redactions.map(({ target }) => target),
-            [
-                '/run/introductions/0/attempts/0/response/bodyText',
-                '/run/questions/0/attempts/0/response/bodyText'
-            ]
+            ['/run/questions/0/attempts/0/response/bodyText']
         )
         assert.equal(result.run.status, 'completed')
     })
 
     test('keeps skip diagnostics and empty answers separate from unanswered items', async () => {
-        const stub = scripted(['ack', '', 'SKIP (6)'])
+        const stub = scripted(['', 'SKIP (6)'])
         const result = await createExaminationRun(
             {
                 prepared: selected(undefined, { conversation: 'shared', allowSkip: true }),
@@ -616,7 +554,7 @@ describe('Single-examination runner', () => {
             ['__proto__']: examination.questions.B71E42,
             constructor: examination.questions.B832F1
         }
-        const stub = scripted(['ack', '-5', 'ack', '6'])
+        const stub = scripted(['-5', '6'])
         const result = await createExaminationRun(
             { prepared: prepareExamination(JSON.stringify(examination)), ...connection },
             { request: stub.request }
@@ -643,9 +581,7 @@ describe('Single-examination runner', () => {
                 }
                 const replies = []
                 const sent = []
-                for (const [index, item] of prepared.plan.questions.entries()) {
-                    if (index === 0 || conversation === 'independent')
-                        replies.push('Supplied acknowledgment')
+                for (const item of prepared.plan.questions) {
                     const question = prepared.snapshot.definition.questions[item.questionId]
                     replies.push(
                         item.choices.length
@@ -694,8 +630,7 @@ describe('Single-examination runner', () => {
                     prepared.plannedRequestCount * 2
                 )
                 assert.equal(sent.length, prepared.plannedRequestCount)
-                assert.equal(result.run.introductions.length, conversation === 'shared' ? 1 : 10)
-                assert.equal(sent.at(-1).messages.length, conversation === 'shared' ? 21 : 3)
+                assert.equal(sent.at(-1).messages.length, conversation === 'shared' ? 20 : 2)
                 assert.ok(result.run.durationMs >= result.run.summary.timing.requestDurationSumMs)
                 assert.equal(result.run.termination, null)
                 assert.equal(result.gradingConditions.length, 10)

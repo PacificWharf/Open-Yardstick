@@ -68,9 +68,9 @@ export const createExaminationRun = (
         requestTimeoutMs,
         apiKey,
         messages: [
-            prepared.prompts.introduction,
-            ...prepared.prompts.questions.map(({ content }) => content)
-        ].map((content) => ({ role: 'user', content }))
+            { role: 'system', content: prepared.prompts.system },
+            ...prepared.prompts.questions.map(({ content }) => ({ role: 'user', content }))
+        ]
     })
     if (containsCredential(JSON.stringify(prepared), apiKey))
         throw new TypeError('Examination evidence contains credential material.')
@@ -109,9 +109,7 @@ export const createExaminationRun = (
         endedAt: null,
         durationMs: null,
         termination: null,
-        introductions: [],
         questions: prepared.plan.questions.map(({ questionId }) => ({
-            introductionId: null,
             questionId,
             attempts: [],
             rawAnswer: null,
@@ -131,7 +129,7 @@ export const createExaminationRun = (
     let completion = null
     let credential = apiKey
     const terminal = () => !['pending', 'running'].includes(run.status)
-    const terminate = (status, code, questionId, introductionId) => {
+    const terminate = (status, code, questionId) => {
         if (terminal()) return false
         run.status = status
         run.endedAt = new Date().toISOString()
@@ -142,7 +140,6 @@ export const createExaminationRun = (
                 code,
                 message: `Examination stopped: ${code}.`,
                 questionId,
-                introductionId,
                 at: run.endedAt
             }
         return true
@@ -163,6 +160,10 @@ export const createExaminationRun = (
             configuration,
             snapshot: prepared.snapshot,
             plan: prepared.plan,
+            prompts: {
+                system: prepared.prompts.system,
+                questions: prepared.prompts.questions
+            },
             run: current,
             active,
             redactions,
@@ -172,25 +173,16 @@ export const createExaminationRun = (
         })
     }
     const cancel = () => {
-        const changed = terminate(
-            'cancelled',
-            'cancelled',
-            active?.questionId ?? null,
-            active?.introductionId ?? null
-        )
+        const changed = terminate('cancelled', 'cancelled', active?.questionId ?? null)
         if (changed) {
             controller.abort()
             credential = null
         }
         return changed
     }
-    const exchange = async (record, phase, index, messages) => {
-        active = {
-            phase,
-            questionId: record.questionId,
-            introductionId: phase === 'introduction' ? record.introductionId : null
-        }
-        inFlightPhase = phase
+    const exchange = async (record, index, messages) => {
+        active = { phase: 'question', questionId: record.questionId }
+        inFlightPhase = 'question'
         let result
         try {
             result = await request({
@@ -206,60 +198,35 @@ export const createExaminationRun = (
             inFlightPhase = null
         }
         if (result.attempt !== null) record.attempts.push(result.attempt)
-        const collection = phase === 'introduction' ? 'introductions' : 'questions'
         for (const redaction of result.redactions)
             redactions.push({
                 ...redaction,
-                target: redaction.target.replace(
-                    '/attempt',
-                    `/run/${collection}/${index}/attempts/0`
-                )
+                target: redaction.target.replace('/attempt', `/run/questions/${index}/attempts/0`)
             })
         publicationSuitable = publicationSuitable && result.publicationSuitable
-        if (phase === 'introduction') record.rawReply = result.rawAnswer
-        else {
-            record.rawAnswer = result.rawAnswer
-            record.gradingInput = result.rawAnswer === null ? null : result.rawAnswer.trim()
-        }
+
+        record.rawAnswer = result.rawAnswer
+        record.gradingInput = result.rawAnswer === null ? null : result.rawAnswer.trim()
         if (result.error !== null)
             terminate(
                 result.error.code === 'cancelled' ? 'cancelled' : 'failed',
                 result.error.code,
-                active.questionId,
-                active.introductionId
+                active.questionId
             )
         return result
     }
     const execute = async () => {
-        let introduction = null
         const answers = []
         try {
             for (const [index, question] of run.questions.entries()) {
-                if (introduction === null || prepared.plan.conversation === 'independent') {
-                    introduction = {
-                        introductionId: randomUUID(),
-                        questionId:
-                            prepared.plan.conversation === 'shared' ? null : question.questionId,
-                        attempts: [],
-                        rawReply: null
-                    }
-                    run.introductions.push(introduction)
-                    question.introductionId = introduction.introductionId
-                    await exchange(introduction, 'introduction', run.introductions.length - 1, [
-                        { role: 'user', content: prepared.prompts.introduction }
-                    ])
-                    if (terminal()) break
-                }
-                question.introductionId = introduction.introductionId
                 const history = prepared.plan.conversation === 'shared' ? answers : []
                 await exchange(
                     question,
-                    'question',
                     index,
-                    buildQuestionMessages(prepared.prompts, index, introduction.rawReply, history)
+                    buildQuestionMessages(prepared.prompts, index, history)
                 )
                 if (terminal()) break
-                active = { phase: 'grading', questionId: question.questionId, introductionId: null }
+                active = { phase: 'grading', questionId: question.questionId }
                 const planned = prepared.plan.questions[index]
                 const result = await grade({
                     question: prepared.snapshot.definition.questions[question.questionId],
@@ -272,7 +239,7 @@ export const createExaminationRun = (
                 if (terminal()) break
                 gradingConditions.push({ questionId: question.questionId, ...result.conditions })
                 if (result.failure !== null) {
-                    terminate('failed', result.failure.code, question.questionId, null)
+                    terminate('failed', result.failure.code, question.questionId)
                     break
                 }
                 // No await between cancellation check and commit: whichever runs first wins.
@@ -287,20 +254,15 @@ export const createExaminationRun = (
                     try {
                         await checkpoint(getSnapshot())
                     } catch {
-                        terminate('failed', 'storage_error', question.questionId, null)
+                        terminate('failed', 'storage_error', question.questionId)
                     }
                     if (terminal()) break
                 }
             }
-            if (!terminal()) terminate('completed', null, null, null)
+            if (!terminal()) terminate('completed', null, null)
         } catch {
             // Never copy exceptions, network details, or caller credentials into run evidence.
-            terminate(
-                'failed',
-                'application-error',
-                active?.questionId ?? null,
-                active?.introductionId ?? null
-            )
+            terminate('failed', 'application-error', active?.questionId ?? null)
         } finally {
             active = null
             inFlightPhase = null
