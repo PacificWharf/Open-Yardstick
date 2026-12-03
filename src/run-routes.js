@@ -6,6 +6,7 @@ import { createRunHistory } from './history/runs.js'
 import { loadExamination } from './library.js'
 import { prepareChatRequest } from './endpoints/chat-completions.js'
 import { containsCredential } from './endpoints/evidence.js'
+import { buildRunComparison } from './comparison.js'
 
 const SOURCE_LIMIT = 5 * 1024 * 1024
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -218,6 +219,21 @@ runRoutes.get('/', (_request, response) => {
             }
         })
     })
+})
+runRoutes.get('/compare', (request, response) => {
+    const ids = request.query.run
+    if (!Array.isArray(ids) || ids.length < 2 || ids.some((id) => typeof id !== 'string' || !id)) {
+        response.status(400).json({ error: 'Select at least two runs to compare.' })
+        return
+    }
+    const entries = ids.map((id) => history.get(id))
+    if (entries.some((entry) => !entry)) {
+        response.status(404).json({
+            error: 'A selected run is unavailable. It may have been deleted or could not be loaded. Use Choose runs to update the selection.'
+        })
+        return
+    }
+    response.json(buildRunComparison(entries))
 })
 runRoutes.use('/:runId', (request, response, next) => {
     const entry = history.get(request.params.runId)

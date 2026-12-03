@@ -68,6 +68,7 @@ const pages = [
     ['/runs/new', 'run-setup.html'],
     ['/runs/:runId', 'run-progress.html'],
     ['/results', 'results.html'],
+    ['/results/compare', 'run-comparison.html'],
     ['/results/:resultId', 'result.html']
 ]
 for (const [route, filename] of pages) {

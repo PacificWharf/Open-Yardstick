@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark" />
+        <title>Run comparison · Open Yardstick</title>
+        <link rel="stylesheet" href="/styles/app.css" />
+        <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/run-comparison.js"></script>
+    </head>
+    <body>
+        <main>
+            <section class="intro history-intro">
+                <h1 id="comparison-heading">Run comparison</h1>
+                <p id="comparison-title" class="lede"></p>
+                <a id="choose-comparison-runs" href="/results/compare">Choose runs</a>
+            </section>
+            <div id="feedback" class="feedback" role="status">
+                <p id="status">Loading comparison...</p>
+            </div>
+            <section id="comparison-selection" hidden aria-labelledby="comparison-heading">
+                <p>
+                    Select two or more runs of the same examination. Models and test settings may
+                    differ.
+                </p>
+                <div id="comparison-run-list" class="comparison-run-list"></div>
+                <p id="comparison-selection-note" class="muted" role="status"></p>
+                <p id="comparison-unreadable" class="error-text" hidden></p>
+                <div class="actions">
+                    <button id="compare-selected" type="button" disabled>
+                        Compare selected (0)
+                    </button>
+                </div>
+            </section>
+            <div id="comparison-content" hidden>
+                <div id="comparison-overview" class="comparison-overview"></div>
+                <p id="comparison-differences" class="muted"></p>
+                <details class="run-section">
+                    <summary>Comparison details</summary>
+                    <p class="muted">
+                        Each score covers that run's own question selection. Different conditions
+                        can affect outcomes. Server defaults and model identity are not
+                        independently verified.
+                    </p>
+                    <pre id="comparison-configuration"></pre>
+                </details>
+                <section class="run-section">
+                    <div class="questions-heading">
+                        <h2>Questions</h2>
+                        <div class="question-filters">
+                            <label for="comparison-filter" class="sr-only"
+                                >Filter question patterns</label
+                            >
+                            <select id="comparison-filter">
+                                <option value="all">All questions</option>
+                                <option value="correct">Always correct</option>
+                                <option value="mixed">Mixed outcomes</option>
+                                <option value="always">Always incorrect</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="comparison-legend">
+                        <span><span class="comparison-correct">✓</span> Correct</span>
+                        <span><span class="comparison-incorrect">×</span> Incorrect</span>
+                        <span><span class="comparison-skipped">○</span> Skipped</span>
+                        <span>Blank: no result</span>
+                    </p>
+                    <p id="comparison-empty" class="muted" role="status" hidden>
+                        No questions match this pattern.
+                    </p>
+                    <div id="comparison-grid" class="comparison-grid">
+                        <table class="comparison-table">
+                            <caption class="sr-only">
+                                Recorded outcomes by question and selected run
+                            </caption>
+                            <thead id="comparison-columns"></thead>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <noscript><p>Enable JavaScript to compare runs.</p></noscript>
+            <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
+        </main>
+    </body>
+</html>

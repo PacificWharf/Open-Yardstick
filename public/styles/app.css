@@ -847,6 +847,218 @@ details.run-question {
     display: grid;
     gap: 12px;
 }
+.comparison-run-list {
+    display: grid;
+    gap: 12px;
+}
+.comparison-pick {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #0e1a21;
+    cursor: pointer;
+}
+.comparison-pick:has(input:checked) {
+    border-color: var(--signal);
+    background: #152831;
+}
+.comparison-pick-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.comparison-pick-info > * {
+    display: block;
+    margin: 4px 0;
+}
+.comparison-pick-info .muted {
+    font-size: 13px;
+}
+.comparison-pick input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+}
+.comparison-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.comparison-run {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #0e1a21;
+    padding: 18px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.comparison-run h2 {
+    font-size: 20px;
+    margin: 0;
+}
+.comparison-run p {
+    margin: 8px 0;
+    font-size: 13px;
+}
+.comparison-run .comparison-model {
+    font-size: 16px;
+}
+.comparison-score {
+    font-size: 28px;
+}
+.comparison-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.comparison-correct {
+    color: #87c99b;
+}
+.comparison-incorrect {
+    color: var(--accent);
+}
+.comparison-skipped {
+    color: var(--signal);
+}
+.comparison-ungraded {
+    color: var(--muted);
+}
+.comparison-grid {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.comparison-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+.comparison-table th,
+.comparison-table td {
+    padding: 8px 3px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+}
+.comparison-table thead th {
+    background: #152831;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+.comparison-table th:first-child {
+    background: #0e1a21;
+}
+.comparison-table thead th:first-child {
+    width: 72px;
+    background: #152831;
+}
+.comparison-group th {
+    text-align: left;
+    background: #152831;
+    padding: 14px 8px;
+    overflow-wrap: anywhere;
+}
+.comparison-outcome {
+    font-size: 20px;
+}
+.comparison-question-toggle {
+    background: transparent;
+    color: var(--signal);
+    border: 0;
+    padding: 8px 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    font-size: 12px;
+}
+.comparison-question-toggle[aria-expanded="true"] {
+    text-decoration: underline;
+}
+.comparison-question-row {
+    cursor: pointer;
+}
+.comparison-question-row:hover > th,
+.comparison-question-row:hover > td,
+.comparison-question-row:focus-within > th,
+.comparison-question-row:focus-within > td {
+    background: #152831;
+}
+.comparison-question-details {
+    padding: 16px 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.comparison-table .comparison-detail-row > td {
+    padding: 0;
+    border: 0;
+}
+.comparison-disclosure {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+}
+.comparison-disclosure.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+}
+.comparison-disclosure-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .comparison-disclosure {
+        transition:
+            grid-template-rows 240ms ease-in-out,
+            opacity 240ms ease-in-out,
+            visibility 0s linear 240ms;
+    }
+    .comparison-disclosure.is-open {
+        transition-delay: 0s;
+    }
+}
+@media (max-width: 540px) {
+    .comparison-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .comparison-run {
+        padding: 12px;
+    }
+    .comparison-run .comparison-model {
+        font-size: 13px;
+    }
+    .comparison-run p {
+        font-size: 12px;
+    }
+}
+.comparison-response {
+    margin: 6px 0;
+}
+.comparison-answer,
+.comparison-response {
+    white-space: pre-wrap;
+}
+.comparison-options {
+    padding: 0;
+    list-style: none;
+    margin: 12px 0;
+}
+.comparison-options li {
+    padding: 3px 0;
+    white-space: pre-wrap;
+}
+.comparison-question-toggle:focus-visible,
+.comparison-pick input:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
 .history-run {
     display: block;
     padding: 20px;

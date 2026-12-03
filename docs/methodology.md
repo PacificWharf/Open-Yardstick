@@ -5,6 +5,11 @@ Single-examination execution and browser inspection are implemented. Comparison 
 saved-result export/import, and publication tooling remain future work. This document defines the
 comparison principles without claiming that every reporting capability is implemented.
 
+The [saved run comparison view](run-comparison.md) supports exploratory inspection of existing local
+runs, including different models, settings, and subsets. It displays recorded differences without
+claiming those runs constitute a controlled benchmark. The planned-comparison principles below still
+apply when designing experiments or publishing conclusions.
+
 See the [project README](../README.md) for the project's purpose and scope, the
 [test-format specification](test-formats.md) for the technical administration and grading contract,
 the [administration contract](administration.md), [prompt template](prompts.md),

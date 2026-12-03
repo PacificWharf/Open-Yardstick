@@ -14,8 +14,8 @@ what conditions, and at what cost?**
 **Status:** Initial development. Examination loading, `standard-1` validation and grading, offline
 preparation, prompt construction, and single-examination execution are implemented. The browser
 supports model discovery, run setup, progress, cancellation, local history, and single-run JSON
-download. Comparison scheduling and result import remain future work. The broader scope below
-describes the intended application.
+download, and comparison of settled local runs. Comparison scheduling and result import remain
+future work. The broader scope below describes the intended application.
 
 See [local run history and download](docs/local-run-history.md) for end-of-run saving by default,
 optional checkpoints every N questions, interrupted-run recovery, retained history, confirmed
@@ -25,6 +25,12 @@ See the [grading implementation](docs/grading.md),
 [preparation API](docs/administration.md#offline-preparation-api),
 [endpoint adapter](docs/administration.md#adapter-api), and
 [browser run API](docs/administration.md#browser-run-api).
+
+See [saved run comparison](docs/run-comparison.md) to compare multiple runs of the same examination,
+including different models, administration conditions, and question subsets. Open **Compare runs**
+in the header, select runs, then choose **Compare selected**. Run history retains its
+inspection-only cards. Questions are grouped by category and ordered by ID, with colored outcome
+symbols and filters for recurring or mixed outcomes.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
@@ -569,22 +575,24 @@ export.
 
 ### Browser routes
 
-| Route                          | Purpose                           | Current state                                                |
-| ------------------------------ | --------------------------------- | ------------------------------------------------------------ |
-| `/`                            | Home and workspace navigation     | Available                                                    |
-| `/examinations`                | Examination library and upload    | Directory discovery, upload, validation, and inspection      |
-| `/examinations/:examinationId` | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
-| `/runs/new`                    | Run configuration                 | Discovery, selection, and review                             |
-| `/runs/:runId`                 | Run progress                      | Start, cancel, and inspect evidence                          |
-| `/results`                     | Run history                       | Live and saved runs, including interrupted checkpoints       |
-| `/results/:resultId`           | Individual result inspection      | Placeholder                                                  |
+| Route                              | Purpose                           | Current state                                                |
+| ---------------------------------- | --------------------------------- | ------------------------------------------------------------ |
+| `/`                                | Home and workspace navigation     | Available                                                    |
+| `/examinations`                    | Examination library and upload    | Directory discovery, upload, validation, and inspection      |
+| `/examinations/:examinationId`     | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
+| `/runs/new`                        | Run configuration                 | Discovery, selection, and review                             |
+| `/runs/:runId`                     | Run progress                      | Start, cancel, and inspect evidence                          |
+| `/results`                         | Run history                       | Live and saved runs, including interrupted checkpoints       |
+| `/results/compare`                 | Comparison selection              | Choose settled runs without changing Run history             |
+| `/results/compare?run=...&run=...` | Saved run comparison              | Multiple settled runs, category groups, outcome patterns     |
+| `/results/:resultId`               | Individual result inspection      | Placeholder                                                  |
 
 These are ordinary browser routes supporting direct navigation and refresh. Placeholder routes do
 not execute any examination. Each route serves a named HTML file in `public/`: `home.html`,
 `examination-library.html`, `examination-detail.html`, `run-setup.html`, `run-progress.html`,
-`results.html`, or `result.html`. All pages load `scripts/navigation.js`, which builds the shared
-logo, title, and navigation in one place, and share `styles/app.css`. The examination loader alone
-loads `scripts/app.js`.
+`results.html`, `run-comparison.html`, or `result.html`. All pages load `scripts/navigation.js`,
+which builds the shared logo, title, and navigation in one place, and share `styles/app.css`. The
+examination loader alone loads `scripts/app.js`.
 
 The individual examination and saved-result placeholder routes do not resolve their identifiers. Run
 IDs resolve to live runs or validated local history, and `/runs/:runId` remains the inspection route

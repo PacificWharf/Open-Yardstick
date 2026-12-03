@@ -19,13 +19,13 @@ coverage falls below any required threshold.
 ## Coverage policy and scope
 
 Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`,
-`src/run-summary.js`, and all JavaScript modules under `src/formats/`, `src/endpoints/`, and
-`src/history/`, including grading helpers, prompts, pattern workers, and endpoint request/evidence
-handling. Require **100% lines, branches, and functions** in this scope; `npm test` exits
-unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports every module in
-that scope so a new, otherwise unimported module cannot silently disappear from the report. It is
-coverage setup, not a behavioral test. No coverage-ignore annotations are used. The coverage feature
-is currently enabled with Node's experimental coverage flag.
+`src/run-summary.js`, `src/comparison.js`, and all JavaScript modules under `src/formats/`,
+`src/endpoints/`, and `src/history/`, including grading helpers, prompts, pattern workers, and
+endpoint request/evidence handling. Require **100% lines, branches, and functions** in this scope;
+`npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
+every module in that scope so a new, otherwise unimported module cannot silently disappear from the
+report. It is coverage setup, not a behavioral test. No coverage-ignore annotations are used. The
+coverage feature is currently enabled with Node's experimental coverage flag.
 
 The current behavioral checks cover parsing, format dispatch, definition validation, metadata,
 resources, answer-key constraints, scoring configuration, and summary totals. Grading checks cover
@@ -59,6 +59,10 @@ cancelled partial results, and cancellation winning against late responses or pe
 four conversation/choice combinations run through the real adapter and a controlled local server.
 Summary checks cover rate denominators, measurement coverage, phase totals, and numeric overflow.
 
+Comparison checks cover examination/grader compatibility, canonical object equality, multiple runs
+and subsets, omitted versus ungraded cells, SKIP denominators, fixed category/ID ordering, opaque
+IDs, recurring/mixed outcomes, condition differences, and preservation of recorded responses.
+
 History serialization checks must verify that compact records reconstruct the original requests in
 both conversation modes, preserve raw answers, grades, source text, and raw response bodies, and
 retain malformed/partial response evidence. Check pending, active, completed, failed, cancelled, and
@@ -72,6 +76,35 @@ These are verification procedures, not claims that every browser/device combinat
 a controlled loopback server with supplied model lists and replies. Real-model requests require
 separate authorization of the destination and request scope. Keep route and browser checks manual;
 do not add them to the core coverage denominator.
+
+- Verify Run history retains its original cards and links, with no checkboxes or comparison button.
+  Open Compare runs from the header and confirm `/results/compare` without run parameters shows the
+  dedicated picker. Check empty/one-run states, unreadable files, loading failures, and the return
+  link from a comparison. Select at least four settled runs, including a smaller subset. Confirm
+  selection order becomes column order, repeated models remain distinct, and active/saving runs
+  cannot be selected. Check `/results/compare` and `/api/runs/compare` with valid, missing,
+  duplicate, insufficient, unsettled, incompatible-exam, and incompatible-grader selections. No
+  column may silently disappear. The API must retain the existing local run-access restrictions and
+  make no inference calls.
+- Verify comparison category order, alphabetical IDs, colored symbols and accessible state labels,
+  blank omitted/ungraded cells labeled No result, no Ungraded legend or marker, and no Incorrect /
+  graded column. Check every pattern filter, empty states, preserved expansion, and full run scores
+  with their own denominators. Expanded details show only question, instructions, inline accepted
+  answer/pattern, and one response line per run. For choices, check authored option order and
+  resolve each graded letter through its own run's mapping to option text and then the displayed
+  reference label, including shuffled choices, lowercase or whitespace letters, and labels beyond Z.
+  Tentative guesses remain SKIP; plain SKIP, unknown labels, prose, and ungraded replies stay
+  literal. Non-choice replies remain literal. Omitted/missing responses are blank; preserve
+  multiline whitespace and render markup as text. Source-run header links retain access to original
+  letters, choices, and evidence. Check partial token counts, interrupted runs, configuration
+  differences, and redaction warnings. Click the ID, an outcome symbol, and an omitted cell to
+  toggle details exactly once. Verify Enter/Space on the ID button, preserved expansion after
+  filtering, and that interacting with detail content does not collapse its row. The page must
+  scroll vertically through the full table without nested scrollbars in either direction. On mobile,
+  verify compact columns fit the screen, run summaries wrap, details remain readable, and labels do
+  not require hover or color alone. Check slide/fade expansion and collapse, rapid reversals,
+  filtering with rows open, immediate noninteraction on close, and instant transitions with reduced
+  motion enabled.
 
 - Check shared header navigation on all pages: inline links on wide displays and a centered
   hamburger at 760px and below. Mobile opens a full-height right drawer with a dimmed backdrop,

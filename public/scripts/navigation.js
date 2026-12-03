@@ -18,7 +18,8 @@ badge.textContent = 'LOCAL WORKSPACE'
 const links = [
     ['/examinations', 'Examinations'],
     ['/runs/new', 'Run setup'],
-    ['/results', 'Run history']
+    ['/results', 'Run history'],
+    ['/results/compare', 'Compare runs']
 ]
 const navigation = document.createElement('nav')
 navigation.className = 'site-navigation'
