@@ -111,10 +111,18 @@ do not add them to the core coverage denominator.
   elapsed time, token totals, measurement notices, and expandable measurement details, with dividers
   instead of nested boxes. Score/time are largest, tokens smaller, and the token explanation is
   collapsed. A compact status/control row precedes results. Completion appears once; Download JSON
-  and New run follow results. Refresh appears after fetch/action errors and hides after recovery.
+  and Repeat run follow results. Refresh appears after fetch/action errors and hides after recovery.
   Verify save and request failures remain visible, progress hides on settled runs, and collapsed Run
   configuration below results retains setup, model reporting, save details, recorded configuration,
   and Delete controls.
+- Repeat a live or saved run and verify setup copies the original source (including uploads and
+  changed/deleted library files), endpoint, recorded model, generation parameters, timeout,
+  selection, conversation mode, ordering, SKIP, and checkpoint policy. Verify blank API keys,
+  editable fields, optional model discovery, and normal review/start with a fresh conversation.
+  Sample/shuffle settings must warn that preparation draws again. Check missing/deleted runs,
+  invalid source, library-load failure, source switching, reload, and browser Back. No model request
+  should occur until explicit discovery or Start; the original evidence must remain unchanged. Fresh
+  setup without a repeat ID must retain defaults and last-connection behavior.
 - Within the single Run configuration dropdown, verify the technical setup appears directly as JSON,
   including scope, selection, conversation mode, SKIP, timeout, model reporting, and save policy.
   Check pending and settled runs, changing server-reported names and save status, missing names, and

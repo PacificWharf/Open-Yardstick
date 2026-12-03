@@ -69,7 +69,8 @@ connection details in local run configuration and inspect exports before publica
 | Retries               | None                     | No retry of question requests                         |
 
 Repeats, model concurrency, and battery scheduling describe the proposed comparison contract; the
-implemented setup creates one run and exposes no scheduler or repeat controls.
+implemented setup creates one run and exposes no scheduler or automatic repeat controls. Repeat run
+only prefills a new setup for manual review and start.
 
 Validate the entire examination and all settings before issuing any examination requests. Model
 discovery is separate and may precede examination selection. Reject unknown, repeated, or empty
@@ -533,9 +534,9 @@ separate metric groups. Score and elapsed time lead the panel in larger type, fo
 Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
 snapshot. The header shows the examination title and model; examination ID and version remain in Run
 configuration. Completion is shown once with save status; ordinary successful snapshots do not add a
-separate feedback banner. Download JSON and New run follow the results, while Refresh appears when
-fetching or an action fails. Start, Cancel, progress, and failure notices remain above results when
-applicable. Remaining is the recorded unanswered count, including any question still being
+separate feedback banner. Download JSON and Repeat run follow the results, while Refresh appears
+when fetching or an action fails. Start, Cancel, progress, and failure notices remain above results
+when applicable. Remaining is the recorded unanswered count, including any question still being
 processed; it reaches zero only when every question has a committed grade. Failed, cancelled, and
 interrupted runs retain their ungraded remainder without implying that they will resume. The four
 counters appear in one row on larger screens and a two-column grid on mobile. Score and elapsed time
@@ -556,6 +557,22 @@ collapsed by default and contain reporting coverage and median request time. Mis
 affected token total. Complete reporting has no extra notice. Summed request time and individual
 attempt durations remain in JSON evidence; this presentation change does not change measurement
 collection or exported data.
+
+Repeat run links to `/runs/new?repeat=<runId>`. Setup reads the compact record from the local
+download endpoint and validates its retained examination source using the current validator. It
+prefills server/chat endpoint, requested model, generation parameters, timeout, question selection,
+conversation mode, question and choice ordering, SKIP, and checkpoint policy. The examination source
+selector identifies the original examination from the run; it remains available even if a library
+file changed or the original was uploaded. The user can instead choose a library examination or
+upload. No API key, response, conversation history, or grade is copied into the new run.
+
+The copied model is explicitly labeled as recorded, not rediscovered; Load Models remains available
+and no model-server requests occur automatically. Normal review and explicit Start run still apply.
+Preparation draws fresh random samples and shuffled orders when those settings are enabled, with a
+visible explanation on setup. Repeat does not promise exact plan replay or legacy grader/prompt
+versions; the current preparation and execution contracts apply. A missing run or invalid original
+source shows an error and disables review until a valid examination is chosen. The source run is
+never modified. Fresh setup pages retain their normal defaults and saved-connection behavior.
 
 Above the question list, the Questions heading and labeled outcome dropdown share a vertically
 centered row, with space between them. The dropdown offers All, Incorrect, Correct, Skipped, and

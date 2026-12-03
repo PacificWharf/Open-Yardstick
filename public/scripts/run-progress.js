@@ -2,6 +2,7 @@ import { select, element, detail, api, feedback, seconds, elapsedTime } from './
 
 const runId = location.pathname.split('/').at(-1)
 const endpoint = `/api/runs/${encodeURIComponent(runId)}`
+select('repeat-run').href = `/runs/new?repeat=${encodeURIComponent(runId)}`
 const questions = new Map()
 let initialized = false
 let timer

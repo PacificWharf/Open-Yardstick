@@ -40,8 +40,9 @@ initialization and ownership checks are separate from writing run evidence.
 
 An optional **Save every N questions** checkbox reveals a positive safe-integer interval. Record
 this as `savePolicy.checkpointEveryQuestions`: null means end-only; a positive integer enables
-checkpoints. Set the policy before starting and keep it fixed for that run. Each new setup defaults
-to end-only; this preference is not saved in browser storage in this increment.
+checkpoints. Set the policy before starting and keep it fixed for that run. Fresh setup pages
+default to end-only; Repeat run prefills the policy from the source run. This preference is not
+saved in browser storage.
 
 Count questions with committed outcomes, including correct, incorrect, and skipped answers.
 Attempts, unanswered questions, and grading-processing failures do not count. At each multiple of N,

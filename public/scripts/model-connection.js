@@ -83,6 +83,16 @@ export const resetModels = (reveal = false) => {
     manualModelFields()
     message('')
 }
+export const restoreModel = (model) => {
+    select('manual-model').checked = false
+    resetModels(true)
+    const option = element('option', model)
+    option.value = model
+    select('models').append(option)
+    select('models').value = model
+    select('model').value = model
+    message('Recorded model selected. Load Models to check what the server currently serves.')
+}
 for (const id of ['endpoint', 'discovery-url'])
     select(id).addEventListener('input', () => {
         updateEndpoint()

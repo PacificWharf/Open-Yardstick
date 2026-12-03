@@ -452,7 +452,8 @@ failed checkpoint stops further model requests. See the
 [storage contract](docs/local-run-history.md).
 
 The browser stores only the last reviewed connection preferences in local storage. Save policy
-defaults to end-only on every setup. Importing downloaded result files is deferred.
+defaults to end-only on fresh setup pages; **Repeat run** copies the previous run's save policy.
+Importing downloaded result files is deferred.
 
 Saved history and downloads use one self-contained JSON file with a summary near the top. The file
 stores the original examination source, run configuration, and system instructions once, followed by
@@ -540,9 +541,16 @@ seconds. Discovery has a separate fixed 10-second deadline.
 Successfully reviewing a run remembers the server address, resolved chat endpoint, and override
 checkbox in browser local storage. Old saved endpoint URLs migrate into these fields. Model names,
 API keys, discovery path overrides, timeouts, and examination settings are not saved. New setup
-pages require fresh discovery or manual model entry. **Forget saved connection** asks for
-confirmation before clearing the preference and restoring `localhost:8080`. Storage is specific to
-the browser and application address; blocking it does not prevent runs.
+pages require fresh discovery or manual model entry, except **Repeat run**, which prefills the
+recorded model without contacting the server. **Forget saved connection** asks for confirmation
+before clearing the preference and restoring `localhost:8080`. Storage is specific to the browser
+and application address; blocking it does not prevent runs.
+
+**Repeat run** on a run page opens setup with the original examination source and recorded
+connection, generation, administration, and saving settings. Review or edit them before preparing
+and explicitly starting a new run. API keys are never copied. **Load Models** checks what the server
+currently serves. Sampling and shuffling run again during preparation; this reuses settings, not an
+exact randomized presentation or previous conversation. The original result remains unchanged.
 
 The progress page distinguishes the requested model from names reported in responses, including
 missing reports and mismatches. These are server claims, not independently verified identities; name

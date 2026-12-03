@@ -1,5 +1,8 @@
 import { select, element, api, feedback } from './run-ui.js'
-import { resetModels, updateEndpoint, chatEndpoint } from './model-connection.js'
+import { resetModels, restoreModel, updateEndpoint, chatEndpoint } from './model-connection.js'
+
+const repeatRunId = new URLSearchParams(location.search).get('repeat')
+let repeatSource = null
 
 const connectionStorageKey = 'open-yardstick.last-connection.v1'
 const restoreConnection = () => {
@@ -76,6 +79,16 @@ const selectionFields = () => {
     select('sample-size').disabled = select('selection').value !== 'sample'
 }
 select('selection').addEventListener('change', selectionFields)
+const validateSource = async (text) => {
+    const response = await fetch('/api/examinations/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: text
+    })
+    const result = await response.json()
+    if (!response.ok && !result.errors) throw new Error('Unable to validate this examination.')
+    return result
+}
 const showExamination = (result) => {
     if (!result.valid)
         throw new Error(result.errors.map(({ path, message }) => `${path}: ${message}`).join('\n'))
@@ -110,7 +123,11 @@ const load = async () => {
     try {
         let result
         let chosen
-        if (select('source-kind').value === 'library') {
+        if (select('source-kind').value === 'repeat') {
+            if (!repeatSource) throw new Error('The original examination is unavailable.')
+            ;({ result } = repeatSource)
+            chosen = { text: repeatSource.text }
+        } else if (select('source-kind').value === 'library') {
             const filename = select('library').value
             if (!filename) {
                 feedback('Choose a library examination or upload a file.')
@@ -128,13 +145,7 @@ const load = async () => {
             const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
                 await file.arrayBuffer()
             )
-            const response = await fetch('/api/examinations/validate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: text
-            })
-            result = await response.json()
-            if (!response.ok && !result.errors) throw new Error('Unable to validate this file.')
+            result = await validateSource(text)
             chosen = { text }
         }
         if (current !== loading) return
@@ -204,17 +215,77 @@ select('run-form').addEventListener('submit', async (event) => {
 })
 // A restored history entry must not restore a password field.
 window.addEventListener('pageshow', (event) => {
-    select('checkpoint-enabled').checked = false
-    select('checkpoint-field').hidden = true
-    select('checkpoint-interval').disabled = true
+    if (!repeatRunId) {
+        select('checkpoint-enabled').checked = false
+        select('checkpoint-field').hidden = true
+        select('checkpoint-interval').disabled = true
+    }
     select('api-key').value = ''
-    select('setup-fields').disabled = false
+    if (event.persisted) select('setup-fields').disabled = false
     if (event.persisted) resetModels()
 })
 window.addEventListener('pagehide', () => {
     select('api-key').value = ''
 })
+const restoreRun = async () => {
+    const { evidence, savePolicy } = await api(
+        `/api/runs/${encodeURIComponent(repeatRunId)}/download`
+    )
+    const { configuration, snapshot, plan } = evidence
+    const result = await validateSource(snapshot.sourceText)
+    showExamination(result)
+    repeatSource = { text: snapshot.sourceText, result }
+    const option = element('option', 'Original examination from run')
+    option.value = 'repeat'
+    select('source-kind').append(option)
+    select('source-kind').value = 'repeat'
+    source = { text: snapshot.sourceText }
+    select('library-field').hidden = true
+    select('upload-field').hidden = true
+
+    const endpoint = new URL(configuration.url)
+    select('server-url').value = endpoint.origin
+    select('endpoint').value = endpoint.pathname + endpoint.search
+    select('manual-endpoint').checked =
+        endpoint.pathname !== '/v1/chat/completions' || Boolean(endpoint.search)
+    select('discovery-url').value = ''
+    updateEndpoint()
+    restoreModel(configuration.model)
+    select('custom-timeout').checked = configuration.requestTimeoutMs !== 300000
+    timeoutFields()
+    select('timeout').value = String(configuration.requestTimeoutMs / 1000)
+    select('generation').value = JSON.stringify(configuration.generationParameters, null, 2)
+    select('selection').value = plan.selection.mode
+    select('sample-size').value = String(plan.selection.sampleSize ?? 1)
+    const requestedIds = new Set(plan.selection.requestedIds)
+    for (const input of select('question-selection').querySelectorAll('input'))
+        input.checked = requestedIds.has(input.value)
+    selectionFields()
+    select('conversation').value = plan.conversation
+    select('question-order').value = plan.questionOrder
+    select('choice-order').value = plan.choiceOrder
+    select('allow-skip').checked = plan.allowSkip
+    const interval = savePolicy.checkpointEveryQuestions
+    select('checkpoint-enabled').checked = interval !== null
+    select('checkpoint-field').hidden = interval === null
+    select('checkpoint-interval').disabled = interval === null
+    select('checkpoint-interval').value = String(interval ?? 10)
+    select('api-key').value = ''
+    const randomizationNote =
+        plan.selection.mode === 'sample' ||
+        plan.questionOrder === 'shuffled' ||
+        plan.choiceOrder === 'shuffled'
+            ? ' Random samples and shuffled orders are drawn again when you review the run.'
+            : ''
+    select('repeat-note').textContent =
+        `Settings copied from the previous run. Review or change them below; enter an API key if required.${randomizationNote}`
+}
 const initialize = async () => {
+    select('setup-fields').disabled = true
+    if (repeatRunId) {
+        select('repeat-note').hidden = false
+        select('repeat-note').textContent = 'Loading settings from the previous run…'
+    }
     try {
         const { examinations } = await api('/api/examinations')
         for (const item of examinations) {
@@ -222,12 +293,24 @@ const initialize = async () => {
             option.value = item.filename
             select('library').append(option)
         }
-        await load()
     } catch {
         feedback(
             'Unable to load the library. You can choose an upload, or reload when the server is available.',
             true
         )
+    }
+    try {
+        if (repeatRunId) await restoreRun()
+        else await load()
+    } catch (error) {
+        source = null
+        examination = null
+        select('review-run').disabled = true
+        select('repeat-note').classList.add('error-text')
+        select('repeat-note').textContent =
+            `Unable to repeat this run: ${error.message} Reload to try again, or choose a new examination.`
+    } finally {
+        select('setup-fields').disabled = false
     }
 }
 selectionFields()
