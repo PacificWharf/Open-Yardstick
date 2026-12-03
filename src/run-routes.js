@@ -203,7 +203,7 @@ runRoutes.get('/', (_request, response) => {
     response.json({
         directory,
         unreadable,
-        runs: runs.map(({ run, snapshot, configuration, history: saved }) => {
+        runs: runs.map(({ run, snapshot, plan, configuration, history: saved }) => {
             return {
                 runId: run.runId,
                 title: snapshot.definition.metadata.title,
@@ -212,7 +212,9 @@ runRoutes.get('/', (_request, response) => {
                 history: saved,
                 points: run.summary.points,
                 counts: run.summary.counts,
-                startedAt: run.startedAt
+                startedAt: run.startedAt,
+                conversation: plan.conversation,
+                elapsedMs: run.summary.timing.elapsedMs
             }
         })
     })

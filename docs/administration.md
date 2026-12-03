@@ -454,14 +454,14 @@ requests or publication. Automated verification uses controlled local stubs, not
 The server initializes and validates local history before listening. There is no resume, import, or
 automatic scheduling. All routes use the host and POST guards described above.
 
-| Method and route               | Behavior                                                                                                                                       |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/runs`               | Validate and create a pending run; return 201 with `{ runId }`. No examination request is sent.                                                |
-| `GET /api/runs`                | Return `{ runs, directory, unreadable }` with IDs, titles, requested models, effective statuses, save states, points, counts, and start times. |
-| `GET /api/runs/:runId`         | Return runner evidence plus a separate `history` object with recovery/save state and permitted controls.                                       |
-| `POST /api/runs/:runId/start`  | Begin execution and return 202 with `{ accepted: true }`. Repeated starts do not create another execution.                                     |
-| `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                           |
-| `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                              |
+| Method and route               | Behavior                                                                                                                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/runs`               | Validate and create a pending run; return 201 with `{ runId }`. No examination request is sent.                                                                                          |
+| `GET /api/runs`                | Return `{ runs, directory, unreadable }` with IDs, titles, requested models, effective statuses, save states, points, counts, start times, conversation modes, and elapsed milliseconds. |
+| `GET /api/runs/:runId`         | Return runner evidence plus a separate `history` object with recovery/save state and permitted controls.                                                                                 |
+| `POST /api/runs/:runId/start`  | Begin execution and return 202 with `{ accepted: true }`. Repeated starts do not create another execution.                                                                               |
+| `POST /api/runs/:runId/cancel` | Return `{ changed }`; cancel pending/running work while preserving committed grades.                                                                                                     |
+| `POST /api/runs/models`        | Discover model identifiers without creating a run or sending examination content.                                                                                                        |
 
 `GET /api/runs/:runId/download` returns an attachment in `open-yardstick-run-1` format.
 `POST /api/runs/:runId/delete` removes a settled run and its saved file. The browser confirms first;

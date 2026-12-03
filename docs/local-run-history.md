@@ -215,6 +215,20 @@ records. Expose status, saved/unsaved state, inspection, and download. Loaded hi
 must never expose Start or Resume controls. Retain records until explicitly deleted; do not add
 expiration, a run-count cap, or automatic cleanup in this increment.
 
+Present history as compact, whole-row links led by the requested model and earned/all-correct
+points. Each row includes the examination title, conversation mode, readable elapsed time, local
+start date/time, effective status, and save state. Show final scores only when recorded; incomplete
+runs retain an explicit Partial score label and graded/planned count. Save failures remain visible.
+Sort started runs newest first, with unstarted pending runs at the top. Unknown start times are not
+invented. Rows open the existing run detail page rather than introducing comparisons.
+
+Keep New run beside the page title. Load the list on page navigation or reload; do not poll or show
+a separate Refresh button. Storage guidance and the server directory belong in collapsed History
+details. Unreadable records have a visible count and a collapsed list of filenames and errors;
+retain the files unchanged. Empty lists and fetch failures remain explicit. The list API supplies
+`conversation` and `elapsedMs` from the recorded plan and run summary; this does not alter saved
+artifacts or measurement definitions.
+
 Deletion requires a confirmation identifying the run and explaining that the app has no undo.
 Disallow deletion of live pending/running runs or runs still finishing cleanup; cancel and settle
 them first. Delete only the selected run's owned file and in-memory history entry. Report deletion

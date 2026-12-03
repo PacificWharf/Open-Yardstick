@@ -137,6 +137,14 @@ do not add them to the core coverage denominator.
   Preserve every other attempt field exactly, including empty, null, malformed, incomplete,
   redacted, and error response bodies. Keep grading details beneath the attempt JSON, preserve
   expansion state, and leave downloads/source evidence unchanged.
+- Verify run history rows show model, earned/all-correct score, exam, conversation mode, readable
+  elapsed time, local start date, status, and save state. Check newest-first ordering with pending
+  runs first, and whole-row keyboard/touch links. Cover weighted/negative scores, pending/running,
+  failed/cancelled/interrupted records, partial checkpoints, saving, and save failures. Do not label
+  partial scores final. Verify empty/error/recovery states, collapsed storage details and unreadable
+  records with a visible count, and long model/title wrapping on mobile. Confirm list API mode and
+  duration match recorded plan/summary without changing downloaded evidence. History has no Refresh
+  button or polling; browser reload updates the list and fetch errors explain how to retry.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render
