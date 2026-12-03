@@ -115,6 +115,23 @@ describe('Saved run comparison', () => {
         assert.equal(a.cells[0].rawAnswer, ' 1 ')
         assert.equal(result.groups[1].questions[0].graded, 3)
         assert.deepEqual(result.differences, ['Question selection', 'Question sequence'])
+        assert.deepEqual(
+            result.groups.map(({ summaries }) => summaries),
+            [
+                [
+                    { correct: 1, graded: 2 },
+                    { correct: 1, graded: 2 },
+                    { correct: 0, graded: 2 },
+                    { correct: 1, graded: 1 }
+                ],
+                [
+                    { correct: 0, graded: 1 },
+                    { correct: 0, graded: 1 },
+                    { correct: 0, graded: 1 },
+                    { correct: 0, graded: 0 }
+                ]
+            ]
+        )
     })
     test('separates ungraded from omitted, includes skips, and requires two grades for always incorrect', () => {
         const first = fixture('1', [
@@ -139,6 +156,19 @@ describe('Saved run comparison', () => {
         assert.equal(result.groups[1].questions[0].graded, 1)
         assert.equal(result.groups[1].questions[0].incorrect, 0)
         assert.equal(result.groups[1].questions[0].mixed, false)
+        assert.deepEqual(
+            result.groups.map(({ summaries }) => summaries),
+            [
+                [
+                    { correct: 0, graded: 1 },
+                    { correct: 0, graded: 0 }
+                ],
+                [
+                    { correct: 0, graded: 1 },
+                    { correct: 0, graded: 0 }
+                ]
+            ]
+        )
     })
     test('handles absent/empty categories and opaque IDs, including prototype names and empty IDs', () => {
         for (const categories of [undefined, []]) {

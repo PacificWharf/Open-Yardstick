@@ -119,22 +119,59 @@ const questionDetails = (row, comparison) => {
     }
     return content
 }
+const renderCategories = (comparison) => {
+    const columns = element('tr')
+    const category = element('th', 'Category')
+    category.scope = 'col'
+    columns.append(category)
+    for (const [index, run] of comparison.runs.entries()) {
+        const heading = element('th')
+        heading.scope = 'col'
+        heading.append(runLink(run, `Run ${index + 1}`))
+        columns.append(heading)
+    }
+    select('comparison-category-columns').replaceChildren(columns)
+    select('comparison-category-rows').replaceChildren(
+        ...comparison.groups.map((group) => {
+            const row = element('tr')
+            const heading = element('th', group.name)
+            heading.scope = 'row'
+            row.append(heading)
+            for (const { correct, graded } of group.summaries) {
+                const cell = element('td')
+                const ratio = element('span')
+                ratio.setAttribute('aria-hidden', 'true')
+                if (graded === 0) {
+                    ratio.textContent = '—'
+                    ratio.className = 'muted'
+                } else {
+                    ratio.textContent = `${correct}/${graded}`
+                    ratio.className =
+                        correct === graded ? 'comparison-correct' : 'comparison-incorrect'
+                }
+                cell.append(
+                    ratio,
+                    element(
+                        'span',
+                        graded === 0
+                            ? 'No graded results'
+                            : `${correct} correct out of ${graded} graded questions`,
+                        'sr-only'
+                    )
+                )
+                row.append(cell)
+            }
+            return row
+        })
+    )
+}
 const render = (comparison) => {
+    renderCategories(comparison)
     select('comparison-title').textContent = comparison.examination.definition.metadata.title
     select('comparison-overview').replaceChildren(...comparison.runs.map(overview))
     select('comparison-differences').textContent = comparison.differences.length
         ? `Recorded differences: ${comparison.differences.join(', ')}.`
         : 'Recorded model and administration settings match.'
-    select('comparison-configuration').textContent = JSON.stringify(
-        comparison.runs.map((run, index) => ({
-            run: index + 1,
-            runId: run.runId,
-            configuration: run.configuration,
-            administration: run.conditions
-        })),
-        null,
-        2
-    )
     const columns = element('tr')
     const questionColumn = element('th', 'Question')
     questionColumn.scope = 'col'

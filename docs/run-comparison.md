@@ -57,9 +57,21 @@ measurements unavailable and incomplete totals identified. Keep each run's own s
 60-question score is not a score out of 100. Do not rank runs by raw points or combine different
 question sets into one overall score.
 
-Show conversation mode and SKIP policy in the overview, with other recorded conditions in collapsed
-comparison details. Distinguish differing realized question sequences and choice mappings even when
-both runs requested the same shuffle settings. Differences are factual context, not errors.
+Show conversation mode and SKIP policy in the overview. Leave detailed configuration in the linked
+source runs rather than displaying a comparison configuration JSON block. Distinguish differing
+realized question sequences and choice mappings even when both runs requested the same shuffle
+settings. Differences are factual context, not errors.
+
+Above the question grid, provide an always-visible **Results by Category** heading and table with
+categories as rows and runs as columns in the same order as the question grid. Each cell shows
+correct/graded counts for that run and category. Graded includes correct, incorrect, and skipped
+outcomes; omitted and ungraded cells do not contribute. Use a dash with the accessible label **No
+graded results** when the denominator is zero. Color the entire fraction green when correct equals
+graded and yellow otherwise; leave no-grade dashes muted. These are question counts, not weighted
+points. Preserve each run's own denominator rather than restricting the table to shared questions.
+Explain the denominator briefly. Category totals cover the full selected runs and remain unchanged
+by question-pattern filters. Use the existing category order, with Uncategorized last and empty
+categories omitted. The compact table wraps within the page width without a nested scroll box.
 
 The following grids are an illustrative layout with invented IDs and outcomes, not benchmark
 evidence. Category headings separate the groups; symbols use the colors specified below.
@@ -175,9 +187,9 @@ a clear empty-state message.
 `GET /api/runs/compare` with the same repeated `run` query parameters. The endpoint uses the
 existing local run-access restrictions. Invalid selection syntax returns 400, unavailable runs
 return 404, and duplicate, unsettled, or incompatible selections return 409. The comparison payload
-includes one examination definition, run summaries and conditions, category rows, and per-cell
-response and grading details. It does not duplicate full request/response bodies; those remain in
-the source runs.
+includes one examination definition, run summaries and conditions, category rows with per-run
+`summaries` containing `correct` and `graded` counts, and per-cell response and grading details. It
+does not duplicate full request/response bodies; those remain in the source runs.
 
 This is a read-only view of local evidence. No inference calls, imports, automatic repeat runs,
 comparison scheduling, aggregate benchmark score, new comparison export, or persistent comparison

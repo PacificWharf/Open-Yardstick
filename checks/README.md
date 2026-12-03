@@ -63,6 +63,8 @@ Summary checks cover rate denominators, measurement coverage, phase totals, and 
 Comparison checks cover examination/grader compatibility, canonical object equality, multiple runs
 and subsets, omitted versus ungraded cells, SKIP denominators, fixed category/ID ordering, opaque
 IDs, recurring/mixed outcomes, condition differences, and preservation of recorded responses.
+Category comparison summaries verify per-run correct/graded denominators, including skipped answers
+while excluding omitted and ungraded questions, with independent denominators for subsets.
 
 Batch checks cover count bounds, idempotent start, prepared-plan reuse, sequential execution through
 final saving, cancellation races, model/save/create/start failures, safe errors, and snapshot
@@ -108,24 +110,29 @@ do not add them to the core coverage denominator.
   while saved runs remain inspectable, with no automatic restart. Use a controlled local endpoint,
   not an unapproved real-model workload. No credentials may appear in batch metadata or messages.
 - Verify comparison category order, alphabetical IDs, colored symbols and accessible state labels,
-  blank omitted/ungraded cells labeled No result, no Ungraded legend or marker, and no Incorrect /
-  graded column. Check every pattern filter, empty states, preserved expansion, and full run scores
-  with their own denominators. Expanded details show only question, instructions, inline accepted
-  answer/pattern, and one response line per run. For choices, check authored option order and
-  resolve each graded letter through its own run's mapping to option text and then the displayed
-  reference label, including shuffled choices, lowercase or whitespace letters, and labels beyond Z.
-  Tentative guesses remain SKIP; plain SKIP, unknown labels, prose, and ungraded replies stay
-  literal. Non-choice replies remain literal. Omitted/missing responses are blank; preserve
-  multiline whitespace and render markup as text. Source-run header links retain access to original
-  letters, choices, and evidence. Check partial token counts, interrupted runs, configuration
-  differences, and redaction warnings. Click the ID, an outcome symbol, and an omitted cell to
-  toggle details exactly once. Verify Enter/Space on the ID button, preserved expansion after
-  filtering, and that interacting with detail content does not collapse its row. The page must
-  scroll vertically through the full table without nested scrollbars in either direction. On mobile,
-  verify compact columns fit the screen, run summaries wrap, details remain readable, and labels do
-  not require hover or color alone. Check slide/fade expansion and collapse, rapid reversals,
-  filtering with rows open, immediate noninteraction on close, and instant transitions with reduced
-  motion enabled.
+  the always-visible Results by Category heading/table, correct/graded counts and per-run subset
+  denominators. A category with no grades shows a dash, not 0/0; all-skipped categories show 0/N.
+  Question filters must not change category totals. Verify whole fractions are green for all correct
+  and yellow otherwise, with muted no-grade dashes, and no comparison configuration JSON block.
+  Check category/run order, source-run links, long category names, mobile wrapping without nested
+  scrolling, and accessible column/row headers. Verify blank omitted/ungraded cells labeled No
+  result, no Ungraded legend or marker, and no Incorrect / graded column. Check every pattern
+  filter, empty states, preserved expansion, and full run scores with their own denominators.
+  Expanded details show only question, instructions, inline accepted answer/pattern, and one
+  response line per run. For choices, check authored option order and resolve each graded letter
+  through its own run's mapping to option text and then the displayed reference label, including
+  shuffled choices, lowercase or whitespace letters, and labels beyond Z. Tentative guesses remain
+  SKIP; plain SKIP, unknown labels, prose, and ungraded replies stay literal. Non-choice replies
+  remain literal. Omitted/missing responses are blank; preserve multiline whitespace and render
+  markup as text. Source-run header links retain access to original letters, choices, and evidence.
+  Check partial token counts, interrupted runs, configuration differences, and redaction warnings.
+  Click the ID, an outcome symbol, and an omitted cell to toggle details exactly once. Verify
+  Enter/Space on the ID button, preserved expansion after filtering, and that interacting with
+  detail content does not collapse its row. The page must scroll vertically through the full table
+  without nested scrollbars in either direction. On mobile, verify compact columns fit the screen,
+  run summaries wrap, details remain readable, and labels do not require hover or color alone. Check
+  slide/fade expansion and collapse, rapid reversals, filtering with rows open, immediate
+  noninteraction on close, and instant transitions with reduced motion enabled.
 
 - Check shared header navigation on all pages: inline links on wide displays and a centered
   hamburger at 760px and below. Mobile opens a full-height right drawer with a dimmed backdrop,

@@ -151,6 +151,19 @@ export const buildRunComparison = (entries) => {
                 }
             })
         ),
-        groups: groups.filter(({ questions }) => questions.length > 0)
+        groups: groups
+            .filter(({ questions }) => questions.length > 0)
+            .map((group) => ({
+                ...group,
+                summaries: entries.map((_entry, index) => {
+                    const outcomes = group.questions.map(({ cells }) => cells[index].state)
+                    return {
+                        correct: outcomes.filter((state) => state === 'correct').length,
+                        graded: outcomes.filter((state) =>
+                            ['correct', 'incorrect', 'skipped'].includes(state)
+                        ).length
+                    }
+                })
+            }))
     }
 }

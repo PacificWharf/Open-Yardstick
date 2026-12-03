@@ -51,15 +51,30 @@
             <div id="comparison-content" hidden>
                 <div id="comparison-overview" class="comparison-overview"></div>
                 <p id="comparison-differences" class="muted"></p>
-                <details class="run-section">
-                    <summary>Comparison details</summary>
-                    <p class="muted">
-                        Each score covers that run's own question selection. Different conditions
-                        can affect outcomes. Server defaults and model identity are not
-                        independently verified.
+                <section
+                    id="comparison-categories"
+                    class="run-section"
+                    aria-labelledby="comparison-categories-heading"
+                >
+                    <h2 id="comparison-categories-heading">Results by Category</h2>
+                    <p id="comparison-category-note" class="muted">
+                        Correct / graded questions, including skips in the total. Each run uses its
+                        own graded questions; — means none. Question filters do not change these
+                        totals.
                     </p>
-                    <pre id="comparison-configuration"></pre>
-                </details>
+                    <div class="comparison-grid">
+                        <table
+                            class="comparison-table comparison-category-table"
+                            aria-describedby="comparison-category-note"
+                        >
+                            <caption class="sr-only">
+                                Correct and graded question counts by category and run
+                            </caption>
+                            <thead id="comparison-category-columns"></thead>
+                            <tbody id="comparison-category-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
                 <section class="run-section">
                     <div class="questions-heading">
                         <h2>Questions</h2>

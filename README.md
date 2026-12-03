@@ -30,7 +30,9 @@ See [saved run comparison](docs/run-comparison.md) to compare multiple runs of t
 including different models, administration conditions, and question subsets. Open **Compare runs**
 in the header, choose an examination, select and arrange runs, then choose **Compare selected**. Run
 history retains its inspection-only cards. Questions are grouped by category and ordered by ID, with
-colored outcome symbols and filters for recurring or mixed outcomes.
+colored outcome symbols and filters for recurring or mixed outcomes. The comparison also includes a
+category table with correct/graded counts for each run, green when all are correct and yellow
+otherwise.
 
 The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and

@@ -1030,6 +1030,19 @@ details.run-question {
 .comparison-outcome {
     font-size: 20px;
 }
+.comparison-category-table thead th:first-child {
+    width: 30%;
+}
+.comparison-category-table th:first-child {
+    text-align: left;
+    padding: 10px 8px;
+}
+.comparison-category-table th,
+.comparison-category-table td {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
 .comparison-question-toggle {
     background: transparent;
     color: var(--signal);
