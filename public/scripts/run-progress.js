@@ -10,6 +10,48 @@ let acting = false
 const updateText = (node, text) => {
     if (node.textContent !== text) node.textContent = text
 }
+let selectedQuestionFilter = 'all'
+const questionFilters = [
+    { value: 'all', label: 'All', count: 'planned', empty: 'No questions to show.' },
+    { value: 'incorrect', label: 'Incorrect', count: 'incorrect', empty: 'No incorrect answers.' },
+    { value: 'correct', label: 'Correct', count: 'correct', empty: 'No correct answers yet.' },
+    { value: 'skipped', label: 'Skipped', count: 'skipped', empty: 'No skipped questions.' },
+    {
+        value: 'remaining',
+        label: 'Remaining',
+        count: 'unanswered',
+        empty: 'No remaining questions.'
+    }
+].map((filter) => {
+    const option = element('option', `${filter.label} (0)`)
+    option.value = filter.value
+    select('question-filter').append(option)
+    return { ...filter, option }
+})
+select('question-filter').value = selectedQuestionFilter
+const applyQuestionFilter = () => {
+    const active = questionFilters.find(({ value }) => value === selectedQuestionFilter)
+    let visible = 0
+    for (const card of questions.values()) {
+        const matches =
+            selectedQuestionFilter === 'all' ||
+            (selectedQuestionFilter === 'remaining'
+                ? card.recordedOutcome === null
+                : card.recordedOutcome === selectedQuestionFilter)
+        if (!matches && card.node.contains(document.activeElement))
+            select('question-filter').focus()
+        card.node.inert = !matches
+        card.node.hidden = !matches
+        if (matches) visible += 1
+    }
+    select('question-filter').value = selectedQuestionFilter
+    updateText(select('question-filter-empty'), visible ? '' : active.empty)
+    select('question-filter-empty').hidden = visible > 0
+}
+select('question-filter').addEventListener('change', () => {
+    selectedQuestionFilter = select('question-filter').value
+    applyQuestionFilter()
+})
 const summarizeAttempt = (attempt) => {
     const { messages } = attempt.requestBody
     const omitted = messages.slice(0, -1)
@@ -95,6 +137,8 @@ const makeQuestion = (record, evidence) => {
     card.append(heading, body)
     select('run-questions').append(card)
     return {
+        node: card,
+        recordedOutcome: record.outcome,
         outcome,
         questionData,
         choiceRows,
@@ -113,6 +157,7 @@ const makeQuestion = (record, evidence) => {
     }
 }
 const renderQuestion = (card, record, evidence) => {
+    card.recordedOutcome = record.outcome
     updateText(card.outcome, record.outcome ?? 'Unanswered')
     card.outcome.classList.toggle('outcome-correct', record.outcome === 'correct')
     const choiceAnswer = card.questionData.answerKey.type === 'choice'
@@ -403,6 +448,9 @@ const render = (evidence) => {
         const card = questions.get(record.questionId)
         renderQuestion(card, record, evidence)
     }
+    for (const filter of questionFilters)
+        updateText(filter.option, `${filter.label} (${summary.counts[filter.count]})`)
+    applyQuestionFilter()
     select('feedback').hidden = true
     select('refresh-controls').hidden = true
     return !history.readOnly && (running || history.settling || history.saving)

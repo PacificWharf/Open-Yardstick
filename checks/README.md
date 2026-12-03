@@ -125,6 +125,16 @@ do not add them to the core coverage denominator.
   dispatch and during execution. Complete totals need no notice; incomplete totals must stay visibly
   identified. Coverage and median timing belong in collapsed Measurement details. Confirm duplicate
   phase rows and prominent summed request time are gone while JSON retains timing evidence.
+- Verify the Questions heading and outcome dropdown share one row with space between them and
+  vertical centering on desktop and mobile. The dropdown defaults to All and shows counts matching
+  the full run summary. Check every filter, including zero-count empty states, before/during/after
+  runs. Remaining includes in-flight and terminal ungraded questions. Live grading must update
+  counts/visibility without resetting the selected filter; hidden rows retain their expanded
+  question/evidence states and original order. If a focused row becomes hidden, focus returns to the
+  dropdown. Verify keyboard operation, selected option, mobile sizing, reload-to-All, and unchanged
+  source evidence. Check smooth collapse/fade and expansion/fade when filtering, including expanded
+  rows and rapid filter changes. Exiting rows must immediately stop accepting focus or interaction.
+  Reduced motion and unsupported browsers should filter instantly.
 - Verify question rows start collapsed with only ID and outcome visible. The entire header toggles
   with click/tap or keyboard activation and has a visible focus indicator. Correct is green;
   incorrect retains yellow. Expanded rows show question, instructions, referenced text, and choices

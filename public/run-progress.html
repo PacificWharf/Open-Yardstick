@@ -108,7 +108,16 @@
                     </div>
                 </details>
                 <section class="run-section">
-                    <h2>Questions and outcomes</h2>
+                    <div class="questions-heading">
+                        <h2>Questions</h2>
+                        <div class="question-filters">
+                            <label for="question-filter" class="sr-only"
+                                >Filter questions by outcome</label
+                            >
+                            <select id="question-filter"></select>
+                        </div>
+                    </div>
+                    <p id="question-filter-empty" class="muted" role="status" hidden></p>
                     <div id="run-questions"></div>
                 </section>
             </div>

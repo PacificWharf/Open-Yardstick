@@ -528,9 +528,9 @@ unfinished-download note appears only while pending, running, or settling. The d
 reminder remains visible inside Run configuration after the run settles.
 
 The progress page groups counters, score, elapsed time, and token totals in one panel beneath an
-external `Run results` heading, matching the heading treatment for Questions and outcomes. Subtle
-dividers separate metric groups. Score and elapsed time lead the panel in larger type, followed by
-Correct, Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
+external `Run results` heading, matching the heading treatment for Questions. Subtle dividers
+separate metric groups. Score and elapsed time lead the panel in larger type, followed by Correct,
+Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
 snapshot. The header shows the examination title and model; examination ID and version remain in Run
 configuration. Completion is shown once with save status; ordinary successful snapshots do not add a
 separate feedback banner. Download JSON and New run follow the results, while Refresh appears when
@@ -556,6 +556,19 @@ collapsed by default and contain reporting coverage and median request time. Mis
 affected token total. Complete reporting has no extra notice. Summed request time and individual
 attempt durations remain in JSON evidence; this presentation change does not change measurement
 collection or exported data.
+
+Above the question list, the Questions heading and labeled outcome dropdown share a vertically
+centered row, with space between them. The dropdown offers All, Incorrect, Correct, Skipped, and
+Remaining with counts from the current run summary. All is selected on page load. Remaining means
+recorded unanswered questions, including in-flight requests and ungraded questions after a stopped
+run. Filtering changes only which existing rows are visible, preserves their order and expanded
+states, and never changes the run summary or evidence. The selected filter and counts persist
+through live updates; a question moves out of Remaining once graded. Zero-count filters stay
+selectable and show an explicit empty-state message. If a live update hides the focused row, focus
+moves to the outcome dropdown. Rows briefly collapse/fade out or expand/fade in when visibility
+changes in supporting browsers; reduced-motion preferences and unsupported browsers keep instant
+filtering. Hidden rows become noninteractive immediately, including during their exit transition.
+Reloading returns the filter to All.
 
 Each question is a collapsed, keyboard-accessible disclosure showing only its lookup ID and outcome.
 Correct outcomes use green text; incorrect outcomes retain yellow text. Expanded rows show the
