@@ -545,6 +545,23 @@ affected token total. Complete reporting has no extra notice. Summed request tim
 attempt durations remain in JSON evidence; this presentation change does not change measurement
 collection or exported data.
 
+Each question is a collapsed, keyboard-accessible disclosure showing only its lookup ID and outcome.
+Correct outcomes use green text; incorrect outcomes retain yellow text. Expanded rows show the
+question, question-specific instructions, and referenced text, followed by choices in their recorded
+presentation order. Text labels mark the model's selected choice and, when incorrect, the correct
+choice. A canonical choice response is represented by its marked option; other responses remain
+visible verbatim, including invalid formats. Non-choice responses show a correct answer alongside
+only when incorrect; regex rules are labeled `Accepted pattern`, not interpreted as literal answers.
+A short explanation identifies known format, empty-answer, numeric-range, and SKIP errors. Awarded
+points appear against the question's all-correct points; ungraded questions say `Not graded yet.`
+
+Exact request and response evidence is nested inside the question. It also retains the full
+question/setup and grading JSON, including raw answer, grading input, answer key, scoring,
+conditions, outcome, and points. Null and empty values remain distinct. Live updates preserve both
+disclosure states. Question and nested evidence disclosures use a short CSS height transition where
+supported; reduced-motion preferences and unsupported browsers retain instant toggling. This
+presentation does not change saved evidence or grading.
+
 For a run stopped by an HTTP error, the progress page shows the status code, question number and ID,
 and the server's explanation from the attempt's sanitized provider metadata. Recognized message
 fields are `error.message`, a string `error`, and a top-level string `message`. Label this as a

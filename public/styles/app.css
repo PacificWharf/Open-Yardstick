@@ -692,3 +692,111 @@ td {
 .run-result-actions {
     margin-top: 20px;
 }
+
+.question .outcome-correct {
+    color: #87c99b;
+}
+details.run-question {
+    padding: 0;
+}
+.run-question > .question-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    color: inherit;
+}
+.question-summary::-webkit-details-marker {
+    display: none;
+}
+.question-summary strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.question-summary:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: -4px;
+    border-radius: 14px;
+}
+.run-question[open] > .question-summary {
+    border-bottom: 1px solid var(--line);
+}
+.question-body {
+    padding: 0 20px 8px;
+}
+
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @media (prefers-reduced-motion: no-preference) {
+        #run-questions details {
+            interpolate-size: allow-keywords;
+        }
+        #run-questions details::details-content {
+            height: 0;
+            overflow: clip;
+            transition:
+                height 240ms ease-in-out,
+                content-visibility 240ms allow-discrete;
+        }
+        #run-questions details[open]::details-content {
+            height: auto;
+        }
+    }
+}
+
+.review-question,
+.review-instructions,
+.review-resource,
+.review-choice-text {
+    white-space: pre-wrap;
+}
+.review-question {
+    font-size: 17px;
+}
+.review-instructions,
+.review-points {
+    color: var(--muted);
+    font-size: 13px;
+}
+.review-choices {
+    list-style: none;
+    margin: 18px 0;
+    padding: 0;
+}
+.review-choices li {
+    display: grid;
+    grid-template-columns: 2.5em minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+.review-choice-marker {
+    display: block;
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: 4px;
+}
+.review-answers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.review-answers.has-expected-answer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.review-answers > div {
+    min-width: 0;
+}
+.review-answers h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.review-answers pre {
+    margin-top: 0;
+}
+.review-explanation {
+    color: var(--accent);
+    font-size: 13px;
+}

@@ -12,44 +12,148 @@ const updateText = (node, text) => {
 }
 const makeQuestion = (record, evidence) => {
     const original = evidence.snapshot.definition.questions[record.questionId]
-    const card = element('article', undefined, 'question')
-    const heading = element('div', undefined, 'section-heading')
+    const card = element('details', undefined, 'question run-question')
+    const heading = element('summary', undefined, 'question-summary')
     const outcome = element('span', 'Unanswered', 'type-badge')
-    heading.append(element('h3', record.questionId || '(empty ID)'), outcome)
-    const answer = element('pre')
-    const grading = detail('Grading details')
-    const attempts = detail('Exact request and response evidence')
-    const prepared = detail('Prepared question and scoring')
+    heading.append(element('strong', record.questionId || '(empty ID)'), outcome)
+    const body = element('div', undefined, 'question-body')
     const item = evidence.plan.questions.find(({ questionId }) => questionId === record.questionId)
-    prepared.content.textContent = JSON.stringify(
-        {
-            question: original.question,
-            instructions: original.instructions,
-            resources: (original.resources ?? []).map(
-                (id) => evidence.snapshot.definition.resources[id]
-            ),
-            choices: item.choices,
-            scoring: item.scoring,
-            answerKey: original.answer
-        },
-        null,
-        2
+    const questionData = {
+        question: original.question,
+        instructions: original.instructions,
+        resources: (original.resources ?? []).map(
+            (id) => evidence.snapshot.definition.resources[id]
+        ),
+        choices: item.choices,
+        scoring: item.scoring,
+        answerKey: original.answer
+    }
+    body.append(element('p', original.question, 'review-question'))
+    if (original.instructions)
+        body.append(element('p', original.instructions, 'review-instructions'))
+    for (const [index, resource] of questionData.resources.entries()) {
+        body.append(
+            element('h4', `Reference ${index + 1}`),
+            element('p', resource.value, 'review-resource')
+        )
+    }
+    const choices = element('ul', undefined, 'review-choices')
+    choices.hidden = item.choices.length === 0
+    const choiceRows = item.choices.map((choice) => {
+        const row = element('li')
+        const content = element('div')
+        const marker = element('span', undefined, 'review-choice-marker')
+        content.append(element('span', choice.text, 'review-choice-text'), marker)
+        row.append(element('strong', choice.label), content)
+        choices.append(row)
+        return { ...choice, marker }
+    })
+    const answers = element('div', undefined, 'review-answers')
+    const responseColumn = element('div')
+    const response = element('pre')
+    responseColumn.append(element('h4', 'Response'), response)
+    const expectedColumn = element('div')
+    expectedColumn.hidden = true
+    expectedColumn.append(
+        element('h4', original.answer.type === 'pattern' ? 'Accepted pattern' : 'Correct answer'),
+        element('pre', String(original.answer.value))
     )
-    card.append(
-        heading,
-        element('p', original.question),
-        element('h4', 'Raw answer'),
-        answer,
-        grading.node,
-        attempts.node,
-        prepared.node
-    )
+    answers.append(responseColumn, expectedColumn)
+    const explanation = element('p', undefined, 'review-explanation')
+    const points = element('p', undefined, 'review-points')
+    const attempts = detail('Exact request and response evidence')
+    const grading = element('pre')
+    attempts.node.append(element('h4', 'Question and grading details'), grading)
+    body.append(choices, answers, explanation, points, attempts.node)
+    card.append(heading, body)
     select('run-questions').append(card)
-    return { outcome, answer, grading: grading.content, attempts: attempts.content }
+    return {
+        outcome,
+        questionData,
+        choiceRows,
+        answers,
+        responseColumn,
+        response,
+        expectedColumn,
+        explanation,
+        points,
+        grading,
+        attempts: attempts.content
+    }
 }
-const replyText = (value, missing, empty) => {
-    if (value === null) return missing
-    return value === '' ? empty : value
+const renderQuestion = (card, record, evidence) => {
+    updateText(card.outcome, record.outcome ?? 'Unanswered')
+    card.outcome.classList.toggle('outcome-correct', record.outcome === 'correct')
+    const choiceAnswer = card.questionData.answerKey.type === 'choice'
+    const selected =
+        choiceAnswer && ['correct', 'incorrect'].includes(record.outcome)
+            ? card.choiceRows.find(({ label }) => label === record.gradingInput?.toUpperCase())
+            : undefined
+    for (const choice of card.choiceRows) {
+        const isSelected = choice === selected
+        const isCorrect = choice.text === card.questionData.answerKey.value
+        const showCorrect = isCorrect && record.outcome === 'incorrect'
+        let marker = showCorrect ? 'Correct answer' : ''
+        if (isSelected)
+            marker = record.outcome === 'correct' ? 'Model response (correct)' : 'Model response'
+        updateText(choice.marker, marker)
+        choice.marker.hidden = !isSelected && !showCorrect
+        choice.marker.classList.toggle(
+            'outcome-correct',
+            showCorrect || (isSelected && record.outcome === 'correct')
+        )
+    }
+    // A noncanonical reply stays visible verbatim, even when its trimmed label maps to a choice.
+    card.responseColumn.hidden = selected !== undefined && record.rawAnswer === selected.label
+    let response = record.rawAnswer
+    if (response === null) response = 'No response received.'
+    else if (response === '') response = '(Empty response.)'
+    updateText(card.response, response)
+    card.expectedColumn.hidden = record.outcome !== 'incorrect' || choiceAnswer
+    card.answers.hidden = card.responseColumn.hidden && card.expectedColumn.hidden
+    card.answers.classList.toggle('has-expected-answer', !card.expectedColumn.hidden)
+    const explanations = {
+        'invalid-syntax': 'The response does not follow the required answer format.',
+        'empty-answer': 'The response contains no answer.',
+        'out-of-range': 'The response is outside the supported integer range.',
+        nonfinite: 'The response is not a finite number.',
+        'disabled-skip': 'Skipping was not enabled for this run.',
+        'malformed-skip': 'The response does not follow the required SKIP format.'
+    }
+    const explanation = record.outcome === 'incorrect' ? explanations[record.grading?.reason] : null
+    updateText(card.explanation, explanation ?? '')
+    card.explanation.hidden = !explanation
+    updateText(
+        card.points,
+        record.points === null
+            ? 'Not graded yet.'
+            : `${record.points} / ${card.questionData.scoring.correct} points`
+    )
+    updateText(
+        card.grading,
+        JSON.stringify(
+            {
+                ...card.questionData,
+                rawAnswer: record.rawAnswer,
+                gradingInput: record.gradingInput,
+                grading: record.grading,
+                outcome: record.outcome,
+                points: record.points,
+                conditions:
+                    evidence.gradingConditions?.find(
+                        ({ questionId }) => questionId === record.questionId
+                    ) ?? null
+            },
+            null,
+            2
+        )
+    )
+    updateText(
+        card.attempts,
+        record.attempts.length
+            ? JSON.stringify(record.attempts, null, 2)
+            : 'No settled request attempt.'
+    )
 }
 const renderTermination = (run) => {
     const { termination } = run
@@ -213,24 +317,7 @@ const render = (evidence) => {
         if (!questions.has(record.questionId))
             questions.set(record.questionId, makeQuestion(record, evidence))
         const card = questions.get(record.questionId)
-        updateText(
-            card.outcome,
-            record.outcome === null ? 'Unanswered' : `${record.outcome} · ${record.points} points`
-        )
-        updateText(
-            card.answer,
-            replyText(record.rawAnswer, 'No answer received.', '(Empty response.)')
-        )
-        updateText(
-            card.grading,
-            record.grading === null ? 'No grade recorded.' : JSON.stringify(record.grading, null, 2)
-        )
-        updateText(
-            card.attempts,
-            record.attempts.length
-                ? JSON.stringify(record.attempts, null, 2)
-                : 'No settled request attempt.'
-        )
+        renderQuestion(card, record, evidence)
     }
     select('feedback').hidden = true
     select('refresh-controls').hidden = true

@@ -116,6 +116,19 @@ do not add them to the core coverage denominator.
   dispatch and during execution. Complete totals need no notice; incomplete totals must stay visibly
   identified. Coverage and median timing belong in collapsed Measurement details. Confirm duplicate
   phase rows and prominent summed request time are gone while JSON retains timing evidence.
+- Verify question rows start collapsed with only ID and outcome visible. The entire header toggles
+  with click/tap or keyboard activation and has a visible focus indicator. Correct is green;
+  incorrect retains yellow. Expanded rows show question, instructions, referenced text, and choices
+  in their actual presented order. Check marked selections and correct choices, canonical versus
+  lowercase/whitespace choice replies, invalid labels, SKIP guesses, and empty/missing responses.
+  Non-choice incorrect replies show an expected value or explicitly labeled Accepted pattern;
+  correct, skipped, and unanswered outcomes must not show a duplicate expected answer. Verify short
+  format-error explanations and weighted/negative/null points without regrading. The nested evidence
+  dropdown preserves exact attempts plus full question/setup and grading JSON, including conditions
+  and literal HTML-like text. Live updates must preserve both disclosure states. Verify
+  mobile/desktop wrapping, smooth opening and closing, rapid toggles, and long content without
+  clipping after expansion. Reduced motion and unsupported browsers retain functional instant
+  toggles.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render
