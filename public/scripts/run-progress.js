@@ -10,6 +10,23 @@ let acting = false
 const updateText = (node, text) => {
     if (node.textContent !== text) node.textContent = text
 }
+const summarizeAttempt = (attempt) => {
+    const { messages } = attempt.requestBody
+    const omitted = messages.slice(0, -1)
+    return {
+        displaySummary: {
+            note: 'This display shows only the latest user message and its response, not the complete request. Original response evidence is unchanged.',
+            context:
+                'The actual request also included system instructions and all previous questions and model responses.',
+            omittedMessages: omitted.length,
+            omittedSystemMessages: omitted.filter(({ role }) => role === 'system').length,
+            omittedPreviousQuestions: omitted.filter(({ role }) => role === 'user').length,
+            omittedPreviousResponses: omitted.filter(({ role }) => role === 'assistant').length
+        },
+        ...attempt,
+        requestBody: { ...attempt.requestBody, messages: messages.slice(-1) }
+    }
+}
 const makeQuestion = (record, evidence) => {
     const original = evidence.snapshot.definition.questions[record.questionId]
     const card = element('details', undefined, 'question run-question')
@@ -61,7 +78,17 @@ const makeQuestion = (record, evidence) => {
     answers.append(responseColumn, expectedColumn)
     const explanation = element('p', undefined, 'review-explanation')
     const points = element('p', undefined, 'review-points')
-    const attempts = detail('Exact request and response evidence')
+    const attempts = detail(
+        evidence.plan.conversation === 'shared'
+            ? 'Request and response evidence'
+            : 'Exact request and response evidence'
+    )
+    const contextSummary = element('aside', undefined, 'evidence-context')
+    contextSummary.hidden = true
+    const contextText = element('p')
+    const contextCounts = element('ul')
+    contextSummary.append(element('strong', 'Current exchange only'), contextText, contextCounts)
+    attempts.node.insertBefore(contextSummary, attempts.content)
     const grading = element('pre')
     attempts.node.append(element('h4', 'Question and grading details'), grading)
     body.append(choices, answers, explanation, points, attempts.node)
@@ -78,7 +105,11 @@ const makeQuestion = (record, evidence) => {
         explanation,
         points,
         grading,
-        attempts: attempts.content
+        attempts: attempts.content,
+        contextSummary,
+        contextText,
+        contextCounts,
+        contextRows: []
     }
 }
 const renderQuestion = (card, record, evidence) => {
@@ -148,10 +179,63 @@ const renderQuestion = (card, record, evidence) => {
             2
         )
     )
+    if (evidence.plan.conversation !== 'shared') {
+        card.contextSummary.hidden = true
+        updateText(
+            card.attempts,
+            record.attempts.length
+                ? JSON.stringify(record.attempts, null, 2)
+                : 'No settled request attempt.'
+        )
+        return
+    }
+    const summaries = record.attempts.map(summarizeAttempt)
+    card.contextSummary.hidden = summaries.length === 0
+    if (summaries.length) {
+        const { displaySummary } = summaries[0]
+        updateText(card.contextText, `${displaySummary.note} ${displaySummary.context}`)
+    }
+    const countLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`
+    for (const [index, { displaySummary: summary }] of summaries.entries()) {
+        if (!card.contextRows[index]) {
+            const row = element('li')
+            const total = element('strong')
+            const breakdown = element('span')
+            row.append(total, breakdown)
+            card.contextCounts.append(row)
+            card.contextRows[index] = { total, breakdown }
+        }
+        const { total, breakdown } = card.contextRows[index]
+        const prefix = summaries.length > 1 ? `Attempt ${record.attempts[index].number}: ` : ''
+        updateText(
+            total,
+            `${prefix}${countLabel(summary.omittedMessages, 'message', 'messages')} omitted from this view`
+        )
+        updateText(
+            breakdown,
+            [
+                countLabel(summary.omittedSystemMessages, 'system message', 'system messages'),
+                countLabel(
+                    summary.omittedPreviousQuestions,
+                    'previous question',
+                    'previous questions'
+                ),
+                countLabel(
+                    summary.omittedPreviousResponses,
+                    'previous response',
+                    'previous responses'
+                )
+            ].join(' / ')
+        )
+    }
     updateText(
         card.attempts,
-        record.attempts.length
-            ? JSON.stringify(record.attempts, null, 2)
+        summaries.length
+            ? JSON.stringify(
+                  summaries.map(({ displaySummary: _summary, ...attempt }) => attempt),
+                  null,
+                  2
+              )
             : 'No settled request attempt.'
     )
 }

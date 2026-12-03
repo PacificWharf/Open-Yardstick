@@ -129,6 +129,14 @@ do not add them to the core coverage denominator.
   mobile/desktop wrapping, smooth opening and closing, rapid toggles, and long content without
   clipping after expansion. Reduced motion and unsupported browsers retain functional instant
   toggles.
+- For shared-context runs, verify the evidence dropdown retains the attempt JSON layout with only
+  the latest user message in `requestBody.messages`. A formatted summary above the JSON must explain
+  the omission and count all omitted messages, including separate counts for system instructions,
+  previous questions, and responses. Check first/last shared turns. Independent requests must show
+  the complete original attempt JSON, including system instructions, with no omission summary.
+  Preserve every other attempt field exactly, including empty, null, malformed, incomplete,
+  redacted, and error response bodies. Keep grading details beneath the attempt JSON, preserve
+  expansion state, and leave downloads/source evidence unchanged.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render

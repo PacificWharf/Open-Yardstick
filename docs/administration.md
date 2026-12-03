@@ -555,12 +555,20 @@ only when incorrect; regex rules are labeled `Accepted pattern`, not interpreted
 A short explanation identifies known format, empty-answer, numeric-range, and SKIP errors. Awarded
 points appear against the question's all-correct points; ungraded questions say `Not graded yet.`
 
-Exact request and response evidence is nested inside the question. It also retains the full
-question/setup and grading JSON, including raw answer, grading input, answer key, scoring,
-conditions, outcome, and points. Null and empty values remain distinct. Live updates preserve both
-disclosure states. Question and nested evidence disclosures use a short CSS height transition where
-supported; reduced-motion preferences and unsupported browsers retain instant toggling. This
-presentation does not change saved evidence or grading.
+Request and response evidence is nested inside the question, retaining the existing attempt JSON
+layout. Independent runs show the complete original attempt JSON, including system instructions,
+with no omission summary. For shared-context runs only, `requestBody.messages` is shortened to the
+latest user message for display; response bodies, settings, measurements, and other attempt fields
+remain unchanged. A formatted context summary above the JSON explains that this is not the complete
+request and counts omitted messages, broken down into system messages, previous questions, and
+previous model responses. Shared runs explicitly note that the actual request included all previous
+questions and responses. The annotation is not included in the displayed JSON. This is a
+display-only copy; expanded source evidence and compact downloads are unchanged. The dropdown also
+retains the full question/setup and grading JSON, including raw answer, grading input, answer key,
+scoring, conditions, outcome, and points. Null and empty values remain distinct. Live updates
+preserve both disclosure states. Question and nested evidence disclosures use a short CSS height
+transition where supported; reduced-motion preferences and unsupported browsers retain instant
+toggling. This presentation does not change saved evidence or grading.
 
 For a run stopped by an HTTP error, the progress page shows the status code, question number and ID,
 and the server's explanation from the attempt's sanitized provider metadata. Recognized message
