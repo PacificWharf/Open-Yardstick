@@ -43,8 +43,8 @@
                         <p id="progress-text"></p>
                     </div>
                     <p id="start-note" class="muted" hidden>
-                        Review the destination and settings in Run details below before starting.
-                        Starting sends the examination to that endpoint.
+                        Review the destination and settings in Run configuration below before
+                        starting. Starting sends the examination to that endpoint.
                     </p>
                     <p id="recovery-note" class="muted" hidden></p>
                     <p id="termination" class="error-text" hidden></p>
@@ -91,15 +91,15 @@
                     <a href="/runs/new">New run</a>
                 </div>
                 <details id="run-details" class="run-section">
-                    <summary>Run details</summary>
-                    <details>
-                        <summary>Recorded configuration</summary>
-                        <pre id="configuration"></pre>
-                    </details>
+                    <summary>Run configuration</summary>
+                    <pre id="configuration"></pre>
+                    <p id="active-run-note" class="muted" hidden>
+                        Closing this page does not cancel a run. Downloads taken before a run
+                        settles are incomplete inspection snapshots, not resumable jobs.
+                    </p>
                     <p class="muted">
-                        Closing this page does not cancel a run. Downloads include examination
-                        content and the model URL; review before sharing. Downloads taken before a
-                        run settles are incomplete inspection snapshots, not resumable jobs.
+                        Downloads include examination content and the model URL; review before
+                        sharing.
                     </p>
                     <div class="actions">
                         <button id="delete-run" class="secondary" type="button" hidden>

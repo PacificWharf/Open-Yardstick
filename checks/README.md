@@ -104,12 +104,14 @@ do not add them to the core coverage denominator.
   collapsed. A compact status/control row precedes results. Completion appears once; Download JSON
   and New run follow results. Refresh appears after fetch/action errors and hides after recovery.
   Verify save and request failures remain visible, progress hides on settled runs, and collapsed Run
-  details below results retains setup, model reporting, save details, recorded configuration, and
-  Delete controls.
-- Within Run details, verify the technical setup appears once in Recorded configuration JSON,
+  configuration below results retains setup, model reporting, save details, recorded configuration,
+  and Delete controls.
+- Within the single Run configuration dropdown, verify the technical setup appears directly as JSON,
   including scope, selection, conversation mode, SKIP, timeout, model reporting, and save policy.
   Check pending and settled runs, changing server-reported names and save status, missing names, and
-  model mismatch warnings. Render provider text literally and preserve downloaded evidence.
+  model mismatch warnings. Render provider text literally and preserve downloaded evidence. Verify
+  the closing-page and unfinished-download note shows only while pending, running, or settling;
+  settled runs keep only the sharing reminder.
 - Check input/output token totals with complete, partial, absent, zero, and mixed reporting, before
   dispatch and during execution. Complete totals need no notice; incomplete totals must stay visibly
   identified. Coverage and median timing belong in collapsed Measurement details. Confirm duplicate

@@ -153,6 +153,7 @@ const render = (evidence) => {
     select('start-note').hidden = !pending
     select('cancel-run').hidden = !(pending || running)
     select('run-progress-status').hidden = !(pending || running || history.settling)
+    select('active-run-note').hidden = !(pending || running || history.settling)
     const graded = summary.counts.planned - summary.counts.unanswered
     select('progress').max = summary.counts.planned
     select('progress').value = graded
@@ -200,7 +201,7 @@ const render = (evidence) => {
     const notes = [...evidence.annotations.map(({ message }) => message)]
     if (mismatch)
         notes.push(
-            'Server-reported model names differ from the requested model. Check Recorded configuration in Run details. Grades are unchanged.'
+            'Server-reported model names differ from the requested model. Check Run configuration. Grades are unchanged.'
         )
     if (!evidence.publicationSuitable)
         notes.push(
