@@ -35,9 +35,10 @@ earlier results under their original versions.
 | `questions`     | Yes      | object | Question definitions keyed by identifier                            |
 | `resources`     | No       | object | Reusable reference material keyed by identifier                     |
 
-There is no `sections` property or explicit `order` property in this format. Separate subject
-examinations can be composed into batteries without adding section membership to the individual exam
-format. Battery representation is defined in [administration contracts](administration.md).
+There is no `sections` property or explicit `order` property in this format. Optional metadata
+categories classify questions for reporting; they do not define separately administered sections or
+impose an order. Separate subject examinations can be composed into batteries. Battery
+representation is defined in [administration contracts](administration.md).
 
 ### Structural validation
 
@@ -48,17 +49,100 @@ Versions are opaque strings, not required to follow semantic versioning. Require
 question. Test `instructions` is a required string and may be empty. Question `instructions` is
 optional and may be empty. Missing optional collections mean no entries; explicit null is invalid.
 
-Reject unknown properties in test, question, answer, scoring, and resource objects. The tables and
-answer-type definitions enumerate their permitted fields. Metadata may contain additional JSON
-properties for description, source, attribution, or limitations; never forward metadata to a model.
-Question/resource dictionary keys remain unrestricted. Scoring contains exactly `correct`,
-`incorrect`, and `skip`. An answer contains `type` and `value`, with `tolerance` permitted only for
-`float`. `choices` is permitted only for a `choice` question.
+Reject unknown properties in test, metadata, reference, category, question, answer, scoring, and
+resource objects. The tables and answer-type definitions enumerate their permitted fields. Never
+forward metadata to a model. Question/resource dictionary keys remain unrestricted. Scoring contains
+exactly `correct`, `incorrect`, and `skip`. An answer contains `type` and `value`, with `tolerance`
+permitted only for `float`. `choices` is permitted only for a `choice` question.
 
 Parse JSON using ordinary `JSON.parse`: duplicate member names resolve to the last value. The
 validator sees that resulting object, not overwritten members. This limitation applies to all
 objects, including question IDs. Preserve source text in exports so the limitation is inspectable.
 Do not implement a second parser to recover textual property order. Invalid JSON is rejected.
+
+### Metadata
+
+Metadata describes the examination for authors and readers. It does not add model instructions or
+change grading. These are its only permitted fields:
+
+| Property      | Required | Type                       | Meaning                                                                       |
+| ------------- | -------- | -------------------------- | ----------------------------------------------------------------------------- |
+| `title`       | Yes      | nonempty string            | Examination display title                                                     |
+| `description` | Yes      | nonempty string            | Description of the examination                                                |
+| `level`       | Yes      | nonempty string            | Intended educational or proficiency level; not a calibrated equivalency claim |
+| `language`    | No       | string                     | Primary examination language tag, validated as described below                |
+| `author`      | No       | nonempty string            | Person, organization, or team credited with authorship                        |
+| `references`  | No       | array of reference objects | Supporting sources and attribution                                            |
+| `limitations` | No       | array of nonempty strings  | Limits on coverage, assessment method, or interpretation                      |
+| `categories`  | No       | array of category objects  | Exclusive question classifications for reporting                              |
+
+An absent optional field is unspecified. Explicit null is invalid. Empty arrays are allowed for
+references, limitations, and categories. Strings are preserved as authored; validation does not
+rewrite them. Authorship is descriptive, not identity verification or proof of reuse permission.
+Source attribution belongs in author and reference notes. There is no `source`, `answerPolicy`,
+`coverage`, or `questionGuide` metadata field. The question instructions and answer definitions
+express the actual answer requirements.
+
+When supplied, `language` must be a Unicode BCP 47 locale identifier accepted by the supported
+Node.js runtime's `Intl.Locale`, with a primary language recognized by
+`Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' })`. Use tags such as `en`, `en-US`,
+`es`, or `zh-Hant-TW`; regional and script variants are supported. Validation checks tag structure
+and the runtime's primary-language name data, not an online registry or the language of the actual
+question text. It does not independently verify region/script/variant registration. Missing language
+stays unspecified; it is never inferred as English. `und` is not an explicit language selection;
+omit the field when unknown. Do not limit accepted languages to a project-maintained shortlist or
+silently canonicalize the stored tag. See the
+[ECMAScript internationalization specification](https://tc39.es/ecma402/2026/#sec-intl.locale) for
+the runtime's language-tag syntax.
+
+#### References
+
+Each reference permits exactly these fields:
+
+| Property | Required | Type            | Meaning                                                                |
+| -------- | -------- | --------------- | ---------------------------------------------------------------------- |
+| `title`  | Yes      | nonempty string | Source title                                                           |
+| `url`    | Yes      | string          | Absolute HTTP(S) URL, without credentials or literal whitespace        |
+| `note`   | No       | nonempty string | How the source was used, such as coverage guidance or adapted material |
+
+Require URL parsing to succeed and an explicit `http://` or `https://` scheme. Links may include
+queries and fragments. Validation never fetches a reference or establishes its accuracy,
+availability, endorsement, or permission to reuse content. Reference documents are not model
+resources; use the separate `resources` contract for text the model needs to answer a question.
+
+#### Categories
+
+Each category permits exactly these fields:
+
+| Property      | Required | Type                      | Meaning                                 |
+| ------------- | -------- | ------------------------- | --------------------------------------- |
+| `name`        | Yes      | nonempty string           | Category display name                   |
+| `description` | No       | nonempty string           | Description of what the category covers |
+| `questionIds` | Yes      | nonempty array of strings | Assigned question IDs                   |
+
+Category names must be unique after trimming and lowercasing for comparison; stored names are not
+modified. Reserve `Uncategorized` under the same comparison for the application's generated group of
+unassigned questions. Authors do not list that group themselves.
+
+Every assigned ID must reference an existing own key in `questions`, using exact, case-sensitive
+equality. IDs retain the general identifier rules, including empty or unusual strings. Reject
+duplicate IDs within one category and across categories. Questions need not be assigned: the
+unassigned remainder is Uncategorized, including all questions if categories are absent or empty.
+For subset runs, category results use only the questions selected for that run. Derive counts from
+membership and recorded outcomes; never store redundant coverage counts. Empty categories in a
+particular run need not be shown. Categories affect neither question order nor scoring, and their
+array order is only a reporting presentation order. Overlapping learning objectives are not part of
+this contract. Category result summaries and filtering are a subsequent interface increment.
+
+```json
+"categories": [
+    {
+        "name": "Fractions",
+        "description": "Operations on fractions and their applications.",
+        "questionIds": ["A1958B", "AFCD04"]
+    }
+]
+```
 
 ### Identifiers and order
 

@@ -50,9 +50,124 @@ export const validateStandard = (test) => {
         return errors
     for (const key of ['id', 'version']) string(test[key], `/${key}`, true)
     string(test.instructions, '/instructions')
-    if (object(test.metadata, '/metadata')) {
+    if (
+        object(test.metadata, '/metadata', [
+            'title',
+            'description',
+            'level',
+            'language',
+            'author',
+            'references',
+            'limitations',
+            'categories'
+        ])
+    ) {
         for (const key of ['title', 'description', 'level'])
             string(test.metadata[key], `/metadata/${key}`, true)
+        const { metadata } = test
+        if (Object.hasOwn(metadata, 'language')) {
+            string(metadata.language, '/metadata/language', true)
+            if (typeof metadata.language === 'string') {
+                try {
+                    const locale = new Intl.Locale(metadata.language)
+                    const names = new Intl.DisplayNames(['en'], {
+                        type: 'language',
+                        fallback: 'none'
+                    })
+                    if (names.of(locale.language ?? 'und') === undefined)
+                        fail('/metadata/language', 'Unrecognized primary language code.')
+                } catch {
+                    fail(
+                        '/metadata/language',
+                        'Expected a Unicode BCP 47 language tag, such as en-US.'
+                    )
+                }
+            }
+        }
+        if (Object.hasOwn(metadata, 'author')) string(metadata.author, '/metadata/author', true)
+        if (Object.hasOwn(metadata, 'limitations')) {
+            if (!Array.isArray(metadata.limitations))
+                fail('/metadata/limitations', 'Expected an array of nonempty strings.')
+            else
+                metadata.limitations.forEach((value, index) =>
+                    string(value, `/metadata/limitations/${index}`, true)
+                )
+        }
+        if (Object.hasOwn(metadata, 'references')) {
+            if (!Array.isArray(metadata.references))
+                fail('/metadata/references', 'Expected an array of reference objects.')
+            else
+                metadata.references.forEach((reference, index) => {
+                    const path = `/metadata/references/${index}`
+                    if (!object(reference, path, ['title', 'url', 'note'])) return
+                    string(reference.title, `${path}/title`, true)
+                    string(reference.url, `${path}/url`, true)
+                    if (typeof reference.url === 'string') {
+                        try {
+                            const url = new URL(reference.url)
+                            if (
+                                !/^https?:\/\//i.test(reference.url) ||
+                                url.username ||
+                                url.password ||
+                                /\s/.test(reference.url)
+                            )
+                                fail(
+                                    `${path}/url`,
+                                    'Expected an absolute HTTP(S) URL without credentials or whitespace.'
+                                )
+                        } catch {
+                            fail(`${path}/url`, 'Expected an absolute HTTP(S) URL.')
+                        }
+                    }
+                    if (Object.hasOwn(reference, 'note'))
+                        string(reference.note, `${path}/note`, true)
+                })
+        }
+        if (Object.hasOwn(metadata, 'categories')) {
+            if (!Array.isArray(metadata.categories))
+                fail('/metadata/categories', 'Expected an array of category objects.')
+            else {
+                const names = new Set()
+                const assigned = new Set()
+                metadata.categories.forEach((category, index) => {
+                    const path = `/metadata/categories/${index}`
+                    if (!object(category, path, ['name', 'description', 'questionIds'])) return
+                    string(category.name, `${path}/name`, true)
+                    if (typeof category.name === 'string') {
+                        const name = category.name.trim().toLowerCase()
+                        if (name === 'uncategorized')
+                            fail(
+                                `${path}/name`,
+                                'Uncategorized is reserved for unassigned questions.'
+                            )
+                        if (names.has(name)) fail(`${path}/name`, 'Category names must be unique.')
+                        names.add(name)
+                    }
+                    if (Object.hasOwn(category, 'description'))
+                        string(category.description, `${path}/description`, true)
+                    if (!Array.isArray(category.questionIds) || category.questionIds.length === 0)
+                        fail(`${path}/questionIds`, 'Expected a nonempty array of question IDs.')
+                    if (Array.isArray(category.questionIds))
+                        category.questionIds.forEach((id, questionIndex) => {
+                            const idPath = `${path}/questionIds/${questionIndex}`
+                            if (
+                                typeof id !== 'string' ||
+                                !isObject(test.questions) ||
+                                !Object.hasOwn(test.questions, id)
+                            ) {
+                                fail(idPath, 'Question ID must reference an existing question.')
+                                return
+                            }
+                            if (assigned.has(id))
+                                fail(
+                                    idPath,
+                                    'A question may be assigned only once across all categories.'
+                                )
+                            assigned.add(id)
+                        })
+                })
+            }
+        }
     }
     scoring(test.scoring, '/scoring')
     const resources = Object.hasOwn(test, 'resources') ? test.resources : {}

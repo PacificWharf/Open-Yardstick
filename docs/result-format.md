@@ -38,9 +38,9 @@ for per-question records, avoiding interpretation of those IDs as object paths. 
 used for diagnostics/redactions must escape `~` and `/` correctly.
 
 Reject unknown properties in defined structural records for this exact result-format identifier.
-Declared free-form metadata, provider payloads, request bodies, parameter objects, and annotation
-text are exceptions. A future incompatible contract requires a new exact identifier. Importers do
-not infer compatibility from numeric suffixes.
+Examination metadata follows its test-format contract. Provider payloads, request bodies, parameter
+objects, and annotation text are exceptions. A future incompatible contract requires a new exact
+identifier. Importers do not infer compatibility from numeric suffixes.
 
 ## Comparison envelope
 

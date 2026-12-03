@@ -23,6 +23,39 @@ describe('Examination parsing and summaries', () => {
         })
     })
 
+    test('bundled exams declare language and math categories cover every question exactly once', async () => {
+        const source = await readFile(
+            new URL('../tests/grade-5-mathematics.json', import.meta.url),
+            'utf8'
+        )
+        const result = inspectExamination(source)
+        assert.deepEqual(result.errors, [])
+        assert.equal(result.valid, true)
+        assert.equal(result.examination.metadata.language, 'en-US')
+        assert.equal(inspectExamination(smokeSource).examination.metadata.language, 'en-US')
+        assert.deepEqual(result.summary, {
+            questionCount: 100,
+            allCorrectPoints: 100,
+            resourceCount: 0
+        })
+        const { categories } = result.examination.metadata
+        assert.deepEqual(
+            categories.map(({ name, questionIds }) => [name, questionIds.length]),
+            [
+                ['Whole numbers and place value', 16],
+                ['Decimals', 18],
+                ['Fractions', 24],
+                ['Expressions and patterns', 12],
+                ['Measurement and data', 14],
+                ['Geometry and volume', 16]
+            ]
+        )
+        const assigned = categories.flatMap(({ questionIds }) => questionIds)
+        assert.equal(assigned.length, 100)
+        assert.equal(new Set(assigned).size, 100)
+        assert.deepEqual([...assigned].sort(), Object.keys(result.examination.questions).sort())
+    })
+
     for (const source of ['{', '', '\ufeff{}']) {
         test(`rejects invalid JSON ${JSON.stringify(source)}`, () => {
             const result = inspectExamination(source)

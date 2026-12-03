@@ -7,11 +7,12 @@
         "description": "100 original questions covering US elementary mathematics through the end of grade 5, including earlier-grade foundations: 40 direct mathematical problems, 40 word problems, and 20 conceptual questions. Covers whole numbers and place value, decimals, fractions, expressions and patterns, measurement and data, geometry and volume.",
         "level": "US end of grade 5",
         "language": "en-US",
-        "source": "Original questions drafted with AI assistance and reviewed by the Open Yardstick maintainer. Common Core State Standards informed coverage; no official examination questions, standards text, or third-party example passages are reproduced.",
+        "author": "Open Yardstick contributors (AI-assisted drafting; maintainer review)",
         "references": [
             {
                 "title": "Common Core State Standards for Mathematics",
-                "url": "https://www.thecorestandards.org/assets/CCSSI_Math%20Standards.pdf"
+                "url": "https://www.thecorestandards.org/assets/CCSSI_Math%20Standards.pdf",
+                "note": "Used to guide subject coverage. Questions are original; no official examination questions, standards text, or third-party example passages are reproduced."
             },
             {
                 "title": "Grade 5: Number and Operations in Base Ten",
@@ -55,666 +56,140 @@
             "Text-only questions and tables do not fully assess constructing graphs, drawing figures, using a protractor, or other visual and hands-on skills.",
             "Answer-only grading assesses the submitted result and required representation, not written explanations or intermediate methods. No partial credit is awarded.",
             "Correct solutions use nonnegative quantities. Negative-number arithmetic and general fraction-by-fraction division are outside this examination's scope.",
-            "The six topic allocations and 40/40/20 category balance are authoring choices. Draft numbers in the question guide support review, not a required administration order."
+            "The six category allocations and mix of direct, word, and conceptual questions are authoring choices. Categories do not impose an administration order."
         ],
-        "answerPolicy": {
-            "wholeNumbers": "Exact integer matching under standard-1, including its optional plus sign and leading-zero allowances; decimal points, fractions, units, commas, and prose are rejected.",
-            "decimals": "Exact decimal representation patterns; optional plus sign, leading zeros, omitted zero before the decimal point, and trailing fractional zeros are accepted. Whole results may omit the decimal point. Fractions, exponents, prose, and any numerical rounding error are rejected.",
-            "fractions": "Exact reduced a/b text without internal spaces; improper fractions for non-whole values above one. Whole-valued fraction questions use standard-1 integer matching. Equivalent unreduced fractions, mixed numbers, and decimal representations are rejected.",
-            "choices": "Underlying option text identifies the correct answer; standard-1 resolves case-insensitive display labels after authored or shuffled presentation."
-        },
-        "coverage": [
+        "categories": [
             {
-                "topic": "Whole numbers and place value",
-                "draftNumbers": [1, 16],
-                "direct": 8,
-                "word": 6,
-                "conceptual": 2,
-                "total": 16
+                "name": "Whole numbers and place value",
+                "questionIds": [
+                    "AE3779",
+                    "AC6EF2",
+                    "AAA66B",
+                    "A8DDE4",
+                    "A7155D",
+                    "A54CD6",
+                    "A3844F",
+                    "A1BBC8",
+                    "AFF341",
+                    "AE2ABA",
+                    "AC6233",
+                    "AA99AC",
+                    "A8D125",
+                    "A7089E",
+                    "A54017",
+                    "A37790"
+                ]
             },
             {
-                "topic": "Decimals",
-                "draftNumbers": [17, 34],
-                "direct": 8,
-                "word": 6,
-                "conceptual": 4,
-                "total": 18
+                "name": "Decimals",
+                "questionIds": [
+                    "A1AF09",
+                    "AFE682",
+                    "AE1DFB",
+                    "AC5574",
+                    "AA8CED",
+                    "A8C466",
+                    "A6FBDF",
+                    "A53358",
+                    "A36AD1",
+                    "A1A24A",
+                    "AFD9C3",
+                    "AE113C",
+                    "AC48B5",
+                    "AA802E",
+                    "A8B7A7",
+                    "A6EF20",
+                    "A52699",
+                    "A35E12"
+                ]
             },
             {
-                "topic": "Fractions",
-                "draftNumbers": [35, 58],
-                "direct": 10,
-                "word": 10,
-                "conceptual": 4,
-                "total": 24
+                "name": "Fractions",
+                "questionIds": [
+                    "A1958B",
+                    "AFCD04",
+                    "AE047D",
+                    "AC3BF6",
+                    "AA736F",
+                    "A8AAE8",
+                    "A6E261",
+                    "A519DA",
+                    "A35153",
+                    "A188CC",
+                    "AFC045",
+                    "ADF7BE",
+                    "AC2F37",
+                    "AA66B0",
+                    "A89E29",
+                    "A6D5A2",
+                    "A50D1B",
+                    "A34494",
+                    "A17C0D",
+                    "AFB386",
+                    "ADEAFF",
+                    "AC2278",
+                    "AA59F1",
+                    "A8916A"
+                ]
             },
             {
-                "topic": "Expressions and patterns",
-                "draftNumbers": [59, 70],
-                "direct": 6,
-                "word": 2,
-                "conceptual": 4,
-                "total": 12
+                "name": "Expressions and patterns",
+                "questionIds": [
+                    "A6C8E3",
+                    "A5005C",
+                    "A337D5",
+                    "A16F4E",
+                    "AFA6C7",
+                    "ADDE40",
+                    "AC15B9",
+                    "AA4D32",
+                    "A884AB",
+                    "A6BC24",
+                    "A4F39D",
+                    "A32B16"
+                ]
             },
             {
-                "topic": "Measurement and data",
-                "draftNumbers": [71, 84],
-                "direct": 4,
-                "word": 8,
-                "conceptual": 2,
-                "total": 14
+                "name": "Measurement and data",
+                "questionIds": [
+                    "A1628F",
+                    "AF9A08",
+                    "ADD181",
+                    "AC08FA",
+                    "AA4073",
+                    "A877EC",
+                    "A6AF65",
+                    "A4E6DE",
+                    "A31E57",
+                    "A155D0",
+                    "AF8D49",
+                    "ADC4C2",
+                    "ABFC3B",
+                    "AA33B4"
+                ]
             },
             {
-                "topic": "Geometry and volume",
-                "draftNumbers": [85, 100],
-                "direct": 4,
-                "word": 8,
-                "conceptual": 4,
-                "total": 16
+                "name": "Geometry and volume",
+                "questionIds": [
+                    "A86B2D",
+                    "A6A2A6",
+                    "A4DA1F",
+                    "A31198",
+                    "A14911",
+                    "AF808A",
+                    "ADB803",
+                    "ABEF7C",
+                    "AA26F5",
+                    "A85E6E",
+                    "A695E7",
+                    "A4CD60",
+                    "A304D9",
+                    "A13C52",
+                    "AF73CB",
+                    "ADAB44"
+                ]
             }
-        ],
-        "questionGuide": {
-            "AE3779": {
-                "draftNumber": 1,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Multi-digit addition with regrouping"
-            },
-            "AC6EF2": {
-                "draftNumber": 2,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Subtraction with regrouping across zeros"
-            },
-            "AAA66B": {
-                "draftNumber": 3,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Basic multiplication facts"
-            },
-            "A8DDE4": {
-                "draftNumber": 4,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Multi-digit multiplication"
-            },
-            "A7155D": {
-                "draftNumber": 5,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Division by a two-digit number"
-            },
-            "A54CD6": {
-                "draftNumber": 6,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Division with a zero within the quotient"
-            },
-            "A3844F": {
-                "draftNumber": 7,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Powers of ten"
-            },
-            "A1BBC8": {
-                "draftNumber": 8,
-                "topic": "Whole numbers and place value",
-                "category": "direct",
-                "skill": "Finding a multiple within a stated boundary"
-            },
-            "AFF341": {
-                "draftNumber": 9,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Finding a starting quantity"
-            },
-            "AE2ABA": {
-                "draftNumber": 10,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Comparing quantities"
-            },
-            "AC6233": {
-                "draftNumber": 11,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Finding a total from equal groups"
-            },
-            "AA99AC": {
-                "draftNumber": 12,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Sharing equally"
-            },
-            "A8D125": {
-                "draftNumber": 13,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Interpreting a remainder"
-            },
-            "A7089E": {
-                "draftNumber": 14,
-                "topic": "Whole numbers and place value",
-                "category": "word",
-                "skill": "Using factors"
-            },
-            "A54017": {
-                "draftNumber": 15,
-                "topic": "Whole numbers and place value",
-                "category": "conceptual",
-                "skill": "Connecting multiplication and division"
-            },
-            "A37790": {
-                "draftNumber": 16,
-                "topic": "Whole numbers and place value",
-                "category": "conceptual",
-                "skill": "Understanding place value"
-            },
-            "A1AF09": {
-                "draftNumber": 17,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Converting expanded form to decimal notation"
-            },
-            "AFE682": {
-                "draftNumber": 18,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Identifying hundredths"
-            },
-            "AE1DFB": {
-                "draftNumber": 19,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Comparing decimals with different numbers of digits"
-            },
-            "AC5574": {
-                "draftNumber": 20,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Rounding decimals"
-            },
-            "AA8CED": {
-                "draftNumber": 21,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Decimal addition with regrouping"
-            },
-            "A8C466": {
-                "draftNumber": 22,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Decimal subtraction with regrouping"
-            },
-            "A6FBDF": {
-                "draftNumber": 23,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Multiplying decimals"
-            },
-            "A53358": {
-                "draftNumber": 24,
-                "topic": "Decimals",
-                "category": "direct",
-                "skill": "Dividing by a decimal"
-            },
-            "A36AD1": {
-                "draftNumber": 25,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Rounding a measurement"
-            },
-            "A1A24A": {
-                "draftNumber": 26,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Combining amounts"
-            },
-            "AFD9C3": {
-                "draftNumber": 27,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Finding an amount removed"
-            },
-            "AE113C": {
-                "draftNumber": 28,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Finding a total cost"
-            },
-            "AC48B5": {
-                "draftNumber": 29,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Sharing a decimal quantity equally"
-            },
-            "AA802E": {
-                "draftNumber": 30,
-                "topic": "Decimals",
-                "category": "word",
-                "skill": "Finding the number of pieces"
-            },
-            "A8B7A7": {
-                "draftNumber": 31,
-                "topic": "Decimals",
-                "category": "conceptual",
-                "skill": "Understanding decimal notation"
-            },
-            "A6EF20": {
-                "draftNumber": 32,
-                "topic": "Decimals",
-                "category": "conceptual",
-                "skill": "Understanding equivalent decimals"
-            },
-            "A52699": {
-                "draftNumber": 33,
-                "topic": "Decimals",
-                "category": "conceptual",
-                "skill": "Understanding multiplication by a number below one"
-            },
-            "A35E12": {
-                "draftNumber": 34,
-                "topic": "Decimals",
-                "category": "conceptual",
-                "skill": "Checking decimal division"
-            },
-            "A1958B": {
-                "draftNumber": 35,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Equivalent fractions and simplification"
-            },
-            "AFCD04": {
-                "draftNumber": 36,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Comparing fractions with different denominators"
-            },
-            "AE047D": {
-                "draftNumber": 37,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Adding fractions with different denominators"
-            },
-            "AC3BF6": {
-                "draftNumber": 38,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Subtracting fractions with different denominators"
-            },
-            "AA736F": {
-                "draftNumber": 39,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Mixed-number subtraction requiring regrouping"
-            },
-            "A8AAE8": {
-                "draftNumber": 40,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Multiplying a whole number by a fraction"
-            },
-            "A6E261": {
-                "draftNumber": 41,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Multiplying fractions and simplifying"
-            },
-            "A519DA": {
-                "draftNumber": 42,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Interpreting division as a fraction"
-            },
-            "A35153": {
-                "draftNumber": 43,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Dividing a unit fraction by a whole number"
-            },
-            "A188CC": {
-                "draftNumber": 44,
-                "topic": "Fractions",
-                "category": "direct",
-                "skill": "Dividing a whole number by a unit fraction"
-            },
-            "AFC045": {
-                "draftNumber": 45,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Comparing fractional quantities"
-            },
-            "ADF7BE": {
-                "draftNumber": 46,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Combining lengths"
-            },
-            "AC2F37": {
-                "draftNumber": 47,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Finding a remaining quantity"
-            },
-            "AA66B0": {
-                "draftNumber": 48,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Finding an amount still needed"
-            },
-            "A89E29": {
-                "draftNumber": 49,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Combining mixed-number quantities"
-            },
-            "A6D5A2": {
-                "draftNumber": 50,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Repeating a fractional quantity"
-            },
-            "A50D1B": {
-                "draftNumber": 51,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Finding a fraction of a fraction"
-            },
-            "A34494": {
-                "draftNumber": 52,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Sharing whole quantities"
-            },
-            "A17C0D": {
-                "draftNumber": 53,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Sharing a unit fraction"
-            },
-            "AFB386": {
-                "draftNumber": 54,
-                "topic": "Fractions",
-                "category": "word",
-                "skill": "Counting fractional servings"
-            },
-            "ADEAFF": {
-                "draftNumber": 55,
-                "topic": "Fractions",
-                "category": "conceptual",
-                "skill": "Understanding equivalent fractions"
-            },
-            "AC2278": {
-                "draftNumber": 56,
-                "topic": "Fractions",
-                "category": "conceptual",
-                "skill": "Recognizing an unreasonable sum"
-            },
-            "AA59F1": {
-                "draftNumber": 57,
-                "topic": "Fractions",
-                "category": "conceptual",
-                "skill": "Understanding multiplication by a fraction greater than one"
-            },
-            "A8916A": {
-                "draftNumber": 58,
-                "topic": "Fractions",
-                "category": "conceptual",
-                "skill": "Understanding division of a unit fraction"
-            },
-            "A6C8E3": {
-                "draftNumber": 59,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Evaluating an expression with parentheses"
-            },
-            "A5005C": {
-                "draftNumber": 60,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Applying grouping and order of operations"
-            },
-            "A337D5": {
-                "draftNumber": 61,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Evaluating nested grouping symbols"
-            },
-            "A16F4E": {
-                "draftNumber": 62,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Translating instructions into an expression"
-            },
-            "AFA6C7": {
-                "draftNumber": 63,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Completing a number sequence"
-            },
-            "ADDE40": {
-                "draftNumber": 64,
-                "topic": "Expressions and patterns",
-                "category": "direct",
-                "skill": "Connecting two sequences"
-            },
-            "AC15B9": {
-                "draftNumber": 65,
-                "topic": "Expressions and patterns",
-                "category": "word",
-                "skill": "Combining multiplication and subtraction"
-            },
-            "AA4D32": {
-                "draftNumber": 66,
-                "topic": "Expressions and patterns",
-                "category": "word",
-                "skill": "Combining two products"
-            },
-            "A884AB": {
-                "draftNumber": 67,
-                "topic": "Expressions and patterns",
-                "category": "conceptual",
-                "skill": "Understanding the effect of parentheses"
-            },
-            "A6BC24": {
-                "draftNumber": 68,
-                "topic": "Expressions and patterns",
-                "category": "conceptual",
-                "skill": "Interpreting an expression without calculating"
-            },
-            "A4F39D": {
-                "draftNumber": 69,
-                "topic": "Expressions and patterns",
-                "category": "conceptual",
-                "skill": "Recognizing a property of a sequence"
-            },
-            "A32B16": {
-                "draftNumber": 70,
-                "topic": "Expressions and patterns",
-                "category": "conceptual",
-                "skill": "Understanding a relationship between patterns"
-            },
-            "A1628F": {
-                "draftNumber": 71,
-                "topic": "Measurement and data",
-                "category": "direct",
-                "skill": "Metric length conversion"
-            },
-            "AF9A08": {
-                "draftNumber": 72,
-                "topic": "Measurement and data",
-                "category": "direct",
-                "skill": "US customary length conversion"
-            },
-            "ADD181": {
-                "draftNumber": 73,
-                "topic": "Measurement and data",
-                "category": "direct",
-                "skill": "Converting and combining time units"
-            },
-            "AC08FA": {
-                "draftNumber": 74,
-                "topic": "Measurement and data",
-                "category": "direct",
-                "skill": "Comparing fractional data and finding a difference"
-            },
-            "AA4073": {
-                "draftNumber": 75,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Converting before subtracting"
-            },
-            "A877EC": {
-                "draftNumber": 76,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Combining quantities and converting units"
-            },
-            "A6AF65": {
-                "draftNumber": 77,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Converting and making equal groups"
-            },
-            "A4E6DE": {
-                "draftNumber": 78,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Finding elapsed time"
-            },
-            "A31E57": {
-                "draftNumber": 79,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Combining durations"
-            },
-            "A155D0": {
-                "draftNumber": 80,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Using a measurement frequency table"
-            },
-            "AF8D49": {
-                "draftNumber": 81,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Redistributing measured quantities"
-            },
-            "ADC4C2": {
-                "draftNumber": 82,
-                "topic": "Measurement and data",
-                "category": "word",
-                "skill": "Interpreting a chart's scale"
-            },
-            "ABFC3B": {
-                "draftNumber": 83,
-                "topic": "Measurement and data",
-                "category": "conceptual",
-                "skill": "Understanding frequencies"
-            },
-            "AA33B4": {
-                "draftNumber": 84,
-                "topic": "Measurement and data",
-                "category": "conceptual",
-                "skill": "Choosing an appropriate measurement unit"
-            },
-            "A86B2D": {
-                "draftNumber": 85,
-                "topic": "Geometry and volume",
-                "category": "direct",
-                "skill": "Calculating perimeter"
-            },
-            "A6A2A6": {
-                "draftNumber": 86,
-                "topic": "Geometry and volume",
-                "category": "direct",
-                "skill": "Finding a missing angle"
-            },
-            "A4DA1F": {
-                "draftNumber": 87,
-                "topic": "Geometry and volume",
-                "category": "direct",
-                "skill": "Identifying a coordinate"
-            },
-            "A31198": {
-                "draftNumber": 88,
-                "topic": "Geometry and volume",
-                "category": "direct",
-                "skill": "Calculating volume"
-            },
-            "A14911": {
-                "draftNumber": 89,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Finding an area to cover"
-            },
-            "AF808A": {
-                "draftNumber": 90,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Finding a missing dimension"
-            },
-            "ADB803": {
-                "draftNumber": 91,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Combining turns"
-            },
-            "ABEF7C": {
-                "draftNumber": 92,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Using coordinates on a map"
-            },
-            "AA26F5": {
-                "draftNumber": 93,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Finding a container's capacity"
-            },
-            "A85E6E": {
-                "draftNumber": 94,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Counting unit cubes in layers"
-            },
-            "A695E7": {
-                "draftNumber": 95,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Finding a container's height"
-            },
-            "A4CD60": {
-                "draftNumber": 96,
-                "topic": "Geometry and volume",
-                "category": "word",
-                "skill": "Combining two volumes"
-            },
-            "A304D9": {
-                "draftNumber": 97,
-                "topic": "Geometry and volume",
-                "category": "conceptual",
-                "skill": "Distinguishing area from perimeter"
-            },
-            "A13C52": {
-                "draftNumber": 98,
-                "topic": "Geometry and volume",
-                "category": "conceptual",
-                "skill": "Classifying shapes"
-            },
-            "AF73CB": {
-                "draftNumber": 99,
-                "topic": "Geometry and volume",
-                "category": "conceptual",
-                "skill": "Interpreting an ordered pair"
-            },
-            "ADAB44": {
-                "draftNumber": 100,
-                "topic": "Geometry and volume",
-                "category": "conceptual",
-                "skill": "Understanding combined volume"
-            }
-        }
+        ]
     },
     "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions. Follow each question's required whole-number, decimal, fraction, or choice-letter format. Mixed numbers in questions, such as 2 1/3, mean a whole number plus a fraction.",
     "scoring": {

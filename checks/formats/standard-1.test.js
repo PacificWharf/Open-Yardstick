@@ -291,10 +291,10 @@ describe('standard-1 format validation', () => {
             '/questions/q/resources/0'
         )
 
-        test('accepts opaque IDs, repeated references, empty text, and additional metadata', () => {
+        test('accepts opaque IDs, repeated references, empty text, and optional metadata', () => {
             const value = examination()
             value.id = ' exam '
-            value.metadata.source = { attribution: 'Original' }
+            value.metadata.author = 'Original fixture author'
             value.resources = JSON.parse('{"__proto__":{"type":"text","value":""}}')
             value.questions.q.instructions = ''
             value.questions.q.resources = ['__proto__', '__proto__']
@@ -421,5 +421,259 @@ describe('standard-1 format validation', () => {
                 )
             })
         }
+    })
+})
+
+describe('standard-1 descriptive metadata', () => {
+    for (const field of ['source', 'answerPolicy', 'coverage', 'questionGuide', 'extra~/']) {
+        rejects(
+            `rejects unspecified metadata ${field}`,
+            (value) => {
+                value.metadata[field] = 'unused'
+            },
+            `/metadata/${field.replaceAll('~', '~0').replaceAll('/', '~1')}`
+        )
+    }
+    for (const language of [
+        'en',
+        'en-US',
+        'EN-us',
+        'es',
+        'fr-CA',
+        'zh-Hant-TW',
+        'sr-Latn',
+        'ar',
+        'eo',
+        'mul',
+        'zxx'
+    ]) {
+        test(`accepts language tag ${language} without rewriting it`, () => {
+            const value = examination()
+            value.metadata.language = language
+            assert.deepEqual(validateStandard(value), [])
+            assert.equal(value.metadata.language, language)
+        })
+    }
+    for (const language of [
+        null,
+        7,
+        [],
+        ['en'],
+        '',
+        ' ',
+        'en_US',
+        ' en-US ',
+        'English',
+        'zz',
+        'zzz',
+        'und',
+        'x-private',
+        'en-US-US'
+    ]) {
+        rejects(
+            `rejects language ${JSON.stringify(language)}`,
+            (value) => {
+                value.metadata.language = language
+            },
+            '/metadata/language'
+        )
+    }
+    for (const author of [null, 1, [], {}, '', '  ']) {
+        rejects(
+            `rejects author ${JSON.stringify(author)}`,
+            (value) => {
+                value.metadata.author = author
+            },
+            '/metadata/author'
+        )
+    }
+    for (const field of ['references', 'limitations', 'categories']) {
+        for (const invalid of [null, {}, 'text', 1]) {
+            rejects(
+                `rejects non-array ${field}: ${JSON.stringify(invalid)}`,
+                (value) => {
+                    value.metadata[field] = invalid
+                },
+                `/metadata/${field}`
+            )
+        }
+    }
+    for (const invalid of [null, 3, '', '  ']) {
+        rejects(
+            `rejects limitation entry ${JSON.stringify(invalid)}`,
+            (value) => {
+                value.metadata.limitations = [invalid]
+            },
+            '/metadata/limitations/0'
+        )
+    }
+    for (const invalid of [null, 'reference', []]) {
+        rejects(
+            `rejects reference entry ${JSON.stringify(invalid)}`,
+            (value) => {
+                value.metadata.references = [invalid]
+            },
+            '/metadata/references/0'
+        )
+    }
+    for (const [field, invalid] of [
+        ['title', undefined],
+        ['title', ''],
+        ['title', 2],
+        ['url', undefined],
+        ['url', null],
+        ['url', ''],
+        ['url', '/relative'],
+        ['url', 'https://'],
+        ['url', 'ftp://example.com'],
+        ['url', 'javascript:alert(1)'],
+        ['url', 'https://user@example.com'],
+        ['url', 'https://:password@example.com'],
+        ['url', 'https://example.com/path with spaces'],
+        ['url', 'https://example.com/\n'],
+        ['url', ' https://example.com'],
+        ['url', 'https:example.com'],
+        ['note', ''],
+        ['note', null],
+        ['extra', true]
+    ]) {
+        rejects(
+            `rejects reference ${field}: ${JSON.stringify(invalid)}`,
+            (value) => {
+                const reference = { title: 'Source', url: 'https://example.com/' }
+                reference[field] = invalid
+                value.metadata.references = [reference]
+            },
+            `/metadata/references/0/${field}`
+        )
+    }
+    test('accepts optional descriptive fields and empty collections without changing them', () => {
+        const value = examination()
+        Object.assign(value.metadata, {
+            author: ' Team ',
+            limitations: ['A limitation'],
+            references: [
+                {
+                    title: 'Coverage source',
+                    url: 'https://example.com/reference?edition=1#part',
+                    note: 'Coverage only'
+                },
+                { title: 'Another reference', url: 'http://example.org/' }
+            ],
+            categories: []
+        })
+        const before = structuredClone(value)
+        assert.deepEqual(validateStandard(value), [])
+        assert.deepEqual(value, before)
+        value.metadata.references = []
+        value.metadata.limitations = []
+        assert.deepEqual(validateStandard(value), [])
+    })
+    for (const invalid of [null, [], 'category']) {
+        rejects(
+            `rejects category entry ${JSON.stringify(invalid)}`,
+            (value) => {
+                value.metadata.categories = [invalid]
+            },
+            '/metadata/categories/0'
+        )
+    }
+    for (const [field, invalid] of [
+        ['name', undefined],
+        ['name', 1],
+        ['name', ''],
+        ['name', '  '],
+        ['name', 'Uncategorized'],
+        ['name', ' UNCATEGORIZED '],
+        ['description', ''],
+        ['description', null],
+        ['questionIds', undefined],
+        ['questionIds', null],
+        ['questionIds', 'q'],
+        ['questionIds', []],
+        ['extra', true]
+    ]) {
+        rejects(
+            `rejects category ${field}: ${JSON.stringify(invalid)}`,
+            (value) => {
+                const category = { name: 'Basics', questionIds: ['q'] }
+                category[field] = invalid
+                value.metadata.categories = [category]
+            },
+            `/metadata/categories/0/${field}`
+        )
+    }
+    for (const id of ['missing', 'Q', 'toString', null, 1]) {
+        rejects(
+            `rejects unresolved category ID ${JSON.stringify(id)}`,
+            (value) => {
+                value.metadata.categories = [{ name: 'Basics', questionIds: [id] }]
+            },
+            '/metadata/categories/0/questionIds/0'
+        )
+    }
+    rejects(
+        'rejects category IDs when questions is null',
+        (value) => {
+            value.questions = null
+            value.metadata.categories = [{ name: 'Basics', questionIds: ['q'] }]
+        },
+        '/metadata/categories/0/questionIds/0'
+    )
+    rejects(
+        'rejects an ID repeated inside one category',
+        (value) => {
+            value.metadata.categories = [{ name: 'Basics', questionIds: ['q', 'q'] }]
+        },
+        '/metadata/categories/0/questionIds/1'
+    )
+    rejects(
+        'rejects an ID assigned to two categories',
+        (value) => {
+            value.metadata.categories = [
+                { name: 'Basics', questionIds: ['q'] },
+                { name: 'Other', questionIds: ['q'] }
+            ]
+        },
+        '/metadata/categories/1/questionIds/0'
+    )
+    for (const name of ['Basics', ' basics ']) {
+        rejects(
+            `rejects duplicate category name ${JSON.stringify(name)}`,
+            (value) => {
+                value.questions.second = structuredClone(value.questions.q)
+                value.metadata.categories = [
+                    { name: 'Basics', questionIds: ['q'] },
+                    { name, questionIds: ['second'] }
+                ]
+            },
+            '/metadata/categories/1/name'
+        )
+    }
+    test('allows partial category assignment and exact opaque own question IDs', () => {
+        const value = examination()
+        const question = value.questions.q
+        value.questions = Object.fromEntries(
+            ['', '__proto__', 'toString', 'a~/b', 'q', 'Q', 'unassigned'].map((id) => [
+                id,
+                structuredClone(question)
+            ])
+        )
+        value.metadata.categories = [
+            {
+                name: 'Basics',
+                description: 'First group',
+                questionIds: ['', '__proto__', 'toString']
+            },
+            { name: 'Other', questionIds: ['a~/b', 'q', 'Q'] }
+        ]
+        const before = structuredClone(value)
+        assert.deepEqual(validateStandard(value), [])
+        assert.deepEqual(value, before)
+        assert.ok(
+            !value.metadata.categories.some((category) =>
+                category.questionIds.includes('unassigned')
+            )
+        )
     })
 })

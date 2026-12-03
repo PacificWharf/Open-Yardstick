@@ -174,7 +174,7 @@ describe('Single-examination runner', () => {
             /credential/
         )
         examination.questions.B832F1.question = 'ordinary question'
-        examination.metadata.secretNote = 'fixture-secret-987'
+        examination.metadata.author = 'fixture-secret-987'
         assert.throws(
             () =>
                 createExaminationRun(

@@ -105,7 +105,23 @@ describe('standard-1 prompt construction', () => {
             title: 'PRIVATE_TITLE',
             description: 'PRIVATE_DESCRIPTION',
             level: 'PRIVATE_LEVEL',
-            notes: 'PRIVATE_NOTES'
+            language: 'en-US',
+            author: 'PRIVATE_AUTHOR',
+            references: [
+                {
+                    title: 'PRIVATE_REFERENCE',
+                    url: 'https://example.com/PRIVATE_REFERENCE',
+                    note: 'PRIVATE_NOTE'
+                }
+            ],
+            limitations: ['PRIVATE_LIMITATION'],
+            categories: [
+                {
+                    name: 'PRIVATE_CATEGORY',
+                    description: 'PRIVATE_CATEGORY_DESCRIPTION',
+                    questionIds: ['A7C2F9']
+                }
+            ]
         }
         examination.questions.A7C2F9.answer.value = 'PRIVATE_REGEX'
         examination.questions.B71E42.answer.value = 739281

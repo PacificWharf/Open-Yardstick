@@ -129,6 +129,13 @@ stable after assignment. Six-character IDs are an authoring convention, not a fo
 The test identity, test version, and question key identify an item. Resource IDs follow the same
 convention.
 
+Metadata requires a title, description, and intended level. Optional language tags, author,
+structured references, and limitations describe the examination without entering model prompts.
+Optional categories assign question IDs to exclusive reporting groups; unknown or duplicate
+assignments are invalid, and unassigned questions are Uncategorized. Category counts are derived
+rather than authored. See the [metadata contract](docs/test-formats.md#metadata) for field shapes
+and validation. Category result summaries are not yet displayed by the browser.
+
 ### Format selection
 
 `formatVersion` selects the validation and execution rules for the file. It is an exact format
@@ -613,9 +620,9 @@ The library includes `tests/smoke.json` for harness checks and
 [`tests/grade-5-mathematics.json`](tests/grade-5-mathematics.json), an original 100-question
 elementary mathematics examination through US grade 5. The mathematics exam contains 40 direct
 problems, 40 word problems, and 20 conceptual questions, with explicit answer formats and 1 point
-per correct answer (0 for incorrect answers or permitted skips). Its metadata documents coverage,
-standards references, limitations, and the question guide. The interface also accepts local JSON
-files.
+per correct answer (0 for incorrect answers or permitted skips). Its metadata documents language,
+authorship, standards references, limitations, and six question categories. The interface also
+accepts local JSON files.
 
 Default administration is all questions, authored choices, default question order, independent
 context, and SKIP disabled. Each setup creates one run for one model, with sequential questions and

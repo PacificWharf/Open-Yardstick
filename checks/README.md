@@ -27,15 +27,22 @@ that scope so a new, otherwise unimported module cannot silently disappear from 
 coverage setup, not a behavioral test. No coverage-ignore annotations are used. The coverage feature
 is currently enabled with Node's experimental coverage flag.
 
-The current behavioral checks cover parsing, format dispatch, definition validation, resources,
-answer-key constraints, scoring configuration, and summary totals. Grading checks cover supplied
-answers, exact numeric comparisons, choice mappings, SKIP diagnostics, pattern workers, and
+The current behavioral checks cover parsing, format dispatch, definition validation, metadata,
+resources, answer-key constraints, scoring configuration, and summary totals. Grading checks cover
+supplied answers, exact numeric comparisons, choice mappings, SKIP diagnostics, pattern workers, and
 processing failures. Preparation and prompt checks cover selection validation, bounded native
 Fisher-Yates draws, immutable plans, exact template examples, private-field exclusion, raw history
 preservation, and grading against prepared choices in all four conversation/choice conditions. They
 use the smoke examination and small original definitions, including malformed inputs and numeric
 boundaries. Coverage demonstrates execution, not correctness by itself; assertions must verify the
 documented outcomes.
+
+Metadata checks cover optional language tags, authorship, structured reference URLs and notes,
+limitations, and exclusive categories. Exercise unknown keys, null/empty/invalid values,
+unknown/duplicate question assignments, normalized duplicate category names, the reserved
+Uncategorized name, unassigned questions, and opaque question IDs. Confirm metadata is preserved in
+snapshots and excluded from model messages. Bundled-exam checks verify category membership against
+real question IDs without changing questions, grading, or administration order.
 
 Endpoint checks use an ephemeral loopback HTTP stub with supplied responses and deliberate failures.
 They never contact a configured real model. Checks cover request validation, response
