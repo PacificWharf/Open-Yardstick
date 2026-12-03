@@ -19,13 +19,14 @@ coverage falls below any required threshold.
 ## Coverage policy and scope
 
 Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`,
-`src/run-summary.js`, `src/comparison.js`, and all JavaScript modules under `src/formats/`,
-`src/endpoints/`, and `src/history/`, including grading helpers, prompts, pattern workers, and
-endpoint request/evidence handling. Require **100% lines, branches, and functions** in this scope;
-`npm test` exits unsuccessfully if any threshold is missed. `checks/coverage-scope.test.js` imports
-every module in that scope so a new, otherwise unimported module cannot silently disappear from the
-report. It is coverage setup, not a behavioral test. No coverage-ignore annotations are used. The
-coverage feature is currently enabled with Node's experimental coverage flag.
+`src/run-summary.js`, `src/comparison.js`, `src/batches.js`, and all JavaScript modules under
+`src/formats/`, `src/endpoints/`, and `src/history/`, including grading helpers, prompts, pattern
+workers, and endpoint request/evidence handling. Require **100% lines, branches, and functions** in
+this scope; `npm test` exits unsuccessfully if any threshold is missed.
+`checks/coverage-scope.test.js` imports every module in that scope so a new, otherwise unimported
+module cannot silently disappear from the report. It is coverage setup, not a behavioral test. No
+coverage-ignore annotations are used. The coverage feature is currently enabled with Node's
+experimental coverage flag.
 
 The current behavioral checks cover parsing, format dispatch, definition validation, metadata,
 resources, answer-key constraints, scoring configuration, and summary totals. Grading checks cover
@@ -63,6 +64,11 @@ Comparison checks cover examination/grader compatibility, canonical object equal
 and subsets, omitted versus ungraded cells, SKIP denominators, fixed category/ID ordering, opaque
 IDs, recurring/mixed outcomes, condition differences, and preservation of recorded responses.
 
+Batch checks cover count bounds, idempotent start, prepared-plan reuse, sequential execution through
+final saving, cancellation races, model/save/create/start failures, safe errors, and snapshot
+isolation. Actual adapter/history checks verify fresh shared/independent conversations, identical
+presentations, separate validated saved records, and waiting for a final save before the next run.
+
 History serialization checks must verify that compact records reconstruct the original requests in
 both conversation modes, preserve raw answers, grades, source text, and raw response bodies, and
 retain malformed/partial response evidence. Check pending, active, completed, failed, cancelled, and
@@ -93,6 +99,14 @@ do not add them to the core coverage denominator.
   unsettled, incompatible-exam, and incompatible-grader selections. No column may silently
   disappear. The API must retain the existing local run-access restrictions and make no inference
   calls.
+- Verify Number of runs defaults to 1 (also through Repeat run), accepts 1–20, and rejects invalid
+  server inputs. One retains the single-run flow. Review a batch and verify its run/question/request
+  counts before Start, then follow changing run IDs with fresh stats/questions and correct download
+  links. Check double Start, cancellation before Start/during requests/saving, failure stopping,
+  batch member start/deletion guards, member links, and comparison creation order. Close/reopen the
+  browser during execution. Restart only with controlled fixtures and confirm batches disappear
+  while saved runs remain inspectable, with no automatic restart. Use a controlled local endpoint,
+  not an unapproved real-model workload. No credentials may appear in batch metadata or messages.
 - Verify comparison category order, alphabetical IDs, colored symbols and accessible state labels,
   blank omitted/ungraded cells labeled No result, no Ungraded legend or marker, and no Incorrect /
   graded column. Check every pattern filter, empty states, preserved expansion, and full run scores

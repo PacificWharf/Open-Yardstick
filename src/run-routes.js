@@ -7,12 +7,14 @@ import { loadExamination } from './library.js'
 import { prepareChatRequest } from './endpoints/chat-completions.js'
 import { containsCredential } from './endpoints/evidence.js'
 import { buildRunComparison } from './comparison.js'
+import { createRunBatches, validateRunCount } from './batches.js'
 
 const SOURCE_LIMIT = 5 * 1024 * 1024
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
 export const runRoutes = express.Router()
 let history
+let batches
 export const initializeRunHistory = async () => {
     const store = await openHistoryStore(historyDirectory())
     try {
@@ -26,6 +28,7 @@ export const initializeRunHistory = async () => {
             sourceRevision: null,
             sourceDirty: null
         })
+        batches = createRunBatches(history)
     } catch (error) {
         await store.close()
         throw error
@@ -132,7 +135,10 @@ runRoutes.post('/', async (request, response) => {
     if (
         !object(body) ||
         Object.keys(body).some(
-            (key) => !['source', 'settings', 'connection', 'apiKey', 'savePolicy'].includes(key)
+            (key) =>
+                !['source', 'settings', 'connection', 'apiKey', 'savePolicy', 'runCount'].includes(
+                    key
+                )
         ) ||
         !object(body.source) ||
         !object(body.connection)
@@ -181,21 +187,21 @@ runRoutes.post('/', async (request, response) => {
         return
     }
     try {
+        const count = validateRunCount(body.runCount)
         const prepared = prepareExamination(sourceText, body.settings)
-        const runId = await history.create(
-            {
-                prepared,
-                ...body.connection,
-                apiKey: body.apiKey ?? null
-            },
-            body.savePolicy
-        )
-        response.status(201).json({ runId })
+        const options = { prepared, ...body.connection, apiKey: body.apiKey ?? null }
+        if (count === 1) {
+            const runId = await history.create(options, body.savePolicy)
+            response.status(201).json({ runId })
+        } else {
+            const batchId = await batches.create(options, body.savePolicy, count)
+            response.status(201).json({ batchId })
+        }
     } catch (error) {
         if (!(error instanceof TypeError)) throw error
         response.status(422).json({ error: error.message })
     } finally {
-        // The runner holds the transient token only until this run ends or is cancelled.
+        // The runner/batch holds the transient token until execution ends or is cancelled.
         body.apiKey = null
     }
 })
@@ -240,6 +246,28 @@ runRoutes.get('/compare', (request, response) => {
     }
     response.json(buildRunComparison(entries))
 })
+runRoutes.use('/batches/:batchId', (request, response, next) => {
+    const batch = batches.get(request.params.batchId)
+    if (!batch) {
+        response.status(404).json({
+            error: 'Batch not found. Batches do not survive server restarts; saved runs remain in Run history.'
+        })
+        return
+    }
+    response.locals.batch = batch
+    next()
+})
+runRoutes.get('/batches/:batchId', (_request, response) => {
+    const { batch } = response.locals
+    response.json({ batch, evidence: history.get(batch.currentRunId) })
+})
+runRoutes.post('/batches/:batchId/start', (_request, response) => {
+    batches.start(response.locals.batch.batchId)
+    response.status(202).json({ accepted: true })
+})
+runRoutes.post('/batches/:batchId/cancel', (_request, response) => {
+    response.json({ changed: batches.cancel(response.locals.batch.batchId) })
+})
 runRoutes.use('/:runId', (request, response, next) => {
     const entry = history.get(request.params.runId)
     if (!entry) {
@@ -252,14 +280,24 @@ runRoutes.use('/:runId', (request, response, next) => {
     next()
 })
 runRoutes.get('/:runId', (_request, response) => {
-    response.json(history.get(response.locals.runId))
+    response.json({
+        ...history.get(response.locals.runId),
+        batch: batches.forRun(response.locals.runId)
+    })
 })
 runRoutes.post('/:runId/start', async (_request, response) => {
+    if (batches.forRun(response.locals.runId))
+        throw new TypeError('Use the batch page to start these runs.')
     // start() is idempotent; repeated clicks or a lost response cannot start another run.
     await history.start(response.locals.runId)
     response.status(202).json({ accepted: true })
 })
 runRoutes.post('/:runId/cancel', (_request, response) => {
+    const batch = batches.forRun(response.locals.runId)
+    if (batch) {
+        response.json({ changed: batches.cancel(batch.batchId) })
+        return
+    }
     response.json({ changed: history.cancel(response.locals.runId) })
 })
 runRoutes.get('/:runId/download', (_request, response) => {
@@ -268,6 +306,9 @@ runRoutes.get('/:runId/download', (_request, response) => {
     response.json(record)
 })
 runRoutes.post('/:runId/delete', async (_request, response) => {
+    const batch = batches.forRun(response.locals.runId)
+    if (batch && ['pending', 'running'].includes(batch.status))
+        throw new TypeError('Wait for the batch to settle before deleting its runs.')
     await history.remove(response.locals.runId)
     response.json({ deleted: true })
 })

@@ -1,9 +1,10 @@
 # Benchmark methodology
 
 **Status:** Reporting and comparison methodology; no benchmark results have been published yet.
-Single-examination execution and browser inspection are implemented. Comparison scheduling,
-saved-result export/import, and publication tooling remain future work. This document defines the
-comparison principles without claiming that every reporting capability is implemented.
+Single-examination execution, sequential repeat batches, and browser inspection are implemented.
+Multi-model scheduling, saved-result export/import, and publication tooling remain future work. This
+document defines the comparison principles without claiming that every reporting capability is
+implemented.
 
 The [saved run comparison view](run-comparison.md) supports exploratory inspection of existing local
 runs, including different models, settings, and subsets. It displays recorded differences without

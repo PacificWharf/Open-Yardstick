@@ -67,6 +67,7 @@ const pages = [
     ['/examinations/:examinationId', 'examination-detail.html'],
     ['/runs/new', 'run-setup.html'],
     ['/runs/:runId', 'run-progress.html'],
+    ['/batches/:batchId', 'run-progress.html'],
     ['/results', 'results.html'],
     ['/results/compare', 'run-comparison.html'],
     ['/results/:resultId', 'result.html']

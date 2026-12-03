@@ -21,6 +21,21 @@
             <div id="refresh-controls" class="actions" hidden>
                 <button id="refresh-run" class="secondary" type="button">Refresh</button>
             </div>
+            <section id="batch-panel" class="route-panel" hidden aria-labelledby="batch-heading">
+                <h2 id="batch-heading">Batch progress</h2>
+                <p id="batch-status" role="status"></p>
+                <p id="batch-plan" class="muted"></p>
+                <p id="batch-error" class="error-text" hidden></p>
+                <div class="actions">
+                    <a id="open-batch" hidden>Open batch</a>
+                    <a id="compare-batch" hidden>Compare these runs</a>
+                    <a href="/results">Run history</a>
+                </div>
+                <details>
+                    <summary>Runs in this batch</summary>
+                    <ol id="batch-runs"></ol>
+                </details>
+            </section>
             <div id="run-content" hidden>
                 <div class="run-controls">
                     <div class="run-toolbar">

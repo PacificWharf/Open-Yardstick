@@ -14,8 +14,8 @@ what conditions, and at what cost?**
 **Status:** Initial development. Examination loading, `standard-1` validation and grading, offline
 preparation, prompt construction, and single-examination execution are implemented. The browser
 supports model discovery, run setup, progress, cancellation, local history, and single-run JSON
-download, and comparison of settled local runs. Comparison scheduling and result import remain
-future work. The broader scope below describes the intended application.
+download, repeated-run batches, and comparison of settled local runs. Multi-model scheduling and
+result import remain future work. The broader scope below describes the intended application.
 
 See [local run history and download](docs/local-run-history.md) for end-of-run saving by default,
 optional checkpoints every N questions, interrupted-run recovery, retained history, confirmed
@@ -36,8 +36,9 @@ The implementation contracts are [test formats](docs/test-formats.md),
 [administration and endpoints](docs/administration.md), [prompt construction](docs/prompts.md), and
 [result JSON](docs/result-format.md). Definition validation, grading, preparation, and the exact
 `standard-1-prompt-3` template are approved for this incremental implementation. Single-run
-execution and cancellation are also approved. Scheduling and cancellation across multiple runs
-remain subject to review; the complete result export contract remains proposed.
+execution and cancellation are also approved. [Repeated-run batches](docs/repeated-runs.md) support
+1–20 sequential runs of one prepared examination and connection. Multi-model/battery scheduling
+remains deferred; the complete result export contract remains proposed.
 
 ## Benchmark highlights
 
@@ -582,6 +583,7 @@ export.
 | `/examinations/:examinationId`     | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
 | `/runs/new`                        | Run configuration                 | Discovery, selection, and review                             |
 | `/runs/:runId`                     | Run progress                      | Start, cancel, and inspect evidence                          |
+| `/batches/:batchId`                | Repeated-run progress             | Review, start, cancel, and follow sequential repeats         |
 | `/results`                         | Run history                       | Live and saved runs, including interrupted checkpoints       |
 | `/results/compare`                 | Comparison selection              | Choose settled runs without changing Run history             |
 | `/results/compare?run=...&run=...` | Saved run comparison              | Multiple settled runs, category groups, outcome patterns     |
@@ -635,11 +637,15 @@ authorship, standards references, limitations, and six question categories. The 
 accepts local JSON files.
 
 Default administration is all questions, authored choices, default question order, independent
-context, and SKIP disabled. Each setup creates one run for one model, with sequential questions and
-no automatic repeats or comparison scheduler. Generation settings are omitted unless explicitly
-selected. Model discovery and chat runs are explicit actions; loading the setup page does not
-contact the model server. See the [manual checks](checks/README.md#manual-browser-and-route-checks)
-for discovery, execution, and inspection verification.
+context, SKIP disabled, and one run. **Number of runs** accepts 1–20. Multiple runs use the same
+prepared questions and order, with fresh conversation state, sequential execution, and separate
+saved results. Review shows total planned requests before **Start batch**. Failure, save error, or
+**Cancel batch** stops further repeats. Closing the browser does not stop execution; restarting the
+server loses batch state and does not resume queued work. See
+[repeated runs](docs/repeated-runs.md). Generation settings are omitted unless explicitly selected.
+Model discovery and chat runs are explicit actions; loading the setup page does not contact the
+model server. See the [manual checks](checks/README.md#manual-browser-and-route-checks) for
+discovery, execution, and inspection verification.
 
 ## Development and contributions
 
@@ -661,8 +667,9 @@ The [test-format specification](docs/test-formats.md) records scoring, SKIP, mat
 ordering, and failure rules. The supporting [administration](docs/administration.md),
 [prompt](docs/prompts.md), and [result](docs/result-format.md) contracts define subsequent execution
 work. The browser loads definitions, discovers models, prepares and executes individual runs, and
-inspects live and saved evidence through the single-examination runner and local history. Comparison
-scheduling, comparison exports, and result import remain deferred.
+inspects live and saved evidence through the single-examination runner and local history. Sequential
+repeat batches are implemented; multi-model/battery scheduling, comparison exports, and result
+import remain deferred.
 
 ## License
 

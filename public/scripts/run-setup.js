@@ -181,6 +181,7 @@ select('run-form').addEventListener('submit', async (event) => {
         }
         const result = await api('/api/runs', {
             source,
+            runCount: Number(select('run-count').value),
             settings: {
                 selection,
                 conversation: select('conversation').value,
@@ -205,7 +206,11 @@ select('run-form').addEventListener('submit', async (event) => {
         })
         rememberConnection()
         select('api-key').value = ''
-        location.assign(`/runs/${encodeURIComponent(result.runId)}`)
+        location.assign(
+            result.batchId
+                ? `/batches/${encodeURIComponent(result.batchId)}`
+                : `/runs/${encodeURIComponent(result.runId)}`
+        )
     } catch (error) {
         feedback(`${error.message} No run was started. Re-enter an API key if needed.`, true)
         select('setup-fields').disabled = false

@@ -2,7 +2,9 @@
 
 **Status: Implemented.** End-of-run saving is the default, with optional question-count checkpoints,
 interrupted-run labeling, stopping on checkpoint failure, indefinite retention with confirmed
-deletion, and manual download. Uploaded-result import and comparison scheduling remain deferred.
+deletion, and manual download. [Repeated-run batches](repeated-runs.md) use these same per-run
+saves; batch state is transient and never resumes after restart. Uploaded-result import and
+multi-model scheduling remain deferred.
 
 ## Storage and ownership
 

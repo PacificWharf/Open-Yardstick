@@ -5,8 +5,9 @@ assembly are implemented. Preparation rules and the exact `standard-1-prompt-3` 
 approved for this increment. A standalone Chat Completions request adapter is implemented and
 verified with a controlled local stub. Single-examination execution and cancellation are approved
 and implemented for one model and one run, in either conversation mode. Browser setup, discovery,
-execution controls, and evidence inspection use that runner. Multi-run scheduling and cancellation
-targets remain subject to review as identified below.
+execution controls, and evidence inspection use that runner.
+[Repeated-run batches](repeated-runs.md) coordinate 1–20 sequential executions of one examination
+and connection. Multi-model and battery scheduling remain proposed as identified below.
 
 See [test formats](test-formats.md), [prompts](prompts.md), [results](result-format.md), and
 [methodology](methodology.md).
@@ -60,7 +61,7 @@ connection details in local run configuration and inspect exports before publica
 | Choice order          | Authored                 | Authored or shuffled                                  |
 | Conversation          | Independent              | Independent or shared                                 |
 | `allowSkip`           | `false`                  | Boolean, recorded and communicated                    |
-| Repeats               | `1`                      | Positive safe integer; declare before execution       |
+| Repeats               | `1`                      | Integer from 1 through 20; declare before execution   |
 | Model concurrency     | `1`                      | Sequential model runs initially                       |
 | Question concurrency  | `1`                      | Sequential questions in both modes initially          |
 | Request timeout       | `300000` ms              | Positive finite integer, configurable and recorded    |
@@ -68,9 +69,9 @@ connection details in local run configuration and inspect exports before publica
 | History management    | None                     | No shortening, summarizing, restart, or resume        |
 | Retries               | None                     | No retry of question requests                         |
 
-Repeats, model concurrency, and battery scheduling describe the proposed comparison contract; the
-implemented setup creates one run and exposes no scheduler or automatic repeat controls. Repeat run
-only prefills a new setup for manual review and start.
+Setup implements sequential repeat batches for one model; model concurrency and battery scheduling
+remain proposed. **Repeat run** prefills a new setup for manual review and start, with count reset
+to one. Batch repeats reuse one prepared plan, unlike separate manual setups that draw new shuffles.
 
 Validate the entire examination and all settings before issuing any examination requests. Model
 discovery is separate and may precede examination selection. Reject unknown, repeated, or empty
@@ -86,13 +87,15 @@ sequence and all choice mappings once, and reuse them across compared configurat
 Initial randomness is recorded as `native-unseeded-fisher-yates-1`, with `seed: null`. A saved plan,
 not an absent seed, is the replay evidence. Do not claim identical model outputs are reproducible.
 
-A battery is an ordered list of examination snapshots and their prepared plans. Each model,
+A proposed battery is an ordered list of examination snapshots and their prepared plans. Each model,
 examination, and repeat combination has a separate run and fresh conversation. No history crosses
 examinations, models, or repeats. Retain each examination's score independently; there is no
 combined battery score. Record the concrete run schedule before execution. Proposed schedule order
 is repeat, then examination, then model, respecting their declared orders. A failed run ends that
-run only; subsequent scheduled runs may proceed. Cancellation targets must be explicit (one run or
-all pending and active runs). Record cancelled-before-start runs rather than silently removing them.
+run only; subsequent scheduled runs may proceed under that future contract. Implemented repeat
+batches instead stop on failure as specified in [repeated runs](repeated-runs.md). Cancellation
+targets must be explicit (one run or all pending and active runs). Record cancelled-before-start
+runs rather than silently removing them.
 
 ## Offline preparation API
 
@@ -282,8 +285,8 @@ request scope. The single-examination runner and browser execution controls use 
 dispatch, allowing the runner to preflight settings and all prepared prompts.
 
 Request cancellation here only aborts a single transfer. The runner owns grade commits, preserving
-partial results, and preventing a cancelled run from accepting late grades. Multi-run scheduling and
-cancellation targets remain deferred.
+partial results, and preventing a cancelled run from accepting late grades. The batch controller
+coordinates sequential repeats and batch cancellation; broader scheduling remains deferred.
 
 ## Single-examination runner
 
@@ -464,8 +467,9 @@ requests or publication. Automated verification uses controlled local stubs, not
 ## Browser run API
 
 `src/run-routes.js` connects the browser to preparation, execution, and `src/history/` persistence.
-The server initializes and validates local history before listening. There is no resume, import, or
-automatic scheduling. All routes use the host and POST guards described above.
+The server initializes and validates local history before listening. There is no resume or import.
+Repeated batches run only after explicit Start. All routes use the host and POST guards described
+above.
 
 | Method and route               | Behavior                                                                                                                                                                                 |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -487,11 +491,13 @@ pending/running runs and runs still settling or saving reject deletion. Historic
 and cancel. These lifecycle conflicts return 409. Storage failures return a generic 500 response
 without exposing filesystem error details.
 
-Creation accepts `source`, optional `settings`, `connection`, optional `apiKey`, and optional
-`savePolicy`:
+Creation accepts `source`, optional `settings`, `connection`, optional `apiKey`, optional
+`savePolicy`, and optional `runCount`:
 
 - `source` is exactly `{ filename }` for an existing library file or `{ text }` for uploaded JSON
   source. Library content is read and validated again when preparing the run.
+- `runCount` defaults to 1 and must be an integer from 1 through 20. One returns `{ runId }`;
+  multiple runs return `{ batchId }`. See [batch endpoints and lifecycle](repeated-runs.md).
 - `settings` uses the [offline preparation options](#offline-preparation-api): selection,
   conversation, question order, choice order, and `allowSkip`.
 - `connection` supplies `url` and `model`, with optional `generationParameters` and

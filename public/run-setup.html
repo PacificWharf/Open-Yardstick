@@ -195,6 +195,16 @@
                             <h2>Administration</h2>
                             <div class="form-grid">
                                 <label
+                                    >Number of runs<input
+                                        id="run-count"
+                                        type="number"
+                                        min="1"
+                                        max="20"
+                                        step="1"
+                                        value="1"
+                                        required
+                                /></label>
+                                <label
                                     >Conversation<select id="conversation">
                                         <option value="independent">Independent questions</option>
                                         <option value="shared">Shared conversation</option></select

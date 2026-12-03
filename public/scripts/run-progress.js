@@ -1,8 +1,10 @@
 import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
 
-const runId = location.pathname.split('/').at(-1)
-const endpoint = `/api/runs/${encodeURIComponent(runId)}`
-select('repeat-run').href = `/runs/new?repeat=${encodeURIComponent(runId)}`
+const batchPage = location.pathname.startsWith('/batches/')
+const pageId = location.pathname.split('/').at(-1)
+const controlEndpoint = `/api/runs/${batchPage ? 'batches/' : ''}${encodeURIComponent(pageId)}`
+let runId = batchPage ? null : pageId
+let endpoint = `/api/runs/${encodeURIComponent(runId)}`
 const questions = new Map()
 let initialized = false
 let timer
@@ -398,6 +400,16 @@ const renderTermination = (run) => {
 }
 const render = (evidence) => {
     const { run, plan, configuration, active, history } = evidence
+    if (runId !== run.runId) {
+        questions.clear()
+        categoryGroups.length = 0
+        select('run-questions').replaceChildren()
+        select('category-summaries').replaceChildren()
+        initialized = false
+    }
+    ;({ runId } = run)
+    endpoint = `/api/runs/${encodeURIComponent(runId)}`
+    select('repeat-run').href = `/runs/new?repeat=${encodeURIComponent(runId)}`
     const { summary } = run
     const pending = !history.readOnly && run.status === 'pending'
     const running = !history.readOnly && run.status === 'running'
@@ -542,13 +554,58 @@ const reportIssue = (message) => {
     select('feedback').hidden = false
     select('refresh-controls').hidden = false
 }
+const renderBatch = (batch, evidence) => {
+    select('batch-panel').hidden = !batch
+    if (!batch) return false
+    const active = ['pending', 'running'].includes(batch.status)
+    select('batch-heading').textContent = `Run ${batch.runIds.length} of ${batch.requestedRuns}`
+    select('batch-status').textContent =
+        `${batch.stopping ? 'Stopping' : batch.status[0].toUpperCase() + batch.status.slice(1)} · ${batch.completedRuns} of ${batch.requestedRuns} runs completed`
+    select('batch-plan').textContent =
+        `${batch.requestedRuns} runs × ${batch.questionsPerRun} questions = ${batch.totalRequests} planned requests. Each run starts a fresh conversation with the same prepared questions and order.`
+    select('batch-error').hidden = !batch.error
+    select('batch-error').textContent = batch.error ?? ''
+    select('open-batch').hidden = batchPage
+    select('open-batch').href = `/batches/${encodeURIComponent(batch.batchId)}`
+    select('compare-batch').hidden =
+        active ||
+        batch.runIds.length < 2 ||
+        Boolean(evidence?.history.settling || evidence?.history.saving)
+    select('compare-batch').href =
+        `/results/compare?${new URLSearchParams(batch.runIds.map((id) => ['run', id]))}`
+    select('batch-runs').replaceChildren(
+        ...batch.runIds.map((id, index) => {
+            const row = element('li')
+            const link = element('a', `Run ${index + 1}`)
+            link.href = `/runs/${encodeURIComponent(id)}`
+            row.append(link)
+            return row
+        })
+    )
+    select('start-run').hidden = !batchPage || batch.status !== 'pending'
+    select('start-run').textContent = 'Start batch'
+    select('start-note').hidden = !batchPage || batch.status !== 'pending'
+    select('cancel-run').hidden = !active
+    select('cancel-run').textContent = 'Cancel batch'
+    select('cancel-run').disabled = acting || batch.stopping
+    select('delete-run').hidden = batchPage || active || !evidence?.history.deletable
+    if (batchPage) select('run-results-heading').textContent = `Run ${batch.runIds.length} results`
+    return batch.status === 'running'
+}
 const refresh = async () => {
     if (fetching) return
     clearTimeout(timer)
     fetching = true
     try {
-        const repeat = render(await api(endpoint))
-        if (repeat) timer = setTimeout(refresh, 750)
+        const result = await api(controlEndpoint)
+        const evidence = batchPage ? result.evidence : result
+        const repeat = evidence ? render(evidence) : false
+        const batchRepeat = renderBatch(result.batch, evidence)
+        if (!evidence) {
+            select('run-content').hidden = true
+            reportIssue('The latest run was deleted. Other saved results remain in Run history.')
+        }
+        if (repeat || batchRepeat) timer = setTimeout(refresh, 750)
     } catch (error) {
         reportIssue(
             `${error.message} Use Refresh to check again. A connection problem does not cancel a run.`
@@ -563,7 +620,7 @@ const action = async (name) => {
     select('start-run').disabled = true
     select('cancel-run').disabled = true
     try {
-        await api(`${endpoint}/${name}`, {})
+        await api(`${controlEndpoint}/${name}`, {})
         await refresh()
     } catch (error) {
         reportIssue(`${error.message} Use Refresh to check the current state before trying again.`)
