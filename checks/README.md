@@ -148,11 +148,13 @@ do not add them to the core coverage denominator.
   incorrect retains yellow. Expanded rows show question, instructions, referenced text, and choices
   in their actual presented order. Check marked selections and correct choices, canonical versus
   lowercase/whitespace choice replies, invalid labels, SKIP guesses, and empty/missing responses.
-  Non-choice incorrect replies show an expected value or explicitly labeled Accepted pattern;
-  correct, skipped, and unanswered outcomes must not show a duplicate expected answer. Verify short
-  format-error explanations and weighted/negative/null points without regrading. The nested evidence
-  dropdown preserves exact attempts plus full question/setup and grading JSON, including conditions
-  and literal HTML-like text. Live updates must preserve both disclosure states. Verify
+  Non-choice incorrect and skipped replies show an expected value or explicitly labeled Accepted
+  pattern; skipped choice replies mark the correct option. Correct and unanswered outcomes must not
+  show a duplicate expected answer. Check plain SKIP and correct/incorrect tentative guesses: retain
+  the literal response, explain the recorded tentative outcome, and preserve skip scoring. Verify
+  short format-error explanations and weighted/negative/null points without regrading. The nested
+  evidence dropdown preserves exact attempts plus full question/setup and grading JSON, including
+  conditions and literal HTML-like text. Live updates must preserve both disclosure states. Verify
   mobile/desktop wrapping, smooth opening and closing, rapid toggles, and long content without
   clipping after expansion. Reduced motion and unsupported browsers retain functional instant
   toggles.

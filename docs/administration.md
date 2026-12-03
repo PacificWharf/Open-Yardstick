@@ -590,11 +590,14 @@ Reloading returns the filter to All.
 Each question is a collapsed, keyboard-accessible disclosure showing only its lookup ID and outcome.
 Correct outcomes use green text; incorrect outcomes retain yellow text. Expanded rows show the
 question, question-specific instructions, and referenced text, followed by choices in their recorded
-presentation order. Text labels mark the model's selected choice and, when incorrect, the correct
-choice. A canonical choice response is represented by its marked option; other responses remain
-visible verbatim, including invalid formats. Non-choice responses show a correct answer alongside
-only when incorrect; regex rules are labeled `Accepted pattern`, not interpreted as literal answers.
-A short explanation identifies known format, empty-answer, numeric-range, and SKIP errors. Awarded
+presentation order. Text labels mark the model's selected choice and, when incorrect or skipped, the
+correct choice. A canonical choice response is represented by its marked option; other responses
+remain visible verbatim, including invalid formats. Non-choice responses show a correct answer
+alongside when incorrect or skipped; regex rules are labeled `Accepted pattern`, not interpreted as
+literal answers. Skipped questions retain the literal SKIP response and show whether the recorded
+tentative answer was correct or incorrect, or that no tentative answer was supplied. A correct
+tentative answer still receives skip scoring; displaying the answer never regrades the response. A
+short explanation identifies known format, empty-answer, numeric-range, and SKIP errors. Awarded
 points appear against the question's all-correct points; ungraded questions say `Not graded yet.`
 
 Request and response evidence is nested inside the question, retaining the existing attempt JSON

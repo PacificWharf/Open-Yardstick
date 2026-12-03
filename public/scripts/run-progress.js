@@ -162,6 +162,7 @@ const renderQuestion = (card, record, evidence) => {
     updateText(card.outcome, record.outcome ?? 'Unanswered')
     card.outcome.classList.toggle('outcome-correct', record.outcome === 'correct')
     const choiceAnswer = card.questionData.answerKey.type === 'choice'
+    const showExpected = ['incorrect', 'skipped'].includes(record.outcome)
     const selected =
         choiceAnswer && ['correct', 'incorrect'].includes(record.outcome)
             ? card.choiceRows.find(({ label }) => label === record.gradingInput?.toUpperCase())
@@ -169,7 +170,7 @@ const renderQuestion = (card, record, evidence) => {
     for (const choice of card.choiceRows) {
         const isSelected = choice === selected
         const isCorrect = choice.text === card.questionData.answerKey.value
-        const showCorrect = isCorrect && record.outcome === 'incorrect'
+        const showCorrect = isCorrect && showExpected
         let marker = showCorrect ? 'Correct answer' : ''
         if (isSelected)
             marker = record.outcome === 'correct' ? 'Model response (correct)' : 'Model response'
@@ -186,7 +187,7 @@ const renderQuestion = (card, record, evidence) => {
     if (response === null) response = 'No response received.'
     else if (response === '') response = '(Empty response.)'
     updateText(card.response, response)
-    card.expectedColumn.hidden = record.outcome !== 'incorrect' || choiceAnswer
+    card.expectedColumn.hidden = !showExpected || choiceAnswer
     card.answers.hidden = card.responseColumn.hidden && card.expectedColumn.hidden
     card.answers.classList.toggle('has-expected-answer', !card.expectedColumn.hidden)
     const explanations = {
@@ -197,7 +198,13 @@ const renderQuestion = (card, record, evidence) => {
         'disabled-skip': 'Skipping was not enabled for this run.',
         'malformed-skip': 'The response does not follow the required SKIP format.'
     }
-    const explanation = record.outcome === 'incorrect' ? explanations[record.grading?.reason] : null
+    let explanation = record.outcome === 'incorrect' ? explanations[record.grading?.reason] : null
+    if (record.outcome === 'skipped') {
+        const tentative = record.grading?.tentative
+        explanation = tentative
+            ? `Tentative answer was ${tentative.correct ? 'correct' : 'incorrect'}; skip scoring applies.`
+            : 'Skipped without a tentative answer.'
+    }
     updateText(card.explanation, explanation ?? '')
     card.explanation.hidden = !explanation
     updateText(
