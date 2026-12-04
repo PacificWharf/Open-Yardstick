@@ -697,6 +697,13 @@ per correct answer (0 for incorrect answers or permitted skips). Its metadata do
 authorship, standards references, limitations, and six question categories. The interface also
 accepts local JSON files.
 
+[`tests/eka-r.json`](tests/eka-r.json) contains the Elementary Knowledge Assessment — Reading
+(EKA-R), a 100-question examination through US grade 5. It combines literary and informational
+reading, vocabulary and reference use, and six grammar questions, using 95 multiple-choice and five
+one-word responses. Scoring matches EKA-M: 1 point per correct answer and 0 for incorrect answers or
+permitted skips. Its metadata includes standards references, public-domain passage attribution,
+limitations, and seven skill categories; shared passages are included with each relevant question.
+
 [`tests/gata.json`](tests/gata.json) contains the General Academic & Technical Assessment (GATA), a
 text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,
 source attribution, reuse terms, and limitations, which the app presents on its inspection page.

@@ -1,0 +1,1721 @@
+{
+    "formatVersion": "standard-1",
+    "id": "eka-r",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Elementary Knowledge Assessment — Reading",
+        "description": "EKA-R covers reading comprehension, vocabulary, and grammar through US grade 5, combining literary and informational passages, comparisons across texts, and short language questions.",
+        "level": "elementary",
+        "language": "en-US",
+        "author": "Open Yardstick",
+        "references": [
+            {
+                "title": "Grade 5: Reading Literature",
+                "url": "https://www.thecorestandards.org/ELA-Literacy/RL/5/",
+                "note": "Used to guide subject coverage, including details, inference, themes, summaries, figurative language, structure, and perspective. Questions are original; no official examination questions or standards text are reproduced."
+            },
+            {
+                "title": "Grade 5: Reading Informational Text",
+                "url": "https://www.thecorestandards.org/ELA-Literacy/RI/5/",
+                "note": "Used to guide coverage of evidence, main ideas, relationships, text structure, arguments, and information across texts and tables."
+            },
+            {
+                "title": "Grade 5: Language",
+                "url": "https://www.thecorestandards.org/ELA-Literacy/L/5/",
+                "note": "Used to guide vocabulary, reference use, word relationships, figurative expressions, and verb-tense questions."
+            },
+            {
+                "title": "Grade 4: Language",
+                "url": "https://www.thecorestandards.org/ELA-Literacy/L/4/",
+                "note": "Earlier-grade foundations include recognizing and correcting sentence fragments and run-on sentences."
+            },
+            {
+                "title": "Grade 3: Language",
+                "url": "https://www.thecorestandards.org/ELA-Literacy/L/3/",
+                "note": "Earlier-grade foundations include subject–verb and pronoun agreement and standard English usage."
+            },
+            {
+                "title": "My Shadow — Robert Louis Stevenson",
+                "url": "https://poets.org/poem/my-shadow",
+                "note": "The complete poem is reproduced from the Academy of American Poets transcription, which identifies it as public domain. Wording and the source’s two eight-line stanzas are retained; Markdown presentation is removed. No glossary is added. Questions are original."
+            },
+            {
+                "title": "The Crow and the Fox — Augusta Stevenson, Children’s Classics in Dramatic Form (1908)",
+                "url": "https://www.gutenberg.org/ebooks/10541",
+                "note": "The complete dramatic scene suggested by Aesop’s fable is reproduced from Project Gutenberg ebook 10541, listed as public domain in the USA. Dialogue and stage directions are retained; typography is normalized to plain text. E-text prepared by Juliet Sutherland, Lee Chew-Hung, and the Project Gutenberg Online Distributed Proofreading Team. Questions are original."
+            },
+            {
+                "title": "How a Lock Works — National Park Service",
+                "url": "https://www.nps.gov/choh/learn/kidsyouth/how-a-lock-works.htm",
+                "note": "Factual background for the original passage A Stairway Made of Water; source wording is not reproduced."
+            },
+            {
+                "title": "How does a canal lock work? — Canal & River Trust",
+                "url": "https://canalrivertrust.org.uk/canals-and-rivers/how-does-a-canal-lock-work",
+                "note": "Factual background for the original passage A Stairway Made of Water; source wording is not reproduced."
+            }
+        ],
+        "limitations": [
+            "This is an original standards-informed sample, not an official or endorsed examination, a complete assessment of every standard, or a validated grade-equivalency credential. No human-normed proficiency or passing threshold is established.",
+            "Text-only questions do not assess oral reading fluency, pronunciation, listening, spoken discussion, extended writing, or interpretation of illustrations and multimedia. Passage complexity has not been independently calibrated.",
+            "Answer-only grading assesses the selected option or requested word, not an explanation of reasoning. No partial credit is awarded. Word responses must use the specified word; capitalization is not graded.",
+            "Original stories, school events, proposals, museum records, surveys, and classroom measurements are fictional assessment scenarios, not reported research or benchmark measurements. The canal-lock passage is an original factual explanation. The poem and dramatic scene are attributed public-domain works; prior familiarity with them is possible.",
+            "The seven category allocations are authoring choices based on each question’s primary skill. Questions may exercise overlapping skills, and categories do not impose an administration order. Grammar questions address standard written English rather than judging dialect or informal speech."
+        ],
+        "categories": [
+            {
+                "name": "Explicit details and relationships",
+                "questionIds": [
+                    "BDEC1A",
+                    "B5C9E9",
+                    "B66367",
+                    "B9F49C",
+                    "B73891",
+                    "B3E4B7",
+                    "B4DBC1",
+                    "B26F9A",
+                    "B7D9E0",
+                    "B2915B",
+                    "BF14B7",
+                    "BC1961",
+                    "BAC013"
+                ]
+            },
+            {
+                "name": "Inference and supporting evidence",
+                "questionIds": [
+                    "BB9398",
+                    "B42B49",
+                    "B54EE9",
+                    "B6D718",
+                    "BC8248",
+                    "B74D99",
+                    "BF7B52",
+                    "B3C850",
+                    "B374E2",
+                    "BBB5BE",
+                    "B5B895",
+                    "B66E40",
+                    "BCEE0D",
+                    "B5B33D",
+                    "BAF080",
+                    "B066E0",
+                    "BFE687",
+                    "B9CCCF",
+                    "B760B9",
+                    "BD21AB",
+                    "BD6BE3",
+                    "B6B63A",
+                    "B5964B",
+                    "B1FE80",
+                    "B370BB",
+                    "BEF041"
+                ]
+            },
+            {
+                "name": "Main ideas, themes, and summaries",
+                "questionIds": [
+                    "B3C96C",
+                    "B8F076",
+                    "B8B1E9",
+                    "B675B9",
+                    "BAA9CB",
+                    "B697BB",
+                    "B37F63",
+                    "B2B59E",
+                    "BFD82F",
+                    "BAD54B",
+                    "BC282D",
+                    "BF1422"
+                ]
+            },
+            {
+                "name": "Vocabulary and language interpretation",
+                "questionIds": [
+                    "B2A86A",
+                    "B548C1",
+                    "B986EA",
+                    "BD48EF",
+                    "BDF22B",
+                    "B6FE0F",
+                    "BD84A6",
+                    "BC3C8B",
+                    "BAEEB6",
+                    "B4F418",
+                    "B5C42E",
+                    "B490F0",
+                    "B088EA",
+                    "B14929",
+                    "B32D6D",
+                    "B8FB21",
+                    "BC594E",
+                    "B29E58"
+                ]
+            },
+            {
+                "name": "Text structure and point of view",
+                "questionIds": [
+                    "B81FC9",
+                    "B431C5",
+                    "BEEEE2",
+                    "BE617B",
+                    "B5F252",
+                    "BC9CF5",
+                    "B78C66",
+                    "B0AF2B"
+                ]
+            },
+            {
+                "name": "Comparing and combining texts",
+                "questionIds": [
+                    "B42F95",
+                    "BEA6A1",
+                    "BFA920",
+                    "BC7376",
+                    "BE1C64",
+                    "B2BEC2",
+                    "B2E97C",
+                    "BA874F",
+                    "BB9B8D",
+                    "BD68B5",
+                    "BDFD7F",
+                    "B6D675",
+                    "B22218",
+                    "B10776",
+                    "B61E38",
+                    "B9B116",
+                    "BAAE06"
+                ]
+            },
+            {
+                "name": "Grammar and usage",
+                "questionIds": ["BF1644", "BD320C", "BC6949", "BEDA1F", "B96B44", "BCD38A"]
+            }
+        ]
+    },
+    "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions. Use the supplied passages, sentences, tables, or reference entries when answering questions about them. Follow each question’s required choice-letter or one-word format. For grammar questions, use standard written English.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "resources": {
+        "DA92E3": {
+            "type": "text",
+            "value": "The Unfinished Map\n\nElian had spent three afternoons drawing a map of his neighborhood for the community fair. He marked the school, the library, the playground, and every street between them. Each label fit neatly inside a small rectangle. To Elian, an empty space would make the map look unfinished.\n\nBefore the fair opened, his friend Jo examined the display.\n\n“You could leave a space for visitors to add places,” she suggested.\n\n“I checked all the street names,” Elian replied. “It’s already complete.”\n\nJo set a stack of blank cards beside the map anyway.\n\nThe first visitor was an older man who pointed to the parking lot behind the library. “There used to be an orchard here,” he said. “My sister and I picked apples there.”\n\nElian checked his map. The parking lot was in the right place. Nothing was wrong with his drawing, but nothing on it explained the man’s memory, either.\n\nLater, a younger child searched the map for a bench near the playground.\n\n“That’s where my grandfather teaches me bird names,” she explained.\n\nElian had drawn the playground but had not included the bench. He had passed it many times without noticing anything special about it.\n\nHe looked at Jo’s cards. Adding them would spoil the straight edges of his display. Reluctantly, he moved the title higher and made room underneath for a new heading: “Places That Matter to Us.”\n\nThe older man wrote about the orchard. The child drew the bench and a bird with a striped head. Soon, other visitors were adding cards. Jo helped arrange them so that none covered the street names.\n\nBy the afternoon, the display was less tidy than Elian had planned. People stayed longer, though. They pointed, read, and told one another stories.\n\nWhen Jo asked whether he wanted to copy everything onto a fresh sheet, Elian shook his head.\n\n“Not yet,” he said. He placed several pencils beside the remaining blank cards. “There’s still room.”"
+        },
+        "D2EF21": {
+            "type": "text",
+            "value": "A New Home for Old Books\n\nNext Friday, our school will hold a book swap in the library. Students can bring books they have finished reading and choose different books to take home. The swap gives usable books new readers without requiring families to buy replacements.\n\nPreparing the books\n\nStudents may bring donations to the library from Tuesday through Thursday. Books must belong to the student’s family, and students must have permission to give them away. Borrowed library books cannot be donated.\n\nA worn cover or a name written inside is acceptable. However, every page must be present, and the words must be easy to read. Volunteers will check the donations and place them on tables labeled with categories such as adventure, animals, sports, and poetry. These labels will help visitors find books that interest them.\n\nPlanning a visit\n\nOn Thursday afternoon, the school website will display a list of some donated titles. The list lets students plan which tables to visit. It does not reserve books: a title on the list may already have been chosen by the time a student reaches its table.\n\nStudents should also allow time to browse. An unfamiliar title might turn out to be a good choice after they examine its description and read a few pages.\n\nChoosing fairly\n\nEvery student will receive one ticket upon entering the swap, even if the student did not donate a book. Each approved donated book earns an additional ticket, up to three additional tickets. The school will contribute extra books to support students who have none to donate.\n\nDuring the first round, each student may exchange one ticket for one book. When everyone has had an opportunity to choose, a bell will announce the second round. Students may then use their remaining tickets. This arrangement prevents students with several tickets from collecting multiple books before others have made their first selection.\n\nBooks remaining after the swap will go onto classroom reading shelves. Students should donate only books their families are willing to give away permanently."
+        },
+        "DAE404": {
+            "type": "text",
+            "value": "After the Rain\n\nThe rain had kept me indoors all morning. I stood at the front window, waiting for it to stop so I could take a book back to the library. Water ran down the glass, blurring the gate and the hedge beyond it.\n\nWhen the rain finally stopped, I pulled on my boots and picked up the book. Usually, I took the shortest route: through our gate, along the lane, and across the library parking lot.\n\nJust outside the gate, I stopped beside a puddle. The neighbor’s roof appeared upside down in the water, with a patch of sky below it. I moved one boot closer, and the edge of the roof began to wobble.\n\nA sparrow landed on the fence. It shook its wet wings, scattering drops across the puddle. Circles spread through the reflected roof until the straight lines disappeared. I waited. As the water settled, the roof slowly took shape again.\n\nFarther along, drops clung to the bottom of the hedge. One leaf held a bead of water at its tip. It stretched downward, fell, and left a smaller drop behind. I had walked past that hedge hundreds of times. I couldn’t remember ever stopping to look at a single leaf.\n\nAt the corner, I could turn toward the parking lot or follow the lane beside the gardens. The garden route was longer. I checked the time on the library notice tucked inside my book. There was still an hour before closing.\n\nI turned toward the gardens.\n\nBy the time I reached the library, the sun had come out. At the desk, I opened my mouth to explain why I had taken so long. Then I remembered that nobody had been waiting for me. I handed over the book and went to the window overlooking the garden."
+        },
+        "D5871B": {
+            "type": "text",
+            "value": "My Shadow\n\nBy Robert Louis Stevenson\n\nI have a little shadow that goes in and out with me,\nAnd what can be the use of him is more than I can see.\nHe is very, very like me from the heels up to the head;\nAnd I see him jump before me, when I jump into my bed.\nThe funniest thing about him is the way he likes to grow—\nNot at all like proper children, which is always very slow;\nFor he sometimes shoots up taller like an India-rubber ball,\nAnd he sometimes gets so little that there’s none of him at all.\n\nHe hasn’t got a notion of how children ought to play,\nAnd can only make a fool of me in every sort of way.\nHe stays so close beside me, he’s a coward you can see;\nI’d think shame to stick to nursie as that shadow sticks to me!\nOne morning, very early, before the sun was up,\nI rose and found the shining dew on every buttercup;\nBut my lazy little shadow, like an arrant sleepy-head,\nHad stayed at home behind me and was fast asleep in bed."
+        },
+        "D663D8": {
+            "type": "text",
+            "value": "A Photograph Without a Date\n\nA museum received an old photograph showing a town’s market square. There were stalls beside a clock tower and a wooden bridge crossing the river in the background. The photograph had no date written on it.\n\nIt arrived in an envelope labeled “Visit to Millford, 1911.” A volunteer suggested using 1911 on the museum’s display label. However, the donor explained that her grandfather had stored several photographs together in that envelope. Some showed other towns. The curator decided that the envelope was a clue, but it could not confirm when this particular photograph had been taken.\n\nThe museum team began looking for records of the buildings and structures visible in the picture.\n\nA building record showed that the clock tower had been completed in 1908. In the photograph, the finished tower stood beside the market stalls. This meant that the photograph could not have been taken before the tower was completed.\n\nA second record concerned the bridge. The wooden bridge had been removed in 1916 and replaced with a stone bridge. The photograph clearly showed the old wooden structure. It therefore had to have been taken before that structure was removed.\n\nTogether, the records placed the photograph sometime between 1908 and 1916. The envelope’s date of 1911 fitted within that period, but several other years did too.\n\nThe museum used the wider date range on its display label. Beneath it, a short note explained the evidence from the tower and bridge. The note also described 1911 as a tentative possibility, rather than a confirmed date.\n\nThe team hoped that a newspaper photograph, a market notice, or another dated image might eventually narrow the range. For now, the display distinguished what the records supported from what remained uncertain."
+        },
+        "D37E94": {
+            "type": "text",
+            "value": "Passage A: Jordan’s Proposal\n\nThe path from our park’s entrance to the pond curves around the playing field. Many visitors take a shortcut across the grassy slope instead. I often see people carrying picnic baskets or fishing equipment along this shorter route. After rain, their footsteps leave muddy tracks.\n\nI propose replacing the shortcut with a firm path that leads directly down the slope. A short flight of steps with a handrail could connect the upper and lower sections. Visitors would have a quicker route to the pond without walking through mud.\n\nThe path should pass to the left of the large oak tree near the water. There is no need to remove the tree, which provides shade for people sitting beside the pond.\n\nSome visitors would still prefer the longer route around the field. However, the number of people already using the shortcut suggests that a direct path would be useful. Improving that route would respond to how many visitors currently move through the park."
+        },
+        "DAAFC8": {
+            "type": "text",
+            "value": "Passage B: Sam’s Proposal\n\nThe muddy shortcut shows that our park needs a better route to the pond. However, a shorter route is not necessarily a suitable route for every visitor.\n\nMy father uses a walker. Even a few steps can prevent him from reaching a place without assistance. When my sister brings her baby in a stroller, steps create a different difficulty: she must lift the stroller or find another way around.\n\nI propose improving the existing path around the playing field. Although it is longer than the shortcut, it follows a gentle slope and has no steps. Repairing its uneven sections and giving it a firm surface would make it easier to use. A bench halfway along would provide a place to rest.\n\nLike Jordan, I want the large oak tree beside the pond to remain. My concern is how visitors reach that tree and the water beyond it. Before choosing the shortest route, we should consider the needs of people who cannot easily use stairs."
+        },
+        "DA8D9B": {
+            "type": "text",
+            "value": "The Crow and the Fox\n\nBy Augusta Stevenson\n\nTIME: yesterday noon.\nPLACE: a high tree in a grove.\n\nMADAM CROW.\nMISS CROW, her Daughter.\nMASTER FOX.\n\n[MADAM CROW sits in the tree. Enter MISS CROW. She carries a large piece of cheese in her mouth.]\n\nMADAM. O joy! O joy! Come, dear daughter, come! We’ll dine as if we were queen and princess!\n\n[Miss Crow flies to Madam Crow. Enter MASTER FOX.]\n\nFOX. I bid you good morning, dear madam.\n\nMADAM. Good morning to you, dear sir.\n\nFOX (sitting under tree). With your permission, I’ll speak with your daughter.\n\nMADAM. She’ll be pleased to listen, that she will—you are so clever.\n\nFOX (modestly). Nay, madam, not so clever, only thoughtful.\n\n[He sighs deeply twice.]\n\nMADAM. You have something on your mind.\n\nFOX (sighing). Yes, dear madam,—I am thinking of your daughter.\n\nMADAM. Then speak! Speak now, sir!—at once, sir!\n\nFOX. I speak. O sweet Miss Crow, how beautiful your wings are!\n\nMADAM (pleased). Do you hear that, daughter?\n\n[Miss Crow nods, spreading her wings proudly.]\n\nFOX. I speak again. How bright your eye, dear maid! How graceful your neck!\n\nMADAM. Bend your neck, child! Now bend it well that he may better see your grace.\n\n[Miss Crow bends neck twice.]\n\nFOX. But oh, that such a sweet bird should be dumb!—should be so utterly dumb!\n\n[He weeps gently in his little pocket handkerchief.]\n\nMADAM (indignantly). Do you think, sir, she cannot caw as well as the rest of us?\n\nFOX. I must think so, dear madam. Alas!\n\n[Weeping again in his little pocket handkerchief.]\n\nMADAM. You shall think so, then, no longer! Caw, child, caw, as you have never cawed before!\n\nMISS CROW (opening mouth; dropping cheese). Caw! Caw!\n\n[Fox quickly snaps up the cheese.]\n\nFOX (going). Thank you, Miss Crow. Remember, dear madam, that whatever I said of her beauty, I said nothing of her brains.\n\n[He goes, waving the crows a farewell with his little pocket handkerchief.]"
+        },
+        "D037C3": {
+            "type": "text",
+            "value": "A Stairway Made of Water\n\nA road can climb a hill, but a canal presents a different problem. A boat needs water beneath it throughout its journey. How can it travel between stretches of canal that lie at different heights?\n\nEngineers solved this problem by building locks. A lock is a chamber with large gates at each end. Inside the chamber, the water level can rise or fall, carrying a floating boat with it. The chamber itself stays in place.\n\nImagine a boat approaching from the lower stretch of a canal. First, the water inside the lock must match the water level where the boat is waiting. The lower gates open, the boat enters, and those gates close behind it. Now the boat is enclosed between two sets of gates.\n\nThe lock operator opens smaller passages that let water flow into the chamber from the higher stretch of canal. As the chamber fills, the boat rises. No crane lifts it, and its engine does not push it uphill. The boat simply floats on the rising water.\n\nThe upper gates remain closed during this part of the process. Once the water inside the chamber reaches the same level as the water beyond those gates, they can open. The boat moves out and continues along the higher stretch of canal.\n\nTo travel in the opposite direction, a boat enters the lock at the higher level. Water is then released toward the lower stretch of canal, lowering the boat until it can leave through the lower gates.\n\nA lock acts much like an elevator, but the moving support beneath the boat is water. By changing the level of that water, engineers give boats a way to travel across uneven land."
+        },
+        "D91318": {
+            "type": "text",
+            "value": "Account 1: Behind the Music Stand\n\nWe had practiced the last song so often that I could hear it in my head while brushing my teeth. Still, when our school band began playing in the park, I kept my eyes fixed on the music.\n\nHalfway through the song, a gust lifted the bottom of my page. Before I could catch it, the sheet sailed over my stand and landed beyond the stage.\n\nI stopped playing.\n\nFor what felt like a whole minute, I could hear only the other instruments. Then I noticed that Leo, beside me, had tilted his stand toward us both. His finger rested at the beginning of a line. I recognized the notes, took a breath, and joined in.\n\nAt the end, people clapped. I looked at the empty space on my stand.\n\n“I missed an entire line,” I told Leo.\n\n“You came back in at the right place,” he said.\n\nA boy approached the stage with my crumpled page. I thanked him and smoothed it against my knee. There was a muddy shoe print across the title, but every note was still readable.\n\nBefore our next song, I fastened both pages to the stand with clips."
+        },
+        "D3317F": {
+            "type": "text",
+            "value": "Account 2: From the Front Row\n\nMy sister had asked me to record her band’s final song. I was holding the phone steady when a sheet of music suddenly flew toward the audience.\n\nThe player who lost it lowered her instrument. Beside her, another player shifted his stand and pointed at the page. She leaned toward him, and a moment later she was playing again.\n\nI had expected the whole band to stop when the paper blew away. Instead, the song kept going. If I had been watching only my sister, I might not have noticed anything had happened.\n\nThe loose sheet landed near my chair. As I reached for it, a man stepping aside for a stroller accidentally put his shoe on one corner. He apologized and lifted his foot. I picked up the paper and waited until the applause before carrying it to the stage.\n\nThe player thanked me, but she was studying the muddy mark.\n\n“Your friend was quick with the music stand,” I said.\n\nShe glanced at the boy beside her. “Yes,” she said. “He was.”\n\nWhen I watched the recording at home, I could hear my sister’s instrument clearly. I could not tell where the other player had stopped."
+        },
+        "D181F7": {
+            "type": "text",
+            "value": "A Quiet Choice at Lunch\n\nStudent opinion column by Maya Chen\n\nOur school offers several ways to spend the time after eating lunch. Students can play on the field, talk in the courtyard, or join a game in the gym. These are good choices, but they have something in common: they are usually noisy. Students who want a quiet break need a choice too.\n\nI propose opening the library during the last twenty minutes of lunch every Wednesday for a six-week trial. Students would finish eating before entering. Inside, they could read, draw, or work quietly. The usual outdoor activities would continue.\n\nLast week, the student council surveyed 80 students from four homerooms. Of those students, 48 said they would like a quiet indoor place to spend part of lunch. That does not tell us how many would use the library every Wednesday, but it gives us a reason to try the idea. In my opinion, a peaceful place to read is the best way to spend a break.\n\nSome people worry that opening another room would create more work for teachers. That concern deserves an answer. Two teachers have offered to take turns supervising the Wednesday trial. Their offer covers six weeks, however, so the school would still need to arrange supervision before continuing the program.\n\nThe library has space for twenty students during lunch. If more students arrive, a sign-up system could give different students a turn each week. A small trial would let us discover whether this arrangement works before making a longer commitment.\n\nDuring the trial, the supervising teacher could record attendance and note any problems. Students who attend could also explain what worked and what should change. At the end of six weeks, the school would have more useful information than a survey alone can provide.\n\nWe do not need to change lunch for everyone. We need to find out whether one additional choice would make lunch better for some of us."
+        },
+        "D20C0D": {
+            "type": "text",
+            "value": "Slowing the Melt\n\nThe science club wanted to find out whether wrapping a container could help keep ice from melting. Members suggested newspaper and cloth, but they disagreed about which would work better. They decided to compare both materials with an unwrapped container.\n\nThe students chose three identical containers with lids. They wrapped one in four layers of newspaper and another in four layers of cotton cloth. They left the third unwrapped. Each container received 100 grams of ice from the same freezer.\n\nAll three containers stood on the same indoor counter, away from windows and heaters. The students closed the lids and started a timer. They left the containers undisturbed for forty minutes.\n\nWhen the timer rang, the students opened the containers. Each held a mixture of ice and water. Looking inside was not enough to compare the results: several small pieces of ice could look like more than one large piece. Instead, the students drained away the water and weighed the ice that remained.\n\n| Container covering | Ice at the start | Ice remaining after 40 minutes |\n|---|---:|---:|\n| No covering | 100 grams | 28 grams |\n| Four layers of newspaper | 100 grams | 51 grams |\n| Four layers of cotton cloth | 100 grams | 73 grams |\n\n“The cloth stopped the ice from melting,” Ben announced.\n\n“Not completely,” said Amara, pointing to the table. “Every container started with more ice than it had at the end.”\n\nThe group agreed that the cloth-wrapped container had kept the most ice during their investigation. However, they had tested only one thickness of each covering for one length of time. Their results did not show what would happen with more layers, different fabrics, or a longer wait.\n\nFor their next investigation, they proposed using the same cotton cloth on every container but changing the number of layers."
+        },
+        "D08FC1": {
+            "type": "text",
+            "value": "An Easy Win\n\nNora had beaten her younger brother at checkers twice before the kitchen clock struck four. Each time, Eli reset the pieces.\n\n“One more?”\n\nNora glanced at the book waiting beside her chair. She had promised to play until four, and the clock had finally released her.\n\n“Last one,” she said.\n\nThis time, she left a piece where Eli could capture it. He leaned over the board, checked the move, and took it. Nora left another opening. Then another.\n\nAt first, Eli grinned. But as his pile of captured pieces grew, he began looking less at the board and more at her.\n\nNora moved a piece into the middle.\n\n“You could have taken mine,” Eli said.\n\n“Could I?”\n\nHe pointed. Nora looked where he was pointing, although she already knew.\n\n“Oh.”\n\nEli sat back. “You saw it.”\n\nNora reached for her book. “You’re winning. I thought you’d be happy.”\n\nHe pushed one of his captured pieces across the table toward her.\n\n“I wanted to beat you.”\n\n“You are.”\n\n“That’s different.”\n\nNora opened her book, but she read the same sentence twice. Across the table, Eli was putting the pieces into their box. Usually, he dropped them in by the handful. Now he was fitting them into careful rows.\n\nShe closed the book.\n\n“What if we start again?” she asked. “I’ll tell you what I’m looking for when it’s my turn. Then you can try it.”\n\n“Will you still try to win?”\n\n“Yes.”\n\nEli tipped the pieces back onto the table.\n\nDuring the next game, Nora explained why she left one piece near another and why she sometimes waited before moving forward. Eli asked questions. Once, he reached for a piece, stopped, and chose a different one.\n\nNora won.\n\nEli studied the board. “I shouldn’t have moved that one, should I?”\n\n“Let’s put it back and see.”\n\nThey returned a few pieces to their earlier positions. This time, Eli spotted the danger himself.\n\nThe clock struck half past four. Nora’s book was still beside her chair.\n\n“One more?” Eli asked.\n\nNora began setting out her pieces."
+        },
+        "D0A55C": {
+            "type": "text",
+            "value": "Text A: How the Repair Table Began\n\nIn March, Mara asked the community center to try a repair afternoon. Residents could bring small household items with problems such as loose handles, missing buttons, or torn seams. Volunteers would examine the items and attempt repairs they knew how to make.\n\nFirst, Mara found four volunteers and arranged to borrow a room. The group gathered basic tools and posted notices explaining which kinds of repairs they could consider.\n\nAt the first event in April, visitors brought ten items. Volunteers repaired six that afternoon. Two needed replacement parts, and two required skills the volunteers did not have. Every visitor took their item home, whether it had been repaired or not.\n\nThe repairs were only part of what the organizers learned. At one point, two similar blue bags lay beside each other, and a volunteer had to find their owners to check which bag needed a new button. Several visitors also asked whose turn came next.\n\nBefore the May event, the group prepared numbered tags and a check-in sheet. The second afternoon ran more smoothly: volunteers could match items to owners and see the order in which people had arrived.\n\nAfter that event, the community center agreed to host a repair afternoon once a month for the rest of the summer."
+        },
+        "D67C84": {
+            "type": "text",
+            "value": "Text B: More Than a Set of Tools\n\nA community repair table needs more than volunteers who can sew or tighten screws. It also needs a clear way to keep track of belongings, organize waiting visitors, and explain what help is available.\n\nSimilar-looking items can be confused. To address this problem, our repair table now gives each item a numbered tag. Its owner receives a ticket with the same number. Volunteers check the matching numbers before returning an item.\n\nA busy room can also make the waiting order unclear. Our check-in sheet records visitors as they arrive. Volunteers begin examining items in that order. However, repairs do not necessarily finish in the same order: replacing a button may take less time than repairing a torn lining.\n\nFinally, visitors need realistic expectations. A volunteer examines each item before promising a repair. Some jobs require an unavailable part or a skill no volunteer has. In those cases, the volunteer explains the limitation, and the owner takes the item home.\n\nThese arrangements cannot make every object repairable. They can make the service clearer and easier to use."
+        },
+        "D81960": {
+            "type": "text",
+            "value": "The Folded Invitation\n\nBy five o’clock on Saturday, the school art show was over. Tess lifted her painting from its stand while her father collected the empty paper cups.\n\nGrandpa had promised to come. All afternoon, whenever the gym doors opened, Tess had looked up. Now the chairs were stacked, and he still had not arrived.\n\n“Maybe something happened,” her father said.\n\n“He probably forgot.”\n\nTess slid the painting into its cardboard folder. On the walk home, she decided that if Grandpa asked about the show, she would tell him it was fine. Nothing more.\n\nThree weeks earlier, Tess had made his invitation herself. She had drawn a gold border around the words School Art Show—Sunday, Three O’Clock. That was before the school changed the event to Saturday. When the corrected notice came home, she had put it on the refrigerator.\n\nAt home, the telephone rang while Tess was taking off her shoes.\n\n“How’s my favorite painter?” Grandpa asked. “I’ve cleared a place on my wall. Do you think the artist might let me buy something tomorrow?”\n\nTess tightened her grip on the telephone.\n\n“It was today.”\n\n“Today? But your invitation—”\n\nShe looked toward the refrigerator. The corrected notice was still there beneath a magnet shaped like a pear.\n\n“Saturday,” she said, more quietly.\n\nThere was a rustling sound at the other end of the line.\n\n“I have it right here,” Grandpa said. “The one with the gold around the edge.”\n\nTess remembered pressing the folded invitation into his hand. She remembered telling her father about the new date. She could not remember telling Grandpa.\n\nFor a moment, neither of them spoke.\n\n“I thought you forgot,” Tess said.\n\n“I’m sorry I missed it.”\n\n“I changed the notice here. I didn’t change yours.”\n\nShe opened the cardboard folder. Her painting showed the view from Grandpa’s kitchen window: a crooked fence, three flowerpots, and the corner of his red shed.\n\n“Could you still come tomorrow?” she asked.\n\n“Of course.”\n\n“I could put it on a stand in the living room.”\n\n“And will the artist be there to explain it?”\n\n“Yes,” Tess said. “She will.”\n\nAfter the call, Tess took a clean piece of paper. This time, she wrote the date, time, and place before drawing the border."
+        },
+        "D3FFBF": {
+            "type": "text",
+            "value": "Text A: The Broken Mast\n\nArun carried Leena’s model sailboat down the hallway as if the box contained a sleeping animal.\n\nHis sister had spent three weekends building it. She had painted a blue stripe along the hull and tied tiny knots in the ropes. Until yesterday, Arun had been allowed to look at it only on her desk.\n\nNow she was letting him take it to school.\n\n“Keep it in the box until you get there,” she had said.\n\nBut the classroom display would look better with the sail turned toward the front. Arun was sure of that. He set the box on the kitchen counter and lifted the boat.\n\nThe tip of the mast slipped into his sleeve.\n\nHe turned.\n\nCrack.\n\nFor a second, he stayed perfectly still, as though moving again might make the sound real.\n\nThe sail sagged over his hand.\n\nFrom upstairs, Leena called, “Don’t miss your bus!”\n\nArun fitted the broken ends together. They matched almost perfectly. There was tape in the drawer. One narrow strip, tucked behind the sail, might hold until he got home.\n\nYesterday, Owen had announced that he was bringing a real railway lantern. Arun had answered, “Wait until you see what I’m bringing.”\n\nHe pulled a length of tape from the roll.\n\nThen he looked at the tiny knots. He had watched Leena tie them with tweezers, starting again whenever one came out too large.\n\nArun set down the tape.\n\nLeena was on the stairs when he carried the box to her.\n\n“I broke the mast.”\n\nShe stopped with one shoe on and one shoe in her hand.\n\n“You took it out?”\n\n“I wanted to turn the sail.”\n\nLeena put down her shoe. She lifted the loose piece, then lowered it carefully into the box.\n\n“You said you’d leave it alone.”\n\n“I know.”\n\nThe bus brakes squealed outside.\n\n“Can we glue it before—”\n\n“No, Arun. It has to dry.”\n\nHe could see the empty place on the classroom display, with his name on a card in front of it.\n\n“Can I help fix it tonight?”\n\nLeena ran a finger along the broken edge.\n\n“You can hold it straight while I tie the ropes again.”\n\nArun put his backpack on. At the door, he turned.\n\n“I’ll tell them why I didn’t bring it.”\n\nLeena nodded, still looking into the box."
+        },
+        "D33016": {
+            "type": "text",
+            "value": "Text B: The Scoreboard\n\nMarcus moved the pencil case out of the middle of their table.\n\n“Right there,” he told Sofia. “That’s where we’ll put it.”\n\nOn the teacher’s desk stood a small wooden trophy shaped like a star. Each Friday, the winning quiz team kept it on their table for the following week. Sofia and Marcus’s team had never had it.\n\nToday, their team led the next team by 10 points to 9 on the whiteboard.\n\nSofia picked up their answer sheet. She wanted to find the question that had made the difference.\n\nHalfway down the page, a green tick sat beside an empty answer line.\n\nShe turned the sheet toward Marcus.\n\n“We didn’t answer that one.”\n\nHe glanced at it, then at the board.\n\n“Maybe she gave everyone the two points.”\n\n“Then the others would have it too.”\n\nMarcus leaned closer. “Would we still win without it?”\n\nSofia counted again, although she already knew.\n\n“No.”\n\nAt the front of the room, the teacher picked up the trophy.\n\nSofia’s hand rose a little above the table, then dropped. Across the room, someone from the second-place team was laughing. They did not even look disappointed.\n\nMarcus slid the answer sheet beneath their pencil case.\n\n“She marked it,” he whispered.\n\nSofia looked at the space he had cleared.\n\nThen she pulled the paper free.\n\n“Excuse me.”\n\nThe teacher turned toward her.\n\n“We got two points for a blank answer.”\n\nThe teacher set down the trophy and came over to check.\n\n“You’re right. Thank you for catching that.”\n\nAt the whiteboard, she wiped away their score of 10 and wrote the corrected total of 8. The team with 9 points was now first.\n\nMarcus put his pencil case back in the middle of the table.\n\n“I wish you hadn’t found it,” he said quietly.\n\n“So do I.”\n\nAt the end of class, Sofia paused beside the winning team. The wooden star stood between their books. Their answer sheet lay open nearby.\n\nShe pointed to the question her team had left blank.\n\n“How did you work that one out?”\n\nOne of the students turned the page toward her."
+        }
+    },
+    "questions": {
+        "BDEC1A": {
+            "question": "What did Jo suggest before the fair opened?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Replace the street names with numbers.",
+                "Draw the orchard instead of the parking lot.",
+                "Leave space for visitors to add places.",
+                "Make a separate map for each visitor."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Leave space for visitors to add places."
+            },
+            "resources": ["DA92E3"]
+        },
+        "BB9398": {
+            "question": "What does Elian’s decision to leave pencils beside the remaining cards suggest?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He wants visitors to correct misspelled street names.",
+                "He expects Jo to finish the display without him.",
+                "He plans to remove the existing cards and start again.",
+                "He welcomes more contributions to the display."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He welcomes more contributions to the display."
+            },
+            "resources": ["DA92E3"]
+        },
+        "B3C96C": {
+            "question": "Which statement best expresses a theme of the story?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A successful display needs neat labels more than personal stories.",
+                "Listening to others can improve a project that already seems complete.",
+                "Older people’s memories are more useful than children’s observations.",
+                "Planning carefully prevents the need to make changes."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Listening to others can improve a project that already seems complete."
+            },
+            "resources": ["DA92E3"]
+        },
+        "B2A86A": {
+            "question": "In the sentence beginning “Reluctantly, he moved the title higher,” what does reluctantly mean?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "With some unwillingness.",
+                "Without paying attention.",
+                "With great excitement.",
+                "Without needing help."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "With some unwillingness."
+            },
+            "resources": ["DA92E3"]
+        },
+        "B81FC9": {
+            "question": "Which statement best describes how the story is told?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Elian tells the story himself, using “I” to describe his experiences.",
+                "Jo tells the story herself, explaining her private thoughts about Elian.",
+                "A narrator outside the story reveals Elian’s thoughts and describes what other people say and do.",
+                "A narrator outside the story reveals every visitor’s private thoughts about the map."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A narrator outside the story reveals Elian’s thoughts and describes what other people say and do."
+            },
+            "resources": ["DA92E3"]
+        },
+        "B5C9E9": {
+            "question": "Which book meets the passage’s requirements for a donation?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A borrowed library book with no marks or damage.",
+                "A family-owned book with a worn cover, all its pages, and permission to give it away.",
+                "A family-owned book with a new cover but several missing pages.",
+                "A readable book that the student’s family wants returned after the swap."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A family-owned book with a worn cover, all its pages, and permission to give it away."
+            },
+            "resources": ["D2EF21"]
+        },
+        "B42B49": {
+            "question": "Mina sees a book she wants on Thursday’s website list. What should she understand about finding it at Friday’s swap?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The book will be held for her if she brings a donation.",
+                "The book will be available only during the second round.",
+                "The book can be chosen only by students who read the list.",
+                "Another student may choose the book before she reaches it."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Another student may choose the book before she reaches it."
+            },
+            "resources": ["D2EF21"]
+        },
+        "B8F076": {
+            "question": "What is the main purpose of the passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "To explain how the book swap will work and the reasons for its arrangements.",
+                "To persuade students that buying new books is always wasteful.",
+                "To describe which donated titles are the most popular with students.",
+                "To report how many books students exchanged at an earlier event."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "To explain how the book swap will work and the reasons for its arrangements."
+            },
+            "resources": ["D2EF21"]
+        },
+        "B548C1": {
+            "question": "What does browse mean in the passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Put books into labeled categories.",
+                "Exchange a ticket without examining a book.",
+                "Look through available books to discover what interests you.",
+                "Ask volunteers to keep a particular book for you."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Look through available books to discover what interests you."
+            },
+            "resources": ["D2EF21"]
+        },
+        "B66367": {
+            "question": "Which rule most directly helps ensure that students can make a first selection before anyone collects several books?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Donations are accepted from Tuesday through Thursday.",
+                "Each student may choose only one book during the first round.",
+                "Volunteers organize books into labeled categories.",
+                "Remaining books are placed on classroom reading shelves."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Each student may choose only one book during the first round."
+            },
+            "resources": ["D2EF21"]
+        },
+        "B9F49C": {
+            "question": "What causes circles to spread across the puddle?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Drops scattered when a sparrow shakes its wet wings.",
+                "The narrator dropping the library book into the water.",
+                "Rain beginning to fall heavily again.",
+                "Water falling from the library roof."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Drops scattered when a sparrow shakes its wet wings."
+            },
+            "resources": ["DAE404"]
+        },
+        "B54EE9": {
+            "question": "Why does the narrator most likely choose the longer route beside the gardens?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The parking lot is closed because of the rain.",
+                "The narrator wants to continue observing the surroundings.",
+                "The narrator needs to find a different entrance to the library.",
+                "The book cannot be returned until the sun comes out."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The narrator wants to continue observing the surroundings."
+            },
+            "resources": ["DAE404"]
+        },
+        "B986EA": {
+            "question": "In the sentence “As the water settled, the roof slowly took shape again,” what does settled mean?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Became deeper.",
+                "Drained into the ground.",
+                "Grew warmer.",
+                "Became still."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Became still."
+            },
+            "resources": ["DAE404"]
+        },
+        "B8B1E9": {
+            "question": "Which statement best expresses a theme of the passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Completing an errand quickly is more important than enjoying the journey.",
+                "A familiar route offers little reason to pay attention.",
+                "Slowing down can reveal things we usually overlook.",
+                "Changing plans usually prevents us from meeting our responsibilities."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Slowing down can reveal things we usually overlook."
+            },
+            "resources": ["DAE404"]
+        },
+        "B431C5": {
+            "question": "How does the final action—going to the library window overlooking the garden—contribute to the story?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It shows that the narrator’s interest in observing the surroundings continues after the walk.",
+                "It reveals that the narrator has forgotten to return the book.",
+                "It explains why the narrator originally chose the shortest route.",
+                "It shows that the narrator is waiting for someone who expected an earlier arrival."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It shows that the narrator’s interest in observing the surroundings continues after the walk."
+            },
+            "resources": ["DAE404"]
+        },
+        "B73891": {
+            "question": "According to the speaker, how does the shadow’s size change?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It grows slowly and steadily, just as children do.",
+                "It always stays exactly the same height as the speaker.",
+                "It sometimes becomes very tall and sometimes becomes too small to see.",
+                "It becomes taller only when the speaker jumps into bed."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It sometimes becomes very tall and sometimes becomes too small to see."
+            },
+            "resources": ["D5871B"]
+        },
+        "B6D718": {
+            "question": "What do the descriptions “coward” and “lazy little shadow” suggest about how the speaker views the shadow?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The speaker believes the shadow is dangerous.",
+                "The speaker admires the shadow for behaving bravely.",
+                "The speaker is explaining the shadow using scientific terms.",
+                "The speaker imagines the shadow as a companion with human qualities."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The speaker imagines the shadow as a companion with human qualities."
+            },
+            "resources": ["D5871B"]
+        },
+        "BD48EF": {
+            "question": "In the line “For he sometimes shoots up taller like an India-rubber ball,” what does the comparison emphasize?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The shadow’s sudden increase in height.",
+                "The shadow’s round shape.",
+                "The shadow’s ability to make a bouncing sound.",
+                "The shadow’s slow and steady growth."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The shadow’s sudden increase in height."
+            },
+            "resources": ["D5871B"]
+        },
+        "B675B9": {
+            "question": "Which statement best summarizes the poem?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A child teaches a younger companion how to play and become more independent.",
+                "A child describes a shadow’s changing appearance and playfully explains its behavior as though it were a person.",
+                "A child searches for a lost friend and discovers that the friend has gone to pick flowers.",
+                "A child explains how sunlight creates shadows of different sizes throughout the day."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A child describes a shadow’s changing appearance and playfully explains its behavior as though it were a person."
+            },
+            "resources": ["D5871B"]
+        },
+        "BEEEE2": {
+            "question": "How does the final part, beginning “One morning, very early,” differ from the earlier part of the poem?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It changes from the child speaking to the shadow speaking.",
+                "It gives instructions for observing shadows outdoors.",
+                "It moves from describing the shadow’s usual behavior to recounting one particular experience.",
+                "It replaces the child’s imaginative descriptions with a scientific explanation."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It moves from describing the shadow’s usual behavior to recounting one particular experience."
+            },
+            "resources": ["D5871B"]
+        },
+        "BE617B": {
+            "question": "Which description correctly identifies the poem’s rhyming pattern?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Alternating lines rhyme, giving the first four lines the pattern ABAB.",
+                "The first and fourth lines rhyme, and the second and third rhyme, giving the pattern ABBA.",
+                "Consecutive lines rhyme in pairs, giving the first four lines the pattern AABB.",
+                "Every line uses the same rhyme, giving the first four lines the pattern AAAA."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Consecutive lines rhyme in pairs, giving the first four lines the pattern AABB."
+            },
+            "resources": ["D5871B"]
+        },
+        "BDF22B": {
+            "question": "Read this sentence:\n\nThe boat moved slowly through the narrow channel between the islands.\n\nWhat does channel mean in this sentence?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A television station.",
+                "A passage of water.",
+                "A method of communicating.",
+                "A groove cut into a piece of wood."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A passage of water."
+            }
+        },
+        "B6FE0F": {
+            "question": "Read this sentence:\n\nThe path was concealed by thick ferns; until we pushed them aside, we could not see where to walk.\n\nWhich word in the sentence means hidden from view?",
+            "instructions": "Respond with only the word from the sentence. Capitalization will not affect grading.",
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:concealed)"
+            }
+        },
+        "BD84A6": {
+            "question": "Read this sentence:\n\nAt dismissal, the hallway became a river of students flowing toward the exits.\n\nWhat does a river of students suggest?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Water from a river has entered the school.",
+                "The students are walking toward a nearby river.",
+                "The students are standing still and blocking the hallway.",
+                "Many students are moving together through the hallway."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Many students are moving together through the hallway."
+            }
+        },
+        "B3E4B7": {
+            "question": "Read these sentences:\n\nRain soaked the outdoor signs, and their ink ran until the words could no longer be read. Volunteers printed replacements before the event.\n\nWhy did the volunteers print replacement signs?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The original signs had become unreadable.",
+                "The event had been moved to a different day.",
+                "The original signs contained incorrect directions.",
+                "More people had volunteered than expected."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The original signs had become unreadable."
+            }
+        },
+        "BC3C8B": {
+            "question": "Read this sentence:\n\nAlthough Jonah had practiced his speech many times, his hands still trembled as he stepped onto the stage.\n\nWhat contrast does although introduce?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Jonah practiced alone but performed with a group.",
+                "Jonah’s speech was short, but the event lasted a long time.",
+                "Jonah was well prepared but still showed signs of nervousness.",
+                "Jonah wanted to practice but could not find enough time."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Jonah was well prepared but still showed signs of nervousness."
+            }
+        },
+        "B4DBC1": {
+            "question": "Read these sentences:\n\nBefore hanging her painting, Lina signed it. She had already let the paint dry before adding her signature.\n\nIn what order did these events happen?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Lina signed the painting, hung it, and then let it dry.",
+                "Lina let the painting dry, signed it, and then hung it.",
+                "Lina hung the painting, let it dry, and then signed it.",
+                "Lina let the painting dry, hung it, and then signed it."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Lina let the painting dry, signed it, and then hung it."
+            }
+        },
+        "B26F9A": {
+            "question": "Read this instruction:\n\nReturn all borrowed items to the front desk, except maps, which must go in the blue box beside the door.\n\nA student is returning a book and a map. What should the student do?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Put both items in the blue box.",
+                "Put both items on the front desk.",
+                "Put the book in the blue box and the map on the front desk.",
+                "Put the book on the front desk and the map in the blue box."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Put the book on the front desk and the map in the blue box."
+            }
+        },
+        "BAEEB6": {
+            "question": "Read this sentence:\n\nWhen Nora returned the borrowed compass to Ethan, he checked that its needle still moved freely.\n\nWhat object does its refer to?",
+            "instructions": "Respond with only the one-word noun from the sentence. Capitalization will not affect grading.",
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:compass)"
+            }
+        },
+        "BC8248": {
+            "question": "Read these sentences:\n\nDuring rehearsal, Eli stopped each time he reached the same sentence. He circled two words in that sentence and asked his teacher how to say them.\n\nWhich conclusion is best supported?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Eli needs help pronouncing part of the sentence.",
+                "Eli has forgotten every sentence in his speech.",
+                "Eli wants to replace his speech with a different topic.",
+                "Eli’s teacher has asked him to remove the sentence."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Eli needs help pronouncing part of the sentence."
+            }
+        },
+        "B7D9E0": {
+            "question": "Which feature helped the museum establish the earliest possible year for the photograph?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The completed clock tower.",
+                "The arrangement of the market stalls.",
+                "The river behind the square.",
+                "The handwriting on the envelope."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The completed clock tower."
+            },
+            "resources": ["D663D8"]
+        },
+        "B74D99": {
+            "question": "Why was the envelope insufficient to confirm that the photograph was taken in 1911?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Its date was earlier than the construction of the clock tower.",
+                "The museum had proved that the handwriting was incorrect.",
+                "It had held several photographs, so its label might not describe this particular image.",
+                "The town had stopped holding markets before that year."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It had held several photographs, so its label might not describe this particular image."
+            },
+            "resources": ["D663D8"]
+        },
+        "BAA9CB": {
+            "question": "Which statement best summarizes the passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A museum accepted a date written on an envelope after identifying the town in a photograph.",
+                "A museum used records of visible structures to narrow a photograph’s date while acknowledging that the exact year remained uncertain.",
+                "A museum discovered that a photograph had been taken after a wooden bridge was replaced with stone.",
+                "A museum postponed displaying a photograph until every detail about it could be confirmed."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A museum used records of visible structures to narrow a photograph’s date while acknowledging that the exact year remained uncertain."
+            },
+            "resources": ["D663D8"]
+        },
+        "B4F418": {
+            "question": "What does tentative mean in the phrase “a tentative possibility”?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Known to be incorrect.",
+                "Too unimportant to investigate.",
+                "Accepted as a permanent conclusion.",
+                "Suggested but not yet confirmed."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Suggested but not yet confirmed."
+            },
+            "resources": ["D663D8"]
+        },
+        "BF7B52": {
+            "question": "Which evidence most directly supports the conclusion that the photograph was taken before the wooden bridge was removed in 1916?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The photograph shows the old wooden bridge still standing.",
+                "The museum received the photograph inside an envelope.",
+                "The clock tower had been completed in 1908.",
+                "The team hoped to find another dated image."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The photograph shows the old wooden bridge still standing."
+            },
+            "resources": ["D663D8"]
+        },
+        "B42F95": {
+            "question": "Which improvement do both writers support?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Removing the oak tree to make room for a wider path.",
+                "Providing a firm route to the pond that avoids muddy ground.",
+                "Replacing the playing field with a picnic area.",
+                "Closing the longer route around the field."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Providing a firm route to the pond that avoids muddy ground."
+            },
+            "resources": ["D37E94", "DAAFC8"]
+        },
+        "BEA6A1": {
+            "question": "What is the main difference between the writers’ priorities?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Jordan wants to protect the oak tree, while Sam wants to remove it.",
+                "Jordan wants visitors to spend more time walking, while Sam wants them to hurry.",
+                "Jordan wants to prevent fishing, while Sam wants to encourage it.",
+                "Jordan emphasizes a direct route, while Sam emphasizes a route usable by people who have difficulty with steps."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Jordan emphasizes a direct route, while Sam emphasizes a route usable by people who have difficulty with steps."
+            },
+            "resources": ["D37E94", "DAAFC8"]
+        },
+        "BFA920": {
+            "question": "How do the writers use observations or experiences to support their proposals?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Jordan describes visitors using the shortcut; Sam describes difficulties faced by members of Sam’s family.",
+                "Jordan reports construction prices; Sam reports the results of a visitor survey.",
+                "Both writers describe accidents they personally witnessed on the steps.",
+                "Both writers rely on measurements showing that their proposed route is shorter."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Jordan describes visitors using the shortcut; Sam describes difficulties faced by members of Sam’s family."
+            },
+            "resources": ["D37E94", "DAAFC8"]
+        },
+        "BC7376": {
+            "question": "Which question cannot be answered from either passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Would Jordan’s proposed route include steps?",
+                "Why does Sam believe steps could cause difficulties?",
+                "Which proposal would cost less to complete?",
+                "Do both writers want to keep the oak tree?"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Which proposal would cost less to complete?"
+            },
+            "resources": ["D37E94", "DAAFC8"]
+        },
+        "BE1C64": {
+            "question": "Which statement best summarizes the two proposals together?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Both writers want the same path built but disagree about where to place a bench.",
+                "Both writers want better access to the pond; Jordan favors improving the direct shortcut, while Sam favors improving the longer route without steps.",
+                "Jordan wants the pond to remain open, while Sam believes visitors should be kept away from it.",
+                "Both writers agree that visitors should continue using the muddy shortcut until the oak tree is removed."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Both writers want better access to the pond; Jordan favors improving the direct shortcut, while Sam favors improving the longer route without steps."
+            },
+            "resources": ["D37E94", "DAAFC8"]
+        },
+        "B5F252": {
+            "question": "In the line “FOX (modestly). Nay, madam, not so clever, only thoughtful,” what does “(modestly)” tell someone performing the play?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Where the Fox should stand while speaking.",
+                "How the Fox should speak his next words.",
+                "Which character should speak after the Fox.",
+                "Why the Fox has come to the tree."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "How the Fox should speak his next words."
+            },
+            "resources": ["DA8D9B"]
+        },
+        "B3C850": {
+            "question": "After the Fox praises her wings, Miss Crow spreads them proudly. What does this action suggest?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She is warning the Fox to stay away from the tree.",
+                "She is preparing to carry the cheese somewhere else.",
+                "She is trying to hide her mother from the Fox.",
+                "She enjoys the praise and wants to display her wings."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She enjoys the praise and wants to display her wings."
+            },
+            "resources": ["DA8D9B"]
+        },
+        "B374E2": {
+            "question": "Considering the whole scene, why does the Fox pretend to be upset that Miss Crow cannot caw?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He wants her to open her mouth so he can get the cheese.",
+                "He wants her mother to teach him how to make a crow’s call.",
+                "He wants to discover which of the two crows sings better.",
+                "He wants to persuade the crows to find him something to drink."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He wants her to open her mouth so he can get the cheese."
+            },
+            "resources": ["DA8D9B"]
+        },
+        "B2915B": {
+            "question": "How does Madam Crow’s command to her daughter help bring about the ending?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It makes Miss Crow fly away before the Fox can reach her.",
+                "It persuades the Fox to apologize for criticizing Miss Crow.",
+                "It prompts Miss Crow to open her mouth and drop the cheese.",
+                "It causes Miss Crow to give the cheese to her mother."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It prompts Miss Crow to open her mouth and drop the cheese."
+            },
+            "resources": ["DA8D9B"]
+        },
+        "B697BB": {
+            "question": "Which lesson is best supported by the scene?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It is wiser to remain silent than to defend a family member.",
+                "Someone may use praise to trick you into giving them what they want.",
+                "People who speak politely can be trusted to keep their promises.",
+                "Showing others your talents will usually earn you a reward."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Someone may use praise to trick you into giving them what they want."
+            },
+            "resources": ["DA8D9B"]
+        },
+        "BF14B7": {
+            "question": "A boat has entered the lock from the lower stretch of canal, and the gates have closed behind it. What happens next to raise the boat?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The upper gates open so the boat can move forward.",
+                "Water flows into the chamber from the higher stretch of canal.",
+                "Water drains from the chamber into the lower stretch of canal.",
+                "The floor of the chamber moves upward beneath the boat."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Water flows into the chamber from the higher stretch of canal."
+            },
+            "resources": ["D037C3"]
+        },
+        "B5C42E": {
+            "question": "Why does the author compare a lock to an elevator?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Both carry passengers along a sloping road.",
+                "Both use a moving floor to push a boat upward.",
+                "Both allow their doors to remain open while moving.",
+                "Both move something from one height to another."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Both move something from one height to another."
+            },
+            "resources": ["D037C3"]
+        },
+        "B490F0": {
+            "question": "What does “released” mean in the sentence “Water is then released toward the lower stretch of canal”?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Allowed to flow out.",
+                "Held at the same level.",
+                "Forced to flow uphill.",
+                "Collected for later use."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Allowed to flow out."
+            },
+            "resources": ["D037C3"]
+        },
+        "BBB5BE": {
+            "question": "A boat is rising inside a lock. Its deck is now higher than the top of the upper gates, but the water inside is still below the water outside. According to the passage, what must happen before the upper gates open?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The boat’s engine must push it closer to the gates.",
+                "The lower gates must open to let more water enter.",
+                "The water inside must rise to match the water beyond the upper gates.",
+                "The boat’s deck must be lowered beneath the top of the gates."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The water inside must rise to match the water beyond the upper gates."
+            },
+            "resources": ["D037C3"]
+        },
+        "B37F63": {
+            "question": "Which statement best expresses the main idea of the passage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Boats need powerful engines to travel through canals built on uneven land.",
+                "Locks move boats between different heights by controlling the water level inside a chamber.",
+                "Canal gates are designed mainly to prevent boats from traveling in opposite directions.",
+                "Engineers build canals at a single height so boats can travel without climbing hills."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Locks move boats between different heights by controlling the water level inside a chamber."
+            },
+            "resources": ["D037C3"]
+        },
+        "B2BEC2": {
+            "question": "Which event is described in both accounts?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A player uses clips to secure her music before the next song.",
+                "A boy watches a recording of the performance at home.",
+                "A musician shares his music stand after another player’s page blows away.",
+                "A man apologizes after stepping on a sheet of music."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A musician shares his music stand after another player’s page blows away."
+            },
+            "resources": ["D91318", "D3317F"]
+        },
+        "B5B895": {
+            "question": "Why does the player probably look at the empty space on her stand while the audience claps?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She is still thinking about her mistake despite finishing the song.",
+                "She is trying to locate the boy who recorded the performance.",
+                "She believes the audience is asking her to play another song alone.",
+                "She wants Leo to move his stand back to its original position."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She is still thinking about her mistake despite finishing the song."
+            },
+            "resources": ["D91318", "D3317F"]
+        },
+        "B2E97C": {
+            "question": "The first narrator says her pause felt like “a whole minute.” The second says she resumed playing “a moment later.” What best explains this difference?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The narrators are describing pauses in two different songs.",
+                "The second narrator arrived after most of the pause had passed.",
+                "The first narrator measured the pause more carefully than the second.",
+                "The pause felt longer to the worried performer than it appeared to the observer."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The pause felt longer to the worried performer than it appeared to the observer."
+            },
+            "resources": ["D91318", "D3317F"]
+        },
+        "BA874F": {
+            "question": "What does the reader learn from Account 2 that Account 1 does not explain?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Why the player stopped playing during the song.",
+                "How the muddy shoe print got onto the music.",
+                "How Leo helped the player find her place.",
+                "What the player did to keep her next pages from blowing away."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "How the muddy shoe print got onto the music."
+            },
+            "resources": ["D91318", "D3317F"]
+        },
+        "BB9B8D": {
+            "question": "Which statement best brings together the two accounts?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The audience’s applause proves that no one saw the music blow away.",
+                "The recording reveals that the player’s mistake caused the entire band to lose its place.",
+                "The player focuses on the music she missed, while the observer notices how quickly she received help and recovered.",
+                "The player and the observer both believe the band should have stopped to retrieve the page."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The player focuses on the music she missed, while the observer notices how quickly she received help and recovered."
+            },
+            "resources": ["D91318", "D3317F"]
+        },
+        "B2B59E": {
+            "question": "What is Maya’s main proposal?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Open the library for part of lunch on Wednesdays during a six-week trial.",
+                "Replace outdoor lunch activities with quiet indoor activities.",
+                "Require every student to spend one lunch period in the library.",
+                "Keep the library open throughout lunch every school day."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Open the library for part of lunch on Wednesdays during a six-week trial."
+            },
+            "resources": ["D181F7"]
+        },
+        "B66E40": {
+            "question": "Which detail provides the strongest evidence that some students want the proposed option?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The library has space for twenty students.",
+                "Two teachers have offered to supervise the trial.",
+                "Forty-eight surveyed students wanted a quiet indoor place during lunch.",
+                "The school already offers games in the gym."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Forty-eight surveyed students wanted a quiet indoor place during lunch."
+            },
+            "resources": ["D181F7"]
+        },
+        "BCEE0D": {
+            "question": "Which statement expresses a personal judgment rather than a fact that could be checked?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "“The library has space for twenty students during lunch.”",
+                "“In my opinion, a peaceful place to read is the best way to spend a break.”",
+                "“Two teachers have offered to take turns supervising the Wednesday trial.”",
+                "“Last week, the student council surveyed 80 students from four homerooms.”"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "“In my opinion, a peaceful place to read is the best way to spend a break.”"
+            },
+            "resources": ["D181F7"]
+        },
+        "B5B33D": {
+            "question": "How does Maya respond to the concern that the plan would create more work for teachers?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She argues that students would not need adult supervision.",
+                "She says the survey proves that teachers support the plan.",
+                "She recommends closing the gym so its supervisor can move to the library.",
+                "She identifies volunteers for the trial and acknowledges that continued supervision remains unresolved."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She identifies volunteers for the trial and acknowledges that continued supervision remains unresolved."
+            },
+            "resources": ["D181F7"]
+        },
+        "BAF080": {
+            "question": "Why would attendance records provide useful information beyond the survey results?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They would show how many students actually use the option, rather than only how many expressed interest.",
+                "They would explain why students prefer every existing lunch activity.",
+                "They would prove that the library should open every day of the week.",
+                "They would show whether all students in the school answered the survey."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They would show how many students actually use the option, rather than only how many expressed interest."
+            },
+            "resources": ["D181F7"]
+        },
+        "B066E0": {
+            "question": "Which result best supports the conclusion that the cloth covering slowed melting more than the other coverings tested?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The cloth-wrapped container began with 100 grams of ice.",
+                "All three containers stood on the same counter.",
+                "The cloth-wrapped container had 73 grams of ice left, more than either other container.",
+                "The students planned to use cotton cloth in their next investigation."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The cloth-wrapped container had 73 grams of ice left, more than either other container."
+            },
+            "resources": ["D20C0D"]
+        },
+        "BC1961": {
+            "question": "What does “51 grams” in the newspaper row represent?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The weight of the ice left after the water was drained away.",
+                "The weight of the water produced by melting ice.",
+                "The combined weight of the newspaper and the container.",
+                "The weight of the ice before the timer started."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The weight of the ice left after the water was drained away."
+            },
+            "resources": ["D20C0D"]
+        },
+        "BAC013": {
+            "question": "Why did the students weigh the remaining ice instead of comparing how much ice they appeared to see?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They wanted to include the weight of the melted water.",
+                "They needed to find out which container had the heaviest lid.",
+                "They expected the newspaper to become heavier during the test.",
+                "Different sizes and numbers of ice pieces could make a visual comparison misleading."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Different sizes and numbers of ice pieces could make a visual comparison misleading."
+            },
+            "resources": ["D20C0D"]
+        },
+        "BFE687": {
+            "question": "Which detail supports Amara’s correction of Ben’s claim that the cloth stopped melting completely?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The cloth had four layers.",
+                "The cloth-wrapped container ended with less than its starting 100 grams of ice.",
+                "The unwrapped container held less ice than the newspaper-wrapped container.",
+                "The students kept all the containers away from windows."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The cloth-wrapped container ended with less than its starting 100 grams of ice."
+            },
+            "resources": ["D20C0D"]
+        },
+        "B9CCCF": {
+            "question": "Which question would the students’ proposed next investigation help answer?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Does newspaper work better outdoors than indoors?",
+                "Which type of fabric keeps ice frozen longest?",
+                "How does the number of cotton-cloth layers affect the amount of ice remaining?",
+                "How does starting with different amounts of ice change the results?"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "How does the number of cotton-cloth layers affect the amount of ice remaining?"
+            },
+            "resources": ["D20C0D"]
+        },
+        "B760B9": {
+            "question": "Why does Nora deliberately leave openings near the beginning of the story?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She wants to test a new strategy she has learned.",
+                "She thinks an easy victory will satisfy Eli so she can finish playing.",
+                "She does not understand which pieces Eli can capture.",
+                "She hopes Eli will explain the rules to her."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She thinks an easy victory will satisfy Eli so she can finish playing."
+            },
+            "resources": ["D08FC1"]
+        },
+        "BD21AB": {
+            "question": "What does Eli mean when he says, “I wanted to beat you”?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He wants Nora to stop playing checkers with him.",
+                "He wants to capture every piece before the clock strikes four.",
+                "He wants Nora to admit that she has forgotten the rules.",
+                "He wants to win against Nora while she is genuinely trying."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He wants to win against Nora while she is genuinely trying."
+            },
+            "resources": ["D08FC1"]
+        },
+        "BD6BE3": {
+            "question": "Which detail best supports the inference that Nora feels uneasy about how she treated Eli?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She opens her book but reads the same sentence twice.",
+                "She wins the first two games before four o’clock.",
+                "She moves a piece into the middle of the board.",
+                "She keeps her book beside her chair."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She opens her book but reads the same sentence twice."
+            },
+            "resources": ["D08FC1"]
+        },
+        "BC9CF5": {
+            "question": "How does the final exchange of “One more?” connect to the beginning?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It shows that Eli has forgotten Nora’s promise to stop at four.",
+                "It reveals that Nora plans to let Eli win another easy game.",
+                "It repeats Eli’s request while showing a change in Nora’s willingness to play.",
+                "It explains why Nora originally chose checkers instead of reading."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It repeats Eli’s request while showing a change in Nora’s willingness to play."
+            },
+            "resources": ["D08FC1"]
+        },
+        "BFD82F": {
+            "question": "Which theme is best supported by the story?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Winning becomes less important when a game takes too long.",
+                "Helping someone learn can be more meaningful than giving them an easy success.",
+                "Older children should let younger children decide who wins.",
+                "The best way to improve at a game is to practice alone."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Helping someone learn can be more meaningful than giving them an easy success."
+            },
+            "resources": ["D08FC1"]
+        },
+        "BF1644": {
+            "question": "Which sentence has correct subject–verb agreement?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The basket of apples sit on the counter.",
+                "The baskets of apples sits on the counter.",
+                "The basket of apples sits on the counter.",
+                "The apples in the basket sits on the counter."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The basket of apples sits on the counter."
+            }
+        },
+        "BD320C": {
+            "question": "Which replacement for “begins” keeps all three actions in the past tense?\n\nMaya opened her notebook, wrote the date, and begins her assignment.",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["began", "begin", "will begin", "has begun"],
+            "answer": {
+                "type": "choice",
+                "value": "began"
+            }
+        },
+        "BC6949": {
+            "question": "Replace the incorrect verb form “wrote” with the correct form. Answer with only the replacement word.\n\nLena has wrote three letters to her cousin this month.",
+            "instructions": "Respond with only the requested word. Capitalization will not affect grading.",
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:written)"
+            }
+        },
+        "BEDA1F": {
+            "question": "Replace the incorrect pronoun “I” with the correct pronoun. Answer with only the replacement word.\n\nThe coach handed the jerseys to Priya and I.",
+            "instructions": "Respond with only the requested word. Capitalization will not affect grading.",
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:me)"
+            }
+        },
+        "B96B44": {
+            "question": "Which option is a sentence fragment rather than a complete sentence?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The last bus left before sunset.",
+                "After the last bus left.",
+                "We waited until the last bus left.",
+                "After the last bus left, we walked home."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "After the last bus left."
+            }
+        },
+        "BCD38A": {
+            "question": "Which option correctly fixes the run-on sentence while preserving both actions?\n\nThe rain stopped we went outside.",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The rain stopped, we went outside.",
+                "The rain stopped we went outside!",
+                "The rain stopped. Going outside.",
+                "The rain stopped. We went outside."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The rain stopped. We went outside."
+            }
+        },
+        "B088EA": {
+            "question": "Read the sentence.\n\nAfter taking the model apart to repair it, Jalen had to reassemble it.\n\nWhat does the prefix re- tell you about the meaning of reassemble?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Put together incorrectly.",
+                "Put together again.",
+                "Put together before someone else.",
+                "Put together without help."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Put together again."
+            }
+        },
+        "B14929": {
+            "question": "The word “portable” contains the Latin root “port,” meaning “carry.” Which description best matches a portable chair?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A chair designed to remain fixed in one place.",
+                "A chair large enough for several people.",
+                "A chair made entirely from wood.",
+                "A chair that can be carried from place to place."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A chair that can be carried from place to place."
+            }
+        },
+        "B32D6D": {
+            "question": "Read the sentences.\n\nBoth clubs sounded interesting to Isabel. She was still on the fence about whether to join the art club or the gardening club.\n\nWhat does “on the fence” mean here?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Unable to decide between the choices.",
+                "Waiting outside for the clubs to open.",
+                "Unwilling to join either club.",
+                "Planning to join both clubs."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Unable to decide between the choices."
+            }
+        },
+        "B8FB21": {
+            "question": "Read the situation.\n\nOwen was certain his photograph would win the contest. Before the judges announced their decision, he made a shopping list for spending the prize money. His sister told him, “Don’t count your chickens before they hatch.”\n\nWhat advice is his sister giving him?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Choose a less expensive camera for the next contest.",
+                "Ask the judges how they will choose the winner.",
+                "Avoid treating an uncertain outcome as if it has already happened.",
+                "Spend prize money immediately after receiving it."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Avoid treating an uncertain outcome as if it has already happened."
+            }
+        },
+        "BC594E": {
+            "question": "Read the sentence.\n\nThe workers built a temporary shelter while they finished the permanent building.\n\nWhich word in the sentence is an antonym of “temporary”? Answer with only that word.",
+            "instructions": "Respond with only the requested word. Capitalization will not affect grading.",
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:permanent)"
+            }
+        },
+        "B29E58": {
+            "question": "Use this dictionary entry to answer the question.\n\ncharge\n1. noun: an amount of money requested for a service\n2. noun: responsibility for looking after someone or something\n3. verb: to rush forward\n4. verb: to supply a battery with electrical energy\n\nRead the sentence:\n\nWhile the teacher collected the supplies, Amira was in charge of the class hamster.\n\nWhich definition best matches “charge” in this sentence?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Definition 1", "Definition 2", "Definition 3", "Definition 4"],
+            "answer": {
+                "type": "choice",
+                "value": "Definition 2"
+            }
+        },
+        "BD68B5": {
+            "question": "How do the two texts mainly organize their information?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Text A follows the project over time; Text B presents practical problems and explains how they are addressed.",
+                "Text A compares two repair services; Text B lists events from March through May.",
+                "Text A describes problems without solutions; Text B ranks repairs from easiest to hardest.",
+                "Text A gives instructions for repairing a bag; Text B argues that volunteers should be paid."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Text A follows the project over time; Text B presents practical problems and explains how they are addressed."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "BDFD7F": {
+            "question": "Which detail from Text A most directly explains why the numbered-tag system in Text B was needed?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Mara arranged to borrow a room at the community center.",
+                "Four volunteers agreed to help with the project.",
+                "A volunteer had difficulty distinguishing between two similar blue bags.",
+                "Some items needed replacement parts that were unavailable."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A volunteer had difficulty distinguishing between two similar blue bags."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "BAD54B": {
+            "question": "Which sentence accurately paraphrases the waiting procedure described in Text B?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Volunteers finish every repair before examining the next item.",
+                "Volunteers examine items in arrival order, but some later repairs may finish sooner.",
+                "Volunteers examine the easiest repairs first, regardless of arrival time.",
+                "Volunteers let visitors choose their own places on the waiting list."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Volunteers examine items in arrival order, but some later repairs may finish sooner."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "B6D675": {
+            "question": "Which information is provided by Text A but not by Text B?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Why some items cannot be repaired by the volunteers.",
+                "How visitors can identify their belongings.",
+                "Why repair jobs may take different amounts of time.",
+                "How the project developed from a proposal into a recurring event."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "How the project developed from a proposal into a recurring event."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "B22218": {
+            "question": "Which statement would both texts support?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A useful repair service can help residents even though it cannot repair every item.",
+                "Every visitor should leave the event with a successfully repaired item.",
+                "Numbered tags allow volunteers to repair items without examining them first.",
+                "Volunteers should keep unfinished items until replacement parts arrive."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A useful repair service can help residents even though it cannot repair every item."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "BC282D": {
+            "question": "Which is the best summary of Text B?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The repair table began in March and became a monthly summer event after two successful afternoons.",
+                "Repair volunteers need to learn additional skills so they can fix every item brought to the table.",
+                "Matching tags, a check-in system, and clear explanations help a repair table manage belongings, waiting, and limits on its service.",
+                "Numbered tags are the most important tools because they make repairs faster and eliminate the need for a waiting list."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Matching tags, a check-in system, and clear explanations help a repair table manage belongings, waiting, and limits on its service."
+            },
+            "resources": ["D0A55C", "D67C84"]
+        },
+        "B78C66": {
+            "question": "Why does the author include the paragraph beginning “Three weeks earlier”?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "To describe a different art show that Grandpa attended.",
+                "To reveal how the invitation helped cause the misunderstanding.",
+                "To explain why Tess chose to paint Grandpa’s kitchen window.",
+                "To show that Tess had always wanted the show to be on Saturday."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "To reveal how the invitation helped cause the misunderstanding."
+            },
+            "resources": ["D81960"]
+        },
+        "B6B63A": {
+            "question": "Before the telephone call, why does Tess plan to say only that the show was “fine”?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She does not remember enough of the show to describe it.",
+                "She wants to keep the subject of her painting secret.",
+                "Her father has asked her not to discuss the event.",
+                "She feels hurt and does not want to share much with Grandpa."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She feels hurt and does not want to share much with Grandpa."
+            },
+            "resources": ["D81960"]
+        },
+        "B5964B": {
+            "question": "Which detail most clearly shows that Grandpa had intended to attend the show?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He says he has made space for a painting and asks about buying one “tomorrow.”",
+                "Tess’s painting includes the corner of his red shed.",
+                "Tess’s father collects empty cups after the show.",
+                "The corrected notice is attached to the refrigerator."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He says he has made space for a painting and asks about buying one “tomorrow.”"
+            },
+            "resources": ["D81960"]
+        },
+        "B1FE80": {
+            "question": "What does Tess’s statement “I changed the notice here. I didn’t change yours” reveal?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She believes Grandpa should have checked the school’s refrigerator.",
+                "She thinks the school should hold a second public art show.",
+                "She recognizes that Grandpa did not receive the updated information.",
+                "She decides that the date on Grandpa’s invitation is the correct one."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She recognizes that Grandpa did not receive the updated information."
+            },
+            "resources": ["D81960"]
+        },
+        "B0AF2B": {
+            "question": "What does the final sentence suggest about Tess?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "She has decided that decorating invitations is a waste of time.",
+                "She is taking greater care to communicate the practical details of her invitation.",
+                "She wants her next invitation to look exactly like the first one.",
+                "She believes Grandpa will attend only if she draws another gold border."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "She is taking greater care to communicate the practical details of her invitation."
+            },
+            "resources": ["D81960"]
+        },
+        "BF1422": {
+            "question": "Which is the best summary of the story?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Tess is disappointed with her school art show, so Grandpa offers to buy her painting and display it at home.",
+                "Grandpa forgets Tess’s art show, finds his invitation afterward, and asks the school to change its schedule.",
+                "Tess makes an invitation for Grandpa, but her father forgets to deliver it, so she arranges another show.",
+                "Tess thinks Grandpa has forgotten her art show, then discovers he had the old date and invites him to see her painting the next day."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Tess thinks Grandpa has forgotten her art show, then discovers he had the old date and invites him to see her painting the next day."
+            },
+            "resources": ["D81960"]
+        },
+        "B10776": {
+            "question": "What difficult choice do Arun and Sofia both face?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Whether to blame a friend for something they did themselves.",
+                "Whether to reveal a problem that could cost them something they want.",
+                "Whether to enter a competition they are unlikely to win.",
+                "Whether to help someone who has treated them unfairly."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Whether to reveal a problem that could cost them something they want."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        },
+        "B370BB": {
+            "question": "What most directly prompts Arun to put down the tape and tell Leena about the damage?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He hears the bus arriving and realizes he has no time to finish.",
+                "He decides that Owen’s railway lantern will attract more attention.",
+                "He notices the tiny knots and remembers how carefully Leena made them.",
+                "He discovers that the broken ends of the mast will not fit together."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He notices the tiny knots and remembers how carefully Leena made them."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        },
+        "B61E38": {
+            "question": "What is an important difference between the problems in the two stories?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Arun accidentally causes the damage he reports; Sofia discovers a scoring mistake she did not cause.",
+                "Arun tells the truth only after being questioned; Sofia speaks before anyone questions her.",
+                "Arun’s problem affects only himself; Sofia’s problem affects other people.",
+                "Arun can hide his problem permanently; Sofia knows someone will discover hers immediately."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Arun accidentally causes the damage he reports; Sofia discovers a scoring mistake she did not cause."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        },
+        "BEF041": {
+            "question": "What does Marcus’s movement of the pencil case suggest?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "He wants to hide the trophy from the other teams.",
+                "He is making room for Sofia to explain the unanswered question.",
+                "He believes the teacher will return and change the score again.",
+                "He first expects to receive the trophy, then accepts that their team will not get it."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "He first expects to receive the trophy, then accepts that their team will not get it."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        },
+        "B9B116": {
+            "question": "Which theme is best supported by both stories?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Winning becomes less important when friends encourage one another.",
+                "Being honest can mean accepting an outcome you do not want.",
+                "Admitting a mistake immediately restores everyone’s happiness.",
+                "Careful planning can prevent every disappointing result."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Being honest can mean accepting an outcome you do not want."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        },
+        "BAAE06": {
+            "question": "Which statement best summarizes the two stories together?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Two children damage things that belong to others and work to replace them before anyone notices.",
+                "Two children lose competitions, question the results, and discover that the judges made mistakes.",
+                "Two children hesitate to reveal problems, choose to speak honestly, and face disappointing consequences while finding a way forward.",
+                "Two children confess only after someone discovers their secrets and then promise to behave differently."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Two children hesitate to reveal problems, choose to speak honestly, and face disappointing consequences while finding a way forward."
+            },
+            "resources": ["D3FFBF", "D33016"]
+        }
+    }
+}

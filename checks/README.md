@@ -52,6 +52,13 @@ rejected response formats, every choice position, optional skips, and preparatio
 metadata or pattern answer keys in prompts. These checks verify the authored questions and grading;
 they do not establish educational equivalency or psychometric validity.
 
+`eka-r.test.js` checks the Elementary Knowledge Assessment — Reading against reviewed answers for
+all 100 questions. Checks cover category and passage assignments, retained passage revisions,
+case-insensitive one-word responses and rejected formats, every choice position, optional skips, and
+grading in all four conversation/choice conditions. Prompt checks verify that each question receives
+its passages without private metadata or pattern answer keys. These checks do not establish
+educational equivalency or psychometric validity.
+
 Endpoint checks use an ephemeral loopback HTTP stub with supplied responses and deliberate failures.
 They never contact a configured real model. Checks cover request validation, response
 classification, nullable usage, timeout/cancellation, partial bodies, redirect rejection, and
