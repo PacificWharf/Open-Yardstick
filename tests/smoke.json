@@ -4,9 +4,10 @@
     "version": "1.0.0",
     "metadata": {
         "title": "Smoke Test",
-        "description": "Ten original, straightforward questions covering general knowledge, arithmetic, reading comprehension, and instruction following. Intended to verify basic model endpoint and examination administration behavior, not to establish a calibrated level of academic proficiency.",
+        "description": "A quick check of general knowledge, arithmetic, reading comprehension, and instruction following to verify that a model and the testing setup work together.",
         "level": "elementary",
-        "language": "en-US"
+        "language": "en-US",
+        "author": "Open Yardstick"
     },
     "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions.",
     "scoring": {
