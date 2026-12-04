@@ -545,9 +545,10 @@ separate metric groups. Score and elapsed time lead the panel in larger type, fo
 Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
 snapshot. The header shows the examination title and model; examination ID and version remain in Run
 configuration. Completion is shown once with save status; ordinary successful snapshots do not add a
-separate feedback banner. Download JSON and Repeat run follow the results, while Refresh appears
-when fetching or an action fails. Start, Cancel, progress, and failure notices remain above results
-when applicable. Remaining is the recorded unanswered count, including any question still being
+separate feedback banner. A three-dot menu beside the Run results heading contains Download JSON,
+Repeat run, and Delete run; deletion is hidden when the run is protected. Refresh appears when
+fetching or an action fails. Start, Cancel, progress, and failure notices remain above results when
+applicable. Remaining is the recorded unanswered count, including any question still being
 processed; it reaches zero only when every question has a committed grade. Failed, cancelled, and
 interrupted runs retain their ungraded remainder without implying that they will resume. The four
 counters appear in one row on larger screens and a two-column grid on mobile. Score and elapsed time

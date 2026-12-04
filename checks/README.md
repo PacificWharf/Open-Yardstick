@@ -178,10 +178,11 @@ do not add them to the core coverage denominator.
 - Confirm the Run results heading sits outside a single panel containing outcome counters, score,
   elapsed time, token totals, measurement notices, and expandable category results, with dividers
   instead of nested boxes. Score/time are largest and tokens smaller. A compact status/control row
-  precedes results. Completion appears once; Download JSON and Repeat run follow results. Refresh
-  appears after fetch/action errors and hides after recovery. Verify save and request failures
-  remain visible, progress hides on settled runs, and collapsed Run configuration below results
-  retains setup, model reporting, save details, recorded configuration, and Delete controls.
+  precedes results. Completion appears once; Download JSON, Repeat run, and Delete run belong in the
+  three-dot menu to the right of Run results. Refresh appears after fetch/action errors and hides
+  after recovery. Verify save and request failures remain visible, progress hides on settled runs,
+  and collapsed Run configuration below results retains setup, model reporting, save details, and
+  recorded configuration. Run deletion is available from the Run results action menu.
 - Repeat a live or saved run and verify setup copies the original source (including uploads and
   changed/deleted library files), endpoint, recorded model, generation parameters, timeout,
   selection, conversation mode, ordering, SKIP, and checkpoint policy. Verify blank API keys,
@@ -259,6 +260,18 @@ do not add them to the core coverage denominator.
   collapse/fade and expansion when filtering, including rapid reversals. Exiting cards must not
   receive clicks or keyboard focus. Reduced motion and unsupported browsers should switch visibility
   immediately, with no leftover card spacing.
+- Check the three-dot menu on a deletable history card opens without navigating, stays above the
+  card, and closes on outside click or Escape. Confirm the run-page menu is aligned with Run results
+  and contains Download JSON, Repeat run, and Delete run, without separate links below the panel.
+  Check download/repeat targets and that those links remain available when deletion is hidden,
+  including on batch pages. Check the full menu fits near viewport edges on mobile. Verify the
+  deletion dialog identifies exam, model, date, and run ID, focuses Cancel, traps focus, and cancels
+  with Escape without sending a request. Confirm one request per submission; a failed request keeps
+  the card and shows the error in the dialog. Successful history deletion collapses the card,
+  updates filter options/counts (including the last run), and focuses the heading. Run-page deletion
+  returns to history. Check active/saving run protection, server rejection for active batch members,
+  mobile placement, keyboard use, and reduced motion. Use disposable local fixtures for deletion
+  checks, never real saved results without authorization.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render

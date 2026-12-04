@@ -1,4 +1,5 @@
 import { select, element, api, feedback, elapsedTime } from './run-ui.js'
+import { runActions } from './run-actions.js'
 
 let cards = []
 const examinationKey = ({ examination }) =>
@@ -83,7 +84,8 @@ const newestFirst = (left, right) => {
     )
 }
 const makeRun = (run) => {
-    const link = element('a', undefined, 'history-run')
+    const card = element('article', undefined, 'history-run')
+    const link = element('a', undefined, 'history-run-link')
     link.href = `/runs/${encodeURIComponent(run.runId)}`
     const heading = element('div', undefined, 'history-run-heading')
     const model = element('h2', run.model, 'history-model')
@@ -134,7 +136,21 @@ const makeRun = (run) => {
         element('p', state.join(' \u00b7 '), stateClass)
     )
     if (run.history.error) link.append(element('p', run.history.error, 'error-text'))
-    return link
+    const menu = runActions(
+        () => run,
+        () => {
+            card.inert = true
+            card.hidden = true
+            cards = cards.filter(({ run: entry }) => entry.runId !== run.runId)
+            populateFilters(cards.map(({ run: entry }) => entry))
+            select('history-filters').disabled = cards.length === 0
+            applyFilters()
+            select('page-title').focus()
+        }
+    )
+    menu.hidden = !run.history.deletable || ['pending', 'running'].includes(run.status)
+    card.append(link, menu)
+    return card
 }
 const refresh = async () => {
     select('history-filters').disabled = true

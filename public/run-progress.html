@@ -66,7 +66,13 @@
                     <p id="server-error" class="error-text" hidden></p>
                 </div>
                 <section class="run-section" aria-labelledby="run-results-heading">
-                    <h2 id="run-results-heading">Run results</h2>
+                    <div class="run-results-heading">
+                        <h2 id="run-results-heading">Run results</h2>
+                        <div id="run-actions">
+                            <a id="download-run">Download JSON</a>
+                            <a id="repeat-run">Repeat run</a>
+                        </div>
+                    </div>
                     <div class="route-panel run-results-panel">
                         <div class="metrics run-totals run-headline">
                             <div>
@@ -96,10 +102,6 @@
                         </div>
                     </div>
                 </section>
-                <div class="actions run-result-actions">
-                    <a id="download-run">Download JSON</a>
-                    <a id="repeat-run">Repeat run</a>
-                </div>
                 <details id="run-details" class="run-section">
                     <summary>Run configuration</summary>
                     <pre id="configuration"></pre>
@@ -111,11 +113,6 @@
                         Downloads include examination content and the model URL; review before
                         sharing.
                     </p>
-                    <div class="actions">
-                        <button id="delete-run" class="secondary" type="button" hidden>
-                            Delete run
-                        </button>
-                    </div>
                 </details>
                 <section class="run-section">
                     <div class="questions-heading">

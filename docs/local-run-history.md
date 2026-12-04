@@ -249,10 +249,20 @@ retain the files unchanged. Empty lists and fetch failures remain explicit. The 
 `conversation` and `elapsedMs` from the recorded plan and run summary; this does not alter saved
 artifacts or measurement definitions.
 
-Deletion requires a confirmation identifying the run and explaining that the app has no undo.
-Disallow deletion of live pending/running runs or runs still finishing cleanup; cancel and settle
-them first. Delete only the selected run's owned file and in-memory history entry. Report deletion
-failure without removing the visible entry. A previously downloaded copy is unaffected.
+Provide a compact three-dot action menu at the upper-right of each deletable history card, with
+Delete run inside. Keep opening the run separate from opening its action menu. On the individual run
+page, place the menu to the right of the Run results heading, containing Download JSON, Repeat run,
+and Delete run. Download and repeat remain available while deletion is hidden for protected runs.
+Remove the separate links below the results panel. Deletion opens a modal identifying the
+examination, model, start date (or Not started), and run ID, with Cancel and Delete run buttons and
+an explanation that the app has no undo. Focus Cancel first; Escape cancels before submission. While
+deletion is pending, prevent duplicate submissions. After successful deletion, collapse the history
+card, update filter options and counts, and move focus to the history heading. Deleting from a run
+page returns to history. On failure, retain the run and show the error in the dialog. Downloaded
+copies are unaffected. Disallow deletion of live pending/running runs or runs still finishing
+cleanup; cancel and settle them first. Existing server safeguards also prevent deleting members of
+active batches. Delete only the selected run's owned file and in-memory history entry. Report
+deletion failure without removing the visible entry. A previously downloaded copy is unaffected.
 
 ## Acceptance checks
 

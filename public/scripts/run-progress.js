@@ -1,4 +1,5 @@
 import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
+import { runActions } from './run-actions.js'
 
 const batchPage = location.pathname.startsWith('/batches/')
 const pageId = location.pathname.split('/').at(-1)
@@ -10,6 +11,14 @@ let initialized = false
 let timer
 let fetching = false
 let acting = false
+let deletionRun
+const resultsMenu = runActions(
+    () => deletionRun,
+    () => location.assign('/results'),
+    [select('download-run'), select('repeat-run')]
+)
+const deleteAction = resultsMenu.querySelector('.delete-action')
+select('run-actions').append(resultsMenu)
 const updateText = (node, text) => {
     if (node.textContent !== text) node.textContent = text
 }
@@ -400,6 +409,12 @@ const renderTermination = (run) => {
 }
 const render = (evidence) => {
     const { run, plan, configuration, active, history } = evidence
+    deletionRun = {
+        runId: run.runId,
+        title: evidence.snapshot.definition.metadata.title,
+        model: configuration.model,
+        startedAt: run.startedAt
+    }
     if (runId !== run.runId) {
         questions.clear()
         categoryGroups.length = 0
@@ -472,7 +487,7 @@ const render = (evidence) => {
     select('save-state').textContent = history.error ?? saveStatus
     select('save-state').classList.toggle('error-text', history.error !== null)
     select('download-run').href = `${endpoint}/download`
-    select('delete-run').hidden = !history.deletable
+    deleteAction.hidden = !history.deletable || pending || running
     select('recovery-note').hidden = history.recovery === null
     select('recovery-note').textContent = history.recovery
         ? `Interruption detected ${new Date(history.recovery.detectedAt).toLocaleString()}. Showing the last checkpoint; later activity is unknown. This run cannot resume.`
@@ -588,7 +603,7 @@ const renderBatch = (batch, evidence) => {
     select('cancel-run').hidden = !active
     select('cancel-run').textContent = 'Cancel batch'
     select('cancel-run').disabled = acting || batch.stopping
-    select('delete-run').hidden = batchPage || active || !evidence?.history.deletable
+    deleteAction.hidden = batchPage || active || !evidence?.history.deletable
     if (batchPage) select('run-results-heading').textContent = `Run ${batch.runIds.length} results`
     return batch.status === 'running'
 }
@@ -633,22 +648,5 @@ const action = async (name) => {
 select('start-run').addEventListener('click', () => action('start'))
 select('cancel-run').addEventListener('click', () => action('cancel'))
 select('refresh-run').addEventListener('click', refresh)
-select('delete-run').addEventListener('click', async () => {
-    if (
-        !window.confirm(
-            `Delete “${select('page-title').textContent}” (${runId}) from local history? There is no undo. Downloaded copies are unaffected.`
-        )
-    )
-        return
-    select('delete-run').disabled = true
-    try {
-        await api(`${endpoint}/delete`, {})
-        location.assign('/results')
-    } catch (error) {
-        reportIssue(`Deletion failed. ${error.message}`)
-    } finally {
-        select('delete-run').disabled = false
-    }
-})
 window.addEventListener('pagehide', () => clearTimeout(timer))
 window.addEventListener('pageshow', refresh)
