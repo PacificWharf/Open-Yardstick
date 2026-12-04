@@ -2,7 +2,8 @@ import { validateStandard } from './formats/standard-1.js'
 
 const handlers = new Map([['standard-1', validateStandard]])
 
-export const inspectExamination = (source) => {
+// Only saved-history readers opt into the previous nonempty-string level rule.
+export const inspectExamination = (source, { allowLegacyLevel = false } = {}) => {
     let examination
     try {
         examination = JSON.parse(source)
@@ -29,7 +30,7 @@ export const inspectExamination = (source) => {
                 }
             ]
         }
-    const errors = handler(examination)
+    const errors = handler(examination, { allowLegacyLevel })
     if (errors.length) return { valid: false, errors }
     const questions = Object.values(examination.questions)
     return {

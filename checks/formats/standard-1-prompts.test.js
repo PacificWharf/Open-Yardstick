@@ -104,7 +104,7 @@ describe('standard-1 prompt construction', () => {
         examination.metadata = {
             title: 'PRIVATE_TITLE',
             description: 'PRIVATE_DESCRIPTION',
-            level: 'PRIVATE_LEVEL',
+            level: 'postgraduate',
             language: 'en-US',
             author: 'PRIVATE_AUTHOR',
             references: [

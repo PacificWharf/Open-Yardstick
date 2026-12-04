@@ -139,14 +139,17 @@ stable after assignment. Six-character IDs are an authoring convention, not a fo
 The test identity, test version, and question key identify an item. Resource IDs follow the same
 convention.
 
-Metadata requires a title, description, and intended level. Optional language tags, author,
-structured references, and limitations describe the examination without entering model prompts.
-Optional categories assign question IDs to exclusive reporting groups; unknown or duplicate
-assignments are invalid, and unassigned questions are Uncategorized. Category counts are derived
-rather than authored. See the [metadata contract](docs/test-formats.md#metadata) for field shapes
-and validation. Run results include a collapsed category breakdown with live outcome counts.
-Questions can be displayed in ask order or grouped by category, with an outcome filter in either
-view.
+Metadata requires a title, description, and intended level: `elementary`, `secondary`,
+`undergraduate`, or `postgraduate`. Choose the examination's intended target level; describe
+specific grades or ranges in its title or description. Optional language tags, author, structured
+references, and limitations describe the examination without entering model prompts. Optional
+categories assign question IDs to exclusive reporting groups; unknown or duplicate assignments are
+invalid, and unassigned questions are Uncategorized. Category counts are derived rather than
+authored. See the [metadata contract](docs/test-formats.md#metadata) for field shapes and
+validation. Run results include a collapsed category breakdown with live outcome counts. Questions
+can be displayed in ask order or grouped by category, with an outcome filter in either view.
+
+Saved runs retain their original level labels; newly loaded exams must use the standardized values.
 
 Question inspection and comparisons provide a collapsed **Sources and licenses** entry when author
 or reference metadata is present. It displays the recorded author, source links, and complete
@@ -187,7 +190,7 @@ including parsing and validation rules, is documented in the
     "metadata": {
         "title": "General Aptitude",
         "description": "Original example questions for demonstrating the format.",
-        "level": "mixed"
+        "level": "elementary"
     },
     "instructions": "Answer each question exactly as instructed.",
     "scoring": {

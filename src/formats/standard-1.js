@@ -9,7 +9,7 @@ const isObject = (value) => value !== null && typeof value === 'object' && !Arra
 const pointer = (path, key) => `${path}/${String(key).replaceAll('~', '~0').replaceAll('/', '~1')}`
 
 // Validate definitions before administration or grading. Grading is exported by this handler above.
-export const validateStandard = (test) => {
+export const validateStandard = (test, { allowLegacyLevel = false } = {}) => {
     const errors = []
     const fail = (path, message) => errors.push({ path: path || '/', message })
     const object = (value, path, allowed) => {
@@ -62,9 +62,17 @@ export const validateStandard = (test) => {
             'categories'
         ])
     ) {
-        for (const key of ['title', 'description', 'level'])
+        for (const key of ['title', 'description'])
             string(test.metadata[key], `/metadata/${key}`, true)
         const { metadata } = test
+        if (allowLegacyLevel) string(metadata.level, '/metadata/level', true)
+        else if (
+            !['elementary', 'secondary', 'undergraduate', 'postgraduate'].includes(metadata.level)
+        )
+            fail(
+                '/metadata/level',
+                'Expected one of: elementary, secondary, undergraduate, postgraduate.'
+            )
         if (Object.hasOwn(metadata, 'language')) {
             string(metadata.language, '/metadata/language', true)
             if (typeof metadata.language === 'string') {

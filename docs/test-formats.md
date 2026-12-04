@@ -43,11 +43,11 @@ representation is defined in [administration contracts](administration.md).
 ### Structural validation
 
 An object means a non-null JSON object, not an array. Require nonempty strings for `id`, `version`,
-metadata `title`, `description`, and `level`, and each question's `question`. Nonempty means that
-JavaScript `trim()` leaves at least one character; validation does not rewrite the stored text.
-Versions are opaque strings, not required to follow semantic versioning. Require at least one
-question. Test `instructions` is a required string and may be empty. Question `instructions` is
-optional and may be empty. Missing optional collections mean no entries; explicit null is invalid.
+metadata `title` and `description`, and each question's `question`. Nonempty means that JavaScript
+`trim()` leaves at least one character; validation does not rewrite the stored text. Versions are
+opaque strings, not required to follow semantic versioning. Require at least one question. Test
+`instructions` is a required string and may be empty. Question `instructions` is optional and may be
+empty. Missing optional collections mean no entries; explicit null is invalid.
 
 Reject unknown properties in test, metadata, reference, category, question, answer, scoring, and
 resource objects. The tables and answer-type definitions enumerate their permitted fields. Never
@@ -65,16 +65,16 @@ Do not implement a second parser to recover textual property order. Invalid JSON
 Metadata describes the examination for authors and readers. It does not add model instructions or
 change grading. These are its only permitted fields:
 
-| Property      | Required | Type                       | Meaning                                                                       |
-| ------------- | -------- | -------------------------- | ----------------------------------------------------------------------------- |
-| `title`       | Yes      | nonempty string            | Examination display title                                                     |
-| `description` | Yes      | nonempty string            | Description of the examination                                                |
-| `level`       | Yes      | nonempty string            | Intended educational or proficiency level; not a calibrated equivalency claim |
-| `language`    | No       | string                     | Primary examination language tag, validated as described below                |
-| `author`      | No       | nonempty string            | Person, organization, or team credited with authorship                        |
-| `references`  | No       | array of reference objects | Supporting sources and attribution                                            |
-| `limitations` | No       | array of nonempty strings  | Limits on coverage, assessment method, or interpretation                      |
-| `categories`  | No       | array of category objects  | Exclusive question classifications for reporting                              |
+| Property      | Required | Type                       | Meaning                                                          |
+| ------------- | -------- | -------------------------- | ---------------------------------------------------------------- |
+| `title`       | Yes      | nonempty string            | Examination display title                                        |
+| `description` | Yes      | nonempty string            | Description of the examination                                   |
+| `level`       | Yes      | string enum                | Intended educational level; one of the four values defined below |
+| `language`    | No       | string                     | Primary examination language tag, validated as described below   |
+| `author`      | No       | nonempty string            | Person, organization, or team credited with authorship           |
+| `references`  | No       | array of reference objects | Supporting sources and attribution                               |
+| `limitations` | No       | array of nonempty strings  | Limits on coverage, assessment method, or interpretation         |
+| `categories`  | No       | array of category objects  | Exclusive question classifications for reporting                 |
 
 An absent optional field is unspecified. Explicit null is invalid. Empty arrays are allowed for
 references, limitations, and categories. Strings are preserved as authored; validation does not
@@ -82,6 +82,27 @@ rewrite them. Authorship is descriptive, not identity verification or proof of r
 Source attribution belongs in author and reference notes. There is no `source`, `answerPolicy`,
 `coverage`, or `questionGuide` metadata field. The question instructions and answer definitions
 express the actual answer requirements.
+
+`level` is required and must exactly match one of these lowercase values:
+
+| Value           | Intended scope                                                                                                                                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `elementary`    | Primary-school knowledge and skills: basic reading comprehension, arithmetic, and everyday concepts. Includes basic capability checks and examinations targeting a particular elementary grade.             |
+| `secondary`     | Middle- and high-school knowledge and skills, including introductory vocational or technical material. Questions may require algebra, broader subject knowledge, or applying concepts across several steps. |
+| `undergraduate` | College-level study that builds on secondary education, including disciplinary concepts, methods, and applications normally taught in an undergraduate degree.                                              |
+| `postgraduate`  | Advanced, specialized study that assumes undergraduate preparation, including deeper theoretical analysis, advanced professional applications, or research methods.                                         |
+
+Classify the examination by its intended target level. Including prerequisite questions does not
+change that target. Put a specific grade, grade range, or narrower audience in the title or
+description. There are no `foundational` or `mixed` levels. Free-form labels, alternate casing,
+surrounding whitespace, missing values, and non-string values are invalid.
+
+Level describes intended coverage, not a calibrated educational equivalency or a credential earned
+by a model's score. The Smoke Test and Grade 5 mathematics examination are `elementary`.
+
+Saved run inspection also accepts the previous nonempty-string level labels, preserving them as
+recorded. This exception applies only to reading historical evidence. Loading or preparing an
+examination for a new run, including repeating a saved run, requires one of the four current values.
 
 When supplied, `language` must be a Unicode BCP 47 locale identifier accepted by the supported
 Node.js runtime's `Intl.Locale`, with a primary language recognized by
@@ -545,7 +566,7 @@ This example illustrates the core format. It is not a calibrated examination or 
     "metadata": {
         "title": "Example Aptitude",
         "description": "Original demonstration questions for the general-purpose format.",
-        "level": "mixed"
+        "level": "elementary"
     },
     "instructions": "Answer each question exactly as instructed.",
     "scoring": {

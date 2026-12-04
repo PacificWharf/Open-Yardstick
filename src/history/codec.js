@@ -130,7 +130,7 @@ export const expandEvidence = (stored, storedSummary, runId) => {
     const evidence = structuredClone(stored)
     const { snapshot, plan, run, prompts, gradingDefaults, gradingProfiles, usageMappings } =
         evidence
-    const inspected = inspectExamination(snapshot.sourceText)
+    const inspected = inspectExamination(snapshot.sourceText, { allowLegacyLevel: true })
     assert.equal(inspected.valid, true)
     snapshot.definition = inspected.examination
     plan.questionSequence = run.questions.map(({ questionId }) => questionId)

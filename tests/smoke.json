@@ -5,7 +5,7 @@
     "metadata": {
         "title": "Smoke Test",
         "description": "Ten original, straightforward questions covering general knowledge, arithmetic, reading comprehension, and instruction following. Intended to verify basic model endpoint and examination administration behavior, not to establish a calibrated level of academic proficiency.",
-        "level": "basic",
+        "level": "elementary",
         "language": "en-US"
     },
     "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions.",

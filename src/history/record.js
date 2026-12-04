@@ -75,7 +75,7 @@ const validateExpandedRecord = (record) => {
     keys(snapshot, 'snapshotId id version formatVersion sourceText definition fingerprint source')
     assert.ok(isRunId(snapshot.snapshotId))
     text(snapshot.sourceText)
-    const inspected = inspectExamination(snapshot.sourceText)
+    const inspected = inspectExamination(snapshot.sourceText, { allowLegacyLevel: true })
     assert.equal(inspected.valid, true)
     assert.deepEqual(snapshot.definition, inspected.examination)
     for (const name of ['id', 'version', 'formatVersion'])

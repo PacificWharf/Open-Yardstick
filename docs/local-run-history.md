@@ -192,6 +192,12 @@ examination source and provider bodies as data only; restore references, prepare
 conditions, and the question-only phase summary. Expansion never changes a recorded grade, sends a
 request, or converts an inspection snapshot into a runnable preparation.
 
+Saved examination metadata may retain a legacy nonempty-string `level`. History loading accepts that
+original label without rewriting the source, fingerprint, or results; all other definition and
+evidence checks still apply. Newly loaded examinations and new run preparations require the four
+standardized levels. To repeat a run whose source uses an old label, select an updated examination
+or update and upload its definition first.
+
 Effective history status is `interrupted` when recovery is present; otherwise it is the saved
 execution status. Recovery does not mutate `evidence.run.status`. Diagnostic and redaction targets
 retain their existing meanings relative to the **expanded inspection snapshot**, not the compact

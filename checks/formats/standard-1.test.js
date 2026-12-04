@@ -6,7 +6,7 @@ const examination = () => ({
     formatVersion: 'standard-1',
     id: 'example',
     version: 'revision A',
-    metadata: { title: 'Example', description: 'Original validation fixture', level: 'basic' },
+    metadata: { title: 'Example', description: 'Original validation fixture', level: 'elementary' },
     instructions: '',
     scoring: { correct: 1, incorrect: -0.25, skip: 0 },
     questions: { q: { question: 'What is one?', answer: { type: 'integer', value: 1 } } }
@@ -27,6 +27,45 @@ const rejects = (name, change, path) =>
     })
 
 describe('standard-1 format validation', () => {
+    describe('Educational levels', () => {
+        for (const level of ['elementary', 'secondary', 'undergraduate', 'postgraduate']) {
+            test(`accepts and preserves ${level}`, () => {
+                const value = examination()
+                value.metadata.level = level
+                const before = structuredClone(value)
+                assert.deepEqual(validateStandard(value), [])
+                assert.deepEqual(value, before)
+            })
+        }
+        for (const level of [
+            'foundational',
+            'mixed',
+            'basic',
+            'US end of grade 5',
+            'Elementary',
+            ' elementary',
+            'elementary ',
+            '',
+            null,
+            1,
+            true,
+            [],
+            {},
+            undefined
+        ]) {
+            test(`rejects unsupported level ${JSON.stringify(level)}`, () => {
+                const value = examination()
+                value.metadata.level = level
+                assert.deepEqual(validateStandard(value), [
+                    {
+                        path: '/metadata/level',
+                        message:
+                            'Expected one of: elementary, secondary, undergraduate, postgraduate.'
+                    }
+                ])
+            })
+        }
+    })
     describe('Definition structure', () => {
         test('accepts a minimal definition without optional collections and preserves it', () => {
             const value = examination()

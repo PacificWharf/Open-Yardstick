@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createExaminationRun } from '../src/runner.js'
 import { prepareExamination } from '../src/preparation.js'
@@ -56,6 +57,45 @@ const fixtureResponse = (options, answer = 'SKIP') => {
     }
 }
 const encode = (snapshot) => createRecord(snapshot, policy, 0, application)
+
+test('saved runs retain legacy level labels without relaxing new-run validation', async () => {
+    const prepared = prepareExamination(source)
+    const handle = createExaminationRun(
+        { prepared, ...connection },
+        { request: async (options) => fixtureResponse(options, '1') }
+    )
+    const record = encode(await handle.start())
+    const withLevel = (level) => {
+        const changed = structuredClone(record)
+        const definition = JSON.parse(source)
+        definition.metadata.level = level
+        const { snapshot } = changed.evidence
+        snapshot.sourceText = JSON.stringify(definition)
+        snapshot.fingerprint.value = createHash('sha256').update(snapshot.sourceText).digest('hex')
+        return changed
+    }
+    for (const level of ['basic', 'US end of grade 5', 'mixed', '  Original authored level  ']) {
+        const saved = withLevel(level)
+        const before = structuredClone(saved)
+        assert.deepEqual(validateRecord(saved), before)
+        const expanded = expandRecord(saved)
+        assert.equal(expanded.evidence.snapshot.definition.metadata.level, level)
+        assert.equal(expanded.evidence.snapshot.sourceText, before.evidence.snapshot.sourceText)
+        assert.deepEqual(expanded.evidence.run, expandRecord(record).evidence.run)
+        assert.deepEqual(saved, before)
+        assert.throws(() => prepareExamination(saved.evidence.snapshot.sourceText))
+    }
+    for (const level of [undefined, null, '', ' \t ', 1, [], {}])
+        assert.throws(() => validateRecord(withLevel(level)))
+    const invalidQuestion = withLevel('basic')
+    const definition = JSON.parse(invalidQuestion.evidence.snapshot.sourceText)
+    delete definition.questions.A7C2F9.answer
+    invalidQuestion.evidence.snapshot.sourceText = JSON.stringify(definition)
+    invalidQuestion.evidence.snapshot.fingerprint.value = createHash('sha256')
+        .update(invalidQuestion.evidence.snapshot.sourceText)
+        .digest('hex')
+    assert.throws(() => validateRecord(invalidQuestion))
+})
 
 test('compact files reconstruct exact requests and all evidence in both conversation modes', async () => {
     for (const conversation of ['independent', 'shared']) {
