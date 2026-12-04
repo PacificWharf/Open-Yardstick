@@ -48,13 +48,17 @@ export const listExaminations = async () => {
                         : `${filename} (invalid examination)`,
                     description: result.valid
                         ? result.examination.metadata.description
-                        : 'Load this file to inspect its validation errors.'
+                        : 'Load this file to inspect its validation errors.',
+                    level: result.valid ? result.examination.metadata.level : null,
+                    questionCount: result.valid ? result.summary.questionCount : null
                 })
         } catch {
             entries.push({
                 filename,
                 title: `${filename} (unreadable)`,
-                description: 'This examination file could not be read.'
+                description: 'This examination file could not be read.',
+                level: null,
+                questionCount: null
             })
         }
     }

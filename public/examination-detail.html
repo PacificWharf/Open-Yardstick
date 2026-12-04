@@ -4,28 +4,103 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark" />
-        <title>Examination inspection · Open Yardstick</title>
+        <title>Examination &mdash; Open Yardstick</title>
         <link rel="stylesheet" href="/styles/app.css" />
         <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/examination-detail.js"></script>
     </head>
     <body>
         <main>
-            <section class="intro">
-                <p class="eyebrow" id="page-label">PAGE PREVIEW</p>
-                <h1 id="page-title">Examination inspection</h1>
-                <p class="lede" id="page-description">
-                    A dedicated place to review an examination before running it.
-                </p>
+            <div class="exam-detail-navigation">
+                <a class="exam-back-link" href="/examinations">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path d="m10 6-6 6 6 6M4 12h16" />
+                    </svg>
+                    <span>Examinations</span>
+                </a>
+                <a id="set-up-exam" hidden>Set up run</a>
+            </div>
+            <div id="exam-heading" class="exam-heading" hidden>
+                <h1 id="exam-title"></h1>
+                <button
+                    id="exam-actions-toggle"
+                    class="secondary run-actions-toggle"
+                    type="button"
+                    popovertarget="exam-actions-popover"
+                    aria-label="Exam actions"
+                    aria-expanded="false"
+                >
+                    &#8942;
+                </button>
+                <div id="exam-actions-popover" class="run-actions-popover" popover="auto">
+                    <a id="download-exam" hidden>Download JSON</a>
+                    <button id="delete-exam" type="button" class="secondary delete-action" hidden>
+                        Delete exam
+                    </button>
+                </div>
+            </div>
+            <section id="feedback" class="feedback" aria-live="polite" aria-atomic="true">
+                <p id="status">Loading examination&hellip;</p>
+                <ul id="errors" hidden></ul>
             </section>
-            <section class="route-panel">
-                <h2 id="panel-title">Not implemented yet</h2>
-                <p id="panel-description">
-                    This page will show a selected examination and its questions, resources, answer
-                    keys, and scoring. For now, inspection remains on the examinations page.
+            <section id="inspection" hidden aria-labelledby="exam-title">
+                <p id="exam-description" class="description"></p>
+                <p id="exam-identity" class="mono"></p>
+                <dl id="exam-facts" class="exam-facts"></dl>
+                <div class="metrics exam-metrics">
+                    <div><strong id="question-count"></strong><span>Questions</span></div>
+                    <div><strong id="all-correct"></strong><span>All-correct points</span></div>
+                    <div><strong id="resource-count"></strong><span>Reference resources</span></div>
+                </div>
+                <section class="exam-overview-section" aria-labelledby="exam-coverage-heading">
+                    <h2 id="exam-coverage-heading">Coverage</h2>
+                    <table class="exam-coverage">
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                <th scope="col">Questions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exam-categories"></tbody>
+                    </table>
+                </section>
+                <section class="exam-overview-section" aria-labelledby="exam-scoring-heading">
+                    <h2 id="exam-scoring-heading">Scoring</h2>
+                    <p class="muted">Default points per question</p>
+                    <dl id="exam-scoring" class="exam-scoring"></dl>
+                    <p id="exam-scoring-overrides" class="muted" hidden></p>
+                    <details id="exam-instructions" class="exam-rules" hidden>
+                        <summary>Examination instructions</summary>
+                        <p id="exam-rules" class="exam-text"></p>
+                    </details>
+                </section>
+                <section
+                    id="exam-limitations-section"
+                    class="exam-overview-section"
+                    hidden
+                    aria-labelledby="exam-limitations-heading"
+                >
+                    <h2 id="exam-limitations-heading">Limitations</h2>
+                    <ul id="exam-limitations" class="exam-limitations"></ul>
+                </section>
+                <div id="exam-attribution" class="exam-overview-section" hidden></div>
+                <div class="section-heading">
+                    <h2>Questions</h2>
+                    <span class="mono">INGESTED ORDER</span>
+                </div>
+                <p class="muted">
+                    Answer keys are available below for human review. No examination has been run.
                 </p>
-                <a class="route-link" href="/examinations">Browse examinations →</a>
+                <div id="questions"></div>
             </section>
-            <noscript><p>Enable JavaScript to use the examination interface.</p></noscript>
+
             <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
         </main>
     </body>

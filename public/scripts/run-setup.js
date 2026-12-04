@@ -2,6 +2,8 @@ import { select, element, api, feedback } from './run-ui.js'
 import { resetModels, restoreModel, updateEndpoint, chatEndpoint } from './model-connection.js'
 
 const repeatRunId = new URLSearchParams(location.search).get('repeat')
+const requestedExam = new URLSearchParams(location.search).get('exam')
+const requestedCustomExam = new URLSearchParams(location.search).get('custom')
 let repeatSource = null
 
 const connectionStorageKey = 'open-yardstick.last-connection.v1'
@@ -133,8 +135,13 @@ const load = async () => {
                 feedback('Choose a library examination or upload a file.')
                 return
             }
-            result = await api(`/api/examinations/${encodeURIComponent(filename)}`)
-            chosen = { filename }
+            const custom = select('library').selectedOptions[0]?.dataset.custom === 'true'
+            result = await api(
+                custom
+                    ? `/api/examinations/custom/${encodeURIComponent(filename)}`
+                    : `/api/examinations/${encodeURIComponent(filename)}`
+            )
+            chosen = custom ? { text: result.sourceText } : { filename }
         } else {
             const file = select('upload').files[0]
             if (!file) {
@@ -292,11 +299,34 @@ const initialize = async () => {
         select('repeat-note').textContent = 'Loading settings from the previous run…'
     }
     try {
-        const { examinations } = await api('/api/examinations')
-        for (const item of examinations) {
-            const option = element('option', item.title)
-            option.value = item.filename
-            select('library').append(option)
+        const { examinations, customExaminations = [] } = await api('/api/examinations')
+        for (const [label, entries, custom] of [
+            ['Custom Exams', customExaminations, true],
+            ['Bundled Exams', examinations, false]
+        ]) {
+            const group = element('optgroup')
+            group.label = label
+            for (const item of entries) {
+                const option = element('option', item.title)
+                option.value = custom ? item.key : item.filename
+                option.dataset.custom = String(custom)
+                group.append(option)
+            }
+            if (entries.length) select('library').append(group)
+        }
+        if (!repeatRunId && (requestedExam !== null || requestedCustomExam !== null)) {
+            const selected = [...select('library').options].find(
+                (option) =>
+                    option.value === (requestedCustomExam ?? requestedExam) &&
+                    option.dataset.custom === String(requestedCustomExam !== null)
+            )
+            if (!selected) {
+                select('library').selectedIndex = -1
+                throw new Error(
+                    'The selected examination is no longer available. Choose another examination.'
+                )
+            }
+            selected.selected = true
         }
     } catch {
         feedback(

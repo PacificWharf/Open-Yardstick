@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark" />
+        <title>Upload exam — Open Yardstick</title>
+        <link rel="stylesheet" href="/styles/app.css" />
+        <script type="module" src="/scripts/navigation.js"></script>
+        <script type="module" src="/scripts/examination-upload.js"></script>
+    </head>
+    <body>
+        <main>
+            <div class="exam-detail-navigation">
+                <a class="exam-back-link" href="/examinations">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path d="m10 6-6 6 6 6M4 12h16" />
+                    </svg>
+                    <span>Examinations</span>
+                </a>
+            </div>
+            <section class="intro">
+                <h1>Upload exam</h1>
+                <p class="lede">
+                    Choose a JSON exam file. Review the validation result before adding it.
+                </p>
+            </section>
+            <section id="exam-drop-zone" class="exam-drop-zone" aria-label="Exam file upload">
+                <p>Drag and drop a JSON file here</p>
+                <button id="choose-exam-file" type="button">Choose file</button>
+                <input id="exam-file" type="file" accept=".json,application/json" hidden />
+                <p class="muted">One UTF-8 JSON file, up to 5 MiB.</p>
+            </section>
+            <section id="feedback" class="feedback" role="status" aria-atomic="true" hidden>
+                <p id="status"></p>
+                <ul id="errors" hidden></ul>
+            </section>
+            <section
+                id="upload-review"
+                class="route-panel upload-review"
+                aria-labelledby="upload-title"
+                hidden
+            >
+                <h2 id="upload-title" tabindex="-1"></h2>
+                <p id="upload-description"></p>
+                <dl class="exam-facts">
+                    <div>
+                        <dt>Level</dt>
+                        <dd id="upload-level"></dd>
+                    </div>
+                    <div>
+                        <dt>Questions</dt>
+                        <dd id="upload-questions"></dd>
+                    </div>
+                </dl>
+                <button id="confirm-exam-upload" type="button">Add exam</button>
+                <a id="uploaded-exam-link" class="route-link" hidden>View exam</a>
+            </section>
+            <noscript><p>Enable JavaScript to validate and upload an exam.</p></noscript>
+            <footer><span>OPEN YARDSTICK</span><span>Competence is not proprietary.</span></footer>
+        </main>
+    </body>
+</html>

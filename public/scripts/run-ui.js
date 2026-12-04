@@ -1,4 +1,11 @@
 export const select = (id) => document.getElementById(id)
+export const levelLabel = (level) =>
+    ({
+        elementary: 'Elementary',
+        secondary: 'Secondary',
+        undergraduate: 'Undergraduate',
+        postgraduate: 'Postgraduate'
+    })[level] ?? 'Unavailable'
 export const element = (tag, text, className) => {
     const node = document.createElement(tag)
     if (text !== undefined) node.textContent = text

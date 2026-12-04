@@ -3,6 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { inspectExamination } from './examinations.js'
 import { listExaminations, loadExamination } from './library.js'
 import { runRoutes } from './run-routes.js'
+import {
+    listCustomExaminations,
+    loadCustomExamination,
+    saveCustomExamination,
+    deleteCustomExamination
+} from './custom-examinations.js'
 
 export const MAX_EXAMINATION_BYTES = 5 * 1024 * 1024
 export const app = express()
@@ -16,9 +22,110 @@ app.use((_request, response, next) => {
     )
     next()
 })
-app.get('/api/examinations', async (_request, response) => {
-    response.json({ examinations: await listExaminations() })
+app.use('/api/examinations', (request, response, next) => {
+    const allowed = [
+        'localhost',
+        '127.0.0.1',
+        '[::1]',
+        request.socket.localAddress?.replace('::ffff:', ''),
+        process.env.HOST,
+        ...(process.env.ALLOWED_HOSTS ?? '').split(',').map((host) => host.trim().toLowerCase())
+    ]
+    if (!allowed.includes(request.hostname.toLowerCase())) {
+        response
+            .status(403)
+            .json({ error: 'Examination access requires the local application address.' })
+        return
+    }
+    next()
 })
+app.get('/api/examinations', async (_request, response) => {
+    const examinations = await listExaminations()
+    try {
+        response.json({ examinations, customExaminations: await listCustomExaminations() })
+    } catch {
+        response.json({
+            examinations,
+            customExaminations: [],
+            customError:
+                'Custom exams could not be read. Check the custom examination directory and try again.'
+        })
+    }
+})
+app.get('/api/examinations/custom/:key', async (request, response) => {
+    const result = await loadCustomExamination(request.params.key)
+    if (!result) {
+        response.status(404).json({
+            valid: false,
+            errors: [{ path: '/', message: 'Custom examination not found.' }]
+        })
+        return
+    }
+    response.status(result.valid ? 200 : 422).json(result)
+})
+const requireCustomExamMutation = (request, response, next) => {
+    const origin = request.get('origin')
+    if (
+        request.get('X-Open-Yardstick') !== '1' ||
+        (origin && origin !== `${request.protocol}://${request.get('host')}`)
+    ) {
+        response.status(403).json({ error: 'Use the local application to change custom exams.' })
+        return
+    }
+    next()
+}
+app.post(
+    '/api/examinations/custom/:key/delete',
+    requireCustomExamMutation,
+    async (request, response) => {
+        try {
+            if (!(await deleteCustomExamination(request.params.key))) {
+                response.status(404).json({ error: 'Custom examination not found.' })
+                return
+            }
+            response.json({ deleted: true })
+        } catch {
+            response.status(503).json({
+                error: 'The custom exam could not be deleted. Check directory permissions and try again.'
+            })
+        }
+    }
+)
+app.post(
+    '/api/examinations/custom',
+    requireCustomExamMutation,
+    express.raw({ type: 'application/json', limit: MAX_EXAMINATION_BYTES, inflate: false }),
+    async (request, response) => {
+        if (!Buffer.isBuffer(request.body)) {
+            response.status(415).json({
+                valid: false,
+                errors: [{ path: '/', message: 'Send an application/json request body.' }]
+            })
+            return
+        }
+        let sourceText
+        try {
+            sourceText = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+                request.body
+            )
+        } catch {
+            response.status(400).json({
+                valid: false,
+                errors: [{ path: '/', message: 'File must contain valid UTF-8 text.' }]
+            })
+            return
+        }
+        try {
+            const result = await saveCustomExamination(sourceText)
+            const successStatus = result.added ? 201 : 200
+            response.status(result.valid ? successStatus : 422).json(result)
+        } catch {
+            response.status(503).json({
+                error: 'The custom exam could not be saved. Check available disk space and directory permissions, then try again.'
+            })
+        }
+    }
+)
 app.get('/api/examinations/:filename', async (request, response) => {
     const result = await loadExamination(request.params.filename)
     if (!result) {
@@ -64,7 +171,10 @@ app.use('/api/runs', runRoutes)
 const pages = [
     ['/', 'home.html'],
     ['/examinations', 'examination-library.html'],
-    ['/examinations/:examinationId', 'examination-detail.html'],
+    ['/examinations/upload', 'examination-upload.html'],
+    ['/examinations/create', 'examination-create.html'],
+    ['/examinations/custom/:key', 'examination-detail.html'],
+    ['/examinations/:filename', 'examination-detail.html'],
     ['/runs/new', 'run-setup.html'],
     ['/runs/:runId', 'run-progress.html'],
     ['/batches/:batchId', 'run-progress.html'],

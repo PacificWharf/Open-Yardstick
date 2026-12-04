@@ -255,12 +255,254 @@ input::file-selector-button {
     color: var(--signal);
     font-size: 11px;
 }
-#exam-title {
-    margin-top: 20px;
-}
 .description {
     color: var(--muted);
     max-width: 800px;
+}
+.exam-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 20px 32px;
+    margin: 28px 0;
+}
+.exam-facts dt,
+.exam-scoring dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+.exam-facts dd,
+.exam-scoring dd {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+.exam-overview-section {
+    margin: 32px 0;
+}
+.exam-overview-section h2 {
+    margin-bottom: 14px;
+}
+.exam-coverage {
+    width: 100%;
+    border-collapse: collapse;
+}
+.exam-coverage th,
+.exam-coverage td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.exam-coverage thead {
+    color: var(--muted);
+    background: #152831;
+    font-size: 13px;
+}
+.exam-coverage thead th:last-child,
+.exam-coverage td {
+    width: 1%;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    text-align: right;
+}
+.exam-coverage p {
+    font-size: 14px;
+    font-weight: normal;
+    margin: 6px 0 0;
+}
+.exam-scoring {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.exam-scoring > div {
+    padding: 18px 8px;
+}
+.exam-scoring > div + div {
+    border-left: 1px solid var(--line);
+}
+.exam-scoring dd {
+    font-size: 24px;
+}
+.exam-metrics > div {
+    text-align: center;
+}
+.exam-text,
+.exam-limitations li {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+}
+.exam-limitations {
+    padding-left: 22px;
+}
+.exam-limitations li + li {
+    margin-top: 12px;
+}
+.examination-library-heading,
+.exam-detail-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.examination-library-heading h1 {
+    margin: 0;
+}
+.intro.examination-library-intro {
+    display: grid;
+    gap: 16px;
+    padding: 28px 0 0;
+    max-width: none;
+}
+.examination-library-heading,
+.examination-level-filter {
+    width: 100%;
+}
+.examination-level-filter select {
+    width: 100%;
+}
+.exam-detail-navigation {
+    margin: 28px 0;
+    color: var(--signal);
+}
+.exam-detail-navigation a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.exam-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 28px 0 20px;
+}
+.exam-heading h1 {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.exam-heading > button {
+    flex-shrink: 0;
+}
+.exam-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+.exam-back-link svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+.exam-library-section {
+    margin: 24px 0;
+}
+.custom-exam-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+}
+.custom-exam-actions ~ .exam-library-cards:not(:empty) {
+    margin-top: 16px;
+}
+.exam-action {
+    display: inline-block;
+    padding: 14px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: #151a1b;
+    font-weight: 650;
+}
+.exam-action:hover {
+    background: #d8a462;
+}
+.exam-action.secondary {
+    background: #152831;
+    border-color: var(--line);
+    color: #edf2f1;
+}
+.exam-action.secondary:hover {
+    border-color: var(--signal);
+}
+.exam-drop-zone {
+    border: 2px dashed var(--line);
+    border-radius: 18px;
+    padding: 32px 20px;
+    text-align: center;
+    background: #0e1a2170;
+}
+.exam-drop-zone button {
+    margin: 16px auto;
+}
+.exam-drop-zone.drag-over {
+    border-color: var(--signal);
+    background: #152831;
+}
+.upload-review {
+    margin-top: 24px;
+    overflow-wrap: anywhere;
+}
+.exam-library-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 18px;
+}
+.exam-library-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #0e1a2170;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    transition:
+        border-color 160ms ease,
+        background 160ms ease;
+}
+.exam-library-card:hover,
+.exam-library-card:focus-visible {
+    border-color: var(--signal);
+    background: #152831;
+}
+.exam-library-card h3 {
+    margin: 0 0 12px;
+    padding: 24px 24px 0;
+    font-size: 1.2rem;
+}
+.exam-library-card p {
+    color: var(--muted);
+    margin: 0;
+    padding: 0 24px;
+    flex-grow: 1;
+}
+.exam-card-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 22px 0 0;
+    border-top: 1px solid var(--line);
+}
+.exam-card-facts > div {
+    padding: 16px 24px;
+}
+.exam-card-facts > div + div {
+    border-left: 1px solid var(--line);
+}
+.exam-card-facts dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+.exam-card-facts dd {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+.exam-card-facts > div:last-child {
+    text-align: right;
+    white-space: nowrap;
 }
 .mono {
     color: var(--muted);
@@ -1270,7 +1512,8 @@ button.delete-action {
     color: #efb2a6;
     border-color: transparent;
 }
-.delete-run-dialog {
+.delete-run-dialog,
+.delete-exam-dialog {
     width: min(440px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     overflow: auto;
@@ -1281,13 +1524,16 @@ button.delete-action {
     border-radius: 16px;
     overflow-wrap: anywhere;
 }
-.delete-run-dialog::backdrop {
+.delete-run-dialog::backdrop,
+.delete-exam-dialog::backdrop {
     background: #0009;
 }
-.delete-run-dialog h2 {
+.delete-run-dialog h2,
+.delete-exam-dialog h2 {
     margin-top: 0;
 }
-.delete-run-dialog .actions {
+.delete-run-dialog .actions,
+.delete-exam-dialog .actions {
     justify-content: flex-end;
 }
 .delete-run-name {
@@ -1547,6 +1793,34 @@ button.delete-confirm {
 
 @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
     @media (prefers-reduced-motion: no-preference) {
+        .exam-library-cards > .exam-library-card {
+            interpolate-size: allow-keywords;
+            height: auto;
+            opacity: 1;
+            transform: translateY(0);
+            transition:
+                height 220ms ease-in-out,
+                opacity 220ms ease-in-out,
+                transform 220ms ease-in-out,
+                border-width 220ms ease-in-out,
+                border-color 160ms ease,
+                background 160ms ease,
+                display 220ms allow-discrete;
+        }
+        .exam-library-cards > .exam-library-card[hidden] {
+            height: 0;
+            opacity: 0;
+            transform: translateY(-8px);
+            border-width: 0;
+        }
+        @starting-style {
+            .exam-library-cards > .exam-library-card:not([hidden]) {
+                height: 0;
+                opacity: 0;
+                transform: translateY(-8px);
+                border-width: 0;
+            }
+        }
         .history-list > .history-run {
             interpolate-size: allow-keywords;
             height: auto;

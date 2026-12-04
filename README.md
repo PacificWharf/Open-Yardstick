@@ -151,9 +151,27 @@ can be displayed in ask order or grouped by category, with an outcome filter in 
 
 Saved runs retain their original level labels; newly loaded exams must use the standardized values.
 
-Question inspection and comparisons provide a collapsed **Sources and licenses** entry when author
-or reference metadata is present. It displays the recorded author, source links, and complete
-reference notes, including any license and adaptation notices. Run results keep these credits in
+The examination library lists Custom Exams first, followed by Bundled Exams, with titles and
+descriptions from their JSON metadata, with a divided footer showing level and calculated question
+count. Each exam's inspection page has an actions menu beside its title with **Download JSON**,
+downloading the original loaded source text, including metadata, references, questions, and answer
+keys. This works for both bundled and saved custom exams. A level selector below the page heading
+filters both groups, defaulting to All levels. Cards fade and slide when filtered, with immediate
+visibility changes for reduced-motion settings or browsers without the required animation support.
+Each card opens a dedicated inspection page. Custom Exams remains visible even when empty, with
+**Create** and **Upload** links beneath its heading. Create opens a placeholder for a future exam
+editor. Upload opens a dedicated page for drag-and-drop or file selection, validation, and an
+explicit **Add exam** confirmation before saving locally; invalid files never enter the library. The
+examination inspector builds an overview directly from the loaded JSON: title, description, version,
+level, language (unspecified when absent), optional author, category counts, scoring, and optional
+limitations. Category counts include any Uncategorized remainder. The scoring overview shows default
+point values and identifies questions with different scoring; all-correct points include those
+overrides. Instructions and question inspection remain available below the overview. There is no
+separately maintained examination overview document required by the application.
+
+Question inspection and comparisons provide a collapsed **Sources and licenses** entry for source
+references, including complete license and adaptation notes. Inspection shows the author in its
+overview; comparison includes it in the credits when present. Run results keep these credits in
 **Run configuration**, without a separate credits section. Saved-run views use their recorded
 examination metadata; credits are not added to model requests or pages that only list examinations
 or runs.
@@ -519,12 +537,12 @@ server only when requested; examination requests begin only after **Start run**.
 3. Use `npm start` or `npm run dev` (Node watch mode).
 4. The listener defaults to `127.0.0.1:3636`, with explicit `HOST` and `PORT` environment overrides.
    See [administration](docs/administration.md). When using a private reverse proxy, set
-   `ALLOWED_HOSTS` to its comma-separated hostnames (without schemes or ports) to permit run API
-   access through those names. This does not change the listener address; run-control requests still
-   require the matching browser origin.
-5. Open `http://127.0.0.1:3636`, then choose **Examinations**. Load the smoke examination or choose
-   a local JSON file.
-6. Inspect validation errors or the complete question list, resources, answer keys, and scoring.
+   `ALLOWED_HOSTS` to its comma-separated hostnames (without schemes or ports) to permit run and
+   examination API access through those names. This does not change the listener address;
+   run-control requests still require the matching browser origin.
+5. Open **Examinations** and choose an exam card to inspect it on its own page, or use **Upload**
+   under Custom Exams to validate a JSON file and confirm **Add exam**.
+6. Inspect the overview, questions, resources, answer keys, and scoring.
 
 ### Set up and run an examination
 
@@ -589,56 +607,86 @@ export.
 
 ### Browser routes
 
-| Route                              | Purpose                           | Current state                                                |
-| ---------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| `/`                                | Home and workspace navigation     | Available                                                    |
-| `/examinations`                    | Examination library and upload    | Directory discovery, upload, validation, and inspection      |
-| `/examinations/:examinationId`     | Individual examination inspection | Placeholder; inspection currently remains on the loader page |
-| `/runs/new`                        | Run configuration                 | Discovery, selection, and review                             |
-| `/runs/:runId`                     | Run progress                      | Start, cancel, and inspect evidence                          |
-| `/batches/:batchId`                | Repeated-run progress             | Review, start, cancel, and follow sequential repeats         |
-| `/results`                         | Run history                       | Live and saved runs, including interrupted checkpoints       |
-| `/results/compare`                 | Comparison selection              | Choose settled runs without changing Run history             |
-| `/results/compare?run=...&run=...` | Saved run comparison              | Multiple settled runs, category groups, outcome patterns     |
-| `/results/:resultId`               | Individual result inspection      | Placeholder                                                  |
+| Route                              | Purpose                        | Current state                                               |
+| ---------------------------------- | ------------------------------ | ----------------------------------------------------------- |
+| `/`                                | Home and workspace navigation  | Available                                                   |
+| `/examinations`                    | Examination library and upload | Custom and bundled exam cards, validation, and local saving |
+| `/examinations/upload`             | Upload and validate an exam    | File picker, drop zone, and confirmation before saving      |
+| `/examinations/create`             | Create or edit an exam         | Editor placeholder only                                     |
+| `/examinations/:filename`          | Bundled examination inspection | Metadata overview, questions, and setup link                |
+| `/examinations/custom/:key`        | Custom examination inspection  | Saved upload overview, questions, and setup link            |
+| `/runs/new`                        | Run configuration              | Discovery, selection, and review                            |
+| `/runs/:runId`                     | Run progress                   | Start, cancel, and inspect evidence                         |
+| `/batches/:batchId`                | Repeated-run progress          | Review, start, cancel, and follow sequential repeats        |
+| `/results`                         | Run history                    | Live and saved runs, including interrupted checkpoints      |
+| `/results/compare`                 | Comparison selection           | Choose settled runs without changing Run history            |
+| `/results/compare?run=...&run=...` | Saved run comparison           | Multiple settled runs, category groups, outcome patterns    |
+| `/results/:resultId`               | Individual result inspection   | Placeholder                                                 |
 
 These are ordinary browser routes supporting direct navigation and refresh. Placeholder routes do
 not execute any examination. Each route serves a named HTML file in `public/`: `home.html`,
-`examination-library.html`, `examination-detail.html`, `run-setup.html`, `run-progress.html`,
-`results.html`, `run-comparison.html`, or `result.html`. All pages load `scripts/navigation.js`,
-which builds the shared logo, title, and navigation in one place, and share `styles/app.css`. The
-examination loader alone loads `scripts/app.js`.
+`examination-library.html`, `examination-detail.html`, `examination-upload.html`,
+`examination-create.html`, `run-setup.html`, `run-progress.html`, `results.html`,
+`run-comparison.html`, or `result.html`. All pages load `scripts/navigation.js`, which builds the
+shared logo, title, and navigation in one place, and share `styles/app.css`. The examination library
+loads `scripts/app.js`; its dedicated inspection page loads `scripts/examination-detail.js`. Upload
+uses `scripts/examination-upload.js`; Create has no editor logic yet.
 
-The individual examination and saved-result placeholder routes do not resolve their identifiers. Run
-IDs resolve to live runs or validated local history, and `/runs/:runId` remains the inspection route
-after a run finishes or the server restarts. `/results` includes unreadable-file warnings; saved
-records never offer Start or Resume.
+The saved-result placeholder route does not resolve its identifier. Examination pages resolve exact
+bundled filenames or custom storage keys. Run IDs resolve to live runs or validated local history,
+and `/runs/:runId` remains the inspection route after a run finishes or the server restarts.
+`/results` includes unreadable-file warnings; saved records never offer Start or Resume.
 
 The library discovers regular `.json` files directly inside `tests/`, sorted by filename. It does
 not recurse into subdirectories or list symbolic links. Add a file and reload the page to discover
 it without changing code or restarting the server. Filenames identify library entries; authored
-examination IDs and versions remain unchanged. The selector displays metadata titles, with the
-selected description visible beneath it for desktop, touch, and keyboard users. Invalid or
-unreadable files remain listed with a filename fallback and an explanatory label. Loading always
-validates the current file again and displays any errors.
+examination IDs and versions remain unchanged. Library cards display metadata titles and
+descriptions and link to `/examinations/:filename`. Invalid or unreadable files remain listed with a
+filename fallback and an explanatory label. Loading always validates the current file again and
+displays any errors.
 
-`GET /api/examinations` lists objects containing `filename`, `title`, and `description`.
-`GET /api/examinations/:filename` loads an exact listed filename (URL-encoded), returning the
-inspection result and decoded `sourceText` used to prepare the original examination snapshot;
-`POST /api/examinations/validate` validates an upload. Both loading paths use the same examination
-validator. Missing library entries return 404; invalid definitions return 422. Arbitrary paths are
-not accepted by the library endpoint.
+`GET /api/examinations` returns `examinations` containing bundled `filename`, `title`, and
+`description`, plus `customExaminations` containing `key`, `title`, `description`, and `addedAt`.
+Both lists include `level` and derived `questionCount`, null for invalid or unreadable entries.
+Custom entries appear newest first. If the custom directory cannot be read, `customError` explains
+the failure while the bundled list remains available. `GET /api/examinations/:filename` loads an
+exact listed filename (URL-encoded), returning the inspection result and decoded `sourceText` used
+to prepare the original examination snapshot; `POST /api/examinations/validate` validates an upload.
+Both loading paths use the same examination validator. Missing library entries return 404; invalid
+definitions return 422. Arbitrary paths are not accepted by the library endpoint.
 
 Uploads must be UTF-8 JSON without a byte-order mark and are limited to 5 MiB per request. This is
-an application upload limit, not a `standard-1` format restriction. Upload inspection stays in
-memory; when used in a run, its exact source is included in saved/downloaded evidence. All interface
-assets are local, with system font fallbacks and no external font or analytics requests. JSON
-parsing uses the documented last-member-wins behavior.
+an application upload limit, not a `standard-1` format restriction. The upload page sends the file
+to `/api/examinations/validate` first without saving it. After validation, **Add exam** posts that
+same file to `/api/examinations/custom`, revalidates it, and saves its exact source in an
+`examinations` directory beside the run-history directory, outside the repository.
+`YARDSTICK_EXAMS_DIR` may override this with an absolute local path. Only complete files enter the
+library; a save failure reports an error. Identical source bytes reuse the existing entry; changed
+uploads get separate entries and never overwrite bundled exams or earlier uploads, even if their
+authored IDs and versions match. Custom entries survive server restarts and are shared by browsers
+using this application server.
+
+Custom exam inspection pages also offer **Delete exam** in that menu, with a confirmation dialog.
+Confirmation posts to `/api/examinations/custom/:key/delete` and removes only that saved custom JSON
+file, then returns to the library. Saved runs retain their recorded exam source, and downloaded
+copies are unaffected. Bundled exams have no delete action or deletion endpoint. Missing custom keys
+return 404; filesystem deletion failures return 503 and the dialog allows retry. Invalid custom
+definitions can also be removed from their inspection page.
+
+Custom inspection uses `/examinations/custom/:key` and `GET /api/examinations/custom/:key`. Storage
+keys are SHA-256 hashes of source text, separate from authored exam IDs. **Set up run** on either
+inspection page prefills that examination; setup also groups custom and bundled entries in its
+selector. It does not load models or start a run. Direct uploads in Run setup still validate in
+memory without adding library entries. When used in a run, the exact source is included in
+saved/downloaded evidence. Examination API access uses the local/allowed hosts; adding or deleting
+custom exams also requires the application request header and a matching Origin when present. All
+interface assets are local, with system font fallbacks and no external font or analytics requests.
+JSON parsing uses the documented last-member-wins behavior.
 
 To verify examination inspection manually, load the smoke examination and confirm **10 questions**,
 **11 all-correct points**, and **2 resources**. Expand a resource and answer key. Upload a copy with
 a duplicate choice, missing resource reference, or unsupported format identifier: it should show a
-specific validation error and no loaded examination. Load the original again to confirm recovery.
+specific validation error and no new custom entry. The library should remain usable after failure.
 Also try malformed JSON. No model requests are involved in these checks.
 
 The library includes `tests/smoke.json` for harness checks and

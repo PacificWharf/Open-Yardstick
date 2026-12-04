@@ -52,8 +52,9 @@ credential handling, plus the prepared smoke flow with supplied replies. This is
 verification; application Express routes remain manually checked.
 
 Browser JavaScript, Express routes, server startup, and filesystem library discovery remain outside
-the automated coverage scope and are checked manually. Verify the complete loading, administration,
-and result-inspection flows before relying on model comparisons.
+the automated coverage scope and are checked manually, including custom examination storage. Verify
+the complete loading, administration, and result-inspection flows before relying on model
+comparisons.
 
 Runner checks cover pending/running/terminal states, isolated histories, scoring, failed and
 cancelled partial results, and cancellation winning against late responses or pending grades. All
@@ -313,16 +314,80 @@ modules reuse the existing preparation, adapter, runner, and grading contracts.
   those modules' functions or replace behavioral checks. It runs as an ordinary discovered test
   file; it does not need to run before the other files.
 
-## Adding checks
-
 For source attribution, inspect an examination with author and reference metadata, then open a run
 and comparison of that examination. Inspection and comparison should offer one collapsed **Sources
-and licenses** entry with complete reference notes and source links. Run results should include
-author and references only in Run configuration, without a separate credits section. Confirm
-keyboard expansion, readable mobile wrapping, no entry when both fields are absent, and no credits
-on history or comparison selection. Saved runs must use their recorded metadata rather than the
-current library file. Reference text must display literally, and unsafe URL schemes must not become
-links.
+and licenses** entry with complete reference notes and source links. Inspection puts the author in
+the overview and hides the credits entry when there are no references; comparison may show author
+credits alone. Run results should include author and references only in Run configuration, without a
+separate credits section. Confirm keyboard expansion, readable mobile wrapping, no entry when both
+fields are absent, and no credits on history or comparison selection. Saved runs must use their
+recorded metadata rather than the current library file. Reference text must display literally, and
+unsafe URL schemes must not become links.
+
+For the examination overview, load the smoke and mathematics exams and an upload with optional
+metadata absent. Verify title, description, version, level, language, and author against the loaded
+JSON. Level labels must be Elementary, Secondary, Undergraduate, or Postgraduate on both library
+cards and examination details. Uploads with missing or unsupported levels must fail validation and
+must not be saved. Missing language must say Unspecified. Absent author, limitations, or references
+and empty instructions must not leave empty sections or stale content from the previous exam. Check
+category descriptions, derived membership counts, and the Uncategorized remainder (all 10 questions
+for smoke; six categories totaling 100 for mathematics). Smoke should show 11 all-correct points,
+default scoring of 1 / -0.25 / 0, and its one question with different scoring. Questions must retain
+their effective scoring, resources, choices, and answer-key inspection. Check multiline and
+HTML-like metadata as literal text, long names on mobile, and keyboard access to instructions and
+sources.
+
+For the library/detail split, confirm `/examinations` shows metadata cards, Custom Exams above
+Bundled Exams, and no inline question inspector. Open bundled and custom cards, refresh their detail
+URLs, go Back, and use Set up run to preselect the exact source without contacting a model. Check
+keyboard card/button access, mobile wrapping, an empty library, missing files, invalid bundled
+files, and literal HTML-like metadata. The setup selector must offer both groups and retain
+repeat-run behavior. A missing requested exam must not silently select a different one.
+
+Download JSON from both a bundled and a saved custom exam's inspection page. Compare the downloaded
+UTF-8 text with the loaded source, including formatting, metadata, references, and answer keys. The
+filename should be the bundled filename or the custom exam ID with a `.json` extension and unsafe
+filename characters replaced. Missing or invalid exams must not offer a download link. The title's
+three-dot menu contains Download JSON and, for custom exams, Delete exam. Back to Examinations and
+Set up run remain in the navigation row. Check mobile wrapping, keyboard activation, Escape/outside
+dismissal, and focus returning to the menu toggle after cancelling deletion.
+
+Check the level selector against custom and bundled exams: All levels restores every card, each
+level shows only exact matches, and empty matches show a message. Invalid entries remain visible
+under All levels. Change filters rapidly and verify fade/slide transitions, keyboard focus and
+hidden-card tab exclusion, and immediate filtering with reduced motion. Custom Exams and its Create
+and Upload links must remain visible when empty or filtered to no matches. An empty custom library
+must not show a redundant empty-state message; a populated library filtered to no matches still
+shows its filter notice.
+
+Open `/examinations/upload` directly and refresh it. Check file selection and drag-and-drop, single
+file and size rejection, invalid JSON/UTF-8/definitions, and network errors. Validation must not
+save a file; only Add exam may do so. Replacing a selection must clear its confirmation immediately,
+and late validation responses must not restore stale files. Confirm duplicate clicks/drops cannot
+replace or resubmit an in-progress save, save failures permit retry, and duplicates link to the
+existing exam. Verify literal metadata rendering, keyboard file selection, and mobile layout. Open
+`/examinations/create` directly and refresh: it must clearly be an editor placeholder, with no
+creation or editing actions that pretend to work.
+
+Use an isolated temporary `YARDSTICK_EXAMS_DIR` to check custom uploads: valid UTF-8 JSON saves
+exact source bytes, identical uploads reuse one entry, different source bytes remain separate even
+with matching exam IDs, and a fresh server process can read them. Invalid JSON, invalid definitions,
+a BOM, invalid UTF-8, unsupported content types, and files exceeding 5 MiB must not add entries.
+Verify failed saves, unreadable custom storage, invalid custom files, temporary-file exclusion, and
+unknown or path-like keys. Missing application headers, foreign origins, and unapproved hosts must
+not add files; unapproved hosts must not read custom metadata. Confirm bundled exams remain
+available when custom storage fails. Do not run these storage-failure checks against the real exam
+directory.
+
+In isolated custom storage, verify Delete exam appears only for custom entries, including invalid
+definitions. Cancel and Escape must leave files intact; confirmation removes only the selected
+custom file and returns to the library. Check duplicate clicks, missing files, permission failures,
+error display and retry, and keyboard focus. Bundled deletion URLs, malformed/path-like keys,
+directories, and symbolic links must not delete files. Missing application headers, foreign origins,
+and unapproved hosts must be rejected. Saved-run files and downloaded evidence must remain unchanged
+and readable after deleting their source custom exam. Never use real user exams for deletion checks.
+
+## Adding checks
 
 Use files named `*.test.js` and mirror the relevant source responsibility. Put checks for a new
 format in `formats/` and name its top-level group with the exact format identifier. Keep grading
