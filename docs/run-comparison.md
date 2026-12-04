@@ -137,8 +137,10 @@ Provide a question-pattern selector:
 - **All questions.**
 - **Always correct:** at least two graded outcomes and every graded outcome is correct. Not-included
   and ungraded cells are excluded; a skipped outcome does not qualify as correct.
-- **Mixed outcomes:** at least two different graded outcomes across runs. Missing/ungraded cells
-  alone do not make a question mixed.
+- **Any incorrect:** at least one selected run has a recorded incorrect outcome. This includes
+  questions that every graded run answered incorrectly and questions with only one graded outcome
+  when that outcome is incorrect. Skipped, not-included, and ungraded cells do not count as
+  incorrect.
 - **Always incorrect:** at least two graded outcomes and every graded outcome is incorrect.
   Not-included and ungraded cells are excluded.
 
@@ -152,13 +154,19 @@ button for keyboard activation with Enter or Space and reports its expanded stat
 does not toggle its parent row when interacted with. Details slide and fade open or closed over 240
 milliseconds, with immediate transitions for reduced-motion preferences. Closing immediately makes
 detail controls inert and hides them from assistive technology. Filtering preserves each row's open
-state without waiting on animation timers. Expanded details contain only the question wording,
-question-specific instructions when present, an inline `Correct answer: ...` line (or
-`Accepted pattern: ...` for pattern rules), and one `Run N: ...` response line. Omitted questions
-and missing/empty responses leave that response line blank; the grid shows no-result cells as blank.
-Color response text to match its outcome symbol: green for correct, yellow for incorrect, blue for
-skipped, and muted gray for ungraded. Keep the run labels neutral. Preserve response whitespace and
-wrap long or multiline replies.
+state without waiting on animation timers. Expanded details start with numbered reference links when
+the question uses shared resources. Each link opens its recorded text in a reusable modal, with
+preserved paragraph/poetry line breaks, a visible Close button, and Escape dismissal. The modal and
+backdrop fade in and out over 180 milliseconds, or appear and close immediately with reduced motion
+enabled. Closing returns focus to the link. Multiple references retain their question-defined order;
+questions without resources have no reference links. Passages are not repeated inline in each
+question. The same reference presentation is used in single-run review. Other details contain the
+question wording, question-specific instructions when present, an inline `Correct answer: ...` line
+(or `Accepted pattern: ...` for pattern rules), and one `Run N: ...` response line. Omitted
+questions and missing/empty responses leave that response line blank; the grid shows no-result cells
+as blank. Color response text to match its outcome symbol: green for correct, yellow for incorrect,
+blue for skipped, and muted gray for ungraded. Keep the run labels neutral. Preserve response
+whitespace and wrap long or multiline replies.
 
 For multiple-choice questions, list options once in the examination's original order with explicit
 labels A, B, ..., Z, AA, and so on. These are reference labels, not a claim about any run's

@@ -133,21 +133,37 @@ do not add them to the core coverage denominator.
   scrolling, and accessible column/row headers. Verify blank omitted/ungraded cells labeled No
   result, no Ungraded legend or marker, and no Incorrect / graded column. Check every pattern
   filter, empty states, preserved expansion, and full run scores with their own denominators.
-  Expanded details show only question, instructions, inline accepted answer/pattern, and one
-  response line per run. For choices, check authored option order and resolve each graded letter
+  Expanded details show reference links, question, instructions, inline accepted answer/pattern, and
+  one response line per run. For choices, check authored option order and resolve each graded letter
   through its own run's mapping to option text and then the displayed reference label, including
   shuffled choices, lowercase or whitespace letters, and labels beyond Z. Tentative guesses remain
   SKIP; plain SKIP, unknown labels, prose, and ungraded replies stay literal. Non-choice replies
   remain literal. Omitted/missing responses are blank; preserve multiline whitespace and render
   markup as text. Source-run header links retain access to original letters, choices, and evidence.
-  Check partial token counts, interrupted runs, configuration differences, and redaction warnings.
-  Click the ID, an outcome symbol, and an omitted cell to toggle details exactly once. Verify
-  Enter/Space on the ID button, preserved expansion after filtering, and that interacting with
-  detail content does not collapse its row. The page must scroll vertically through the full table
-  without nested scrollbars in either direction. On mobile, verify compact columns fit the screen,
-  run summaries wrap, details remain readable, and labels do not require hover or color alone. Check
-  slide/fade expansion and collapse, rapid reversals, filtering with rows open, immediate
-  noninteraction on close, and instant transitions with reduced motion enabled.
+  Check **Any incorrect** includes both mixed correct/incorrect rows and always-incorrect rows,
+  including a single incorrect outcome alongside omitted or ungraded cells. Correct/skipped-only
+  rows and rows without any graded outcomes must remain hidden. Verify category totals stay
+  unchanged and hidden categories and the empty-state message follow the filtered rows. Check
+  partial token counts, interrupted runs, configuration differences, and redaction warnings. Click
+  the ID, an outcome symbol, and an omitted cell to toggle details exactly once. Verify Enter/Space
+  on the ID button, preserved expansion after filtering, and that interacting with detail content
+  does not collapse its row. The page must scroll vertically through the full table without nested
+  scrollbars in either direction. On mobile, verify compact columns fit the screen, run summaries
+  wrap, details remain readable, and labels do not require hover or color alone. Check slide/fade
+  expansion and collapse, rapid reversals, filtering with rows open, immediate noninteraction on
+  close, and instant transitions with reduced motion enabled.
+
+- In run review and comparison, expand questions with zero, one, and multiple shared resources.
+  Check that only resource-backed questions show numbered reference links at the top, in authored
+  order, and that opening a link shows the exact recorded passage without repeating it inline. Open
+  the same reference from different questions and then switch references; only one modal should
+  exist, with no stale passage or scroll position. Check long passages and poetry on mobile,
+  preserved whitespace, literal markup, scrolling to the end, and the always-visible Close button.
+  Verify keyboard opening, focus staying inside the modal, Escape and Close dismissal, return of
+  focus to the invoking link, and preservation of page position, filters, and expanded questions.
+  Live run refreshes must not replace an open passage. Exact request/response evidence stays intact.
+  Check the modal and backdrop fade on opening and on both Close and Escape dismissal, including
+  repeated clicks and closing during the opening fade. Reduced motion should make both immediate.
 
 - Check shared header navigation on all pages: inline links on wide displays and a centered
   hamburger at 760px and below. Mobile opens a full-height right drawer with a dimmed backdrop,

@@ -1023,6 +1023,83 @@ details.run-question {
 .review-question {
     font-size: 17px;
 }
+.question-reference-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+.question-reference-link {
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    min-height: 44px;
+    color: var(--signal);
+    text-decoration: underline;
+}
+.question-reference-link:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
+.reference-dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+    color: #edf2f1;
+    background: #0e1a21;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+.reference-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+.reference-dialog::backdrop {
+    background: #0009;
+}
+.reference-dialog,
+.reference-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+.reference-dialog.is-visible,
+.reference-dialog.is-visible::backdrop {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reference-dialog,
+    .reference-dialog::backdrop {
+        transition: none;
+    }
+}
+body:has(.reference-dialog[open]) {
+    overflow: hidden;
+}
+.reference-dialog-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+.reference-dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+.reference-dialog-header button {
+    min-height: 44px;
+    flex-shrink: 0;
+}
+.reference-dialog-content {
+    min-height: 0;
+    padding: 20px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    line-height: 1.6;
+}
 .review-instructions,
 .review-points {
     color: var(--muted);
@@ -1264,6 +1341,9 @@ details.run-question {
 }
 .comparison-score {
     font-size: 28px;
+}
+#comparison-attribution {
+    margin-top: 12px;
 }
 .comparison-legend {
     display: flex;

@@ -1,5 +1,6 @@
 import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
 import { runActions } from './run-actions.js'
+import { appendReferenceLinks } from './question-references.js'
 
 const batchPage = location.pathname.startsWith('/batches/')
 const pageId = location.pathname.split('/').at(-1)
@@ -173,15 +174,10 @@ const makeQuestion = (record, evidence) => {
         scoring: item.scoring,
         answerKey: original.answer
     }
+    appendReferenceLinks(body, original, evidence.snapshot.definition)
     body.append(element('p', original.question, 'review-question'))
     if (original.instructions)
         body.append(element('p', original.instructions, 'review-instructions'))
-    for (const [index, resource] of questionData.resources.entries()) {
-        body.append(
-            element('h4', `Reference ${index + 1}`),
-            element('p', resource.value, 'review-resource')
-        )
-    }
     const choices = element('ul', undefined, 'review-choices')
     choices.hidden = item.choices.length === 0
     const choiceRows = item.choices.map((choice) => {

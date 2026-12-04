@@ -1,6 +1,7 @@
 import { select, element, api, feedback, elapsedTime } from './run-ui.js'
 import { loadComparisonSelection } from './comparison-selection.js'
 import { renderAttribution } from './attribution.js'
+import { appendReferenceLinks } from './question-references.js'
 
 const states = {
     correct: { symbol: '✓', label: 'Correct' },
@@ -90,6 +91,7 @@ const choiceResponse = (cell, labels) => {
 const questionDetails = (row, comparison) => {
     const original = comparison.examination.definition.questions[row.questionId]
     const content = element('div', undefined, 'comparison-question-details')
+    appendReferenceLinks(content, original, comparison.examination.definition)
     content.append(element('p', original.question, 'review-question'))
     if (original.instructions)
         content.append(element('p', original.instructions, 'review-instructions'))
@@ -260,7 +262,7 @@ const render = (comparison) => {
                         record.cells.every(({ state }) =>
                             ['correct', 'omitted', 'ungraded'].includes(state)
                         )) ||
-                    (filter === 'mixed' && record.mixed) ||
+                    (filter === 'incorrect' && record.incorrect > 0) ||
                     (filter === 'always' && record.alwaysIncorrect)
                 if (
                     !show &&
