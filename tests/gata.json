@@ -1,0 +1,4732 @@
+{
+    "formatVersion": "standard-1",
+    "id": "gata",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "General Academic & Technical Assessment",
+        "description": "GATA is inspired by ASVAB subject coverage, with multiple-choice questions in mathematics, vocabulary, reading comprehension, science, electronics, automotive knowledge, shop practices, and mechanics.",
+        "level": "secondary",
+        "language": "en-US",
+        "author": "Open Yardstick; source authors credited in metadata references",
+        "references": [
+            {
+                "title": "Trades Access Common Core D-1: Solve Trades Mathematical Problems",
+                "url": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/327",
+                "note": "Camosun College (Rod Lidstone and contributors), BCcampus, 2015. Copyright Camosun College. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Adapted wording, formatting, choices, and answer keys. Download for free at http://open.bccampus.ca/find-open-textbooks/"
+            },
+            {
+                "title": "Trades Access Common Core D-2: Apply Science Concepts to Trades Applications",
+                "url": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/323",
+                "note": "Camosun College (Rod Lidstone and contributors), BCcampus, 2015. Copyright Camosun College. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Adapted wording, formatting, choices, and answer keys. Download for free at http://open.bccampus.ca/find-open-textbooks/"
+            },
+            {
+                "title": "Trades Access Common Core E-1: Describe the Basic Principles of Electricity",
+                "url": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/419",
+                "note": "Camosun College (Rod Lidstone and contributors), BCcampus, 2015. Copyright Camosun College. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Adapted wording, formatting, choices, and answer keys. Download for free at http://open.bccampus.ca/find-open-textbooks/"
+            },
+            {
+                "title": "Trades Access Common Core C-1: Describe Common Hand Tools and Their Uses",
+                "url": "https://openlibrary-repo.ecampusontario.ca/jspui/handle/123456789/317",
+                "note": "Camosun College (Rod Lidstone and contributors), BCcampus, 2015. Copyright Camosun College. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Adapted wording, formatting, choices, and answer keys. Download for free at http://open.bccampus.ca/find-open-textbooks/"
+            },
+            {
+                "title": "ASVAB Flashcards: Verbal, Math, Science & Technical Review",
+                "url": "https://nibomo.com/catalog/packages/asvab-flashcards-complete-review/",
+                "note": "Open Study Contributor. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/. Independently authored study cards adapted into multiple-choice questions and numerical applications."
+            },
+            {
+                "title": "Your Career Starts Here: A Student's Guide to the ASVAB",
+                "url": "https://files.eric.ed.gov/fulltext/ED257854.pdf",
+                "note": "Department of Defense; prepared by Military Entrance Processing Command, 1984. Selected federal examples adapted on a U.S. government-work basis under 17 USC 105; no third-party credit identified for these items."
+            },
+            {
+                "title": "Official ASVAB subject descriptions",
+                "url": "https://www.officialasvab.com/applicants/subtests/",
+                "note": "Used only to guide level and subject coverage, not as a source of copied test items."
+            }
+        ],
+        "limitations": [
+            "GATA is not an official ASVAB examination and is not affiliated with or endorsed by the U.S. Department of Defense or the ASVAB Testing Program.",
+            "Scores describe performance on this question bank. They do not establish an official ASVAB score, percentile, IQ, passing standard, or educational equivalency.",
+            "Category sizes reflect the available source material, not official ASVAB weighting or a validated assessment blueprint.",
+            "The examination does not assess diagram interpretation, spatial assembly, or hands-on skills.",
+            "Questions draw on public sources that may have appeared in model training. Results do not establish performance on unseen questions."
+        ],
+        "categories": [
+            {
+                "name": "General Science",
+                "questionIds": [
+                    "Q40642",
+                    "Q950D5",
+                    "Q97A03",
+                    "Q0040B",
+                    "Q9467F",
+                    "QE194D",
+                    "Q268CB",
+                    "Q08BA8",
+                    "QCD1E6",
+                    "Q8730E",
+                    "Q5AAF9",
+                    "Q5E378",
+                    "Q7DD65",
+                    "QF5A74",
+                    "Q181A4",
+                    "QD8E8F",
+                    "Q1250C",
+                    "QB761F",
+                    "Q25935",
+                    "QB7B76",
+                    "QB9155",
+                    "Q5BE75",
+                    "Q8A71D",
+                    "Q6591F",
+                    "QCF050",
+                    "Q6B6CC",
+                    "Q399DC",
+                    "Q21BC9",
+                    "Q69768",
+                    "Q85954",
+                    "Q7D7E5",
+                    "Q769DA",
+                    "Q892D4",
+                    "Q1BFC1",
+                    "Q3D9C2",
+                    "Q6B1CB",
+                    "Q03950",
+                    "Q99A18",
+                    "Q3ACE4",
+                    "QC6C49",
+                    "Q6D9C1",
+                    "Q3E703",
+                    "QCA7CD",
+                    "Q0C981",
+                    "Q54248",
+                    "Q2CD7C",
+                    "Q468E5",
+                    "Q6300F",
+                    "Q59FC6",
+                    "QE4F59",
+                    "QE2BCC",
+                    "Q2F8F7",
+                    "Q9E9CD",
+                    "Q6E8D2",
+                    "Q1416D",
+                    "Q3944C",
+                    "QB3913",
+                    "QEA393",
+                    "QD0655",
+                    "QDE151",
+                    "Q46D6E",
+                    "QA10B2",
+                    "Q5373B",
+                    "Q6753A",
+                    "Q7E066",
+                    "Q5BFCB",
+                    "QA000D",
+                    "QA6316",
+                    "Q952C5",
+                    "Q94600",
+                    "QDD585",
+                    "QFF9CC",
+                    "Q7B4C7"
+                ]
+            },
+            {
+                "name": "Arithmetic Reasoning",
+                "questionIds": [
+                    "QA612C",
+                    "QF8B73",
+                    "Q1F067",
+                    "Q30B1A",
+                    "Q423B1",
+                    "Q4603B",
+                    "QF2682",
+                    "Q5B5A4",
+                    "Q006B3",
+                    "QD17C3",
+                    "Q75920",
+                    "Q69E5E",
+                    "QBED47",
+                    "Q56BF2",
+                    "Q9E562",
+                    "Q15A08",
+                    "Q8EF13",
+                    "QCE44E",
+                    "Q6EEF3",
+                    "QEFBD6",
+                    "QAE8DD",
+                    "QE89DE",
+                    "Q7F7FD",
+                    "Q0F421",
+                    "Q892A4",
+                    "Q5A02F",
+                    "Q80B79",
+                    "QD60F7",
+                    "Q74ABC",
+                    "Q00F01",
+                    "Q14C7C",
+                    "Q2B5C7",
+                    "Q8308E",
+                    "QE2D4B",
+                    "Q9E18E",
+                    "Q856F1",
+                    "QC320B",
+                    "Q33734",
+                    "Q2011D",
+                    "Q565CF",
+                    "Q5C0CD",
+                    "Q7C45F",
+                    "Q00D4A"
+                ]
+            },
+            {
+                "name": "Word Knowledge",
+                "questionIds": [
+                    "Q95C36",
+                    "Q45AD2",
+                    "QEB027",
+                    "Q14727",
+                    "Q737CF",
+                    "QB2A18",
+                    "QDC36D",
+                    "Q0F47A",
+                    "QD86DC",
+                    "QCCD33",
+                    "QFEE0B",
+                    "Q001E0",
+                    "QA3743",
+                    "Q9A3E5",
+                    "QCA7EB",
+                    "Q0AEFE",
+                    "QC1601",
+                    "QA2DD8",
+                    "Q31B72",
+                    "QEBFC0",
+                    "QD60FF",
+                    "QA6C1E",
+                    "Q7424F",
+                    "QAD37A",
+                    "Q63D21",
+                    "QEE3D1",
+                    "Q34496",
+                    "Q1295A",
+                    "Q38CAB",
+                    "QA2E39",
+                    "Q3B142",
+                    "QD1958",
+                    "Q49106"
+                ]
+            },
+            {
+                "name": "Paragraph Comprehension",
+                "questionIds": [
+                    "QE8B61",
+                    "QC12DA",
+                    "QD45F4",
+                    "QF0AA8",
+                    "Q71F8A",
+                    "Q0C19C",
+                    "Q615EC",
+                    "Q2CCC8",
+                    "QFD0B9",
+                    "Q707BA",
+                    "Q0924A",
+                    "Q04970",
+                    "Q7DA6E",
+                    "Q9E375",
+                    "QFBD3D",
+                    "QDA221",
+                    "QDE887",
+                    "Q9E73B",
+                    "QC1E14",
+                    "QA908C",
+                    "Q7F5BB",
+                    "QF99CA",
+                    "Q2954D"
+                ]
+            },
+            {
+                "name": "Mathematics Knowledge",
+                "questionIds": [
+                    "Q40A7E",
+                    "QC9A51",
+                    "Q12C9A",
+                    "Q5550D",
+                    "Q5EF64",
+                    "QED39E",
+                    "Q20818",
+                    "QE7EE7",
+                    "QEF82C",
+                    "QD48AC",
+                    "Q05272",
+                    "Q4FF80",
+                    "QD7105",
+                    "Q7E70F",
+                    "Q87A2F",
+                    "Q5EDAC",
+                    "QB3E9F",
+                    "QCD8B0",
+                    "QCF9BF",
+                    "QD5ED1",
+                    "Q7563A",
+                    "Q71178",
+                    "Q03715",
+                    "Q82ACD",
+                    "QEABD9",
+                    "QE5E10",
+                    "QFE37E",
+                    "Q47A4F",
+                    "Q7CD79",
+                    "Q5A057",
+                    "QBA8A6",
+                    "Q98BC2",
+                    "QF25F5",
+                    "Q03976",
+                    "Q72E9D",
+                    "Q5169D",
+                    "QE0305",
+                    "Q31583",
+                    "Q79DFF",
+                    "Q375B7",
+                    "QC220D",
+                    "QF73B2",
+                    "Q9F77B",
+                    "QB814D",
+                    "Q1C889",
+                    "Q4328E",
+                    "Q54FB1",
+                    "QC8492",
+                    "Q49A99",
+                    "Q6D562",
+                    "Q37313",
+                    "Q7DA53",
+                    "Q8F3AE",
+                    "Q859C2",
+                    "Q423D4",
+                    "QCAD4F",
+                    "Q28BB3",
+                    "QA6D2D",
+                    "Q7FD18",
+                    "Q3A8BB",
+                    "Q2F5F7",
+                    "Q9FDF0",
+                    "QAA7D9",
+                    "Q9A8F4",
+                    "QA5031",
+                    "QA80B4",
+                    "QF2AB2",
+                    "QD5E4A",
+                    "QB5197",
+                    "QE92D5",
+                    "Q75279"
+                ]
+            },
+            {
+                "name": "Electronics Information",
+                "questionIds": [
+                    "QA5177",
+                    "QEFC1D",
+                    "Q9050E",
+                    "QF4756",
+                    "Q92AFE",
+                    "Q6876A",
+                    "Q3434B",
+                    "QA3F75",
+                    "QDFD13",
+                    "QCF6FA",
+                    "Q46406",
+                    "QC7F50",
+                    "Q9AE64",
+                    "Q90768",
+                    "Q5C6B4",
+                    "Q43150",
+                    "Q88F9E",
+                    "Q95474",
+                    "Q737B9",
+                    "Q6B865",
+                    "Q863A7",
+                    "Q895C3",
+                    "Q9DDF9",
+                    "QA9DBA",
+                    "Q1FFE6",
+                    "Q89939",
+                    "QD7717",
+                    "QB0D77",
+                    "Q3FCB0",
+                    "Q7FCA0",
+                    "QFF7C8",
+                    "Q1FA30",
+                    "QB7140",
+                    "Q6BF51",
+                    "QAB69E",
+                    "QD1ED5",
+                    "Q99101",
+                    "Q27792"
+                ]
+            },
+            {
+                "name": "Auto Information",
+                "questionIds": [
+                    "QD8B4A",
+                    "Q1EEE0",
+                    "QE7DBB",
+                    "QFDAA4",
+                    "Q2C226",
+                    "Q8E8AE",
+                    "QE2F94",
+                    "Q563E6",
+                    "Q5DDF3",
+                    "QB5866",
+                    "QA5492",
+                    "Q9E713",
+                    "QBEF23",
+                    "Q8950E",
+                    "QB092F",
+                    "Q6E42F"
+                ]
+            },
+            {
+                "name": "Shop Information",
+                "questionIds": [
+                    "Q7F4BB",
+                    "Q2E551",
+                    "Q8CB3C",
+                    "Q5D871",
+                    "Q91BB5",
+                    "QCE05A",
+                    "Q38FA2",
+                    "Q7469F",
+                    "Q5CDFB",
+                    "Q9EF6E",
+                    "Q29400",
+                    "Q223C2",
+                    "Q5B3B0",
+                    "Q8009D",
+                    "QB6B97",
+                    "Q3B606",
+                    "Q5A562",
+                    "QE9252",
+                    "Q92216",
+                    "QE5FDB",
+                    "Q69EF7",
+                    "QFE993",
+                    "QBFCEA",
+                    "Q5735C",
+                    "QD5F31",
+                    "Q65303",
+                    "Q495C5",
+                    "Q88BFC",
+                    "QEC784",
+                    "Q677A1",
+                    "QFEA41",
+                    "Q9B8B8",
+                    "QBD819",
+                    "Q81016",
+                    "Q83FBB",
+                    "Q9217D",
+                    "QB3790",
+                    "QE52A6",
+                    "QF9AEB",
+                    "Q504BD",
+                    "QA5DDB",
+                    "Q60C9C",
+                    "Q2F86B",
+                    "QA6F76",
+                    "Q8C68A",
+                    "Q8BA5C",
+                    "Q3955C",
+                    "QBDF8E"
+                ]
+            },
+            {
+                "name": "Mechanical Comprehension",
+                "questionIds": [
+                    "Q4C014",
+                    "QD68FB",
+                    "Q41124",
+                    "Q99DFE",
+                    "Q54CD8",
+                    "QE0DEF",
+                    "Q9339A",
+                    "Q326C5",
+                    "QAC79C",
+                    "Q235D6",
+                    "Q1779D",
+                    "Q0EC29",
+                    "QFFE34",
+                    "Q6CDF9",
+                    "Q401C8",
+                    "Q3C3F6",
+                    "Q4C585",
+                    "Q25CFD",
+                    "Q1C2AB",
+                    "Q68450",
+                    "Q8C04D",
+                    "Q23B37",
+                    "Q8B62D",
+                    "Q98FAC",
+                    "QD3926",
+                    "QABB38",
+                    "QCA343",
+                    "Q2DE13",
+                    "Q387AD",
+                    "QD821D",
+                    "QCA9A7",
+                    "Q0A1AD",
+                    "Q551DF",
+                    "Q4745D",
+                    "QC08C8",
+                    "Q85E3A",
+                    "Q5E601",
+                    "Q3CBF6",
+                    "QB3D96",
+                    "QE0302",
+                    "QCC311",
+                    "Q541FD",
+                    "QAEC67",
+                    "QC441E",
+                    "Q53318",
+                    "Q7B167",
+                    "Q1E787",
+                    "QABDBE",
+                    "QD62A9",
+                    "Q99D69",
+                    "Q8CF4A",
+                    "Q44BF5",
+                    "Q4A37C",
+                    "Q70087",
+                    "Q7D806",
+                    "QE233A",
+                    "Q6C7B6",
+                    "Q61838",
+                    "Q3F680",
+                    "QB993C",
+                    "QA7A33",
+                    "Q87AE6",
+                    "Q1040C",
+                    "Q89B72"
+                ]
+            }
+        ]
+    },
+    "instructions": "Choose the single best answer. Respond with only the letter of the selected choice. For passage questions, answer from the supplied passage. In mathematical expressions, ^ denotes exponentiation; pi denotes the circle constant. Use any assumptions and rounding instructions stated in the question.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "questions": {
+        "Q40A7E": {
+            "question": "Round 5237.02056 to the nearest thousandth.",
+            "choices": ["5237.0206", "5000", "5237.021", "5237.02"],
+            "answer": {
+                "type": "choice",
+                "value": "5237.021"
+            }
+        },
+        "QC9A51": {
+            "question": "Round 12 465.078 to the nearest thousand.",
+            "choices": ["12 000", "10 000", "12 465", "12 465.078"],
+            "answer": {
+                "type": "choice",
+                "value": "12 000"
+            }
+        },
+        "Q12C9A": {
+            "question": "13.963 + 335.021 + 2267.123 =",
+            "choices": ["2616.182", "2616.296", "2616.17", "2616.107"],
+            "answer": {
+                "type": "choice",
+                "value": "2616.107"
+            }
+        },
+        "Q5550D": {
+            "question": "Add 2.72, 0.6, 110 and 17.225.",
+            "choices": ["130.545", "136.545", "131.545", "135.945"],
+            "answer": {
+                "type": "choice",
+                "value": "130.545"
+            }
+        },
+        "Q5EF64": {
+            "question": "11.25 - 3.875 =",
+            "choices": ["15.125", "7.375", "7.15", "7.875"],
+            "answer": {
+                "type": "choice",
+                "value": "7.375"
+            }
+        },
+        "QED39E": {
+            "question": "Multiply 19.5 by 7.65",
+            "choices": ["14917.5", "1491.75", "149.175", "14.9175"],
+            "answer": {
+                "type": "choice",
+                "value": "149.175"
+            }
+        },
+        "Q20818": {
+            "question": "What is 18.753 divided by 0.87, rounded to the nearest thousandth?",
+            "choices": ["21.555", "0.21555", "210.55", "2.1555"],
+            "answer": {
+                "type": "choice",
+                "value": "21.555"
+            }
+        },
+        "QE7EE7": {
+            "question": "Divide 0.0028 by 0.95. Express your answer to the nearest thousandth.",
+            "choices": ["0.0029", "0.002", "0.00295", "0.003"],
+            "answer": {
+                "type": "choice",
+                "value": "0.003"
+            }
+        },
+        "QEF82C": {
+            "question": "178 + 18 x 6=",
+            "choices": ["19 224", "295", "1176", "286"],
+            "answer": {
+                "type": "choice",
+                "value": "286"
+            }
+        },
+        "QD48AC": {
+            "question": "1890.33 – 543.48 + 101 =",
+            "choices": ["1447.52", "2534.81", "1447.85", "2534.85"],
+            "answer": {
+                "type": "choice",
+                "value": "1447.85"
+            }
+        },
+        "Q05272": {
+            "question": "58 - 33 x 4=",
+            "choices": ["-74", "-100", "74", "100"],
+            "answer": {
+                "type": "choice",
+                "value": "-74"
+            }
+        },
+        "Q4FF80": {
+            "question": "Reduce 24/64 to lowest terms",
+            "choices": ["1.5/4", "3/8", "6/16", "12/32"],
+            "answer": {
+                "type": "choice",
+                "value": "3/8"
+            }
+        },
+        "QD7105": {
+            "question": "Reduce 150/275 to lowest terms",
+            "choices": ["6/11", "12/22", "3/5.5", "3/11"],
+            "answer": {
+                "type": "choice",
+                "value": "6/11"
+            }
+        },
+        "Q7E70F": {
+            "question": "Change 34/8 into a mixed number",
+            "choices": ["4 1/4", "3 4/8", "4 1/16", "4 1/8"],
+            "answer": {
+                "type": "choice",
+                "value": "4 1/4"
+            }
+        },
+        "Q87A2F": {
+            "question": "Express 5 7/16 as an improper fraction",
+            "choices": ["35/16", "103/16", "57/16", "87/16"],
+            "answer": {
+                "type": "choice",
+                "value": "87/16"
+            }
+        },
+        "Q5EDAC": {
+            "question": "1/4 + 5/16 + 7/32 =",
+            "choices": ["13/32", "13/16", "7/16", "25/32"],
+            "answer": {
+                "type": "choice",
+                "value": "25/32"
+            }
+        },
+        "QB3E9F": {
+            "question": "5/8 + 9/32 – 1/16 =",
+            "choices": ["13/16", "7/8", "27/32", "7/16"],
+            "answer": {
+                "type": "choice",
+                "value": "27/32"
+            }
+        },
+        "QCD8B0": {
+            "question": "7/8 x 5 =",
+            "choices": ["6 3/8", "4 ¾", "35/40", "4 3/8"],
+            "answer": {
+                "type": "choice",
+                "value": "4 3/8"
+            }
+        },
+        "QCF9BF": {
+            "question": "3/16 x 5/8 =",
+            "choices": ["80/24", "15/128", "9/32", "9/16"],
+            "answer": {
+                "type": "choice",
+                "value": "15/128"
+            }
+        },
+        "QD5ED1": {
+            "question": "4½ x 4 =",
+            "choices": ["16 1/2", "16 1/8", "8 1/2", "18"],
+            "answer": {
+                "type": "choice",
+                "value": "18"
+            }
+        },
+        "Q7563A": {
+            "question": "3/8 ÷ 1/16 =",
+            "choices": ["3/16", "6", "12", "3/128"],
+            "answer": {
+                "type": "choice",
+                "value": "6"
+            }
+        },
+        "Q71178": {
+            "question": "5/16 ÷ 4 =",
+            "choices": ["5/16", "20/16", "5/64", "1 1/4"],
+            "answer": {
+                "type": "choice",
+                "value": "5/64"
+            }
+        },
+        "Q03715": {
+            "question": "17/32 + 1/2 x 1/4 =",
+            "choices": ["23/32", "1 9/32", "21/32", "8/32"],
+            "answer": {
+                "type": "choice",
+                "value": "21/32"
+            }
+        },
+        "QA612C": {
+            "question": "A can contains 4.225 L of lacquer. The lacquer is to be divided equally into five containers. How much lacquer will be in each container?",
+            "choices": [".888 L", ".845 L", ".854 L", ".879 L"],
+            "answer": {
+                "type": "choice",
+                "value": ".845 L"
+            }
+        },
+        "QF8B73": {
+            "question": "A shop used 57,400 screws to assemble an order. Each unit required 41 screws. How many units were completed?",
+            "choices": ["4100", "140", "1400", "410"],
+            "answer": {
+                "type": "choice",
+                "value": "1400"
+            }
+        },
+        "Q1F067": {
+            "question": "A coil of wire has 45 layers of wire wound around the core. Each layer has 68 turns of wire. How many turns of wire are there in the coil?",
+            "choices": ["3006", "6030", "3600", "3060"],
+            "answer": {
+                "type": "choice",
+                "value": "3060"
+            }
+        },
+        "Q30B1A": {
+            "question": "A cabinetmaker had a bin of 1000 hinges. Six projects required 38, 56, 42, 24, 46, and 34 hinges respectively. How many hinges were left?",
+            "choices": ["240", "760", "476", "794"],
+            "answer": {
+                "type": "choice",
+                "value": "760"
+            }
+        },
+        "Q423B1": {
+            "question": "An apartment building requires 2475 m of electrical cable. How many 75 m rolls will be needed?",
+            "choices": ["30", "31", "32", "33"],
+            "answer": {
+                "type": "choice",
+                "value": "33"
+            }
+        },
+        "Q4603B": {
+            "question": "In one minute, a large reduction gear turns 6 1/3 revolutions. How many revolutions will it turn in 27 1/2 minutes?",
+            "choices": ["162 1/6", "170 1/3", "174 1/6", "168 1/3"],
+            "answer": {
+                "type": "choice",
+                "value": "174 1/6"
+            }
+        },
+        "QF2682": {
+            "question": "Eight pins, each 4 3/8 inches long, must be cut from a rod. Exactly seven separating cuts are needed, with 3/32 inch lost in each cut. What is the minimum starting length of the rod?",
+            "choices": ["35 43/64\"", "35\"", "35 3/4\"", "35 21/32\""],
+            "answer": {
+                "type": "choice",
+                "value": "35 21/32\""
+            }
+        },
+        "Q5B5A4": {
+            "question": "Of two gears that mesh, the smaller revolves at 84 rpm and the larger at 36 rpm. In lowest terms, what is the ratio of the speed of the smaller to the larger?",
+            "choices": ["7:3", "3:7", "2:5", "5:2"],
+            "answer": {
+                "type": "choice",
+                "value": "7:3"
+            }
+        },
+        "Q006B3": {
+            "question": "Two oil tanks have capacities of 1989 L and 1105 L. In lowest terms, what is the ratio of the volume of the larger tank to the smaller?",
+            "choices": ["9:5", "6:11", "3:1", "1:2"],
+            "answer": {
+                "type": "choice",
+                "value": "9:5"
+            }
+        },
+        "QD17C3": {
+            "question": "A vertical cylindrical barrel contains 9 kL of gasoline when filled to a depth of 3 m. How many kL does it contain when the depth is 2 m?",
+            "choices": ["6 kL", "3 kL", "5 kL", "4 kL"],
+            "answer": {
+                "type": "choice",
+                "value": "6 kL"
+            }
+        },
+        "Q75920": {
+            "question": "In the rear axle of a vehicle, the ratio of teeth on the ring gear to teeth on the pinion gear is 4 to 1. If there are 64 teeth on the ring gear, how many teeth are there on the pinion gear? Use proportion to solve the following problem.",
+            "choices": ["8", "16", "32", "256"],
+            "answer": {
+                "type": "choice",
+                "value": "16"
+            }
+        },
+        "Q69E5E": {
+            "question": "George earns $18.50 an hour; Mike earns $9.25 an hour. In lowest terms, what is the ratio of George's hourly wage to Mike's?",
+            "choices": ["1:2", "2:1", "5:10", "10:5"],
+            "answer": {
+                "type": "choice",
+                "value": "2:1"
+            }
+        },
+        "QBED47": {
+            "question": "A window is 3000 mm wide and 900 mm high. In lowest terms, what is the ratio of width to height?",
+            "choices": ["900:3000", "3:10", "10:3", "3000:900"],
+            "answer": {
+                "type": "choice",
+                "value": "10:3"
+            }
+        },
+        "Q56BF2": {
+            "question": "A steel pipe has a uniform cross-section. A 0.33 m length has a mass of 0.425 kg. What is the mass of a 3.6 m length, rounded to the nearest thousandth of a kilogram?",
+            "choices": ["2.795 kg", "3.867 kg", "5.385 kg", "4.636 kg"],
+            "answer": {
+                "type": "choice",
+                "value": "4.636 kg"
+            }
+        },
+        "Q9E562": {
+            "question": "In a transformer, the voltage ratio equals the turns ratio. The ratio of primary turns to secondary turns is 10:3. What is the secondary voltage when the primary voltage is 123 V?",
+            "choices": ["36.9 V", "41 V", "410 V", "1230 V"],
+            "answer": {
+                "type": "choice",
+                "value": "36.9 V"
+            }
+        },
+        "Q15A08": {
+            "question": "Concrete is mixed with gravel and cement powder in a volume ratio of 7:2. For 12 cubic metres of gravel, how much cement powder is needed, to the nearest tenth of a cubic metre?",
+            "choices": ["3.4 m^(3)", "3.8 m^(3)", "4.2 m^(3)", "42 m^(3)"],
+            "answer": {
+                "type": "choice",
+                "value": "3.4 m^(3)"
+            }
+        },
+        "Q8EF13": {
+            "question": "A water pump discharges 50 L of water in 3.5 minutes. How long does it take to discharge 11 000 litres?",
+            "choices": ["550 min.", "63 min.", "770 min.", "77 min."],
+            "answer": {
+                "type": "choice",
+                "value": "770 min."
+            }
+        },
+        "QCE44E": {
+            "question": "The capacity of an oil reservoir is directly proportional to oil depth. It holds 280,000 L at a depth of 3.8 m. How much oil is present at 1.2 m, to the nearest litre?",
+            "choices": ["88 421 L", "66 398 L", "37 255 L", "23 333 L"],
+            "answer": {
+                "type": "choice",
+                "value": "88 421 L"
+            }
+        },
+        "Q6EEF3": {
+            "question": "A 406 mm shaft has a uniform taper of 0.05 mm in 101.5 mm. What is the taper in the entire length of the shaft?",
+            "choices": [".2 mm", "12 mm", "824 810mm", "33 864mm"],
+            "answer": {
+                "type": "choice",
+                "value": ".2 mm"
+            }
+        },
+        "QEFBD6": {
+            "question": "Assume engine power is directly proportional to piston area. An engine with a piston area of 8.3 square inches develops 25.75 horsepower. What power corresponds to 25 square inches, to the nearest horsepower?",
+            "choices": ["78 hp", "77 hp", "8 hp", "92 hp"],
+            "answer": {
+                "type": "choice",
+                "value": "78 hp"
+            }
+        },
+        "QAE8DD": {
+            "question": "If 3 L of paint covers a surface containing 82.5 m^(2), how much paint will be needed to cover 192.5 m^(2) of surface?",
+            "choices": ["12 L", "5293.75 L", "27.5 L", "7 L"],
+            "answer": {
+                "type": "choice",
+                "value": "7 L"
+            }
+        },
+        "Q82ACD": {
+            "question": "40% of 24 is what?",
+            "choices": ["9.6", "10.2", "14.4", "8.4"],
+            "answer": {
+                "type": "choice",
+                "value": "9.6"
+            }
+        },
+        "QEABD9": {
+            "question": "What percent of 1.32 is 0.6, rounded to the nearest whole percent?",
+            "choices": ["10%", "46%", "45%", "55%"],
+            "answer": {
+                "type": "choice",
+                "value": "45%"
+            }
+        },
+        "QE5E10": {
+            "question": "30 is 20% more than what?",
+            "choices": ["24", "25", "22", "20"],
+            "answer": {
+                "type": "choice",
+                "value": "25"
+            }
+        },
+        "QFE37E": {
+            "question": "102 is 15% less than what?",
+            "choices": ["115", "122.4", "120", "124"],
+            "answer": {
+                "type": "choice",
+                "value": "120"
+            }
+        },
+        "Q47A4F": {
+            "question": "63 is what percent of 40, to the nearest percent?",
+            "choices": ["158%", "145%", "157%", "63%"],
+            "answer": {
+                "type": "choice",
+                "value": "158%"
+            }
+        },
+        "QE89DE": {
+            "question": "A mixture contains one part acid and four parts water by volume. Assuming volumes add, what percent of the mixture is acid?",
+            "choices": ["75%", "80%", "25%", "20%"],
+            "answer": {
+                "type": "choice",
+                "value": "20%"
+            }
+        },
+        "Q7F7FD": {
+            "question": "The efficiency of a motor is 90%. If the motor delivers 13.5 horsepower, what is the input?",
+            "choices": ["15.28 hp", "14.85 hp", "15 hp", "12.15 hp"],
+            "answer": {
+                "type": "choice",
+                "value": "15 hp"
+            }
+        },
+        "Q0F421": {
+            "question": "A set of combination wrenches priced at $179.99 went on sale for 15% off. What is the sale price?",
+            "choices": ["$26.99", "$159.99", "$99.99", "$152.99"],
+            "answer": {
+                "type": "choice",
+                "value": "$152.99"
+            }
+        },
+        "Q892A4": {
+            "question": "A company has recently increased its workforce by 12 1/2%. There are now 18 employees in the company. How many workers were there before the increase?",
+            "choices": ["18", "16", "14", "12"],
+            "answer": {
+                "type": "choice",
+                "value": "16"
+            }
+        },
+        "Q5A02F": {
+            "question": "A floor joist is allowed to vary 5% of its stated width of 184 mm. The maximum width would be what?",
+            "choices": ["193.2 mm", "197.9 mm", "200 mm", "188.4 mm"],
+            "answer": {
+                "type": "choice",
+                "value": "193.2 mm"
+            }
+        },
+        "Q80B79": {
+            "question": "What percent is wasted when 3.6 of every 120 sheets of metal are spoiled?",
+            "choices": ["3%", "30%", ".3%", "300%"],
+            "answer": {
+                "type": "choice",
+                "value": "3%"
+            }
+        },
+        "QD60F7": {
+            "question": "A contractor adds a markup of 12% of the $2345 cost of a job. What is the total price?",
+            "choices": ["$2626.00", "$2600.00", "$2600.40", "$2626.40"],
+            "answer": {
+                "type": "choice",
+                "value": "$2626.40"
+            }
+        },
+        "Q7CD79": {
+            "question": "What is (2/5)^2?",
+            "choices": ["4/5", "2/5", "4/25", "2/25"],
+            "answer": {
+                "type": "choice",
+                "value": "4/25"
+            }
+        },
+        "Q5A057": {
+            "question": "What is 4^3?",
+            "choices": ["16", "12", "24", "64"],
+            "answer": {
+                "type": "choice",
+                "value": "64"
+            }
+        },
+        "QBA8A6": {
+            "question": "What is 4^2 + 2^3?",
+            "choices": ["24", "16", "28", "32"],
+            "answer": {
+                "type": "choice",
+                "value": "24"
+            }
+        },
+        "Q98BC2": {
+            "question": "What is (3/8)^2, rounded to the nearest thousandth?",
+            "choices": ["0.141", "0.140", "0.142", "0.014"],
+            "answer": {
+                "type": "choice",
+                "value": "0.141"
+            }
+        },
+        "QF25F5": {
+            "question": "What is 12^3?",
+            "choices": ["1728", "144", "36", "288"],
+            "answer": {
+                "type": "choice",
+                "value": "1728"
+            }
+        },
+        "Q03976": {
+            "question": "What is the cube root of 8?",
+            "choices": ["2.67", "2.25", "2.33", "2"],
+            "answer": {
+                "type": "choice",
+                "value": "2"
+            }
+        },
+        "Q72E9D": {
+            "question": "What is the positive square root of 324?",
+            "choices": ["12", "18.49", "18", "24"],
+            "answer": {
+                "type": "choice",
+                "value": "18"
+            }
+        },
+        "Q5169D": {
+            "question": "What is the positive square root of (49/81), rounded to the nearest thousandth?",
+            "choices": ["0.777", "0.078", "0.086", "0.778"],
+            "answer": {
+                "type": "choice",
+                "value": "0.778"
+            }
+        },
+        "QE0305": {
+            "question": "11 = n – 3",
+            "choices": ["n = 7", "n = 14", "n = 21", "n = 10"],
+            "answer": {
+                "type": "choice",
+                "value": "n = 14"
+            }
+        },
+        "Q31583": {
+            "question": "27 = 8(n + 3)",
+            "choices": ["n = 3/16", "n = 3/4", "n = 2", "n = 3/8"],
+            "answer": {
+                "type": "choice",
+                "value": "n = 3/8"
+            }
+        },
+        "Q79DFF": {
+            "question": "If x^2 + 4 = 20 and x is positive, what is x?",
+            "choices": ["8", "4", "24", "16"],
+            "answer": {
+                "type": "choice",
+                "value": "4"
+            }
+        },
+        "Q375B7": {
+            "question": "2 [13 + (8 - 5)] = x",
+            "choices": ["x = 23", "x = 43", "x = 32", "x = 52"],
+            "answer": {
+                "type": "choice",
+                "value": "x = 32"
+            }
+        },
+        "QC220D": {
+            "question": "N + 2(3 - 1) = 8",
+            "choices": ["N = 6", "N = 2", "N = 0", "N = 4"],
+            "answer": {
+                "type": "choice",
+                "value": "N = 4"
+            }
+        },
+        "QF73B2": {
+            "question": "3N = 123",
+            "choices": ["N = 36", "N = 63", "N = 41", "N = 14"],
+            "answer": {
+                "type": "choice",
+                "value": "N = 41"
+            }
+        },
+        "Q9F77B": {
+            "question": "15 = 29 – (2x)",
+            "choices": ["x = 7", "x = -7", "x = 14", "x = 5"],
+            "answer": {
+                "type": "choice",
+                "value": "x = 7"
+            }
+        },
+        "Q74ABC": {
+            "question": "Use P = VI, where P is power in watts, V is voltage in volts, and I is current in amperes. What power is used by a circuit drawing 24 A at 220 V?",
+            "choices": ["P = 9.16 W", "P = 1200 W", "P = 2640 W", "P = 5280 W"],
+            "answer": {
+                "type": "choice",
+                "value": "P = 5280 W"
+            }
+        },
+        "QB814D": {
+            "question": "A circle has an area of 255 square centimetres. Using A = pi*r^2, what is its radius to the nearest centimetre?",
+            "choices": ["81.169 cm", "44 cm", "9 cm", "18 cm"],
+            "answer": {
+                "type": "choice",
+                "value": "9 cm"
+            }
+        },
+        "Q00F01": {
+            "question": "A construction site 27 m by 76 m must be fenced in before excavation starts. How many metres of fencing are required to enclose it?",
+            "choices": ["309 m", "2052 m", "103 m", "206 m"],
+            "answer": {
+                "type": "choice",
+                "value": "206 m"
+            }
+        },
+        "Q14C7C": {
+            "question": "A rectangular panel measuring 36\" x 18\" has two holes 6\" in diameter to receive stereo speakers and a rectangular opening 8\" x 10\" for a rear window defroster. What is the surface area of the panel after the holes have been cut to the nearest square inch?",
+            "choices": ["584 sq. in.", "511 sq. in.", "560 sq. in.", "540 sq. in."],
+            "answer": {
+                "type": "choice",
+                "value": "511 sq. in."
+            }
+        },
+        "Q2B5C7": {
+            "question": "A 35 cm diameter pipe needs a circular opening with 0.3 cm radial clearance all around it. Using pi = 3.1416, what is the area of the opening to the nearest hundredth of a square centimetre?",
+            "choices": ["223.68 cm^(2)", "995.38 cm^(2)", "111.84 cm^(2)", "1029.22 cm^(2)"],
+            "answer": {
+                "type": "choice",
+                "value": "995.38 cm^(2)"
+            }
+        },
+        "Q8308E": {
+            "question": "An engine cylinder has a bore (diameter) of 7.5 cm and a stroke of 1.1 cm. What is its swept volume to the nearest cubic centimetre?",
+            "choices": ["26 cm^(3)", "52 cm^(3)", "50 cm^(3)", "49 cm^(3)"],
+            "answer": {
+                "type": "choice",
+                "value": "49 cm^(3)"
+            }
+        },
+        "QE2D4B": {
+            "question": "A solvent tank measures 135 cm x 50 cm x 45 cm. To the nearest litre, how many litres of solvent will it take to fill it three-quarters full? 1 cm^(3) equals 1 mL.",
+            "choices": ["304 L", "104 L", "228 L", "508 L"],
+            "answer": {
+                "type": "choice",
+                "value": "228 L"
+            }
+        },
+        "Q1C889": {
+            "question": "What is the area of a triangle with base of 21.5\" and an altitude (or height) of 8\".",
+            "choices": ["44\"^(2)", "104\"^(2)", "86\"^(2)", "172\"^(2)"],
+            "answer": {
+                "type": "choice",
+                "value": "86\"^(2)"
+            }
+        },
+        "Q9E18E": {
+            "question": "A rectangular steel bar has a cross-sectional area of 468 mm^(2). The bar is to be reformed into a triangular-shaped bar with the same cross-sectional area. If the height of the triangle is 36 mm, what is the length of the base?",
+            "choices": ["26 mm", "28 mm", "32 mm", "22 mm"],
+            "answer": {
+                "type": "choice",
+                "value": "26 mm"
+            }
+        },
+        "Q856F1": {
+            "question": "A DC generator contains four brush assemblies with each assembly containing six brushes. The surface of each brush is 0.065 m by 0.025 m. Calculate in square metres the total surface area of all the brushes.",
+            "choices": ["0.0098 m^(2)", "0.0016 m^(2)", "0.039 m^(2)", "0.028 m^(2)"],
+            "answer": {
+                "type": "choice",
+                "value": "0.039 m^(2)"
+            }
+        },
+        "QC320B": {
+            "question": "A cleaning tank for small parts measures 15 cm by 35 cm by 12 cm deep. The tank has a fill line 4 cm from the top. How many litres of cleaning fluid will the tank hold if filled to the fill line? (1 cm^3 = 1 mL)",
+            "choices": ["3.8L", "4.2L", "5.8L", "6.3L"],
+            "answer": {
+                "type": "choice",
+                "value": "4.2L"
+            }
+        },
+        "Q33734": {
+            "question": "A sheet metal worker is building a heating duct in which the rectangular vent is 15 cm high. This vent must have the same area as the rectangular opening which is 20 cm by 30 cm. Calculate the length of the vent.",
+            "choices": ["36 cm", "28cm", "20 cm", "40 cm"],
+            "answer": {
+                "type": "choice",
+                "value": "40 cm"
+            }
+        },
+        "Q4328E": {
+            "question": "If two angles of a triangle add to 112˚, what angle would the third be?",
+            "choices": ["248˚", "48˚", "68˚", "90˚"],
+            "answer": {
+                "type": "choice",
+                "value": "68˚"
+            }
+        },
+        "Q2011D": {
+            "question": "Two walls, 5' long and 12' long, meet at a corner that should be 90°. What should the distance be between the two ends of the walls?",
+            "choices": ["22’", "10’", "13’", "17’"],
+            "answer": {
+                "type": "choice",
+                "value": "13’"
+            }
+        },
+        "Q54FB1": {
+            "question": "What is the longest side of a right triangle called?",
+            "choices": ["Adjacent", "Hypotenuse", "Opposite", "Obtuse"],
+            "answer": {
+                "type": "choice",
+                "value": "Hypotenuse"
+            }
+        },
+        "QC8492": {
+            "question": "What is the complementary angle to an angle of 58˚?",
+            "choices": ["122˚", "62˚", "118˚", "32˚"],
+            "answer": {
+                "type": "choice",
+                "value": "32˚"
+            }
+        },
+        "Q565CF": {
+            "question": "Guidelines for installing ceiling tiles are checked for square. A measurement of 6' is marked off horizontally on one wall and a measurement of 8' is marked off horizontally on the adjacent wall. If the guidelines are square, what should be the measurement of the line that joins the two marks?",
+            "choices": ["14’", "16’", "12’", "10’"],
+            "answer": {
+                "type": "choice",
+                "value": "10’"
+            }
+        },
+        "Q40642": {
+            "question": "What are the three common states of matter encountered in everyday conditions?",
+            "choices": [
+                "Molecule, compound, and mixture",
+                "Solid, liquid, and gas",
+                "Cold, cool, and hot",
+                "Organic, inorganic, and plasma"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Solid, liquid, and gas"
+            }
+        },
+        "Q950D5": {
+            "question": "What is the term used to describe the force of attraction between dissimilar molecules?",
+            "choices": [
+                "Cohesive forces",
+                "Attractive forces",
+                "Adhesive forces",
+                "Gravitational forces"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Adhesive forces"
+            }
+        },
+        "Q97A03": {
+            "question": "What is the unit of force used in the metric system?",
+            "choices": ["Newton", "Pascal", "Kilogram", "Pound per square inch"],
+            "answer": {
+                "type": "choice",
+                "value": "Newton"
+            }
+        },
+        "Q0040B": {
+            "question": "What is the unit of mass used in the metric system?",
+            "choices": ["Pascal", "Kilogram", "Pound", "Newton"],
+            "answer": {
+                "type": "choice",
+                "value": "Kilogram"
+            }
+        },
+        "Q9467F": {
+            "question": "What is the approximate acceleration due to gravity near Earth's surface?",
+            "choices": [
+                "9.8 metres per second",
+                "3.2 feet per second²",
+                "9.8 metres per second²",
+                "32 metres per second"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "9.8 metres per second²"
+            }
+        },
+        "QE194D": {
+            "question": "What does the term volume describe?",
+            "choices": [
+                "The density of an object",
+                "The amount of space an object occupies or a container holds",
+                "The metric term for force of gravity",
+                "The weight of an object compared to water"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The amount of space an object occupies or a container holds"
+            }
+        },
+        "Q268CB": {
+            "question": "How is the term mass density best described?",
+            "choices": [
+                "A description of the densest material known to humans",
+                "The ratio of mass to volume",
+                "The comparison of an object's mass to that of water",
+                "The portion of an object at its most dense"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The ratio of mass to volume"
+            }
+        },
+        "Q08BA8": {
+            "question": "Which is the SI unit of mass density?",
+            "choices": ["lb/m³", "kg/L", "kg/m³", "lb/ft²"],
+            "answer": {
+                "type": "choice",
+                "value": "kg/m³"
+            }
+        },
+        "QCD1E6": {
+            "question": "Salt water is denser than fresh water. How does its relative density, using fresh water as the reference, compare with 1?",
+            "choices": [
+                "It cannot be compared with fresh water",
+                "Less than 1",
+                "Equal to 1",
+                "Greater than 1"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Greater than 1"
+            }
+        },
+        "Q8730E": {
+            "question": "Given oak has a specific gravity of 0.72, approximately what portion of a block of oak would be submerged in fresh water?",
+            "choices": ["More information is needed", "72%", "100%", "28%"],
+            "answer": {
+                "type": "choice",
+                "value": "72%"
+            }
+        },
+        "Q5AAF9": {
+            "question": "For a solid or liquid, what does specific gravity relative to water describe?",
+            "choices": [
+                "A ratio of a substance’s weight compared to air",
+                "The specific acceleration due to gravity",
+                "The buoyancy of salt water",
+                "A ratio of a substance’s density compared to fresh water"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A ratio of a substance’s density compared to fresh water"
+            }
+        },
+        "Q5E378": {
+            "question": "For the same submerged volume, why is the buoyant force greater in salt water than in fresh water?",
+            "choices": [
+                "The salinity of salt water creates negative ions to support the object.",
+                "Objects have less buoyancy in salt water than fresh water.",
+                "An object has the same buoyancy in salt water as it does in fresh water.",
+                "Salt water has a higher specific gravity than fresh water."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Salt water has a higher specific gravity than fresh water."
+            }
+        },
+        "Q4C014": {
+            "question": "In this context, which answer describes the mechanical properties of a solid?",
+            "choices": [
+                "The solid’s resistance to physical forces acted upon it",
+                "The usefulness of a solid in a mechanical system",
+                "The ration of the solid’s density compared to water",
+                "The location of a solid in a combustion engine"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The solid’s resistance to physical forces acted upon it"
+            }
+        },
+        "QD68FB": {
+            "question": "Which term best describes an external force trying to stretch a body of material?",
+            "choices": ["Torque", "Tension", "Shear", "Compression"],
+            "answer": {
+                "type": "choice",
+                "value": "Tension"
+            }
+        },
+        "Q41124": {
+            "question": "Which term best describes an external force trying to push into a body of material?",
+            "choices": ["Torque", "Tension", "Compression", "Shear"],
+            "answer": {
+                "type": "choice",
+                "value": "Compression"
+            }
+        },
+        "Q99DFE": {
+            "question": "Which term describes loading that tends to make adjacent layers of a material slide past one another?",
+            "choices": ["Compression", "Tension", "Shear", "Torque"],
+            "answer": {
+                "type": "choice",
+                "value": "Shear"
+            }
+        },
+        "Q54CD8": {
+            "question": "Which term best describes an external force trying to twist a body of material?",
+            "choices": ["Compression", "Torque", "Tension", "Shear"],
+            "answer": {
+                "type": "choice",
+                "value": "Torque"
+            }
+        },
+        "QE0DEF": {
+            "question": "Which term describes deformation per unit original dimension caused by stress?",
+            "choices": ["Elasticity", "Hardness", "Strain", "Durability"],
+            "answer": {
+                "type": "choice",
+                "value": "Strain"
+            }
+        },
+        "Q9339A": {
+            "question": "Which term describes the ability to return to original dimensions after a deforming force within the elastic limit is removed?",
+            "choices": ["Hardness", "Durability", "Strain", "Elasticity"],
+            "answer": {
+                "type": "choice",
+                "value": "Elasticity"
+            }
+        },
+        "Q326C5": {
+            "question": "Which term best describes a material’s ability to resist a penetrating force?",
+            "choices": ["Brittleness", "Malleability", "Ductility", "Hardness"],
+            "answer": {
+                "type": "choice",
+                "value": "Hardness"
+            }
+        },
+        "QAC79C": {
+            "question": "Which term describes a tendency to fracture with little plastic deformation?",
+            "choices": ["Elasticity", "Brittleness", "Ductility", "Hardness"],
+            "answer": {
+                "type": "choice",
+                "value": "Brittleness"
+            }
+        },
+        "Q235D6": {
+            "question": "Which term best describes a material’s ability to be drawn into a wire without breaking?",
+            "choices": ["Ductility", "Malleability", "Brittleness", "Elasticity"],
+            "answer": {
+                "type": "choice",
+                "value": "Ductility"
+            }
+        },
+        "Q1779D": {
+            "question": "Which term best describes a material’s ability to be permanently deformed by compression forces?",
+            "choices": ["Elasticity", "Malleability", "Ductility", "Brittleness"],
+            "answer": {
+                "type": "choice",
+                "value": "Malleability"
+            }
+        },
+        "Q0EC29": {
+            "question": "Which term best describes a material’s ability to conduct heat?",
+            "choices": [
+                "Thermal conductivity",
+                "Galvanic series",
+                "Electrical conductivity",
+                "Corrosion resistance"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Thermal conductivity"
+            }
+        },
+        "QFFE34": {
+            "question": "Which term best describes a material’s ability to conduct an electrical current?",
+            "choices": [
+                "Electrical conductivity",
+                "Thermal conductivity",
+                "Electrical resistance",
+                "Galvanic series"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Electrical conductivity"
+            }
+        },
+        "Q6CDF9": {
+            "question": "What usually happens to the dimensions of a metal when its temperature rises?",
+            "choices": [
+                "Thermal expansion",
+                "Thermal conductivity",
+                "Thermal contraction",
+                "Thermal current"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Thermal expansion"
+            }
+        },
+        "Q401C8": {
+            "question": "Which statement best describes Archimedes’ principle?",
+            "choices": [
+                "A body wholly or partially immersed in water is buoyed up with a force equal to the weight of the fluid displaced by the body.",
+                "A body wholly or partially immersed in water is buoyed up with a force unrelated to the weight of the fluid displaced by the body.",
+                "A body wholly or partially immersed in water is buoyed up with a force less than the weight of the fluid displaced by the body.",
+                "A body wholly or partially immersed in water is buoyed up with a force greater than the weight of the fluid displaced by the body."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A body wholly or partially immersed in water is buoyed up with a force equal to the weight of the fluid displaced by the body."
+            }
+        },
+        "Q3C3F6": {
+            "question": "Which of the following best describes pressure?",
+            "choices": [
+                "An area divided by a force squared",
+                "An area over a force",
+                "A force over a period of time",
+                "A force over an area"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A force over an area"
+            }
+        },
+        "Q4C585": {
+            "question": "How are units of pressure expressed in the metric system?",
+            "choices": [
+                "The height multiplied by the pressure",
+                "Newtons over a square metre",
+                "Pounds over a square metre",
+                "Kilograms over a square metre"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Newtons over a square metre"
+            }
+        },
+        "Q25CFD": {
+            "question": "How does depth affect water pressure?",
+            "choices": [
+                "Water pressure is unaffected by depth.",
+                "Water pressure decreases with depth.",
+                "Water pressure increases with depth.",
+                "Water pressure only increases with a decrease in density."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Water pressure increases with depth."
+            }
+        },
+        "Q1C2AB": {
+            "question": "What gauge pressure does a 3 m column of fresh water create at its base? Use density 1000 kg/m^3 and g = 9.8 m/s^2.",
+            "choices": ["300 Pa", "29.4 N/m²", "101.4 kPa", "29.4 kPa"],
+            "answer": {
+                "type": "choice",
+                "value": "29.4 kPa"
+            }
+        },
+        "Q68450": {
+            "question": "Ignoring height differences, how is an added pressure transmitted through a confined liquid at rest?",
+            "choices": [
+                "The pressure would be highest at the bottom of the container.",
+                "The pressure would be highest at the deepest point of the container.",
+                "The pressure would be uniform throughout the container.",
+                "The pressure would be highest at the plunger."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The pressure would be uniform throughout the container."
+            }
+        },
+        "Q8C04D": {
+            "question": "Which term best describes a liquids resistance to flow?",
+            "choices": ["Volatility", "Viscosity", "Hydraulic", "Hydrodynamic"],
+            "answer": {
+                "type": "choice",
+                "value": "Viscosity"
+            }
+        },
+        "Q23B37": {
+            "question": "Which term best describes the use of Pascal’s law to perform work?",
+            "choices": ["Viscosity", "Volatility", "Hydrodynamics", "Hydraulics"],
+            "answer": {
+                "type": "choice",
+                "value": "Hydraulics"
+            }
+        },
+        "Q8B62D": {
+            "question": "In steady ideal flow along a horizontal pipe, how does static pressure change where the liquid flows faster?",
+            "choices": [
+                "When velocity is high, pressure is high.",
+                "When velocity is high, pressure is low.",
+                "Velocity and pressure are unrelated.",
+                "When velocity is low, pressure is low."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "When velocity is high, pressure is low."
+            }
+        },
+        "Q98FAC": {
+            "question": "For the same liquid, tube diameter, roughness, and flow rate, how does greater tube length affect frictional pressure drop?",
+            "choices": [
+                "The longer the tube, the less the pressure drop.",
+                "Tube length and pressure drop are unrelated.",
+                "The longer the tube, the higher the pressure drop.",
+                "The shorter the tube, the higher the pressure drop."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The longer the tube, the higher the pressure drop."
+            }
+        },
+        "QD3926": {
+            "question": "For the same liquid, tube length, roughness, and volume flow rate, how does reducing the internal diameter affect frictional pressure drop?",
+            "choices": [
+                "The smaller the tube, the less the pressure drop.",
+                "The smaller the tube, the greater the pressure drop.",
+                "Tube size and pressure drop are unrelated.",
+                "The larger the tube, the greater the pressure drop."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The smaller the tube, the greater the pressure drop."
+            }
+        },
+        "Q7DD65": {
+            "question": "How does a gas behave when released into an initially empty, much larger closed container?",
+            "choices": [
+                "It reduces in volume",
+                "It spreads to fill the available volume",
+                "It always doubles in volume",
+                "It retains its original volume"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It spreads to fill the available volume"
+            }
+        },
+        "QF5A74": {
+            "question": "Which term describes the ability of a gas to decrease in volume under increased pressure?",
+            "choices": ["Elasticity", "Viscosity", "Compressibility", "Durability"],
+            "answer": {
+                "type": "choice",
+                "value": "Compressibility"
+            }
+        },
+        "Q181A4": {
+            "question": "What three terms are used to describe gas pressures?",
+            "choices": [
+                "Absolute, gauge, and atmospheric",
+                "Barometric, meteorological, and manometric",
+                "Gas, liquid, and solid",
+                "High, low, and medium."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Absolute, gauge, and atmospheric"
+            }
+        },
+        "QD8E8F": {
+            "question": "At standard atmospheric pressure, what is absolute pressure minus gauge pressure, approximately?",
+            "choices": ["10.1 kPa", "101.3 kPa", "50.7 kPa", "202.6 kPa"],
+            "answer": {
+                "type": "choice",
+                "value": "101.3 kPa"
+            }
+        },
+        "Q1250C": {
+            "question": "For a fixed amount of ideal gas at constant temperature, Boyle's law predicts what happens to pressure when volume doubles?",
+            "choices": [
+                "The gas pressure will be reduced by half.",
+                "The gas pressure will be unaffected.",
+                "The gas pressure will double.",
+                "The gas will increase in temperature."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The gas pressure will be reduced by half."
+            }
+        },
+        "QB761F": {
+            "question": "For a fixed amount of gas in a rigid sealed container, what happens to pressure when absolute temperature rises?",
+            "choices": [
+                "The pressure will decrease.",
+                "The pressure of the gas will be unaffected.",
+                "The volume of gas will increase.",
+                "The pressure will increase."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The pressure will increase."
+            }
+        },
+        "Q25935": {
+            "question": "A fixed amount of ideal gas is held at constant pressure. If its volume is halved, what happens to its absolute temperature?",
+            "choices": [
+                "The pressure will be halved.",
+                "The pressure will double.",
+                "The temperature will be halved.",
+                "The temperature will double."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The temperature will be halved."
+            }
+        },
+        "QB7B76": {
+            "question": "How is the specific gravity of a gas stated?",
+            "choices": [
+                "As a ratio between the density of the gas and the density of water",
+                "As a ratio between the density of the gas and the density of air",
+                "As a product of the temperature and the volume of the gas",
+                "As a product of the volume and the weight of the gas"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "As a ratio between the density of the gas and the density of air"
+            }
+        },
+        "QB9155": {
+            "question": "Propane has a relative density of 1.53 compared with air. In still air, does it initially tend to rise or settle?",
+            "choices": [
+                "The propane would spread evenly throughout the area, as it is as dense as air.",
+                "The propane would gather in the warmest parts of the space.",
+                "The propane would sink, as it is heavier than air.",
+                "The propane would rise, as it is lighter than air."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The propane would sink, as it is heavier than air."
+            }
+        },
+        "Q5BE75": {
+            "question": "To which are all other gases compared when establishing their specific gravity?",
+            "choices": ["Air", "Water", "Hydrogen", "Oxygen"],
+            "answer": {
+                "type": "choice",
+                "value": "Air"
+            }
+        },
+        "QABB38": {
+            "question": "Which term describes distance traveled per unit time?",
+            "choices": ["Speed.", "Rotation.", "Inertia.", "Acceleration."],
+            "answer": {
+                "type": "choice",
+                "value": "Speed."
+            }
+        },
+        "QCA343": {
+            "question": "Which term describes force multiplied by displacement in the direction of the force?",
+            "choices": ["Velocity.", "Inertia.", "Force.", "Work."],
+            "answer": {
+                "type": "choice",
+                "value": "Work."
+            }
+        },
+        "Q2DE13": {
+            "question": "Which of the following is the metric unit to describe work?",
+            "choices": ["The metre per second².", "The joule.", "The foot-pound.", "The watt."],
+            "answer": {
+                "type": "choice",
+                "value": "The joule."
+            }
+        },
+        "Q387AD": {
+            "question": "Which term describes work performed per unit time?",
+            "choices": ["Velocity.", "Gravity.", "Power.", "Force."],
+            "answer": {
+                "type": "choice",
+                "value": "Power."
+            }
+        },
+        "QD821D": {
+            "question": "Which of the following is the Imperial unit to describe power?",
+            "choices": ["Kilowatt.", "Watt.", "Steampower.", "Horsepower."],
+            "answer": {
+                "type": "choice",
+                "value": "Horsepower."
+            }
+        },
+        "QCA9A7": {
+            "question": "Which term best describes the capacity to do work?",
+            "choices": ["Velocity.", "Inertia.", "Power.", "Energy."],
+            "answer": {
+                "type": "choice",
+                "value": "Energy."
+            }
+        },
+        "Q0A1AD": {
+            "question": "Which term best describes the energy found in an object in motion?",
+            "choices": ["Horsepower.", "Velocity.", "Potential energy.", "Kinetic energy."],
+            "answer": {
+                "type": "choice",
+                "value": "Kinetic energy."
+            }
+        },
+        "Q551DF": {
+            "question": "Which term best describes the energy stored in a load suspended by a crane?",
+            "choices": ["Horsepower.", "Kinetic energy.", "Velocity.", "Potential energy."],
+            "answer": {
+                "type": "choice",
+                "value": "Potential energy."
+            }
+        },
+        "Q4745D": {
+            "question": "Which term best describes the potential energy found in fuel gases?",
+            "choices": [
+                "Chemical energy.",
+                "Kinetic energy.",
+                "Electrical energy.",
+                "Mechanical energy."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Chemical energy."
+            }
+        },
+        "QC08C8": {
+            "question": "Which term best describes the potential energy found in a battery?",
+            "choices": [
+                "Kinetic energy.",
+                "Chemical energy.",
+                "Mechanical energy.",
+                "Useful energy."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Chemical energy."
+            }
+        },
+        "Q85E3A": {
+            "question": "Which phrase best describes a basic device that transmits a force to produce purposeful work?",
+            "choices": ["Transmitter.", "Simple machine.", "Employee.", "Power tool."],
+            "answer": {
+                "type": "choice",
+                "value": "Simple machine."
+            }
+        },
+        "Q5E601": {
+            "question": "Which term best describes a simple machines’ capacity for multiplying an applied force?",
+            "choices": [
+                "Resistance force.",
+                "The inclined plane.",
+                "Mechanical advantage.",
+                "Applied effort."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Mechanical advantage."
+            }
+        },
+        "Q3CBF6": {
+            "question": "For an ideal machine, what is the ratio of effort distance to load distance called?",
+            "choices": [
+                "Force-overcome resistance.",
+                "Ideal mechanical advantage.",
+                "Force equation.",
+                "Resistance mechanical equation."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Ideal mechanical advantage."
+            }
+        },
+        "QB3D96": {
+            "question": "What is the approximate mechanical advantage found in a lever with an effort arm of 2m and a resistance arm of 0.5m?",
+            "choices": ["MA= 4:1.", "MA= 2:1.", "MA= 5:2.", "MA= 1:5."],
+            "answer": {
+                "type": "choice",
+                "value": "MA= 4:1."
+            }
+        },
+        "QE0302": {
+            "question": "What term is used to describe the pivot point that divides a lever into two parts?",
+            "choices": ["Effort arm.", "Resistance arm.", "Fulcrum.", "Effort force."],
+            "answer": {
+                "type": "choice",
+                "value": "Fulcrum."
+            }
+        },
+        "QCC311": {
+            "question": "If a lever's effort arm is lengthened while its load arm stays the same, what happens to ideal mechanical advantage?",
+            "choices": [
+                "Increase the MA.",
+                "Shorten the MA.",
+                "No effect on the MA.",
+                "Decrease the MA."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Increase the MA."
+            }
+        },
+        "Q541FD": {
+            "question": "A 3 m ideal lever supports a 100 kg load at one end. Its fulcrum is 1 m from the load, and effort is applied at the other end. With g = 9.8 m/s^2, what effort balances the load?",
+            "choices": ["980 N.", "490 N.", "490 kg.", "50 kg."],
+            "answer": {
+                "type": "choice",
+                "value": "490 N."
+            }
+        },
+        "QAEC67": {
+            "question": "With the load position unchanged, how can the mechanical advantage of a wheelbarrow be increased?",
+            "choices": [
+                "There is no technique for increase the MA of a wheelbarrow.",
+                "Increase the length of the handles.",
+                "Decrease the length of the handles.",
+                "Move the load further from the wheel."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Increase the length of the handles."
+            }
+        },
+        "QC441E": {
+            "question": "What is the mechanical advantage of a 50 cm radius wheel handle that controls a 2 cm radius drive-shaft on a valve body?",
+            "choices": ["52.", "25.", "325.", "48."],
+            "answer": {
+                "type": "choice",
+                "value": "25."
+            }
+        },
+        "Q53318": {
+            "question": "An ideal wheel-and-axle model has a 10 mm output radius. How long must the perpendicular effort arm be to give a mechanical advantage of 20?",
+            "choices": ["200 mm.", "40 mm.", "400 mm.", "480 mm."],
+            "answer": {
+                "type": "choice",
+                "value": "200 mm."
+            }
+        },
+        "Q7B167": {
+            "question": "What is the ideal mechanical advantage of a single fixed pulley?",
+            "choices": ["3.", "0.5.", "2.", "1."],
+            "answer": {
+                "type": "choice",
+                "value": "1."
+            }
+        },
+        "Q1E787": {
+            "question": "A motor at 1800 rpm drives a fan at 600 rpm through a belt without slipping. The fan pulley diameter is 30 cm. What motor pulley diameter is needed?",
+            "choices": ["30 cm.", "90 cm.", "10 cm.", "18 cm."],
+            "answer": {
+                "type": "choice",
+                "value": "10 cm."
+            }
+        },
+        "QABDBE": {
+            "question": "What advantage does a gear system have over a belt-pulley system?",
+            "choices": [
+                "There are no advantages.",
+                "Increased energy consumption.",
+                "Increase mechanical advantage.",
+                "Eliminate slippage."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Eliminate slippage."
+            }
+        },
+        "QD62A9": {
+            "question": "A gear wheel, rotating at 500 rpm, has a radius of 150 mm and drives a second gear with a radius of 600 mm with a force of 100 N. Which of the following describes the second gear’s rpm?",
+            "choices": ["100 rpm.", "600 rpm.", "150 rpm.", "125 rpm."],
+            "answer": {
+                "type": "choice",
+                "value": "125 rpm."
+            }
+        },
+        "Q99D69": {
+            "question": "A ramp, a wedge, and a screw thread are applications of which simple machine?",
+            "choices": [
+                "The staircase.",
+                "The lever.",
+                "The pulley system.",
+                "The inclined plane."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The inclined plane."
+            }
+        },
+        "Q8CF4A": {
+            "question": "Which of the following best describes the mechanical advantage of a ramp?",
+            "choices": [
+                "MA = ramp length/ ramp height.",
+                "MA = ramp height + ramp length.",
+                "MA = ramp height x ramp length.",
+                "MA = ramp height/ ramp length."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "MA = ramp length/ ramp height."
+            }
+        },
+        "Q44BF5": {
+            "question": "Which of the following best describes the mechanical advantage of a wedge?",
+            "choices": [
+                "MA = wedge angle / wedge thickness + length.",
+                "MA = wedge length/ wedge thickness.",
+                "MA = wedge length x wedge angle.",
+                "MA = wedge thickness/ wedge length."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "MA = wedge length/ wedge thickness."
+            }
+        },
+        "Q4A37C": {
+            "question": "Which of the following best describes the distance between two adjacent threads of a bolt?",
+            "choices": ["Kerf.", "Pitch.", "Nominal thread count.", "Screw advantage."],
+            "answer": {
+                "type": "choice",
+                "value": "Pitch."
+            }
+        },
+        "Q70087": {
+            "question": "Ignoring losses and height differences, what equals the input fluid pressure in a hydraulic press?",
+            "choices": [
+                "The effort arm.",
+                "The resistance arm.",
+                "The output pressure.",
+                "The mechanical advantage."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The output pressure."
+            }
+        },
+        "Q7D806": {
+            "question": "What is the ideal force advantage of a hydraulic press?",
+            "choices": [
+                "Effort angle/ resistance angle.",
+                "Area of resistance cylinder/ area of effort cylinder.",
+                "Resistance arm/ effort arm.",
+                "Effort force/ resistance force."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Area of resistance cylinder/ area of effort cylinder."
+            }
+        },
+        "Q8A71D": {
+            "question": "Which of the following term best describes an internal energy transferred from one object to another as a result of temperature difference between the objects?",
+            "choices": ["Vibration.", "Temperature.", "Heat.", "Mechanical."],
+            "answer": {
+                "type": "choice",
+                "value": "Heat."
+            }
+        },
+        "Q6591F": {
+            "question": "Which of the following thermometers uses two strips of unlike metals that expand and contract at different rates?",
+            "choices": [
+                "Bimetallic strip thermometer.",
+                "Bimetal calibrated thermometer.",
+                "Liquid expansion thermometer.",
+                "Glass expansion thermometer."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Bimetallic strip thermometer."
+            }
+        },
+        "QCF050": {
+            "question": "A sensor uses the voltage produced by two dissimilar metals with junctions at different temperatures. What is it called?",
+            "choices": [
+                "Bimetallic strip thermometer.",
+                "Resistance thermometer.",
+                "Thermostat.",
+                "Thermocouple."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Thermocouple."
+            }
+        },
+        "Q6B6CC": {
+            "question": "Which of the following is the standard unit of measurement of heat energy in the metric system?",
+            "choices": [
+                "Kilo thermal unit.",
+                "British thermal unit.",
+                "Metric thermal unit.",
+                "Joule."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Joule."
+            }
+        },
+        "Q399DC": {
+            "question": "How many degrees Celsius will 1 kcal of heat raise the temperature of 1 kg of water?",
+            "choices": ["1.5˚F.", "1˚F.", "10˚ C.", "1.0˚C."],
+            "answer": {
+                "type": "choice",
+                "value": "1.0˚C."
+            }
+        },
+        "Q21BC9": {
+            "question": "Which term means the energy required per unit mass to raise temperature by one degree?",
+            "choices": [
+                "Specific density.",
+                "British thermal unit.",
+                "Metric thermal unit.",
+                "Specific heat."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Specific heat."
+            }
+        },
+        "Q69768": {
+            "question": "Which of the following terms describes heat that causes a change of state in a substance?",
+            "choices": ["Latent heat.", "Sensible heat.", "Fusion.", "Vapourization."],
+            "answer": {
+                "type": "choice",
+                "value": "Latent heat."
+            }
+        },
+        "Q85954": {
+            "question": "Which term describes the heat transferred when a given mass changes between liquid and gas at its phase-change temperature?",
+            "choices": [
+                "Sensible heat of vapourization.",
+                "Latent heat of vapourization.",
+                "Sensible heat of fusion.",
+                "Latent heat of fusion."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Latent heat of vapourization."
+            }
+        },
+        "Q7D7E5": {
+            "question": "At ordinary pressures, what happens to the volume occupied by a fixed mass of a substance when it vaporizes?",
+            "choices": [
+                "The change depends upon the substance.",
+                "The volume of the substance decreases.",
+                "The volume of the substance increases.",
+                "The volume of the substance remains the same."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The volume of the substance increases."
+            }
+        },
+        "Q769DA": {
+            "question": "Which of the following terms best describe the amount of heat energy required to raise 1 lb of water 1˚F?",
+            "choices": [
+                "Kilocalorie.",
+                "British thermal unit.",
+                "Specific thermal unit.",
+                "American thermal unit."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "British thermal unit."
+            }
+        },
+        "Q892D4": {
+            "question": "Which term best describes the predictable change in length due to temperature change in a solid?",
+            "choices": [
+                "Fusion heat of a solid.",
+                "Linear expansion.",
+                "Sensible heat of a solid.",
+                "Latent heat of a solid."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Linear expansion."
+            }
+        },
+        "Q1BFC1": {
+            "question": "Which of the following describes the three ways in which heat moves?",
+            "choices": [
+                "Chemical, mechanical, electrical.",
+                "Thermal transfer, thermal flow, thermal mechanics.",
+                "Conduction, convection, radiation.",
+                "Lineal, diagonal, invisible."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Conduction, convection, radiation."
+            }
+        },
+        "Q3D9C2": {
+            "question": "Which of the following describes heat transferred by touch?",
+            "choices": ["Convection.", "Radiation.", "Thermal flow.", "Conduction."],
+            "answer": {
+                "type": "choice",
+                "value": "Conduction."
+            }
+        },
+        "Q6B1CB": {
+            "question": "Which of the following describes heat transferred by electromagnetic waves?",
+            "choices": ["Thermal flow.", "Convection.", "Conduction.", "Radiation."],
+            "answer": {
+                "type": "choice",
+                "value": "Radiation."
+            }
+        },
+        "Q03950": {
+            "question": "Which of the following describes heat transferred using the changing density of a fluid as a medium?",
+            "choices": ["Conduction.", "Thermal flow.", "Radiation.", "Convection."],
+            "answer": {
+                "type": "choice",
+                "value": "Convection."
+            }
+        },
+        "QA5177": {
+            "question": "What are elements called that have atoms with electrons that are easily freed?",
+            "choices": ["Insulators", "Ions", "Elements", "Conductors"],
+            "answer": {
+                "type": "choice",
+                "value": "Conductors"
+            }
+        },
+        "QEFC1D": {
+            "question": "Which of the following best describes copper?",
+            "choices": ["Insulator", "Valence electron", "Conductor", "Semiconductor"],
+            "answer": {
+                "type": "choice",
+                "value": "Conductor"
+            }
+        },
+        "Q9050E": {
+            "question": "Why are electrical insulators useful for covering wires in normal operating conditions?",
+            "choices": [
+                "They must ionize whenever voltage is applied",
+                "They readily release valence electrons",
+                "They strongly resist the flow of electric charge",
+                "They transport charge freely"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They strongly resist the flow of electric charge"
+            }
+        },
+        "QF4756": {
+            "question": "In what units is current measured?",
+            "choices": ["Volts", "Ohms", "Amperes", "EMF"],
+            "answer": {
+                "type": "choice",
+                "value": "Amperes"
+            }
+        },
+        "Q92AFE": {
+            "question": "Which circuit element controls whether current is on or off?",
+            "choices": ["A protector", "A conductor", "A control", "A load"],
+            "answer": {
+                "type": "choice",
+                "value": "A control"
+            }
+        },
+        "Q6876A": {
+            "question": "Which of the following best describes an electric motor?",
+            "choices": ["A conductor", "A control", "A load", "A fuse"],
+            "answer": {
+                "type": "choice",
+                "value": "A load"
+            }
+        },
+        "Q3434B": {
+            "question": "Using V = IR, what current flows through a 6 ohm resistor connected to 24 V?",
+            "choices": ["2 A", "8 A", "6 A", "4 A"],
+            "answer": {
+                "type": "choice",
+                "value": "4 A"
+            }
+        },
+        "QA3F75": {
+            "question": "Using V = IR, what voltage produces 8 A through a 20 ohm resistor?",
+            "choices": ["25 V", "2.5 V", "160 V", "120 V"],
+            "answer": {
+                "type": "choice",
+                "value": "160 V"
+            }
+        },
+        "QDFD13": {
+            "question": "Using V = IR, what resistance draws 5 A at 120 V?",
+            "choices": ["3 ohms", "6 ohms", "24 ohms", "12 ohms"],
+            "answer": {
+                "type": "choice",
+                "value": "24 ohms"
+            }
+        },
+        "QCF6FA": {
+            "question": "Using P = VI, how much power does a heater use at 15 A and 120 V?",
+            "choices": ["1500 W", "1200 W", "1800 W", "900 W"],
+            "answer": {
+                "type": "choice",
+                "value": "1800 W"
+            }
+        },
+        "Q46406": {
+            "question": "Using P = VI, what current does a 60 W bulb draw from a 24 V supply?",
+            "choices": ["6 A", "8 A", "2.5 A", "25 A"],
+            "answer": {
+                "type": "choice",
+                "value": "2.5 A"
+            }
+        },
+        "QC7F50": {
+            "question": "In a vehicle with chassis return, what replaces a separate return wire from each load to the battery?",
+            "choices": ["Chassis", "Case ground", "Circuit breaker", "Fuse"],
+            "answer": {
+                "type": "choice",
+                "value": "Chassis"
+            }
+        },
+        "Q9AE64": {
+            "question": "How many paths does a series circuit have for current flow?",
+            "choices": ["4", "3", "2", "1"],
+            "answer": {
+                "type": "choice",
+                "value": "1"
+            }
+        },
+        "Q90768": {
+            "question": "What is a circuit called with more than one path for current flow?",
+            "choices": [
+                "Complex circuit",
+                "Series circuit",
+                "Compound circuit",
+                "Parallel circuit"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Parallel circuit"
+            }
+        },
+        "Q5C6B4": {
+            "question": "In a single loop with one source, the sum of voltage drops must equal what?",
+            "choices": [
+                "Half the source voltage",
+                "The first voltage drop",
+                "The source voltage",
+                "Twice the source voltage"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The source voltage"
+            }
+        },
+        "Q43150": {
+            "question": "What resistance draws 10 A from a 120 V supply?",
+            "choices": ["6 ohms", "12 ohms", "24 ohms", "10 ohms"],
+            "answer": {
+                "type": "choice",
+                "value": "12 ohms"
+            }
+        },
+        "Q88F9E": {
+            "question": "What is the total resistance of four 2 ohm resistors connected in series?",
+            "choices": ["4 ohms", "6 ohms", "2 ohms", "8 ohms"],
+            "answer": {
+                "type": "choice",
+                "value": "8 ohms"
+            }
+        },
+        "Q95474": {
+            "question": "Three resistors of 20 ohms, 12 ohms, and 24 ohms are connected in parallel across 120 V. What is the total current drawn from the source?",
+            "choices": ["21 A", "24 A", "6 A", "18 A"],
+            "answer": {
+                "type": "choice",
+                "value": "21 A"
+            }
+        },
+        "Q737B9": {
+            "question": "If the south poles of two magnets are brought together, what they will do?",
+            "choices": ["Saturate", "Conduct", "Repel", "Relate"],
+            "answer": {
+                "type": "choice",
+                "value": "Repel"
+            }
+        },
+        "Q6B865": {
+            "question": "What is the core of an electromagnet usually made from?",
+            "choices": ["Aluminum", "Air", "Soft iron", "Copper"],
+            "answer": {
+                "type": "choice",
+                "value": "Soft iron"
+            }
+        },
+        "Q863A7": {
+            "question": "In a generator using electromagnetic induction, which combination causes voltage across a conductor?",
+            "choices": [
+                "A magnetic field and motion that cuts its field lines",
+                "Current and movement without a magnetic field",
+                "A stationary coil in an unchanging magnetic field",
+                "A steady magnetic field and a steady current"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A magnetic field and motion that cuts its field lines"
+            }
+        },
+        "Q7F4BB": {
+            "question": "What term is used to describe the slot of material that is removed by a saw?",
+            "choices": ["Swift", "Kerf", "Loof", "Tooth"],
+            "answer": {
+                "type": "choice",
+                "value": "Kerf"
+            }
+        },
+        "Q2E551": {
+            "question": "What can cause a handsaw to buckle when cutting into wood?",
+            "choices": [
+                "Saw too long",
+                "Blade too wide",
+                "Too much pressure",
+                "Too little pressure"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Too much pressure"
+            }
+        },
+        "Q8CB3C": {
+            "question": "To cut wood fibres, what are the teeth of the crosscut saw shaped like?",
+            "choices": ["Knives", "Pegs", "Hooks", "Chisels"],
+            "answer": {
+                "type": "choice",
+                "value": "Knives"
+            }
+        },
+        "Q5D871": {
+            "question": "What type of file is best for rough, fast cutting of metal?",
+            "choices": ["Double-cut", "Cabinet", "Nail", "Single-cut"],
+            "answer": {
+                "type": "choice",
+                "value": "Double-cut"
+            }
+        },
+        "Q91BB5": {
+            "question": "Where is the length of a file correctly measured from?",
+            "choices": ["Edge to edge", "End to end", "Point to heel", "Heel to tang"],
+            "answer": {
+                "type": "choice",
+                "value": "Point to heel"
+            }
+        },
+        "QCE05A": {
+            "question": "Which file is used to obtain a smooth cut?",
+            "choices": ["Rasp", "Single-cut", "Double-cut", "Flat face"],
+            "answer": {
+                "type": "choice",
+                "value": "Single-cut"
+            }
+        },
+        "Q38FA2": {
+            "question": "What is used to clean files that are clogged with waste material?",
+            "choices": ["Soapstone", "A file card", "A file comb", "A pick file"],
+            "answer": {
+                "type": "choice",
+                "value": "A file card"
+            }
+        },
+        "Q7469F": {
+            "question": "When sharpening a chisel, what effect will overheating cause?",
+            "choices": ["Strengthening", "Loss of temper", "Melting", "Dulling of the edge"],
+            "answer": {
+                "type": "choice",
+                "value": "Loss of temper"
+            }
+        },
+        "Q5CDFB": {
+            "question": "Which chisel should not be struck by a mallet?",
+            "choices": ["Mortise", "Firmer", "Paring", "Framing"],
+            "answer": {
+                "type": "choice",
+                "value": "Paring"
+            }
+        },
+        "Q9EF6E": {
+            "question": "What should be done when the head of a chisel becomes mushroomed?",
+            "choices": [
+                "Paint it red as a warning.",
+                "Use it for light work only.",
+                "Grind the edge clean.",
+                "Tape the edge."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Grind the edge clean."
+            }
+        },
+        "Q29400": {
+            "question": "Which head of a combination square set is used to locate the centre of a round bar?",
+            "choices": ["Square head", "Bevel head", "Centre head", "Protractor head"],
+            "answer": {
+                "type": "choice",
+                "value": "Centre head"
+            }
+        },
+        "Q223C2": {
+            "question": "What is the smallest marked division on a typical metric pocket tape graduated in whole millimetres?",
+            "choices": ["Centimetres", "Millimetres", "Decimetres", "Metres"],
+            "answer": {
+                "type": "choice",
+                "value": "Millimetres"
+            }
+        },
+        "Q5B3B0": {
+            "question": "What tool should be used to measure the internal bore of a cylinder?",
+            "choices": ["Inside calipers", "Outside calipers", "A drill gauge", "A feeler gauge"],
+            "answer": {
+                "type": "choice",
+                "value": "Inside calipers"
+            }
+        },
+        "Q8009D": {
+            "question": "What is a metalworking scriber intended for?",
+            "choices": [
+                "Cleaning threads on bolts",
+                "Lining up holes in plate steel",
+                "Chipping slag from welds",
+                "Scratching lines on soft metals"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Scratching lines on soft metals"
+            }
+        },
+        "QB6B97": {
+            "question": "Which of the following tools would best be used to lay out a circle?",
+            "choices": ["Try square", "Micrometer", "Chalk line", "Compass"],
+            "answer": {
+                "type": "choice",
+                "value": "Compass"
+            }
+        },
+        "Q3B606": {
+            "question": "What type of square has a sliding head that can be used to lay out 90° and 45° angles?",
+            "choices": ["Combination square", "Carpenter’s square", "Framing square", "Try square"],
+            "answer": {
+                "type": "choice",
+                "value": "Combination square"
+            }
+        },
+        "Q5A562": {
+            "question": "What is an advantage of using a conventional screw-operated C-clamp without a quick-release mechanism?",
+            "choices": [
+                "They never require the use of protective padding.",
+                "They are quick opening and quick closing.",
+                "They exert only a limited amount of pressure.",
+                "They are useful for small tight areas."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They are useful for small tight areas."
+            }
+        },
+        "QE9252": {
+            "question": "What is an advantage of using hand-screw clamps?",
+            "choices": [
+                "They are best when used on round objects.",
+                "They can apply pressure using different angles.",
+                "They are quick opening and quick closing.",
+                "They always require the use of protective wood strips or padding."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They can apply pressure using different angles."
+            }
+        },
+        "Q92216": {
+            "question": "Which clamp is the quickest and easiest to use but limited in the amount of pressure it can apply?",
+            "choices": ["Hand-screw clamp", "Band clamp", "C-clamp", "Spring clamp"],
+            "answer": {
+                "type": "choice",
+                "value": "Spring clamp"
+            }
+        },
+        "QE5FDB": {
+            "question": "Which clamp is best suited for clamping irregular-shaped objects?",
+            "choices": ["C-clamp", "Hand-screw clamp", "Band clamp", "Spring clamp"],
+            "answer": {
+                "type": "choice",
+                "value": "Band clamp"
+            }
+        },
+        "Q69EF7": {
+            "question": "Which of these clamping tools is attached to a workbench?",
+            "choices": ["Bar clamp", "Wood vise", "C-clamp", "Hand-screw clamp"],
+            "answer": {
+                "type": "choice",
+                "value": "Wood vise"
+            }
+        },
+        "QFE993": {
+            "question": "What can be done to protect the work piece when using a bench vise?",
+            "choices": [
+                "Grip it very lightly to prevent damage to the piece.",
+                "Use a set of soft jaw caps.",
+                "Grip your work piece by the corners.",
+                "Grip it as tightly as possible to prevent movement."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Use a set of soft jaw caps."
+            }
+        },
+        "QBFCEA": {
+            "question": "How is the size of a vise determined?",
+            "choices": [
+                "The width of the vise jaws",
+                "The overall weight of the vise",
+                "The length of the vise handle",
+                "The height of the jaws above the bench surface"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The width of the vise jaws"
+            }
+        },
+        "Q5735C": {
+            "question": "When precision drilling on a drill press, how should the machine vise be secured?",
+            "choices": [
+                "Held firmly with one hand",
+                "Held firmly with both hands",
+                "Held firmly by a second person",
+                "Bolted firmly to the drill press table"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Bolted firmly to the drill press table"
+            }
+        },
+        "QD5F31": {
+            "question": "What is a preferred characteristic for a quality hammer?",
+            "choices": [
+                "It should feel well balanced.",
+                "It should feel heavy in the head.",
+                "It has a short handle.",
+                "It has an extra-long handle."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It should feel well balanced."
+            }
+        },
+        "Q65303": {
+            "question": "Which hammer is best used when driving stakes or drift pins?",
+            "choices": ["Straight claw", "Curved claw", "Ball-peen", "Sledge"],
+            "answer": {
+                "type": "choice",
+                "value": "Sledge"
+            }
+        },
+        "Q495C5": {
+            "question": "What type of hammer is best used to set rivets or drive a punch?",
+            "choices": ["Straight claw", "Sledge", "Ball-peen", "Curved claw"],
+            "answer": {
+                "type": "choice",
+                "value": "Ball-peen"
+            }
+        },
+        "Q88BFC": {
+            "question": "How is the size of a ball-peen hammer determined?",
+            "choices": [
+                "Weight of the head",
+                "Length of the head",
+                "Length of the handle",
+                "Weight of the entire hammer"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Weight of the head"
+            }
+        },
+        "QEC784": {
+            "question": "What type of hammer is a brass-headed hammer considered to be?",
+            "choices": [
+                "Lightweight hammer",
+                "Soft-face hammer",
+                "Riveting hammer",
+                "Framing hammer"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Soft-face hammer"
+            }
+        },
+        "Q677A1": {
+            "question": "What must be done with a cracked hammer handle?",
+            "choices": [
+                "Soak it in water.",
+                "Use for light duties only.",
+                "Tape it to prevent splinters.",
+                "Replace it with a new handle."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Replace it with a new handle."
+            }
+        },
+        "QFEA41": {
+            "question": "What can a plumb bob establish?",
+            "choices": ["Vertical lines", "Horizontal lines", "Level lines", "Diagonal lines"],
+            "answer": {
+                "type": "choice",
+                "value": "Vertical lines"
+            }
+        },
+        "Q9B8B8": {
+            "question": "What must be avoided when using a laser level?",
+            "choices": [
+                "Mounting it on a tripod",
+                "Using the instrument by yourself",
+                "Looking directly at the laser",
+                "Placing it on a level surface"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Looking directly at the laser"
+            }
+        },
+        "QBD819": {
+            "question": "What is the usual method of supporting a laser level?",
+            "choices": ["Saw horse", "Tripod", "String line", "Bench"],
+            "answer": {
+                "type": "choice",
+                "value": "Tripod"
+            }
+        },
+        "Q81016": {
+            "question": "What type of wrench is used to tighten Allen screws?",
+            "choices": ["Socket wrench", "Hex wrench", "12-point wrench", "Adjustable wrench"],
+            "answer": {
+                "type": "choice",
+                "value": "Hex wrench"
+            }
+        },
+        "Q83FBB": {
+            "question": "What type of wrench has a box end at one end and an open end at the other?",
+            "choices": [
+                "Double-duty wrench",
+                "Open-box wrench",
+                "Double-ended wrench",
+                "Combination wrench"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Combination wrench"
+            }
+        },
+        "Q9217D": {
+            "question": "How is the size of an adjustable wrench determined?",
+            "choices": [
+                "By the size of its jaw opening",
+                "By its overall length",
+                "By its total weight",
+                "By its jaw length"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "By its overall length"
+            }
+        },
+        "QB3790": {
+            "question": "How should wrenches be maintained?",
+            "choices": [
+                "Wiped clean daily",
+                "Soaked in solvent after each use",
+                "Varnished occasionally",
+                "Greased daily"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Wiped clean daily"
+            }
+        },
+        "QE52A6": {
+            "question": "Which wrench provides the best grip on a fastener?",
+            "choices": [
+                "Crescent wrench",
+                "Box-end wrench",
+                "Adjustable wrench",
+                "Open-end wrench"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Box-end wrench"
+            }
+        },
+        "QF9AEB": {
+            "question": "What tool should be avoided when tightening nuts or bolts?",
+            "choices": ["Open-end wrench", "Socket wrench", "Crescent wrench", "Slip-joint pliers"],
+            "answer": {
+                "type": "choice",
+                "value": "Slip-joint pliers"
+            }
+        },
+        "Q504BD": {
+            "question": "Which pliers have several groove positions that let the jaws grip different sizes while remaining approximately parallel?",
+            "choices": [
+                "Interlocking slip-joint pliers",
+                "Needle-nose pliers",
+                "Locking pliers",
+                "Side-cutting pliers"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Interlocking slip-joint pliers"
+            }
+        },
+        "QA5DDB": {
+            "question": "What type of pliers have a built-in spring mechanism that allows them to be locked into position?",
+            "choices": [
+                "Interlocking slip-joint pliers",
+                "Side-cutting pliers",
+                "Locking pliers",
+                "Needle-nose pliers"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Locking pliers"
+            }
+        },
+        "Q60C9C": {
+            "question": "What type of screwdriver is used for turning screws that have a single slot?",
+            "choices": [
+                "Robertson screwdriver",
+                "Torx screwdriver",
+                "Phillips screwdriver",
+                "Flat-blade screwdriver"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Flat-blade screwdriver"
+            }
+        },
+        "Q2F86B": {
+            "question": "Which screwdriver has the tip at one end at right angles to the tip at the other end?",
+            "choices": [
+                "Offset screwdriver",
+                "Stubby screwdriver",
+                "Cabinet-tip screwdriver",
+                "Ratchet screwdriver"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Offset screwdriver"
+            }
+        },
+        "QA6F76": {
+            "question": "Why is a torque wrench used?",
+            "choices": [
+                "To apply the maximum possible torque",
+                "To apply a specified torque",
+                "To loosen stubborn fittings",
+                "To guarantee a bolt cannot break"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "To apply a specified torque"
+            }
+        },
+        "Q8C68A": {
+            "question": "What is equipped with most sets of tubing cutters?",
+            "choices": ["Spare wheel", "Level", "Scriber", "Reamer"],
+            "answer": {
+                "type": "choice",
+                "value": "Reamer"
+            }
+        },
+        "Q8BA5C": {
+            "question": "Which item is not a main part of a typical gear puller?",
+            "choices": ["Jaws", "Centre-forcing screw", "Reamer", "Cross arm"],
+            "answer": {
+                "type": "choice",
+                "value": "Reamer"
+            }
+        },
+        "Q3955C": {
+            "question": "Which is not a conventional shovel-blade shape?",
+            "choices": ["Diamond", "Spade", "Square", "Round"],
+            "answer": {
+                "type": "choice",
+                "value": "Diamond"
+            }
+        },
+        "Q99A18": {
+            "question": "What is the basic structural and functional unit of life?",
+            "choices": ["Organ", "Organ system", "Tissue", "Cell"],
+            "answer": {
+                "type": "choice",
+                "value": "Cell"
+            }
+        },
+        "Q3ACE4": {
+            "question": "What is the nucleus's main role in a eukaryotic cell?",
+            "choices": [
+                "Produces the cell's outer wall",
+                "Digests all food outside the cell",
+                "Transports oxygen through the blood",
+                "Stores DNA and helps control cell activity"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Stores DNA and helps control cell activity"
+            }
+        },
+        "QC6C49": {
+            "question": "What do mitochondria do?",
+            "choices": [
+                "Make the cell wall rigid",
+                "Produce much of the cell's ATP",
+                "Carry nerve impulses between cells",
+                "Store all hereditary information"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Produce much of the cell's ATP"
+            }
+        },
+        "Q6D9C1": {
+            "question": "What is the cell membrane's main job?",
+            "choices": [
+                "Builds the bones around the cell",
+                "Controls what enters and leaves the cell",
+                "Stores most of the cell's DNA",
+                "Converts sound into nerve impulses"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Controls what enters and leaves the cell"
+            }
+        },
+        "Q3E703": {
+            "question": "What is photosynthesis?",
+            "choices": [
+                "Using light energy to make sugars from carbon dioxide and water",
+                "Moving water from roots without changing it chemically",
+                "Breaking sugars down without any energy transfer",
+                "Converting oxygen into nitrogen inside leaves"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Using light energy to make sugars from carbon dioxide and water"
+            }
+        },
+        "QCA7CD": {
+            "question": "What is cellular respiration?",
+            "choices": [
+                "Absorbing sunlight to create carbon dioxide",
+                "Releasing usable energy from food molecules",
+                "Converting minerals directly into genes",
+                "Producing light from stored sound"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Releasing usable energy from food molecules"
+            }
+        },
+        "Q0C981": {
+            "question": "What is DNA?",
+            "choices": [
+                "A mineral that forms hard bone tissue",
+                "A hormone that controls blood sugar",
+                "A molecule that stores hereditary information",
+                "A protein that carries oxygen in blood"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A molecule that stores hereditary information"
+            }
+        },
+        "Q54248": {
+            "question": "What is a gene?",
+            "choices": [
+                "A membrane enclosing every group of organs",
+                "A segment of DNA contributing to a functional product or inherited trait",
+                "A cell that carries oxygen through blood",
+                "A mineral required to contract muscles"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A segment of DNA contributing to a functional product or inherited trait"
+            }
+        },
+        "Q2CD7C": {
+            "question": "What is an allele?",
+            "choices": [
+                "A type of body tissue",
+                "A version of a gene",
+                "A complete organ system",
+                "A membrane around a cell"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A version of a gene"
+            }
+        },
+        "Q468E5": {
+            "question": "What is the main job of red blood cells?",
+            "choices": [
+                "Carry oxygen using hemoglobin",
+                "Defend the body by producing every antibody",
+                "Send electrical signals through nerves",
+                "Produce digestive enzymes in the stomach"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Carry oxygen using hemoglobin"
+            }
+        },
+        "Q6300F": {
+            "question": "What is the main job of white blood cells?",
+            "choices": [
+                "Help defend the body against infection",
+                "Transport nerve signals to muscles",
+                "Provide the hard structure of bones",
+                "Carry most oxygen to tissues"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Help defend the body against infection"
+            }
+        },
+        "Q59FC6": {
+            "question": "What does a neuron do?",
+            "choices": [
+                "Produces bile to digest fats",
+                "Carries oxygen inside hemoglobin",
+                "Filters wastes from the blood",
+                "Receives and transmits information"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Receives and transmits information"
+            }
+        },
+        "QE4F59": {
+            "question": "What is homeostasis?",
+            "choices": [
+                "Changing inherited genes in every generation",
+                "Increasing body temperature without limit",
+                "Stopping all chemical reactions in cells",
+                "Maintaining relatively stable internal conditions"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Maintaining relatively stable internal conditions"
+            }
+        },
+        "QE2BCC": {
+            "question": "What is an ecosystem?",
+            "choices": [
+                "Only the animals belonging to one species",
+                "Organisms interacting with each other and their physical environment",
+                "A single organism's internal organs",
+                "Only the soil and water in a location"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Organisms interacting with each other and their physical environment"
+            }
+        },
+        "Q2F8F7": {
+            "question": "What is natural selection?",
+            "choices": [
+                "All members of a species leave equal numbers of offspring",
+                "Individuals always acquire whatever inherited traits they need",
+                "Evolution requires every organism to become physically larger",
+                "Heritable traits that improve reproductive success can become more common"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Heritable traits that improve reproductive success can become more common"
+            }
+        },
+        "Q9E9CD": {
+            "question": "What is an atom?",
+            "choices": [
+                "A negatively charged particle outside every nucleus",
+                "A group of organs performing one function",
+                "The smallest possible piece of any compound",
+                "The smallest unit retaining an element's chemical identity"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The smallest unit retaining an element's chemical identity"
+            }
+        },
+        "Q6E8D2": {
+            "question": "What is an element?",
+            "choices": [
+                "A pure substance whose atoms have the same number of protons",
+                "Any mixture of substances with different melting points",
+                "A compound containing exactly two different kinds of atom",
+                "A substance made only of electrically charged atoms"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A pure substance whose atoms have the same number of protons"
+            }
+        },
+        "Q1416D": {
+            "question": "What is a compound?",
+            "choices": [
+                "A pure substance consisting of one element only",
+                "Different substances mixed in any proportions",
+                "A substance that cannot contain any atoms",
+                "Different elements chemically bonded in fixed proportions"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Different elements chemically bonded in fixed proportions"
+            }
+        },
+        "Q3944C": {
+            "question": "What defines a physical change?",
+            "choices": [
+                "A reaction that creates a new chemical substance",
+                "A reaction that always releases a gas",
+                "A change that replaces every atom with another element",
+                "A change in form or state without making a new substance"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A change in form or state without making a new substance"
+            }
+        },
+        "QB3913": {
+            "question": "What defines a chemical change?",
+            "choices": [
+                "Formation of substances with different chemical compositions",
+                "Separation by particle size without making new substances",
+                "A change in location without a change in substance",
+                "A change in size without a change in substance"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Formation of substances with different chemical compositions"
+            }
+        },
+        "QEA393": {
+            "question": "What does conservation of mass mean in an ordinary chemical reaction?",
+            "choices": [
+                "The number of molecules must always stay constant",
+                "Every reaction must increase total mass",
+                "Mass disappears whenever a gas forms",
+                "Total mass stays constant in a closed system"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Total mass stays constant in a closed system"
+            }
+        },
+        "QD0655": {
+            "question": "How does velocity differ from speed?",
+            "choices": [
+                "Velocity is always smaller than speed",
+                "Velocity measures mass; speed measures time",
+                "Velocity includes direction; speed does not",
+                "Speed includes direction; velocity does not"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Velocity includes direction; speed does not"
+            }
+        },
+        "QDE151": {
+            "question": "What is Earth's crust?",
+            "choices": [
+                "The thickest layer of the atmosphere",
+                "The thin, solid outermost layer",
+                "The molten surface of every ocean",
+                "The liquid iron layer at the center"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The thin, solid outermost layer"
+            }
+        },
+        "Q46D6E": {
+            "question": "What is Earth's mantle?",
+            "choices": [
+                "Hot rock between the crust and core that flows slowly over long times",
+                "A thin layer of air above the oceans",
+                "Solid iron located outside Earth's crust",
+                "Liquid water between the crust and atmosphere"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Hot rock between the crust and core that flows slowly over long times"
+            }
+        },
+        "QA10B2": {
+            "question": "What is Earth's core?",
+            "choices": [
+                "A layer consisting entirely of frozen water",
+                "A region of solid rock above the crust",
+                "A hollow space under the oceans",
+                "An iron-rich central region with liquid outer and solid inner portions"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An iron-rich central region with liquid outer and solid inner portions"
+            }
+        },
+        "Q5373B": {
+            "question": "What does the rock cycle describe?",
+            "choices": [
+                "Changes among igneous, sedimentary, and metamorphic rocks",
+                "Annual changes in the distance from Earth to the Sun",
+                "Changes among gases in the upper atmosphere",
+                "Daily movement of rocks caused only by tides"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Changes among igneous, sedimentary, and metamorphic rocks"
+            }
+        },
+        "Q6753A": {
+            "question": "How does weather differ from climate?",
+            "choices": [
+                "Weather is short-term conditions; climate is long-term patterns",
+                "Weather concerns oceans; climate concerns land only",
+                "Weather is temperature only; climate is wind only",
+                "Weather changes yearly; climate changes each hour"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Weather is short-term conditions; climate is long-term patterns"
+            }
+        },
+        "Q7E066": {
+            "question": "What is evaporation in the water cycle?",
+            "choices": [
+                "Liquid water changing into water vapor",
+                "Water vapor changing into liquid water",
+                "Ice changing directly into solid rock",
+                "Liquid water changing into ice"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Liquid water changing into water vapor"
+            }
+        },
+        "Q5BFCB": {
+            "question": "What is condensation in the water cycle?",
+            "choices": [
+                "Rainwater entering the soil",
+                "Solid ice breaking into smaller pieces",
+                "Liquid water boiling into vapor",
+                "Water vapor cooling into liquid droplets"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Water vapor cooling into liquid droplets"
+            }
+        },
+        "QA000D": {
+            "question": "What is precipitation?",
+            "choices": [
+                "Groundwater moving through buried rocks",
+                "Water falling from clouds as rain, snow, sleet, or hail",
+                "Water vapor forming inside a sealed bottle",
+                "Water evaporating from an ocean"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Water falling from clouds as rain, snow, sleet, or hail"
+            }
+        },
+        "QA6316": {
+            "question": "What does plate tectonics explain?",
+            "choices": [
+                "Changes in Earth's distance from the Sun each hour",
+                "Daily changes in ocean salinity",
+                "Movement of lithospheric plates and related earthquakes and volcanoes",
+                "Formation of clouds from water vapor"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Movement of lithospheric plates and related earthquakes and volcanoes"
+            }
+        },
+        "Q952C5": {
+            "question": "What primarily causes Earth's seasons?",
+            "choices": [
+                "Earth being much closer to the Sun every summer everywhere",
+                "The Moon blocking sunlight for half of each year",
+                "Earth's axial tilt as it orbits the Sun",
+                "Seasonal changes in the Sun's mass"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Earth's axial tilt as it orbits the Sun"
+            }
+        },
+        "Q94600": {
+            "question": "What causes the Moon's phases?",
+            "choices": [
+                "Our changing view of the Moon's sunlit half",
+                "Earth's shadow covering the Moon every month",
+                "The Moon producing different amounts of light",
+                "Clouds on the Moon hiding its surface"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Our changing view of the Moon's sunlit half"
+            }
+        },
+        "QDD585": {
+            "question": "What keeps planets in orbit around the Sun?",
+            "choices": [
+                "Sunlight pulls them outward at all times",
+                "Their engines continuously push them along their orbits",
+                "Gravity provides the inward force that curves their motion",
+                "Air resistance pushes them around the Sun"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Gravity provides the inward force that curves their motion"
+            }
+        },
+        "QD8B4A": {
+            "question": "What does an internal-combustion engine do?",
+            "choices": [
+                "Converts engine heat entirely into electrical insulation",
+                "Converts wheel rotation directly into stored gasoline",
+                "Converts exhaust gases back into unused fuel",
+                "Converts fuel's chemical energy into mechanical motion"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Converts fuel's chemical energy into mechanical motion"
+            }
+        },
+        "Q1EEE0": {
+            "question": "What does a piston do in a reciprocating engine?",
+            "choices": [
+                "Moves within the cylinder and transfers force to the connecting rod",
+                "Stores electrical charge for starting the engine",
+                "Filters solid particles out of the exhaust pipe",
+                "Controls steering direction through the front wheels"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Moves within the cylinder and transfers force to the connecting rod"
+            }
+        },
+        "QE7DBB": {
+            "question": "What does a crankshaft do in a piston engine?",
+            "choices": [
+                "Converts piston motion into rotation",
+                "Measures oxygen in the exhaust",
+                "Cleans air before it enters the engine",
+                "Stores coolant outside the radiator"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Converts piston motion into rotation"
+            }
+        },
+        "QFDAA4": {
+            "question": "What does a camshaft control in a four-stroke engine?",
+            "choices": [
+                "The final alignment of the front wheels",
+                "The timing of intake and exhaust valve movement",
+                "The tread depth of the tires",
+                "The amount of fuel in the tank"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The timing of intake and exhaust valve movement"
+            }
+        },
+        "Q2C226": {
+            "question": "What does a spark plug do in a gasoline engine?",
+            "choices": [
+                "Ignites the compressed air-fuel mixture with a spark",
+                "Pumps coolant through the radiator",
+                "Filters oil before it reaches the crankshaft",
+                "Stores fuel before it enters the tank"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Ignites the compressed air-fuel mixture with a spark"
+            }
+        },
+        "Q8E8AE": {
+            "question": "What does a fuel injector do?",
+            "choices": [
+                "Meters and sprays fuel into the engine",
+                "Controls the pressure inside the tires",
+                "Removes heat from the engine coolant",
+                "Charges the battery while the engine runs"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Meters and sprays fuel into the engine"
+            }
+        },
+        "QE2F94": {
+            "question": "What does a vehicle radiator do?",
+            "choices": [
+                "Converts coolant into electrical power",
+                "Transfers heat from coolant to the surrounding air",
+                "Compresses fuel before it enters the tank",
+                "Keeps engine oil separate from the tires"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Transfers heat from coolant to the surrounding air"
+            }
+        },
+        "Q563E6": {
+            "question": "What does an engine thermostat regulate?",
+            "choices": [
+                "Tire pressure according to road speed",
+                "Steering angle according to engine speed",
+                "Battery voltage according to fuel level",
+                "Coolant flow according to temperature"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Coolant flow according to temperature"
+            }
+        },
+        "Q5DDF3": {
+            "question": "What does an alternator do while a vehicle's engine runs?",
+            "choices": [
+                "Supplies electrical power and recharges the battery",
+                "Changes the direction of exhaust flow",
+                "Removes impurities from engine oil",
+                "Turns coolant into fuel for the cylinders"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Supplies electrical power and recharges the battery"
+            }
+        },
+        "QB5866": {
+            "question": "What is a vehicle battery's main starting role?",
+            "choices": [
+                "Provides fuel pressure by burning gasoline",
+                "Lubricates the starter motor with engine oil",
+                "Supplies electrical energy to starting and control systems",
+                "Stores the pressure needed for every brake application"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Supplies electrical energy to starting and control systems"
+            }
+        },
+        "QA5492": {
+            "question": "What does a vehicle transmission do?",
+            "choices": [
+                "Controls the amount of air in each tire",
+                "Changes the speed-and-torque relationship to the drive wheels",
+                "Changes liquid fuel into electrical current",
+                "Keeps coolant from reaching the radiator"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Changes the speed-and-torque relationship to the drive wheels"
+            }
+        },
+        "Q9E713": {
+            "question": "What does a differential let driven wheels do?",
+            "choices": [
+                "Rotate at different speeds while receiving torque",
+                "Move vertically without any suspension",
+                "Turn in the same direction at exactly the same speed always",
+                "Rotate without connecting to the drivetrain"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Rotate at different speeds while receiving torque"
+            }
+        },
+        "QBEF23": {
+            "question": "How does a disc brake slow a wheel?",
+            "choices": [
+                "A fan cools the wheel until it stops",
+                "The tire is pulled away from the road",
+                "Pads press against a rotating disc to create friction",
+                "A valve empties all air from the tire"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Pads press against a rotating disc to create friction"
+            }
+        },
+        "Q8950E": {
+            "question": "What are the main jobs of tire tread?",
+            "choices": [
+                "Prevent all tire wear on every surface",
+                "Increase brake-fluid pressure directly",
+                "Store fuel and regulate ignition timing",
+                "Provide grip and help channel water away"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Provide grip and help channel water away"
+            }
+        },
+        "QB092F": {
+            "question": "What does engine oil do?",
+            "choices": [
+                "Create additional oxygen inside the cylinders",
+                "Lubricate moving parts and help carry away heat and contaminants",
+                "Replace all coolant in the radiator",
+                "Provide the spark that ignites the fuel mixture"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Lubricate moving parts and help carry away heat and contaminants"
+            }
+        },
+        "Q895C3": {
+            "question": "What is electric current?",
+            "choices": [
+                "Rate of flow of electric charge",
+                "Electrical energy used per unit time",
+                "Energy transferred per unit charge",
+                "Opposition to the flow of charge"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Rate of flow of electric charge"
+            }
+        },
+        "Q9DDF9": {
+            "question": "What is voltage?",
+            "choices": [
+                "Electric charge passing per unit time",
+                "Electric potential difference, or energy per unit charge",
+                "Mechanical force divided by wire area",
+                "Resistance multiplied by total circuit length"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Electric potential difference, or energy per unit charge"
+            }
+        },
+        "QA9DBA": {
+            "question": "What is the SI unit of voltage?",
+            "choices": ["Watt", "Volt", "Ampere", "Ohm"],
+            "answer": {
+                "type": "choice",
+                "value": "Volt"
+            }
+        },
+        "Q1FFE6": {
+            "question": "What is electrical resistance?",
+            "choices": [
+                "Energy delivered per unit time",
+                "Opposition to electric current",
+                "Rate of flow of electric charge",
+                "Charge stored per unit voltage"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Opposition to electric current"
+            }
+        },
+        "Q89939": {
+            "question": "What is the SI unit of electrical resistance?",
+            "choices": ["Watt", "Ohm", "Ampere", "Volt"],
+            "answer": {
+                "type": "choice",
+                "value": "Ohm"
+            }
+        },
+        "QD7717": {
+            "question": "How does current behave in a simple series circuit?",
+            "choices": [
+                "Current flows only through the last component",
+                "The same current passes through each component",
+                "Current increases after every resistor",
+                "Current is consumed completely by the first component"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The same current passes through each component"
+            }
+        },
+        "QB0D77": {
+            "question": "How does voltage behave across branches of an ideal parallel circuit?",
+            "choices": [
+                "Every branch has the source voltage across it",
+                "The branch with highest resistance always gets zero voltage",
+                "Each branch receives source voltage divided by branch count",
+                "Branch voltage depends only on wire color"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Every branch has the source voltage across it"
+            }
+        },
+        "Q3FCB0": {
+            "question": "What is an open circuit?",
+            "choices": [
+                "A complete path carrying its intended current",
+                "A circuit with every resistor connected in parallel",
+                "An incomplete conducting path",
+                "An unintended very low-resistance path"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An incomplete conducting path"
+            }
+        },
+        "Q7FCA0": {
+            "question": "What is a closed circuit?",
+            "choices": [
+                "A broken wire preventing current through the loop",
+                "A complete conducting path",
+                "An insulating gap between every component",
+                "A circuit with no source and no conducting material"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A complete conducting path"
+            }
+        },
+        "QFF7C8": {
+            "question": "What is a short circuit?",
+            "choices": [
+                "A circuit with no continuous conducting path",
+                "An intended resistance that reduces current",
+                "A switch opened to stop current",
+                "An unintended low-resistance path"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An unintended low-resistance path"
+            }
+        },
+        "Q1FA30": {
+            "question": "What does a capacitor store?",
+            "choices": [
+                "Electric charge and energy in an electric field",
+                "Mechanical motion in a rotating shaft",
+                "Fuel and energy in a chemical flame",
+                "Magnetic poles in a permanent iron bar"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Electric charge and energy in an electric field"
+            }
+        },
+        "QB7140": {
+            "question": "What does a fuse do?",
+            "choices": [
+                "Increases the supply voltage during a fault",
+                "Melts to interrupt excessive current",
+                "Connects every load directly to ground",
+                "Stores excess current for later use"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Melts to interrupt excessive current"
+            }
+        },
+        "Q6BF51": {
+            "question": "What does a resistor do in a circuit?",
+            "choices": [
+                "Limits current or creates a voltage drop",
+                "Removes all resistance from the circuit",
+                "Stores chemical energy for starting a motor",
+                "Changes AC to DC by mechanical rotation"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Limits current or creates a voltage drop"
+            }
+        },
+        "QAB69E": {
+            "question": "What does a circuit breaker do?",
+            "choices": [
+                "Converts every circuit from AC to DC",
+                "Interrupts excessive current and can usually be reset",
+                "Stores electrical energy permanently",
+                "Raises current whenever a wire overheats"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Interrupts excessive current and can usually be reset"
+            }
+        },
+        "QD1ED5": {
+            "question": "What does a diode do?",
+            "choices": [
+                "Changes resistance only when physically stretched",
+                "Conducts mainly in one direction",
+                "Conducts equally in both directions under all conditions",
+                "Stores rotating mechanical energy"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Conducts mainly in one direction"
+            }
+        },
+        "QE233A": {
+            "question": "Where is the fulcrum in a first-class lever?",
+            "choices": [
+                "At the same point as the load in every case",
+                "Beyond both the effort and the load",
+                "Between the effort and the load",
+                "At the same point as the effort in every case"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Between the effort and the load"
+            }
+        },
+        "Q6C7B6": {
+            "question": "Where is the load in a second-class lever?",
+            "choices": [
+                "At the same point as the fulcrum in every case",
+                "Beyond both the fulcrum and the effort",
+                "At the same point as the effort in every case",
+                "Between the fulcrum and the effort"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Between the fulcrum and the effort"
+            }
+        },
+        "Q61838": {
+            "question": "Where is the effort in a third-class lever?",
+            "choices": [
+                "Beyond both the fulcrum and the load",
+                "At the same point as the fulcrum in every case",
+                "Between the fulcrum and the load",
+                "At the same point as the load in every case"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Between the fulcrum and the load"
+            }
+        },
+        "Q3F680": {
+            "question": "What is the ideal mechanical advantage of one movable pulley supported by two rope segments?",
+            "choices": ["2", "4", "1", "3"],
+            "answer": {
+                "type": "choice",
+                "value": "2"
+            }
+        },
+        "QB993C": {
+            "question": "Which directions do two directly meshed external gears rotate?",
+            "choices": [
+                "Their directions depend only on tooth count",
+                "The same direction",
+                "Neither gear can rotate",
+                "Opposite directions"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Opposite directions"
+            }
+        },
+        "QA7A33": {
+            "question": "How does an inclined plane trade force for distance?",
+            "choices": [
+                "Less force acts through a greater distance",
+                "Less force acts through a shorter distance",
+                "Force and distance are both always unchanged",
+                "Greater force acts through a greater distance"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Less force acts through a greater distance"
+            }
+        },
+        "Q87AE6": {
+            "question": "What does friction do?",
+            "choices": [
+                "Always eliminates the need for an applied force",
+                "Acts only when surfaces are separated",
+                "Always accelerates sliding objects in their direction of motion",
+                "Opposes relative sliding or the tendency to slide"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Opposes relative sliding or the tendency to slide"
+            }
+        },
+        "Q1040C": {
+            "question": "How does a lower center of gravity usually affect stability?",
+            "choices": [
+                "Makes the support base smaller automatically",
+                "Eliminates the object's weight",
+                "Makes tipping more likely for the same support base",
+                "Makes tipping less likely for the same support base"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Makes tipping less likely for the same support base"
+            }
+        },
+        "Q89B72": {
+            "question": "What is torque?",
+            "choices": [
+                "Pressure times elapsed time",
+                "Force times perpendicular lever arm",
+                "Force divided by perpendicular lever arm",
+                "Mass divided by speed"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Force times perpendicular lever arm"
+            }
+        },
+        "Q95C36": {
+            "question": "What does abundant mean?",
+            "choices": ["Hidden", "Plentiful", "Temporary", "Fragile"],
+            "answer": {
+                "type": "choice",
+                "value": "Plentiful"
+            }
+        },
+        "Q45AD2": {
+            "question": "What does concise mean?",
+            "choices": [
+                "Brief and clear",
+                "Difficult to believe",
+                "Loud and angry",
+                "Lengthy and repetitive"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Brief and clear"
+            }
+        },
+        "QEB027": {
+            "question": "What does diligent mean?",
+            "choices": [
+                "Careful and persistent",
+                "Careless and hurried",
+                "Uncertain and reluctant",
+                "Idle and distracted"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Careful and persistent"
+            }
+        },
+        "Q14727": {
+            "question": "What does obsolete mean?",
+            "choices": ["Easy to repair", "No longer in use", "Highly flexible", "Newly invented"],
+            "answer": {
+                "type": "choice",
+                "value": "No longer in use"
+            }
+        },
+        "Q737CF": {
+            "question": "What does reluctant mean?",
+            "choices": [
+                "Unwilling or hesitant",
+                "Careful and exact",
+                "Loud and forceful",
+                "Eager and willing"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Unwilling or hesitant"
+            }
+        },
+        "QB2A18": {
+            "question": "What does impartial mean?",
+            "choices": [
+                "Loyal to one side",
+                "Angry at both sides",
+                "Fair and unbiased",
+                "Uncertain of the facts"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Fair and unbiased"
+            }
+        },
+        "QDC36D": {
+            "question": "What does feasible mean?",
+            "choices": [
+                "Expensive and wasteful",
+                "Uncertain and mysterious",
+                "Strictly forbidden",
+                "Possible and practical"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Possible and practical"
+            }
+        },
+        "Q0F47A": {
+            "question": "What does ambiguous mean?",
+            "choices": [
+                "Based on precise measurement",
+                "Open to more than one interpretation",
+                "Clear in every detail",
+                "Impossible to change"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Open to more than one interpretation"
+            }
+        },
+        "QD86DC": {
+            "question": "What does meticulous mean?",
+            "choices": [
+                "Unwilling to work",
+                "Quick to become angry",
+                "Easily distracted",
+                "Very attentive to detail"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Very attentive to detail"
+            }
+        },
+        "QCCD33": {
+            "question": "What does scarce mean?",
+            "choices": [
+                "Limited in supply",
+                "Evenly distributed",
+                "Common and plentiful",
+                "Easy to replace"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Limited in supply"
+            }
+        },
+        "QFEE0B": {
+            "question": "What does resilient mean?",
+            "choices": [
+                "Unwilling to change plans",
+                "Likely to fail immediately",
+                "Able to recover after difficulty",
+                "Unable to bend at all"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Able to recover after difficulty"
+            }
+        },
+        "Q001E0": {
+            "question": "What does versatile mean?",
+            "choices": [
+                "Restricted to one narrow use",
+                "Extremely old-fashioned",
+                "Unable to function reliably",
+                "Adaptable to different uses"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Adaptable to different uses"
+            }
+        },
+        "QA3743": {
+            "question": "What does sporadic mean?",
+            "choices": [
+                "Occurring continuously",
+                "Occurring irregularly",
+                "Never occurring",
+                "Occurring at exact intervals"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Occurring irregularly"
+            }
+        },
+        "Q9A3E5": {
+            "question": "What does frugal mean?",
+            "choices": [
+                "Careless with money",
+                "Eager to borrow",
+                "Unable to make plans",
+                "Careful with resources"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Careful with resources"
+            }
+        },
+        "QCA7EB": {
+            "question": "What does novice mean?",
+            "choices": ["Expert", "Opponent", "Beginner", "Supervisor"],
+            "answer": {
+                "type": "choice",
+                "value": "Beginner"
+            }
+        },
+        "Q0AEFE": {
+            "question": "What does verify mean?",
+            "choices": [
+                "Change the meaning",
+                "Confirm accuracy",
+                "Introduce doubt",
+                "Hide evidence"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Confirm accuracy"
+            }
+        },
+        "QC1601": {
+            "question": "What does plausible mean?",
+            "choices": [
+                "Reasonable or believable",
+                "Unrelated to the subject",
+                "Certain beyond all doubt",
+                "Obviously impossible"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Reasonable or believable"
+            }
+        },
+        "QA2DD8": {
+            "question": "What does prudent mean?",
+            "choices": [
+                "Unable to consider alternatives",
+                "Indifferent to consequences",
+                "Careful about future consequences",
+                "Quick to act without thought"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Careful about future consequences"
+            }
+        },
+        "Q31B72": {
+            "question": "What does tangible mean?",
+            "choices": [
+                "Too uncertain to describe",
+                "Existing only as an idea",
+                "Impossible to observe",
+                "Able to be touched"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Able to be touched"
+            }
+        },
+        "QEBFC0": {
+            "question": "What does candid mean?",
+            "choices": [
+                "Confused and hesitant",
+                "Secretive and evasive",
+                "Polite but misleading",
+                "Honest and direct"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Honest and direct"
+            }
+        },
+        "QD60FF": {
+            "question": "What does the prefix pre- mean?",
+            "choices": ["Before", "After", "Between", "Against"],
+            "answer": {
+                "type": "choice",
+                "value": "Before"
+            }
+        },
+        "QA6C1E": {
+            "question": "What does the suffix -less mean?",
+            "choices": ["Together", "Without", "Above", "Again"],
+            "answer": {
+                "type": "choice",
+                "value": "Without"
+            }
+        },
+        "Q7424F": {
+            "question": "What does the root bio mean?",
+            "choices": ["Life", "Earth", "Heat", "Sound"],
+            "answer": {
+                "type": "choice",
+                "value": "Life"
+            }
+        },
+        "QAD37A": {
+            "question": "What does the prefix anti- mean?",
+            "choices": ["Before", "Within", "Against", "Together"],
+            "answer": {
+                "type": "choice",
+                "value": "Against"
+            }
+        },
+        "Q63D21": {
+            "question": "What does the root geo mean?",
+            "choices": ["Water", "Motion", "Light", "Earth"],
+            "answer": {
+                "type": "choice",
+                "value": "Earth"
+            }
+        },
+        "QEE3D1": {
+            "question": "What does the suffix -ology mean?",
+            "choices": ["Without", "Study of", "Across", "Before"],
+            "answer": {
+                "type": "choice",
+                "value": "Study of"
+            }
+        },
+        "Q34496": {
+            "question": "What does the prefix inter- mean?",
+            "choices": ["Between or among", "Below", "Against", "Without"],
+            "answer": {
+                "type": "choice",
+                "value": "Between or among"
+            }
+        },
+        "Q1295A": {
+            "question": "What does the root cred mean?",
+            "choices": ["Hear or listen", "Believe or trust", "Write or record", "Carry or move"],
+            "answer": {
+                "type": "choice",
+                "value": "Believe or trust"
+            }
+        },
+        "Q38CAB": {
+            "question": "What does the prefix trans- mean?",
+            "choices": ["Without", "Across or beyond", "Within", "Below"],
+            "answer": {
+                "type": "choice",
+                "value": "Across or beyond"
+            }
+        },
+        "QA2E39": {
+            "question": "What does the prefix mis- mean?",
+            "choices": ["Wrongly or badly", "Together", "Before", "Again"],
+            "answer": {
+                "type": "choice",
+                "value": "Wrongly or badly"
+            }
+        },
+        "Q49A99": {
+            "question": "Which number is prime?",
+            "choices": ["21", "27", "33", "29"],
+            "answer": {
+                "type": "choice",
+                "value": "29"
+            }
+        },
+        "Q6D562": {
+            "question": "What is the reciprocal of 3/7?",
+            "choices": ["7/3", "3/7", "7", "-3/7"],
+            "answer": {
+                "type": "choice",
+                "value": "7/3"
+            }
+        },
+        "Q37313": {
+            "question": "What is the arithmetic mean of 6, 8, 10, and 12?",
+            "choices": ["9", "8", "36", "10"],
+            "answer": {
+                "type": "choice",
+                "value": "9"
+            }
+        },
+        "Q7DA53": {
+            "question": "What is the median of 2, 9, 4, 11, and 6?",
+            "choices": ["9", "4", "6.4", "6"],
+            "answer": {
+                "type": "choice",
+                "value": "6"
+            }
+        },
+        "Q8F3AE": {
+            "question": "What is the absolute value of -17?",
+            "choices": ["17", "1/17", "0", "-17"],
+            "answer": {
+                "type": "choice",
+                "value": "17"
+            }
+        },
+        "Q859C2": {
+            "question": "In 7x + 4, what is the coefficient of x?",
+            "choices": ["7", "11", "x", "4"],
+            "answer": {
+                "type": "choice",
+                "value": "7"
+            }
+        },
+        "Q423D4": {
+            "question": "Which expression equals 3(2x + 5)?",
+            "choices": ["6x + 5", "2x + 15", "5x + 8", "6x + 15"],
+            "answer": {
+                "type": "choice",
+                "value": "6x + 15"
+            }
+        },
+        "QCAD4F": {
+            "question": "Which term can be combined with 4x^2 by adding coefficients?",
+            "choices": ["7x", "7x^2", "7x^3", "7y^2"],
+            "answer": {
+                "type": "choice",
+                "value": "7x^2"
+            }
+        },
+        "Q28BB3": {
+            "question": "For nonzero x, what is x^3 multiplied by x^4?",
+            "choices": ["x^12", "x", "x^7", "2x^7"],
+            "answer": {
+                "type": "choice",
+                "value": "x^7"
+            }
+        },
+        "QA6D2D": {
+            "question": "What is 2^(-3)?",
+            "choices": ["-1/8", "-8", "8", "1/8"],
+            "answer": {
+                "type": "choice",
+                "value": "1/8"
+            }
+        },
+        "Q7FD18": {
+            "question": "What is the slope of the line through (2, 3) and (6, 11)?",
+            "choices": ["1/2", "2", "4", "8"],
+            "answer": {
+                "type": "choice",
+                "value": "2"
+            }
+        },
+        "Q3A8BB": {
+            "question": "What is the vertical intercept of y = 3x - 5?",
+            "choices": ["3", "-5", "-3", "5"],
+            "answer": {
+                "type": "choice",
+                "value": "-5"
+            }
+        },
+        "Q2F5F7": {
+            "question": "Which inequality is equivalent to -2x > 8?",
+            "choices": ["x < -4", "x > 4", "x < 4", "x > -4"],
+            "answer": {
+                "type": "choice",
+                "value": "x < -4"
+            }
+        },
+        "Q9FDF0": {
+            "question": "Which ordered pair (x, y) solves x + y = 7 and x - y = 1?",
+            "choices": ["(4, 3)", "(1, 7)", "(3, 4)", "(7, 1)"],
+            "answer": {
+                "type": "choice",
+                "value": "(4, 3)"
+            }
+        },
+        "QAA7D9": {
+            "question": "Factor 6x + 9 using the greatest common factor.",
+            "choices": ["9(x + 1)", "6(x + 3)", "3(2x + 3)", "3(2x + 9)"],
+            "answer": {
+                "type": "choice",
+                "value": "3(2x + 3)"
+            }
+        },
+        "Q9A8F4": {
+            "question": "What are the two roots of x^2 - 5x + 6 = 0?",
+            "choices": ["-1 and -6", "2 and 3", "-2 and -3", "1 and 6"],
+            "answer": {
+                "type": "choice",
+                "value": "2 and 3"
+            }
+        },
+        "QA5031": {
+            "question": "A parallelogram has a base of 12 cm and a perpendicular height of 7 cm. What is its area?",
+            "choices": [
+                "42 square centimetres",
+                "38 square centimetres",
+                "168 square centimetres",
+                "84 square centimetres"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "84 square centimetres"
+            }
+        },
+        "QA80B4": {
+            "question": "A trapezoid has parallel sides 6 m and 10 m long and a perpendicular height of 4 m. What is its area?",
+            "choices": [
+                "40 square metres",
+                "64 square metres",
+                "32 square metres",
+                "24 square metres"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "32 square metres"
+            }
+        },
+        "QF2AB2": {
+            "question": "What is the surface area of a rectangular prism measuring 2 cm by 3 cm by 4 cm?",
+            "choices": [
+                "24 square centimetres",
+                "26 square centimetres",
+                "48 square centimetres",
+                "52 square centimetres"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "52 square centimetres"
+            }
+        },
+        "QD5E4A": {
+            "question": "Two similar triangles have corresponding side lengths 4 cm and 10 cm. A second side of the smaller triangle is 6 cm. How long is the corresponding side of the larger triangle?",
+            "choices": ["15 cm", "12 cm", "24 cm", "2.4 cm"],
+            "answer": {
+                "type": "choice",
+                "value": "15 cm"
+            }
+        },
+        "QB5197": {
+            "question": "A bag contains 3 red, 5 blue, and 2 green marbles. A marble is selected at random, with each marble equally likely. What is the probability of selecting a blue marble?",
+            "choices": ["1/5", "1/2", "1/3", "2/5"],
+            "answer": {
+                "type": "choice",
+                "value": "1/2"
+            }
+        },
+        "QE92D5": {
+            "question": "If n is an integer, which expression represents the next consecutive integer?",
+            "choices": ["2n", "n + 2", "n + 1", "n - 1"],
+            "answer": {
+                "type": "choice",
+                "value": "n + 1"
+            }
+        },
+        "Q75279": {
+            "question": "Which expression means '5 less than x'?",
+            "choices": ["x/5", "x - 5", "5x", "5 - x"],
+            "answer": {
+                "type": "choice",
+                "value": "x - 5"
+            }
+        },
+        "QFF9CC": {
+            "question": "An eclipse of the sun throws the shadow of the",
+            "choices": [
+                "earth on the sun.",
+                "earth on the moon.",
+                "moon on the earth.",
+                "moon on the sun."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "moon on the earth."
+            }
+        },
+        "Q7B4C7": {
+            "question": "Substances that speed up a chemical reaction without being consumed overall are called",
+            "choices": ["reducers.", "buffers.", "colloids.", "catalysts."],
+            "answer": {
+                "type": "choice",
+                "value": "catalysts."
+            }
+        },
+        "Q5C0CD": {
+            "question": "If 12 workers are needed to run four machines, how many workers are needed to run 20 machines at the same staffing ratio?",
+            "choices": ["60", "48", "80", "20"],
+            "answer": {
+                "type": "choice",
+                "value": "60"
+            }
+        },
+        "Q7C45F": {
+            "question": "How many 36-passenger buses will it take to carry 144 people?",
+            "choices": ["4", "3", "6", "5"],
+            "answer": {
+                "type": "choice",
+                "value": "4"
+            }
+        },
+        "Q00D4A": {
+            "question": "It costs $0.50 per square yard to waterproof canvas. What will it cost to waterproof a canvas truck cover that is 15 feet by 24 feet?",
+            "choices": ["$180.00", "$6.67", "$20.00", "$18.00"],
+            "answer": {
+                "type": "choice",
+                "value": "$20.00"
+            }
+        },
+        "Q3B142": {
+            "question": "Small most nearly means",
+            "choices": ["little", "cheap", "sturdy", "round"],
+            "answer": {
+                "type": "choice",
+                "value": "little"
+            }
+        },
+        "QD1958": {
+            "question": "In 'The wind is variable today,' variable most nearly means",
+            "choices": ["chilling", "shifting", "steady", "mild"],
+            "answer": {
+                "type": "choice",
+                "value": "shifting"
+            }
+        },
+        "Q49106": {
+            "question": "Rudiments most nearly means",
+            "choices": [
+                "minute details",
+                "politics",
+                "basic methods and procedures",
+                "promotion opportunities"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "basic methods and procedures"
+            }
+        },
+        "QE8B61": {
+            "question": "From a building designer's standpoint, three things that make a home liveable are the client, the building site, and the amount of money the client has to spend. According to the passage, to make a home liveable",
+            "choices": [
+                "the design must fit the owner's income and site.",
+                "the design must fit the designer's income.",
+                "it can be built on any piece of land.",
+                "the prospective piece of land makes little difference."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "the design must fit the owner's income and site."
+            }
+        },
+        "QC12DA": {
+            "question": "Read the following historical sample passage and answer according to its argument.\n\nTwenty-five percent of all household burglaries can be attributed to unlocked windows or doors. Crime is the result of opportunity plus desire. To prevent crime, it is each individual's responsibility to",
+            "choices": [
+                "provide the opportunity.",
+                "prevent the desire.",
+                "prevent the opportunity.",
+                "provide the desire."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "prevent the opportunity."
+            }
+        },
+        "QD45F4": {
+            "question": "In certain areas water is so scarce that every attempt is made to conserve it. For instance, on one oasis in the Sahara Desert the amount of water necessary for each date palm tree has been carefully determined.\n\nAccording to the passage, how much water is each tree given?",
+            "choices": [
+                "no water at all",
+                "water on alternate days",
+                "water only if it is healthy",
+                "exactly the amount required"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "exactly the amount required"
+            }
+        },
+        "QBDF8E": {
+            "question": "A chisel is used for",
+            "choices": ["grinding", "twisting", "cutting", "prying"],
+            "answer": {
+                "type": "choice",
+                "value": "cutting"
+            }
+        },
+        "Q6E42F": {
+            "question": "A car uses too much oil when which parts are worn?",
+            "choices": ["connecting rods", "main bearings", "pistons", "piston rings"],
+            "answer": {
+                "type": "choice",
+                "value": "piston rings"
+            }
+        },
+        "Q99101": {
+            "question": "What does the abbreviation AC stand for?",
+            "choices": [
+                "ampere current",
+                "alternating current",
+                "additional charge",
+                "alternating coil"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "alternating current"
+            }
+        },
+        "Q27792": {
+            "question": "For specimens of the same length and cross-sectional area at room temperature, which material has the least electrical resistance?",
+            "choices": ["iron", "wood", "silver", "rubber"],
+            "answer": {
+                "type": "choice",
+                "value": "silver"
+            }
+        },
+        "QF0AA8": {
+            "question": "The town replaced several streetlights with lamps that direct light downward. The sidewalks remained well lit, but residents reported less light entering bedroom windows. Astronomers at a nearby observatory also noticed an improvement in the night sky.\n\nWhat is the main point of the passage?",
+            "choices": [
+                "Directing streetlight downward can preserve useful lighting while reducing unwanted light.",
+                "The town removed all lighting to help astronomers.",
+                "Sidewalk lighting is unnecessary in towns with observatories.",
+                "Bedroom windows should be replaced whenever streetlights change."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Directing streetlight downward can preserve useful lighting while reducing unwanted light."
+            }
+        },
+        "Q71F8A": {
+            "question": "A warehouse manager compared two packing methods. The newer method used less material per package but required more labor time. She decided to keep the older method until she could determine whether material savings exceeded the additional labor cost.\n\nWhy did the manager delay adopting the newer method?",
+            "choices": [
+                "The newer method had damaged every package.",
+                "It used more packing material than the older method.",
+                "Its overall cost advantage had not yet been established.",
+                "Workers had refused to learn the newer method."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Its overall cost advantage had not yet been established."
+            }
+        },
+        "Q0C19C": {
+            "question": "Desert animals often avoid the hottest part of the day by remaining underground. Some emerge after sunset to find food. These habits reduce exposure to heat, although the animals still need other adaptations to conserve water.\n\nWhich statement is supported by the passage?",
+            "choices": [
+                "All desert animals obtain water only from underground pools.",
+                "Changing the time of activity can help desert animals limit heat exposure.",
+                "Animals active at night never need to conserve water.",
+                "Underground shelters are hotter than the surface throughout the day."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Changing the time of activity can help desert animals limit heat exposure."
+            }
+        },
+        "Q615EC": {
+            "question": "The library formerly bought a new copy of every requested book. It now first checks whether a nearby library can lend the title. Popular books that are requested repeatedly are still purchased for the local collection.\n\nWhat does the library now do before buying a requested title?",
+            "choices": [
+                "Purchases several copies to test local demand.",
+                "Requires the requester to pay the entire purchase price.",
+                "Checks whether another nearby library can lend it.",
+                "Removes an equally old book from its own collection."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Checks whether another nearby library can lend it."
+            }
+        },
+        "Q2CCC8": {
+            "question": "During the trial, seedlings receiving fertilizer grew taller than untreated seedlings. However, the fertilized seedlings also received more sunlight. The investigator therefore repeated the trial with equal light exposure for both groups.\n\nWhy was the trial repeated?",
+            "choices": [
+                "The investigator wanted every seedling to stop growing.",
+                "Untreated seedlings had received more fertilizer than treated seedlings.",
+                "The first trial did not isolate fertilizer as the cause of the difference.",
+                "The first trial proved that sunlight had no effect on growth."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The first trial did not isolate fertilizer as the cause of the difference."
+            }
+        },
+        "QFD0B9": {
+            "question": "The bridge is open to passenger cars throughout the day. Vehicles weighing more than five tons may cross only between midnight and six in the morning. Emergency vehicles are exempt from this restriction.\n\nWhich vehicle is permitted to cross at noon under these rules?",
+            "choices": [
+                "An emergency vehicle weighing more than five tons.",
+                "A nonemergency truck weighing six tons.",
+                "Every vehicle that crossed the previous night.",
+                "Any freight truck, regardless of weight."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An emergency vehicle weighing more than five tons."
+            }
+        },
+        "Q707BA": {
+            "question": "The repair manual recommends replacing the filter every six months under normal conditions. In dusty conditions, it recommends inspecting the filter monthly and replacing it whenever it becomes clogged. An inspection does not necessarily require a replacement.\n\nWhat does the manual recommend for dusty conditions?",
+            "choices": [
+                "Replace the filter every month whether it is clogged or not.",
+                "Inspect monthly and replace the filter when it is clogged.",
+                "Wait six months before inspecting the filter for the first time.",
+                "Stop using filters because they will always become clogged."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Inspect monthly and replace the filter when it is clogged."
+            }
+        },
+        "Q0924A": {
+            "question": "When the factory installed quieter machines, measured noise levels fell substantially. Complaints about noise nevertheless continued. Interviews revealed that a loading area outside the factory, not the machines inside it, was now the main concern.\n\nWhat can reasonably be inferred?",
+            "choices": [
+                "The new machines were louder than the old machines.",
+                "Reducing one noise source did not resolve every noise complaint.",
+                "The loading area had been permanently closed.",
+                "The interviews proved that no noise levels had fallen."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Reducing one noise source did not resolve every noise complaint."
+            }
+        },
+        "Q04970": {
+            "question": "A seed bank stores seeds under carefully controlled conditions. Its goal is not merely to preserve one example of each crop, but to maintain many varieties. Differences among varieties may prove valuable when future crops face new pests or changing conditions.\n\nWhy does the seed bank preserve many varieties?",
+            "choices": [
+                "Preserving more varieties eliminates the need to control storage conditions.",
+                "Every variety must be planted in the same field immediately.",
+                "Different varieties may provide useful traits for future challenges.",
+                "All varieties have identical responses to pests."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Different varieties may provide useful traits for future challenges."
+            }
+        },
+        "Q7DA6E": {
+            "question": "The hiker found a shelter just before the storm began. Although it was rudimentary, its roof kept the rain out and its walls blocked most of the wind. It had no furniture, electricity, or running water.\n\nAs used in the passage, what does 'rudimentary' most nearly mean?",
+            "choices": ["Crowded", "Luxurious", "Basic", "Unsafe"],
+            "answer": {
+                "type": "choice",
+                "value": "Basic"
+            }
+        },
+        "Q9E375": {
+            "question": "The museum moved its fragile textiles away from windows and reduced the brightness of the display lights. Labels explain that light damage accumulates over time and cannot always be reversed. Visitors can still see the objects, but the room is dimmer than it once was.\n\nWhat is the main purpose of the lighting changes?",
+            "choices": [
+                "To reduce cumulative damage to the textiles.",
+                "To make room for larger windows near the displays.",
+                "To prevent visitors from reading the labels.",
+                "To restore every textile to its original condition immediately."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "To reduce cumulative damage to the textiles."
+            }
+        },
+        "QFBD3D": {
+            "question": "A delivery company tested a shorter route for one week. Drivers traveled fewer miles, but frequent traffic delays caused deliveries to take longer. The company concluded that route length alone was a poor guide to delivery time.\n\nWhich finding led to the conclusion?",
+            "choices": [
+                "Drivers completed every delivery earlier than before.",
+                "The shorter route required more miles of travel.",
+                "The shorter route took longer because of delays.",
+                "Traffic conditions were identical on both routes."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The shorter route took longer because of delays."
+            }
+        },
+        "QDA221": {
+            "question": "The committee received more applications than it could fund. It ranked the proposals by their expected benefit and the strength of the supporting evidence. A low price helped a proposal only when its likely benefits were comparable to those of another proposal.\n\nWhich statement best describes the selection process?",
+            "choices": [
+                "Every proposal with some expected benefit received funding.",
+                "Price was considered alongside benefit and evidence, rather than by itself.",
+                "Supporting evidence was ignored when a proposal was inexpensive.",
+                "The lowest-priced proposal was always funded first."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Price was considered alongside benefit and evidence, rather than by itself."
+            }
+        },
+        "QDE887": {
+            "question": "Paint adheres poorly to a surface coated with grease. Sanding can remove loose material, but it may spread grease rather than remove it. The instructions therefore call for cleaning the surface before sanding and painting.\n\nWhy do the instructions put cleaning before sanding?",
+            "choices": [
+                "Grease prevents sandpaper from removing any loose material.",
+                "Paint can adhere only to surfaces that have never been sanded.",
+                "Sanding alone may spread grease that interferes with adhesion.",
+                "Cleaning makes every surface rougher than sanding does."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Sanding alone may spread grease that interferes with adhesion."
+            }
+        },
+        "Q9E73B": {
+            "question": "The weather station records temperature at the same location and time each day. When a new building shaded that location, the staff documented the change. They wanted future researchers to distinguish a change in local surroundings from a change in regional climate.\n\nWhy did the staff document the new shade?",
+            "choices": [
+                "It could affect the measurements independently of regional climate.",
+                "It showed that recording at a consistent time was unnecessary.",
+                "It made the station records impossible to use for any purpose.",
+                "It guaranteed that regional temperatures had fallen."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It could affect the measurements independently of regional climate."
+            }
+        },
+        "QC1E14": {
+            "question": "Some commuters began cycling after a protected bike lane opened. Others continued driving because their trips were too long or required carrying heavy equipment. The survey found an increase in cycling, but no single travel option suited everyone.\n\nWhich conclusion is most consistent with the survey?",
+            "choices": [
+                "The bike lane encouraged some cycling without meeting every travel need.",
+                "All commuters abandoned cars as soon as the lane opened.",
+                "The lane had no effect on anyone's travel choices.",
+                "Long trips became impossible after the lane opened."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The bike lane encouraged some cycling without meeting every travel need."
+            }
+        },
+        "QA908C": {
+            "question": "The technician marked each wire before disconnecting it. Later, these markings allowed her to restore the original connections without relying on memory. The task took longer at the beginning but less time during reassembly.\n\nWhat does 'these markings' refer to?",
+            "choices": [
+                "The original connections before they were inspected.",
+                "The measurements of total reassembly time.",
+                "The identifying marks placed on the wires.",
+                "The instructions the technician remembered."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The identifying marks placed on the wires."
+            }
+        },
+        "Q7F5BB": {
+            "question": "An old orchard produced fewer apples after neighboring trees grew tall enough to shade it. Soil tests showed no shortage of nutrients. The owner trimmed the neighboring trees before deciding whether additional fertilizer was needed.\n\nWhich explanation did the owner investigate first?",
+            "choices": [
+                "The apple trees had been removed by neighbors.",
+                "Reduced sunlight was contributing to the lower yield.",
+                "Adding fertilizer had already increased the yield.",
+                "The orchard soil contained no nutrients at all."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Reduced sunlight was contributing to the lower yield."
+            }
+        },
+        "QF99CA": {
+            "question": "A public notice states that pool reservations may be cancelled for maintenance. A cancelled reservation entitles the customer to a refund or a later booking, at the customer's choice. The notice does not promise compensation for transportation or other expenses.\n\nWhat does the notice guarantee after a maintenance cancellation?",
+            "choices": [
+                "Payment of all travel expenses as well as a refund.",
+                "Use of the pool while maintenance is taking place.",
+                "A later booking with no option for a refund.",
+                "A choice between a refund and a later booking."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A choice between a refund and a later booking."
+            }
+        },
+        "Q2954D": {
+            "question": "The first prototype was lightweight but bent under heavy loads. The second was stronger but too heavy to carry easily. Rather than choose either design, the team began testing a different material that might provide both strength and low weight.\n\nWhat tradeoff motivated the next round of testing?",
+            "choices": [
+                "Storage capacity versus operating temperature.",
+                "Strength versus ease of carrying.",
+                "Purchase price versus paint color.",
+                "Assembly speed versus electrical power."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Strength versus ease of carrying."
+            }
+        }
+    }
+}

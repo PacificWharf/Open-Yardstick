@@ -697,6 +697,10 @@ per correct answer (0 for incorrect answers or permitted skips). Its metadata do
 authorship, standards references, limitations, and six question categories. The interface also
 accepts local JSON files.
 
+[`tests/gata.json`](tests/gata.json) contains the General Academic & Technical Assessment (GATA), a
+text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,
+source attribution, reuse terms, and limitations, which the app presents on its inspection page.
+
 Default administration is all questions, authored choices, default question order, independent
 context, SKIP disabled, and one run. **Number of runs** accepts 1–20. Multiple runs use the same
 prepared questions and order, with fresh conversation state, sequential execution, and separate
