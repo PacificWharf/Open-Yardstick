@@ -45,6 +45,13 @@ Uncategorized name, unassigned questions, and opaque question IDs. Confirm metad
 snapshots and excluded from model messages. Bundled-exam checks verify category membership against
 real question IDs without changing questions, grading, or administration order.
 
+`eka-m.test.js` checks the Elementary Knowledge Assessment — Mathematics separately: all 100
+questions have independently calculated numeric answers or reviewed choice selections. Checks cover
+category membership, whole-number answers, equivalent decimal notation, simplified fractions,
+rejected response formats, every choice position, optional skips, and preparation without private
+metadata or pattern answer keys in prompts. These checks verify the authored questions and grading;
+they do not establish educational equivalency or psychometric validity.
+
 Endpoint checks use an ephemeral loopback HTTP stub with supplied responses and deliberate failures.
 They never contact a configured real model. Checks cover request validation, response
 classification, nullable usage, timeout/cancellation, partial bodies, redirect rejection, and

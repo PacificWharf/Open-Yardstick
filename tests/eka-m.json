@@ -1,10 +1,10 @@
 {
     "formatVersion": "standard-1",
-    "id": "grade-5-mathematics",
+    "id": "eka-m",
     "version": "1.0.0",
     "metadata": {
-        "title": "Elementary Mathematics: Through Grade 5",
-        "description": "Arithmetic, fractions, decimals, measurement, and geometry through US grade 5, combining direct calculations, word problems, and conceptual questions.",
+        "title": "Elementary Knowledge Assessment — Mathematics",
+        "description": "EKA-M covers arithmetic, fractions, decimals, measurement, and geometry through US grade 5, combining direct calculations, word problems, and conceptual questions.",
         "level": "elementary",
         "language": "en-US",
         "author": "Open Yardstick",

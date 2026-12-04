@@ -690,8 +690,8 @@ specific validation error and no new custom entry. The library should remain usa
 Also try malformed JSON. No model requests are involved in these checks.
 
 The library includes `tests/smoke.json` for harness checks and
-[`tests/grade-5-mathematics.json`](tests/grade-5-mathematics.json), an original 100-question
-elementary mathematics examination through US grade 5. The mathematics exam contains 40 direct
+[`tests/eka-m.json`](tests/eka-m.json), the Elementary Knowledge Assessment — Mathematics (EKA-M),
+an original 100-question examination through US grade 5. The mathematics exam contains 40 direct
 problems, 40 word problems, and 20 conceptual questions, with explicit answer formats and 1 point
 per correct answer (0 for incorrect answers or permitted skips). Its metadata documents language,
 authorship, standards references, limitations, and six question categories. The interface also
