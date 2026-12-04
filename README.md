@@ -19,7 +19,8 @@ result import remain future work. The broader scope below describes the intended
 
 See [local run history and download](docs/local-run-history.md) for end-of-run saving by default,
 optional checkpoints every N questions, interrupted-run recovery, retained history, confirmed
-deletion, and the single-run JSON format.
+deletion, and the single-run JSON format. Run history can be filtered by examination and recorded
+model, with a visible matching-run count.
 
 See the [grading implementation](docs/grading.md),
 [preparation API](docs/administration.md#offline-preparation-api),

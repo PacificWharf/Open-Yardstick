@@ -249,6 +249,16 @@ do not add them to the core coverage denominator.
   records with a visible count, and long model/title wrapping on mobile. Confirm list API mode and
   duration match recorded plan/summary without changing downloaded evidence. History has no Refresh
   button or polling; browser reload updates the list and fetch errors explain how to retry.
+- Verify history Examination and Model filters default to All, list only recorded values, and
+  combine without changing card contents or ordering. Check separate exam identities/versions,
+  duplicate-title version labels, exact model matching, no matching runs, an empty history, and the
+  Showing N of M count excluding unreadable files. Keep unreadable warnings visible regardless of
+  filters. Returning to the same page retains available selections and resets removed options;
+  filters do not persist across a fresh page load. Confirm filter changes make no requests, errors
+  disable the controls, and desktop side-by-side controls stack and fit on mobile. Check smooth
+  collapse/fade and expansion when filtering, including rapid reversals. Exiting cards must not
+  receive clicks or keyboard focus. Reduced motion and unsupported browsers should switch visibility
+  immediately, with no leftover card spacing.
 - For HTTP failures, check the status code, question number/ID, and sanitized server explanation in
   both live and saved runs. Cover `error.message`, string `error`, top-level `message`, missing or
   non-string messages, omitted raw bodies, and long-message truncation. Server text must render

@@ -225,6 +225,23 @@ runs retain an explicit Partial score label and graded/planned count. Save failu
 Sort started runs newest first, with unstarted pending runs at the top. Unknown start times are not
 invented. Rows open the existing run detail page rather than introducing comparisons.
 
+Above the cards, provide Examination and Model dropdowns, defaulting to All examinations and All
+models on a new page. Populate both from readable runs in the loaded history, not the examination
+library or model server. Identify examinations by recorded ID, version, and format; show only the
+title unless multiple entries have that title, in which case append the version. Match model names
+exactly as recorded. Options remain available regardless of the other filter, and both filters must
+match for a card to be shown. Keep the existing order and card contents.
+
+Show **Showing N of M runs**, where M is the total readable runs in the loaded history. Unreadable
+files retain their separate notice and are not included in that denominator. An empty match shows
+**No runs match these filters**, distinct from an empty history. Filter changes operate locally
+without new requests or polling. Stack the controls on narrow screens. Preserve still-available
+selections when returning to the same page; reset missing options to All. Do not persist filters in
+storage or add them to saved results. Disable the controls when no runs are loaded or a fetch fails.
+Cards collapse and fade out when filtered away, and expand and fade back in. Disable interaction
+with exiting cards immediately. Reduced-motion preferences and browsers without the required CSS
+transition support use instant visibility changes.
+
 Keep New run beside the page title. Load the list on page navigation or reload; do not poll or show
 a separate Refresh button. Storage guidance and the server directory belong in collapsed History
 details. Unreadable records have a visible count and a collapsed list of filenames and errors;

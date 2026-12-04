@@ -1,5 +1,74 @@
 import { select, element, api, feedback, elapsedTime } from './run-ui.js'
 
+let cards = []
+const examinationKey = ({ examination }) =>
+    JSON.stringify([examination.id, examination.version, examination.formatVersion])
+const populateFilter = (id, allLabel, options) => {
+    const control = select(id)
+    const previous = control.value
+    const all = element('option', allLabel)
+    all.value = ''
+    control.replaceChildren(
+        all,
+        ...options.map(([value, label]) => {
+            const option = element('option', label)
+            option.value = value
+            return option
+        })
+    )
+    control.value = options.some(([value]) => value === previous) ? previous : ''
+}
+const populateFilters = (runs) => {
+    const exams = new Map()
+    for (const run of runs) exams.set(examinationKey(run), { title: run.title, ...run.examination })
+    const titleCounts = new Map()
+    for (const { title } of exams.values())
+        titleCounts.set(title, (titleCounts.get(title) ?? 0) + 1)
+    populateFilter(
+        'history-examination',
+        'All examinations',
+        [...exams.entries()]
+            .sort(
+                ([a, left], [b, right]) =>
+                    left.title.localeCompare(right.title) || a.localeCompare(b)
+            )
+            .map(([key, exam]) => [
+                key,
+                titleCounts.get(exam.title) > 1 ? `${exam.title} · ${exam.version}` : exam.title
+            ])
+    )
+    populateFilter(
+        'history-model',
+        'All models',
+        [...new Set(runs.map(({ model }) => model))]
+            .sort((left, right) => left.localeCompare(right))
+            .map((model) => [model, model])
+    )
+}
+const applyFilters = () => {
+    const exam = select('history-examination').value
+    const model = select('history-model').value
+    let visible = 0
+    for (const { run, node } of cards) {
+        const matches = (!exam || examinationKey(run) === exam) && (!model || run.model === model)
+        if (!matches && node.contains(document.activeElement)) select('history-examination').focus()
+        node.inert = !matches
+        node.hidden = !matches
+        if (matches) visible += 1
+    }
+    select('history-count').textContent = `Showing ${visible} of ${cards.length} runs.`
+    select('history-count').hidden = false
+    select('feedback').hidden = visible > 0
+    if (visible === 0)
+        feedback(
+            cards.length
+                ? 'No runs match these filters.'
+                : 'No runs yet. Set up an examination to get started.'
+        )
+}
+for (const id of ['history-examination', 'history-model'])
+    select(id).addEventListener('change', applyFilters)
+
 const startedTime = (run) => {
     const timestamp = Date.parse(run.startedAt ?? '')
     return Number.isFinite(timestamp) ? timestamp : null
@@ -68,6 +137,7 @@ const makeRun = (run) => {
     return link
 }
 const refresh = async () => {
+    select('history-filters').disabled = true
     try {
         const { runs, directory, unreadable } = await api('/api/runs')
         select('history-location').textContent = `Saved on the server in: ${directory}`
@@ -77,9 +147,12 @@ const refresh = async () => {
         select('unreadable-runs').replaceChildren(
             ...unreadable.map((entry) => element('p', `${entry.filename}: ${entry.error}`))
         )
-        select('session-runs').replaceChildren(...[...runs].sort(newestFirst).map(makeRun))
-        select('feedback').hidden = runs.length > 0
-        if (!runs.length) feedback('No runs yet. Set up an examination to get started.')
+        populateFilters(runs)
+        cards = [...runs].sort(newestFirst).map((run) => ({ run, node: makeRun(run) }))
+        select('session-runs').replaceChildren(...cards.map(({ node }) => node))
+        select('history-filters').hidden = false
+        select('history-filters').disabled = runs.length === 0
+        applyFilters()
     } catch (error) {
         select('feedback').hidden = false
         feedback(`${error.message} Reload the page to try again.`, true)

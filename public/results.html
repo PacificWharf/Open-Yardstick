@@ -20,6 +20,22 @@
             <div id="feedback" class="feedback" role="status">
                 <p id="status">Loading run history...</p>
             </div>
+            <fieldset id="history-filters" class="history-filters" hidden disabled>
+                <legend class="sr-only">Filter run history</legend>
+                <label for="history-examination"
+                    >Examination
+                    <select id="history-examination">
+                        <option value="">All examinations</option>
+                    </select>
+                </label>
+                <label for="history-model"
+                    >Model
+                    <select id="history-model">
+                        <option value="">All models</option>
+                    </select>
+                </label>
+            </fieldset>
+            <p id="history-count" class="muted" role="status" hidden></p>
             <div id="session-runs" class="history-list"></div>
             <details id="unreadable-notice" class="history-details" hidden>
                 <summary id="unreadable-summary" class="error-text"></summary>
