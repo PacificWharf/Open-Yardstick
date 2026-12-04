@@ -315,6 +315,15 @@ modules reuse the existing preparation, adapter, runner, and grading contracts.
 
 ## Adding checks
 
+For source attribution, inspect an examination with author and reference metadata, then open a run
+and comparison of that examination. Inspection and comparison should offer one collapsed **Sources
+and licenses** entry with complete reference notes and source links. Run results should include
+author and references only in Run configuration, without a separate credits section. Confirm
+keyboard expansion, readable mobile wrapping, no entry when both fields are absent, and no credits
+on history or comparison selection. Saved runs must use their recorded metadata rather than the
+current library file. Reference text must display literally, and unsafe URL schemes must not become
+links.
+
 Use files named `*.test.js` and mirror the relevant source responsibility. Put checks for a new
 format in `formats/` and name its top-level group with the exact format identifier. Keep grading
 checks grouped under their owning format as well.

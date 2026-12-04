@@ -1,5 +1,6 @@
 import { select, element, api, feedback, elapsedTime } from './run-ui.js'
 import { loadComparisonSelection } from './comparison-selection.js'
+import { renderAttribution } from './attribution.js'
 
 const states = {
     correct: { symbol: '✓', label: 'Correct' },
@@ -166,6 +167,7 @@ const renderCategories = (comparison) => {
     )
 }
 const render = (comparison) => {
+    renderAttribution(select('comparison-attribution'), comparison.examination.definition.metadata)
     renderCategories(comparison)
     select('comparison-title').textContent = comparison.examination.definition.metadata.title
     select('comparison-overview').replaceChildren(...comparison.runs.map(overview))

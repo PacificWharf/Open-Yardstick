@@ -1,3 +1,5 @@
+import { renderAttribution } from './attribution.js'
+
 const select = (id) => document.getElementById(id)
 const loadButton = select('load-exam')
 const bundled = select('bundled-exam')
@@ -19,6 +21,7 @@ const detail = (title, text) => {
     return node
 }
 const render = ({ examination, summary }) => {
+    renderAttribution(select('exam-attribution'), examination.metadata)
     select('exam-title').textContent = examination.metadata.title
     select('exam-description').textContent = examination.metadata.description
     select('exam-identity').textContent =

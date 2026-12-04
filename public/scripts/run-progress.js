@@ -448,6 +448,8 @@ const render = (evidence) => {
                 examination: {
                     id: evidence.snapshot.id,
                     version: evidence.snapshot.version,
+                    author: evidence.snapshot.definition.metadata.author,
+                    references: evidence.snapshot.definition.metadata.references,
                     scope: plan.scope,
                     selection: plan.selection,
                     plannedQuestions: plan.questions.length

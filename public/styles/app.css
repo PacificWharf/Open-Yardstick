@@ -332,6 +332,22 @@ summary {
     font-size: 13px;
     color: var(--signal);
 }
+.source-credits {
+    border-top: 0;
+    margin-bottom: 12px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.source-credit + .source-credit {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 4px;
+}
+.source-credit p {
+    white-space: pre-wrap;
+}
 pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;

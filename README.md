@@ -148,6 +148,13 @@ and validation. Run results include a collapsed category breakdown with live out
 Questions can be displayed in ask order or grouped by category, with an outcome filter in either
 view.
 
+Question inspection and comparisons provide a collapsed **Sources and licenses** entry when author
+or reference metadata is present. It displays the recorded author, source links, and complete
+reference notes, including any license and adaptation notices. Run results keep these credits in
+**Run configuration**, without a separate credits section. Saved-run views use their recorded
+examination metadata; credits are not added to model requests or pages that only list examinations
+or runs.
+
 ### Format selection
 
 `formatVersion` selects the validation and execution rules for the file. It is an exact format
