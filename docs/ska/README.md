@@ -14,7 +14,8 @@ requirement, credential, or claim of equivalence to a particular state's curricu
 
 The [project README](../../README.md) remains the source of truth for project scope. Follow the
 [test-format contract](../test-formats.md), [grading rules](../grading.md), and
-[administration contract](../administration.md) when creating examination files.
+[administration contract](../administration.md) when creating examination files. Image questions
+also follow the [local image-resource contract](../multimodal.md).
 
 ## Exam inventory and scoring
 
@@ -77,6 +78,99 @@ Reuse EKA-M, EKA-R, and EKA-S conventions for metadata voice, references, limita
 question IDs, and explicit response instructions. Preserve deterministic grading. The exact mix of
 choice, numeric, and pattern responses is to be decided during subject authoring.
 
+## Image-question strategy
+
+Use one mixed text-and-image examination per subject. Image questions count within the existing
+200-question total and subject categories; they are not extra questions or separate reporting
+categories. Scoring remains 1/0/0 for every question. Include images when interpreting a graph, map,
+diagram, or visual source contributes to the skill being assessed. Keep ordinary prose and equations
+as text and omit decorative images.
+
+| Exam  | Image-dependent questions | Intended material                                                         |
+| ----- | ------------------------: | ------------------------------------------------------------------------- |
+| SKA-M |                        40 | Graphs, geometric figures, statistical displays, and probability diagrams |
+| SKA-R |                      5–15 | Charts, infographics, and visual evidence accompanying passages           |
+| SKA-S |                     35–50 | Experimental setups, circuits, cells, geological sections, and graphs     |
+| SKA-G |                     40–60 | Maps, population pyramids, climate graphs, and spatial patterns           |
+| SKA-C |                      5–15 | Institutional diagrams, electoral maps, and civic data                    |
+| SKA-E |                     20–30 | Supply-and-demand graphs, economic trends, and financial statements       |
+| SKA-H |                     10–20 | Historical maps, timelines, political cartoons, and primary-source images |
+| SKA-D |                     20–30 | Flowcharts, networks, spreadsheets, and interface examples                |
+
+Mathematics has an approved allocation of 40 image-dependent and 160 text-only questions. The other
+subjects have planning ranges, not rigid quotas; settle their category allocations during authoring.
+These counts refer to questions requiring images, not unique image files. Several questions may
+share a resource when each question remains independently answerable.
+
+### Image authoring and review
+
+Generate mathematical and technical figures from explicit coordinates, dimensions, or data so their
+geometry and plotted values are reproducible. Inspect the rendered image for accuracy, labels, and
+legibility. Use strong contrast and sufficient resolution; color must not be the only way to
+distinguish necessary information. Avoid questions whose difficulty comes from tiny text, unusual
+fonts, compression artifacts, or incidental OCR challenges.
+
+State “not drawn to scale” when relevant. If measurement from an image is required, provide a
+reliable scale and an explicit precision requirement. Keep figure labels such as P, Q, and R
+distinct from shuffled answer-choice labels such as A, B, and C. Image questions retain the existing
+objective answer types; interpreting a figure does not require drawing or submitting an image.
+
+Review questions in batches of five, showing the actual image with its question, choices when
+applicable, answer, and worked explanation. Approval covers the image and wording together. Worked
+explanations and answer keys are reviewer material and must not enter model prompts. Check source
+permissions and attribution for externally authored images, and record appropriate references in
+exam metadata.
+
+### Resource organization
+
+Follow [ARKA](../../tests/arka.json): its examination JSON declares image resources, questions
+reference their IDs, and the binary files live beneath `tests/resources/arka/`. SKA uses the same
+layout, with a separate folder for each exam:
+
+```text
+tests/
+  ska-m.json
+  resources/
+    ska-m/
+      F82C01.png
+```
+
+For example, the top-level resource declaration in `ska-m.json` would contain:
+
+```json
+"resources": {
+    "F82C01": {
+        "type": "image",
+        "value": "resources/ska-m/F82C01.png"
+    }
+}
+```
+
+The question references it with `"resources": ["F82C01"]`. Use stable resource IDs and list multiple
+resources in their intended presentation order. Resources may mix literal text and images. Keep
+source/permission notes in metadata rather than adding fields to resource objects. This example is
+an authoring convention, not an additional required schema field or a resource already created.
+
+Deliver PNG/JPEG files using relative forward-slash paths beneath the examination directory; do not
+embed image bytes or use remote URLs in exam definitions. Copy each JSON and its resource folder
+together. Downloading or uploading the JSON alone does not package its image files. Consult the
+[resource contract](../multimodal.md) for validation and preparation: current limits are 8 MiB per
+file, 64 MiB of unique binary content per exam, and 16 million pixels per image. All declared images
+must be available and valid even when preparing a text-only subset.
+
+### Administration and interpretation
+
+Use the existing Text-only and Image-dependent modality controls to select the full exam or a
+subset. The runner derives modality from resource references; do not add a modality field or create
+a separate text-only edition. Never omit a required image or replace it with an explanatory text
+fallback. Image interpretation errors and skips follow ordinary scoring.
+
+Report selected question counts and available points. A text-only subset is not a score out of 200
+or a full assessment of the planned subject coverage. Compare models on the same examination
+version, resource content, and selected questions under comparable administration conditions.
+Changing a figure changes the examination fingerprint; publish approved figure revisions with an
+identifiable new exam version and preserve earlier results.
+
 ## SKA-M — Mathematics
 
 | Category                                                         | Questions |
@@ -97,6 +191,26 @@ Cover Algebra I and II, geometry, and introductory trigonometry. Exclude calculu
 precalculus content. Ordinary function notation, graphs, and exponential growth remain part of
 algebra. Specify the detailed trigonometry and function boundaries before drafting those categories.
 Mathematical modeling, quantitative reasoning, and multistep applications belong across categories.
+
+### Mathematics image allocation
+
+| Category                                                         | Image-dependent questions |
+| ---------------------------------------------------------------- | ------------------------: |
+| Linear equations, inequalities, and systems                      |                         0 |
+| Polynomials, factoring, and quadratic equations                  |                         0 |
+| Exponents, radicals, and rational expressions                    |                         0 |
+| Algebraic functions, graphs, and modeling                        |                         4 |
+| Plane geometry: angles, triangles, polygons, and circles         |                        10 |
+| Coordinate geometry, transformations, similarity, and congruence |                         8 |
+| Solid geometry, surface area, volume, and measurement            |                         4 |
+| Trigonometry and triangle applications                           |                         6 |
+| Statistics, data interpretation, sampling, and study design      |                         6 |
+| Probability, counting, and conditional reasoning                 |                         2 |
+| **Total**                                                        |                    **40** |
+
+These allocations are included in the category totals above. Preserve approved questions 1–55 as
+text-only questions. Complete the current algebra categories as text; introduce image questions in
+Algebraic functions, graphs, and modeling.
 
 ## SKA-R — Reading and Language
 
@@ -167,8 +281,8 @@ questions about language, religion, migration, and cultural diffusion.
 
 Geography emphasizes spatial distribution and human consequences. Science examines the physical
 processes themselves: how terrain shapes settlement belongs here, while how that terrain formed
-belongs primarily in Science. Define suitable text-based spatial representations during authoring;
-this blueprint does not authorize new image or map-rendering capabilities.
+belongs primarily in Science. Include maps and other spatial images under the approved image plan,
+using existing local image resources. This does not require new map-rendering capabilities.
 
 ## SKA-C — US Government and Civics
 
@@ -280,7 +394,8 @@ human passing threshold.
 1. Select an exam to author. No implementation order has been settled.
 2. Confirm category-level details, regional or period allocations where needed, answer-format mix,
    and source materials. Keep the approved counts unless a change is explicitly agreed.
-3. Draft original questions by category for batch approval. Present each in this order:
+3. Draft original questions by category in batches of five for approval. Show any required images
+   with the question, and present each in this order:
 
     ```text
     Question
@@ -288,11 +403,14 @@ human passing threshold.
     Answer choices (when applicable)
 
     Answer
+
+    Worked explanation
     ```
 
 4. Keep the exam JSON updated as drafting proceeds, following existing EKA conventions. Keep draft
    status identifiable until all questions and metadata are approved. Store passages as resources
-   and associate them with the questions that require them.
+   and associate them with the questions that require them. Store image files and resource
+   references using the organization above; keep images and their approved questions together.
 5. Review factual correctness, ambiguity, answer keys, source permissions, response instructions,
    and the category and authoring-classification allocations. Include relevant source references and
    limitations in metadata. Classroom datasets and scenarios must be identified as illustrative.

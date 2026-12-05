@@ -131,7 +131,10 @@ established or change previously recorded results.
 The [SKA implementation plan](docs/ska/README.md) records the approved blueprint for eight Secondary
 Knowledge Assessment exams targeting high-school completion: 200 questions per exam, with category
 allocations, scope boundaries, and 1/0/0 scoring. These exams are planned; the blueprint does not
-add examination files or implement battery administration.
+implement battery administration. Mathematics drafting is underway. The approved
+[SKA image plan](docs/ska/README.md#image-question-strategy) includes 40 image-dependent Mathematics
+questions and subject-specific planning ranges for the other exams, all within their 200-question
+totals. Images use the existing local-resource format and ARKA directory convention.
 
 Changes to questions, instructions, answer keys, or grading rules require an identifiable new test
 version. Document corrections and retain earlier results with their original versions so readers can
@@ -287,8 +290,11 @@ file.
 ### Shared resources and validation
 
 An optional top-level `resources` object defines reusable reference material. Questions may
-reference resources by ID. The initial format supports self-contained text resources. Separate
-subject examinations replace the need for a sections property.
+reference resources by ID. The format supports literal text and local PNG/JPEG image resources.
+Bundled images belong in `tests/resources/<exam-id>/`, with paths relative to the examination JSON;
+copy the JSON and resource directory together. See [local image resources](docs/multimodal.md) for
+the format, validation limits, and portability requirements. Separate subject examinations replace
+the need for a sections property.
 
 Validation must happen before issuing any model requests. Check the required metadata, question
 structure, supported answer types, values, patterns, choices, and any scoring settings defined by
