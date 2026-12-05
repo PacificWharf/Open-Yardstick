@@ -91,7 +91,12 @@ const choiceResponse = (cell, labels) => {
 const questionDetails = (row, comparison) => {
     const original = comparison.examination.definition.questions[row.questionId]
     const content = element('div', undefined, 'comparison-question-details')
-    appendReferenceLinks(content, original, comparison.examination.definition)
+    appendReferenceLinks(
+        content,
+        original,
+        comparison.examination.definition,
+        comparison.examination.resources
+    )
     content.append(element('p', original.question, 'review-question'))
     if (original.instructions)
         content.append(element('p', original.instructions, 'review-instructions'))

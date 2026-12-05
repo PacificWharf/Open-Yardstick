@@ -169,6 +169,21 @@
                                 >
                             </div>
                             <p id="exam-description"></p>
+                            <fieldset id="question-modalities">
+                                <legend>Question modalities</legend>
+                                <label class="check-row"
+                                    ><input id="modality-text" type="checkbox" checked />Text-only
+                                    questions</label
+                                >
+                                <label class="check-row"
+                                    ><input
+                                        id="modality-image"
+                                        type="checkbox"
+                                        checked
+                                    />Image-dependent questions</label
+                                >
+                            </fieldset>
+                            <p id="selected-question-count" aria-live="polite"></p>
                             <div class="form-grid">
                                 <label
                                     >Questions<select id="selection">

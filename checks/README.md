@@ -18,7 +18,7 @@ coverage falls below any required threshold.
 
 ## Coverage policy and scope
 
-Coverage includes `src/examinations.js`, `src/preparation.js`, `src/runner.js`,
+Coverage includes `src/examinations.js`, `src/preparation.js`, `src/resources.js`, `src/runner.js`,
 `src/run-summary.js`, `src/comparison.js`, `src/batches.js`, and all JavaScript modules under
 `src/formats/`, `src/endpoints/`, and `src/history/`, including grading helpers, prompts, pattern
 workers, and endpoint request/evidence handling. Require **100% lines, branches, and functions** in
@@ -85,6 +85,25 @@ fields. Use a shared-conversation fixture to check that earlier messages are not
 stored attempt; any size comparison must use supplied-answer fixtures, not invented model results.
 
 ## Manual browser and route checks
+
+### Multimodal checks
+
+Use the separate [`smoke-multimodal.json`](../tests/smoke-multimodal.json), preserving the original
+text-only smoke regression. Its seven questions cover no resource, text, images, mixed references,
+shared and distinct PNG/JPEG images, and all four answer types. `resources.test.js` verifies path
+and symlink escapes, file/aggregate/pixel limits, corrupt and unsupported content, caching,
+fingerprints, portability, empty selections, and snapshot integrity. `multimodal.test.js` verifies
+actual loopback request bodies and shared histories, shuffled choices, ordinary inability/SKIP
+grading, endpoint failures without retries, deduplication, and saved evidence after deleting
+sources.
+
+Manually inspect figures in the library, run, and comparison views. Test both modality checkboxes,
+all/IDs/sample intersections, empty selection rejection, full/subset counts, and repeat setup. Use a
+supplied-answer loopback fixture to inspect rendered request messages, historical figures, and
+exported results after the original resource directory is unavailable. Uploading a definition alone
+must not silently omit unavailable images. Test text-only inspection alongside these checks.
+
+### Other browser and route checks
 
 These are verification procedures, not claims that every browser/device combination has passed. Use
 a controlled loopback server with supplied model lists and replies. Real-model requests require

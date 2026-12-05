@@ -1958,3 +1958,15 @@ button.delete-confirm {
         }
     }
 }
+/* Technical diagrams can be fitted to the dialog or inspected at original resolution. */
+.resource-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    cursor: zoom-in;
+}
+.resource-image.original-size {
+    max-width: none;
+    cursor: zoom-out;
+}

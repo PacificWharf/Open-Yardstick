@@ -99,14 +99,17 @@ runs rather than silently removing them.
 
 ## Offline preparation API
 
-`prepareExamination(sourceText, settings)` from `src/preparation.js` prepares one examination
-without making requests or creating a run. It accepts decoded JSON source text and validates the
-complete definition with the existing loader, including questions outside a selected subset.
-Malformed or invalid definitions throw a `TypeError` whose `errors` array retains the loader's
-diagnostic paths. Invalid settings throw a `TypeError` before a plan is returned.
+`prepareExamination(sourceText, settings, resourceContext)` from `src/preparation.js` prepares one
+examination without making requests or creating a run. It accepts decoded JSON source text and
+validates the complete definition with the existing loader, including questions outside a selected
+subset. Malformed or invalid definitions throw a `TypeError` whose `errors` array retains the
+loader's diagnostic paths. Invalid settings throw a `TypeError` before a plan is returned.
 
 Settings are optional and limited to `selection`, `questionOrder`, `choiceOrder`, `conversation`,
-and `allowSkip`, using the defaults above. Selection accepts `{ mode: 'all' }`,
+`allowSkip`, and `modalities`, using the defaults above. Modalities default to `['text', 'image']`.
+The optional third argument supplies `{ examinationPath }` for local binary resources, or an
+internal validated `{ resources }` snapshot for historical repeats. See
+[image preparation and filtering](multimodal.md). Selection accepts `{ mode: 'all' }`,
 `{ mode: 'ids', requestedIds: [...] }`, or `{ mode: 'sample', sampleSize: n }`. Unused
 `requestedIds` and `sampleSize` may be explicitly supplied as `[]` and `null`, respectively. Unknown
 settings and conflicting selection fields are rejected. Repeat counts, endpoints, and execution
@@ -157,7 +160,8 @@ orders. No request is constructed by serializing the entire preparation result.
 
 ## System instructions and questions
 
-Use the [plain-text prompt template](prompts.md). Send general rules as a system message and the
+Use the [prompt template](prompts.md), preserving plain strings for text-only questions and ordered
+text/image parts for image-dependent questions. Send general rules as a system message and the
 question as a user message in the same request. Shared mode also includes earlier questions and
 actual assistant answers. Independent mode has no prior answers. There is no acknowledgment request,
 and N completed questions require N requests in either mode. Endpoints must support the system role;
@@ -494,12 +498,15 @@ without exposing filesystem error details.
 Creation accepts `source`, optional `settings`, `connection`, optional `apiKey`, optional
 `savePolicy`, and optional `runCount`:
 
-- `source` is exactly `{ filename }` for an existing library file or `{ text }` for uploaded JSON
-  source. Library content is read and validated again when preparing the run.
+- `source` is exactly one of `{ filename }` for a bundled library file, `{ customKey }` for a saved
+  custom examination, `{ text }` for uploaded JSON, or `{ repeatRunId }` for a recorded run's
+  self-contained source and resources. Library content is read and validated again during
+  preparation; repeats use validated saved evidence. Client-supplied filesystem origins/media blobs
+  are not accepted.
 - `runCount` defaults to 1 and must be an integer from 1 through 20. One returns `{ runId }`;
   multiple runs return `{ batchId }`. See [batch endpoints and lifecycle](repeated-runs.md).
 - `settings` uses the [offline preparation options](#offline-preparation-api): selection,
-  conversation, question order, choice order, and `allowSkip`.
+  conversation, question order, choice order, `allowSkip`, and `modalities`.
 - `connection` supplies `url` and `model`, with optional `generationParameters` and
   `requestTimeoutMs`, using the runner's defaults. The browser sends the resolved full chat URL.
 - `apiKey` is a transient bearer token or null; it is not part of stored configuration or evidence.

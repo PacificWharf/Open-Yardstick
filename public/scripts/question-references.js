@@ -40,18 +40,39 @@ const getDialog = () => {
     return referenceDialog
 }
 
-export const appendReferenceLinks = (container, question, definition) => {
+export const appendReferenceLinks = (container, question, definition, resources) => {
     if (!question.resources?.length) return
     const links = element('div', undefined, 'question-reference-links')
     for (const [index, id] of question.resources.entries()) {
-        const label = `Reference ${index + 1}`
+        const resource = definition.resources[id]
+        const label = resource.type === 'image' ? `Figure ${id}` : `Reference ${index + 1}`
         const link = element('button', label, 'question-reference-link')
         link.type = 'button'
         link.setAttribute('aria-haspopup', 'dialog')
         link.addEventListener('click', () => {
             const { dialog, heading, content } = getDialog()
             heading.textContent = label
-            content.textContent = definition.resources[id].value
+            content.replaceChildren()
+            if (resource.type === 'image') {
+                const entry = resources?.manifest?.[id]
+                const blob = resources?.blobs?.[entry?.sha256]
+                if (blob) {
+                    const image = element('img', undefined, 'resource-image')
+                    image.alt = `Figure ${id}`
+                    image.src = `data:${blob.mediaType};base64,${blob.base64}`
+                    image.title = 'Click to toggle original size'
+                    image.tabIndex = 0
+                    const toggle = () => image.classList.toggle('original-size')
+                    image.addEventListener('click', toggle)
+                    image.addEventListener('keydown', (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            toggle()
+                        }
+                    })
+                    content.append(image)
+                } else content.textContent = 'Image resource is unavailable.'
+            } else content.textContent = resource.value
             dialog.showModal()
             content.scrollTop = 0
             // Establish the transparent starting state before starting the CSS transition.

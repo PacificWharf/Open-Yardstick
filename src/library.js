@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inspectExamination } from './examinations.js'
+import { loadResources } from './resources.js'
 
 const directory = fileURLToPath(new URL('../tests/', import.meta.url))
 
@@ -28,7 +29,20 @@ export const loadExamination = async (filename) => {
                 errors: [{ path: '/', message: 'File must contain valid UTF-8 text.' }]
             }
         }
-        return { ...inspectExamination(source), sourceText: source }
+        const result = inspectExamination(source)
+        if (result.valid) {
+            try {
+                const resources = loadResources(result.examination, join(directory, filename))
+                if (resources) result.resourceSnapshot = resources
+            } catch (error) {
+                return {
+                    valid: false,
+                    errors: [{ path: '/resources', message: error.message }],
+                    sourceText: source
+                }
+            }
+        }
+        return { ...result, sourceText: source }
     } catch (error) {
         if (error.code === 'ENOENT') return null
         throw error

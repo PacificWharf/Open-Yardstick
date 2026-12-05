@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, lstat, writeFile, link, unlink } from 'node:f
 import { isAbsolute, join, dirname } from 'node:path'
 import { historyDirectory } from './history/store.js'
 import { inspectExamination } from './examinations.js'
+import { loadResources } from './resources.js'
 
 export const customExaminationDirectory = () => {
     const directory =
@@ -39,7 +40,20 @@ export const loadCustomExamination = async (key, directory = customExaminationDi
                 errors: [{ path: '/', message: 'File must contain valid UTF-8 text.' }]
             }
         }
-        return { ...inspectExamination(sourceText), sourceText }
+        const result = inspectExamination(sourceText)
+        if (result.valid) {
+            try {
+                const resources = loadResources(result.examination, path)
+                if (resources) result.resourceSnapshot = resources
+            } catch (error) {
+                return {
+                    valid: false,
+                    errors: [{ path: '/resources', message: error.message }],
+                    sourceText
+                }
+            }
+        }
+        return { ...result, sourceText }
     } catch (error) {
         if (error.code === 'ENOENT') return null
         throw error
@@ -92,6 +106,11 @@ export const saveCustomExamination = async (
     if (!result.valid) return result
     const key = createHash('sha256').update(sourceText).digest('hex')
     await mkdir(directory, { recursive: true })
+    try {
+        loadResources(result.examination, join(directory, `${key}.json`))
+    } catch (error) {
+        return { valid: false, errors: [{ path: '/resources', message: error.message }] }
+    }
     const temporary = join(directory, `.${randomUUID()}.tmp`)
     let added = true
     try {

@@ -90,6 +90,14 @@ that a dirty working tree matches published code. Preserve the exact runtime ver
 
 ## Examination snapshot
 
+The implemented image extension also retains optional `resources: { manifest, blobs }` in the
+snapshot and uses fingerprint encoding `source-and-resources-1` for examinations with binary
+resources. The exact deterministic algorithm and deduplicated media representation are specified in
+[multimodal evidence](multimodal.md#fingerprints-and-compact-saved-evidence). The table below's
+`utf8` fingerprint remains unchanged for text-only examinations. Plans may additionally record
+`modalities`; absence retains existing semantics. The active single-run compact codec is documented
+in [local run history](local-run-history.md), separate from the proposed comparison envelope here.
+
 | Field                            | Type and meaning                                                                  |
 | -------------------------------- | --------------------------------------------------------------------------------- |
 | `snapshotId`                     | UUID                                                                              |
@@ -100,13 +108,13 @@ that a dirty working tree matches published code. Preserve the exact runtime ver
 | `source`                         | `{ "reference": string or null, "revision": string or null }`                     |
 
 Accept UTF-8 input, reject invalid encoding, and do not silently strip a BOM to make invalid JSON
-parse. Fingerprint the UTF-8 encoding of `sourceText`; do not hash a reordered serialization of the
-parsed object. Preserve original CRLF/LF characters inside the text. JSON string escaping in the
-export does not change the recovered text. Whitespace-only edits change this fingerprint. Duplicate
-members remain visible in source text but `definition` follows `JSON.parse` last-member semantics.
-Validate that parsing source text produces the recorded definition and identity. A source reference
-is provenance, not a replacement for the embedded snapshot. Neither snapshot nor answer keys are
-sent to the model.
+parse. For text-only examinations, fingerprint the UTF-8 encoding of `sourceText`; do not hash a
+reordered serialization of the parsed object. Preserve original CRLF/LF characters inside the text.
+JSON string escaping in the export does not change the recovered text. Whitespace-only edits change
+this fingerprint. Duplicate members remain visible in source text but `definition` follows
+`JSON.parse` last-member semantics. Validate that parsing source text produces the recorded
+definition and identity. A source reference is provenance, not a replacement for the embedded
+snapshot. Neither snapshot nor answer keys are sent to the model.
 
 ## Model configuration
 

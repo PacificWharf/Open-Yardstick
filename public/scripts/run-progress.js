@@ -174,7 +174,7 @@ const makeQuestion = (record, evidence) => {
         scoring: item.scoring,
         answerKey: original.answer
     }
-    appendReferenceLinks(body, original, evidence.snapshot.definition)
+    appendReferenceLinks(body, original, evidence.snapshot.definition, evidence.snapshot.resources)
     body.append(element('p', original.question, 'review-question'))
     if (original.instructions)
         body.append(element('p', original.instructions, 'review-instructions'))
@@ -213,6 +213,36 @@ const makeQuestion = (record, evidence) => {
     const contextCounts = element('ul')
     contextSummary.append(element('strong', 'Current exchange only'), contextText, contextCounts)
     attempts.node.insertBefore(contextSummary, attempts.content)
+    const renderedMessages = element('details')
+    renderedMessages.append(element('summary', 'Rendered request messages (including history)'))
+    const messageContent = element('div')
+    renderedMessages.append(messageContent)
+    let settledAttempts = []
+    const renderMessages = () => {
+        if (!renderedMessages.open) return
+        messageContent.replaceChildren()
+        for (const attempt of settledAttempts) {
+            for (const [index, message] of attempt.requestBody.messages.entries()) {
+                messageContent.append(element('h4', `Message ${index + 1}: ${message.role}`))
+                if (typeof message.content === 'string') {
+                    messageContent.append(element('pre', message.content))
+                } else
+                    for (const part of message.content) {
+                        if (part.type === 'text') messageContent.append(element('pre', part.text))
+                        else {
+                            const image = element('img', undefined, 'resource-image')
+                            image.alt = `Image in message ${index + 1}`
+                            image.src = part.image_url.url
+                            messageContent.append(image)
+                        }
+                    }
+            }
+        }
+        if (!settledAttempts.length)
+            messageContent.append(element('p', 'No settled request attempt.'))
+    }
+    renderedMessages.addEventListener('toggle', renderMessages)
+    attempts.node.insertBefore(renderedMessages, attempts.content)
     const grading = element('pre')
     attempts.node.append(element('h4', 'Question and grading details'), grading)
     body.append(choices, answers, explanation, points, attempts.node)
@@ -232,6 +262,11 @@ const makeQuestion = (record, evidence) => {
         points,
         grading,
         attempts: attempts.content,
+        updateMessages: (nextAttempts) => {
+            if (settledAttempts.length === nextAttempts.length) return
+            settledAttempts = nextAttempts
+            renderMessages()
+        },
         contextSummary,
         contextText,
         contextCounts,
@@ -239,6 +274,7 @@ const makeQuestion = (record, evidence) => {
     }
 }
 const renderQuestion = (card, record, evidence) => {
+    card.updateMessages(record.attempts)
     card.recordedOutcome = record.outcome
     updateText(card.outcome, record.outcome ?? 'Unanswered')
     card.outcome.classList.toggle('outcome-correct', record.outcome === 'correct')

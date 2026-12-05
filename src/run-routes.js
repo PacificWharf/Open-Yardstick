@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { historyDirectory, openHistoryStore } from './history/store.js'
 import { createRunHistory } from './history/runs.js'
 import { loadExamination } from './library.js'
+import { loadCustomExamination } from './custom-examinations.js'
 import { prepareChatRequest } from './endpoints/chat-completions.js'
 import { containsCredential } from './endpoints/evidence.js'
 import { buildRunComparison } from './comparison.js'
@@ -151,7 +152,7 @@ runRoutes.post('/', async (request, response) => {
     const keys = Object.keys(body.source)
     if (
         keys.length !== 1 ||
-        !['filename', 'text'].includes(keys[0]) ||
+        !['filename', 'text', 'customKey', 'repeatRunId'].includes(keys[0]) ||
         typeof body.source[keys[0]] !== 'string'
     ) {
         response
@@ -168,8 +169,19 @@ runRoutes.post('/', async (request, response) => {
         return
     }
     let sourceText = body.source.text
-    if (Object.hasOwn(body.source, 'filename')) {
-        const loaded = await loadExamination(body.source.filename)
+    let resources
+    if (Object.hasOwn(body.source, 'repeatRunId')) {
+        const previous = history.get(body.source.repeatRunId)
+        if (!previous) {
+            response.status(404).json({ error: 'Original run not found.' })
+            return
+        }
+        ;({ sourceText, resources } = previous.snapshot)
+    }
+    if (Object.hasOwn(body.source, 'filename') || Object.hasOwn(body.source, 'customKey')) {
+        const loaded = Object.hasOwn(body.source, 'customKey')
+            ? await loadCustomExamination(body.source.customKey)
+            : await loadExamination(body.source.filename)
         if (!loaded) {
             response.status(404).json({ error: 'Examination file not found. Reload the library.' })
             return
@@ -181,6 +193,7 @@ runRoutes.post('/', async (request, response) => {
             return
         }
         ;({ sourceText } = loaded)
+        resources = loaded.resourceSnapshot
     }
     if (Buffer.byteLength(sourceText, 'utf8') > SOURCE_LIMIT) {
         response.status(413).json({ error: 'Examination source exceeds the 5 MiB limit.' })
@@ -188,7 +201,7 @@ runRoutes.post('/', async (request, response) => {
     }
     try {
         const count = validateRunCount(body.runCount)
-        const prepared = prepareExamination(sourceText, body.settings)
+        const prepared = prepareExamination(sourceText, body.settings, { resources })
         const options = { prepared, ...body.connection, apiKey: body.apiKey ?? null }
         if (count === 1) {
             const runId = await history.create(options, body.savePolicy)

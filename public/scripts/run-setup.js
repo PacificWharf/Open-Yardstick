@@ -75,10 +75,53 @@ timeoutFields()
 let examination = null
 let source = null
 let loading = 0
+const enabledModalities = () =>
+    ['text', 'image'].filter((type) => select(`modality-${type}`).checked)
+const refreshSelection = () => {
+    if (!examination) return
+    const modalities = enabledModalities()
+    const ids = Object.keys(examination.questions)
+    const eligible = ids.filter((id) => {
+        const types = [
+            ...new Set(
+                (examination.questions[id].resources ?? [])
+                    .map((resourceId) => examination.resources[resourceId].type)
+                    .filter((type) => type !== 'text')
+            )
+        ]
+        return (types.length ? types : ['text']).every((type) => modalities.includes(type))
+    })
+    const inputs = [...select('question-selection').querySelectorAll('input')]
+    for (const input of inputs) {
+        input.disabled = !eligible.includes(input.value)
+        input.closest('label').hidden = input.disabled
+    }
+    select('sample-size').max = eligible.length
+    let count = eligible.length
+    if (select('selection').value === 'ids')
+        count = inputs.filter((input) => input.checked && !input.disabled).length
+    if (select('selection').value === 'sample') count = Number(select('sample-size').value)
+    const valid =
+        modalities.length > 0 &&
+        Number.isSafeInteger(count) &&
+        count > 0 &&
+        count <= eligible.length
+    let selectionSummary = `${count} of ${ids.length} questions selected · ${count === ids.length ? 'Full examination' : 'Subset'}`
+    if (eligible.length !== ids.length)
+        selectionSummary = `${count} of ${eligible.length} eligible questions selected · Subset (${ids.length} questions in full examination)`
+    select('selected-question-count').textContent = valid
+        ? selectionSummary
+        : 'Select a nonempty question set within the enabled modalities.'
+    select('review-run').disabled = !valid
+}
+select('question-modalities').addEventListener('change', refreshSelection)
+select('question-selection').addEventListener('change', refreshSelection)
+select('sample-size').addEventListener('input', refreshSelection)
 const selectionFields = () => {
     select('id-selection').hidden = select('selection').value !== 'ids'
     select('sample-field').hidden = select('selection').value !== 'sample'
     select('sample-size').disabled = select('selection').value !== 'sample'
+    refreshSelection()
 }
 select('selection').addEventListener('change', selectionFields)
 const validateSource = async (text) => {
@@ -109,6 +152,7 @@ const showExamination = (result) => {
         select('question-selection').append(label)
     })
     select('review-run').disabled = false
+    refreshSelection()
     feedback('Examination validated. Choose the connection and conditions, then review your run.')
 }
 const load = async () => {
@@ -128,7 +172,7 @@ const load = async () => {
         if (select('source-kind').value === 'repeat') {
             if (!repeatSource) throw new Error('The original examination is unavailable.')
             ;({ result } = repeatSource)
-            chosen = { text: repeatSource.text }
+            chosen = { repeatRunId }
         } else if (select('source-kind').value === 'library') {
             const filename = select('library').value
             if (!filename) {
@@ -141,7 +185,7 @@ const load = async () => {
                     ? `/api/examinations/custom/${encodeURIComponent(filename)}`
                     : `/api/examinations/${encodeURIComponent(filename)}`
             )
-            chosen = custom ? { text: result.sourceText } : { filename }
+            chosen = custom ? { customKey: filename } : { filename }
         } else {
             const file = select('upload').files[0]
             if (!file) {
@@ -179,7 +223,9 @@ select('run-form').addEventListener('submit', async (event) => {
         if (mode === 'ids')
             selection.requestedIds = [
                 ...select('question-selection').querySelectorAll('input:checked')
-            ].map(({ value }) => value)
+            ]
+                .filter((input) => !input.disabled)
+                .map(({ value }) => value)
         let generationParameters
         try {
             generationParameters = JSON.parse(select('generation').value)
@@ -191,6 +237,7 @@ select('run-form').addEventListener('submit', async (event) => {
             runCount: Number(select('run-count').value),
             settings: {
                 selection,
+                modalities: enabledModalities(),
                 conversation: select('conversation').value,
                 questionOrder: select('question-order').value,
                 choiceOrder: select('choice-order').value,
@@ -251,7 +298,7 @@ const restoreRun = async () => {
     option.value = 'repeat'
     select('source-kind').append(option)
     select('source-kind').value = 'repeat'
-    source = { text: snapshot.sourceText }
+    source = { repeatRunId }
     select('library-field').hidden = true
     select('upload-field').hidden = true
 
@@ -270,6 +317,8 @@ const restoreRun = async () => {
     select('selection').value = plan.selection.mode
     select('sample-size').value = String(plan.selection.sampleSize ?? 1)
     const requestedIds = new Set(plan.selection.requestedIds)
+    for (const type of ['text', 'image'])
+        select(`modality-${type}`).checked = (plan.modalities ?? ['text', 'image']).includes(type)
     for (const input of select('question-selection').querySelectorAll('input'))
         input.checked = requestedIds.has(input.value)
     selectionFields()
@@ -293,7 +342,9 @@ const restoreRun = async () => {
         `Settings copied from the previous run. Review or change them below; enter an API key if required.${randomizationNote}`
 }
 const initialize = async () => {
-    select('setup-fields').disabled = true
+    // Only repeats restore connection fields; ordinary examination loading must not block discovery.
+    select('setup-fields').disabled = Boolean(repeatRunId)
+    select('library').disabled = true
     if (repeatRunId) {
         select('repeat-note').hidden = false
         select('repeat-note').textContent = 'Loading settings from the previous run…'
@@ -333,6 +384,8 @@ const initialize = async () => {
             'Unable to load the library. You can choose an upload, or reload when the server is available.',
             true
         )
+    } finally {
+        select('library').disabled = false
     }
     try {
         if (repeatRunId) await restoreRun()

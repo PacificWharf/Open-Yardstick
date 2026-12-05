@@ -1,4 +1,5 @@
 import { renderAttribution } from './attribution.js'
+import { appendReferenceLinks } from './question-references.js'
 import { levelLabel } from './run-ui.js'
 import { enableExamDeletion, initializeExamActions } from './examination-actions.js'
 
@@ -80,7 +81,7 @@ const renderOverview = (examination) => {
     select('exam-limitations').replaceChildren(...limitations.map((text) => element('li', text)))
     renderAttribution(select('exam-attribution'), { references: metadata.references })
 }
-const render = ({ examination, summary }) => {
+const render = ({ examination, summary, resourceSnapshot }) => {
     renderOverview(examination)
     select('exam-title').textContent = examination.metadata.title
     select('exam-heading').hidden = false
@@ -108,8 +109,21 @@ const render = ({ examination, summary }) => {
             card.append(choices)
         }
         for (const resourceId of question.resources ?? []) {
-            card.append(detail(`Resource · ${resourceId}`, examination.resources[resourceId].value))
+            if (examination.resources[resourceId].type === 'text')
+                card.append(
+                    detail(`Resource · ${resourceId}`, examination.resources[resourceId].value)
+                )
         }
+        appendReferenceLinks(
+            card,
+            {
+                resources: (question.resources ?? []).filter(
+                    (resourceId) => examination.resources[resourceId].type === 'image'
+                )
+            },
+            examination,
+            resourceSnapshot
+        )
         card.append(
             element('p', pointsText(question.scoring ?? examination.scoring), 'scoring'),
             detail('Inspect answer key', JSON.stringify(question.answer, null, 4))

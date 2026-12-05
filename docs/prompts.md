@@ -12,7 +12,14 @@ identifier is retained despite the role/history change. Older acknowledgment-bas
 incompatible and are not migrated. Future stable changes to wording, roles, or history should have
 an identifiable revision. Provider-side chat templates remain separate serving conditions; record
 them when known. Examination definitions and result exports remain JSON. The Chat Completions HTTP
-envelope also remains JSON, but its message content is ordinary text, not a serialized packet.
+envelope also remains JSON. Text-only questions use ordinary text, not a serialized packet.
+
+The additive `standard-1-prompt-4` extension is used when an examination has binary resources.
+Image-dependent questions use ordered text and image-reference parts; ordinary questions retain the
+exact template-3 string path. Figure labels, resource order, and all historical images are
+preserved. Only the endpoint adapter encodes media as data URLs. See the implemented
+[multimodal prompt and evidence contract](multimodal.md). Existing text-only prompts and historical
+text-only run files are unaffected by this extension.
 
 ## Presentation order and conflict precedence
 

@@ -204,8 +204,8 @@ requirements without revealing which answer is correct.
 
 ## Resources
 
-An optional top-level `resources` object holds reusable material. In the initial format, support
-`text` resources:
+An optional top-level `resources` object holds reusable material. `standard-1` supports literal
+`text` resources and local PNG/JPEG `image` resources:
 
 ```json
 "resources": {
@@ -219,12 +219,16 @@ An optional top-level `resources` object holds reusable material. In the initial
 A question can reference that resource using `"resources": ["F82C01"]`. Every reference must resolve
 to an existing own key in the resource object. Include required resources with the question so it
 can be answered independently. Resources are part of the test content; this format does not require
-fetching external material. Other resource types can be introduced when needed through a documented
+fetching external material. Audio and video are not implemented. Other types require a documented
 format contract.
 
-Each resource has exactly `type` and `value`; `type` is `text` and `value` is a string (possibly
-empty). A question resource list contains string IDs and is presented in its listed order, including
-any repeated reference. An absent or empty list presents no resources.
+Each resource has exactly `type` and `value`. For `text`, `value` is a literal string (possibly
+empty). For `image`, it is a relative local path such as `resources/arka/T-1.jpg`, resolved from the
+examination JSON's directory. Image bytes are not embedded in definitions. See
+[local image resources](multimodal.md) for validation, limits, portability, modality selection,
+fingerprinting, and saved evidence. Images may accompany any supported answer type. A question
+resource list contains string IDs and is presented in its listed order, including any repeated
+reference. An absent or empty list presents no resources.
 
 ## Answers and grading
 

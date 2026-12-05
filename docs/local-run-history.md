@@ -180,6 +180,16 @@ remain readable without understanding a provider's response format.
 
 ### Reconstructing inspection evidence
 
+Image examinations add `snapshot.resources`, containing a generated manifest and one Base64 blob per
+unique content hash. Compact question prompts contain ordered text/image references, not repeated
+data URLs. Reconstruction resolves those references from the saved snapshot, including all earlier
+images in shared conversations. No original filesystem access is required. The result inspector
+renders figures and request messages; existing text-only records remain valid. The
+[multimodal contract](multimodal.md#fingerprints-and-compact-saved-evidence) specifies exact
+hashing, limits, deduplication, and validation. The plan also retains enabled `modalities` and
+actual selected IDs. Historical files without this optional field retain their existing selection
+semantics.
+
 For each settled attempt, reconstruct its request from the saved configuration, system instructions,
 exact question prompt, and conversation mode. Independent requests contain system instructions and
 the current user question. Shared requests additionally contain each preceding question and its

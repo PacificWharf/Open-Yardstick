@@ -18,7 +18,7 @@ app.use((_request, response, next) => {
     response.set('X-Content-Type-Options', 'nosniff')
     response.set(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
     )
     next()
 })
