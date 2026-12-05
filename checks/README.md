@@ -42,22 +42,13 @@ Metadata checks cover optional language tags, authorship, structured reference U
 limitations, and exclusive categories. Exercise unknown keys, null/empty/invalid values,
 unknown/duplicate question assignments, normalized duplicate category names, the reserved
 Uncategorized name, unassigned questions, and opaque question IDs. Confirm metadata is preserved in
-snapshots and excluded from model messages. Bundled-exam checks verify category membership against
-real question IDs without changing questions, grading, or administration order.
+snapshots and excluded from model messages.
 
-`eka-m.test.js` checks the Elementary Knowledge Assessment — Mathematics separately: all 100
-questions have independently calculated numeric answers or reviewed choice selections. Checks cover
-category membership, whole-number answers, equivalent decimal notation, simplified fractions,
-rejected response formats, every choice position, optional skips, and preparation without private
-metadata or pattern answer keys in prompts. These checks verify the authored questions and grading;
-they do not establish educational equivalency or psychometric validity.
-
-`eka-r.test.js` checks the Elementary Knowledge Assessment — Reading against reviewed answers for
-all 100 questions. Checks cover category and passage assignments, retained passage revisions,
-case-insensitive one-word responses and rejected formats, every choice position, optional skips, and
-grading in all four conversation/choice conditions. Prompt checks verify that each question receives
-its passages without private metadata or pattern answer keys. These checks do not establish
-educational equivalency or psychometric validity.
+Automated checks verify system behavior using the smoke examination and focused fixtures. Do not add
+a dedicated check suite for each examination or duplicate its answer key in code. Review question
+content, answer correctness, and passage assignments during examination authoring; use the shared
+format validator to check definition structure. Adding or revising examination content alone does
+not require expanding the system check suite.
 
 Endpoint checks use an ephemeral loopback HTTP stub with supplied responses and deliberate failures.
 They never contact a configured real model. Checks cover request validation, response
