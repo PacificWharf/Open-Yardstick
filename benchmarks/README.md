@@ -12,6 +12,12 @@ functional checks, not published benchmark comparisons.
 
 ## Published comparisons
 
+ARKA's [December 2026 examination](../tests/arka.json) includes source provenance and conversion
+notes in its metadata, with diagrams in `tests/resources/arka/`. This is one consolidated
+1,431-question examination, not three licensing exams or a published model result. Comparisons must
+identify full versus subset scope, enabled modalities, and the binary-inclusive content fingerprint.
+Its public-domain sources and training-exposure methodology are documented with the examination.
+
 Results will be grouped by examination, content version, and administration conditions. Each entry
 will link to a detailed report and its supporting JSON run exports.
 

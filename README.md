@@ -15,7 +15,10 @@ what conditions, and at what cost?**
 preparation, prompt construction, and single-examination execution are implemented. The browser
 supports model discovery, run setup, progress, cancellation, local history, and single-run JSON
 download, repeated-run batches, and comparison of settled local runs. Multi-model scheduling and
-result import remain future work. The broader scope below describes the intended application.
+result import remain future work. `standard-1` also supports local PNG/JPEG resources, modality
+selection, multimodal Chat Completions requests, and self-contained saved image evidence. See
+[image resources and portability](docs/multimodal.md). The broader scope below describes the
+intended application.
 
 See [local run history and download](docs/local-run-history.md) for end-of-run saving by default,
 optional checkpoints every N questions, interrupted-run recovery, retained history, confirmed
@@ -81,7 +84,8 @@ The application is intended to:
 
 - Provide a friendly local browser interface served by Express.
 - Connect to configurable local or hosted model chat endpoints.
-- Load self-contained JSON test definitions and validate them before execution.
+- Load JSON test definitions with any accompanying local resources and validate them before
+  execution.
 - Organize tests into batteries covering different subjects and levels.
 - Administer questions independently or in a growing conversation.
 - Present multiple-choice options in their authored order or a randomized order.
@@ -725,6 +729,23 @@ and investigations are illustrative scenarios rather than reported research.
 text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,
 source attribution, reuse terms, and limitations, which the app presents on its inspection page.
 
+[`tests/arka.json`](tests/arka.json) contains the Amateur Radio Knowledge Assessment (ARKA),
+December 2026 edition: one undergraduate-level examination of 1,431 active NCVEC questions across
+Technician, General, and Amateur Extra reporting categories. It uses 14 public-domain diagrams for
+44 image-dependent questions. See [sources and adaptation notes in its metadata](tests/arka.json).
+The full pool assesses demonstrated knowledge, including prior training exposure; it does not
+reproduce an FCC licensing examination or passing threshold. Regulations are frozen to December
+4, 2026. Copy `arka.json` and `resources/arka/` together when moving it.
+
+The separate [`tests/smoke-multimodal.json`](tests/smoke-multimodal.json) exercises text and image
+resources with all existing answer types. Run setup includes independent text-only and
+image-dependent question checkboxes, both enabled by default, with selected counts and full/subset
+status. Figures are available in examination, execution, comparison, and historical inspection.
+Image resources are validated before preparation and are always transmitted with selected questions.
+There are no model-capability restrictions or image-less fallback requests. Standalone JSON uploads
+cannot supply binary files; use the local examination/resource layout described in
+[multimodal support](docs/multimodal.md).
+
 Default administration is all questions, authored choices, default question order, independent
 context, SKIP disabled, and one run. **Number of runs** accepts 1–20. Multiple runs use the same
 prepared questions and order, with fresh conversation state, sequential execution, and separate
@@ -762,4 +783,6 @@ import remain deferred.
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+Software and original contributions are licensed under the [MIT License](LICENSE). ARKA's NCVEC
+source questions and diagrams are public domain; see the provenance in
+[its metadata](tests/arka.json).

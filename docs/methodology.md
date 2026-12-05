@@ -52,6 +52,22 @@ flag the affected results, explain the defect, and publish corrected runs under 
 Additional examinations can investigate harder material without replacing the standards that earlier
 examinations measured.
 
+### Published question pools and modalities
+
+[ARKA](../tests/arka.json) consolidates the complete active public-domain NCVEC amateur radio pools.
+Prior exposure through training or study is not a methodological flaw for this examination: a
+correct answer demonstrates the requested knowledge. Do not apply contamination penalties,
+memorization detection, or recognition-prevention rewrites. Its December 4, 2026 regulatory context
+is frozen; later changes require a new edition. ARKA does not administer an FCC licensing test or
+apply FCC passing thresholds.
+
+Record modality selection alongside other conditions. Text-only and image-only administrations are
+subsets when they exclude examination questions. All selected questions receive their required
+resources, regardless of model capability. An inability claim in answer text is graded normally; an
+HTTP/transport failure remains an execution failure. Never silently drop images or historical image
+messages to make an endpoint work. See [image administration](multimodal.md) for complete resource
+fingerprints and self-contained, deduplicated result evidence.
+
 ## Comparison design
 
 Define the comparison before collecting the results. Record the target examination, selected models
