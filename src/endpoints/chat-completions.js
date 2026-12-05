@@ -1,4 +1,5 @@
 import { performance } from 'node:perf_hooks'
+import { transportMessages } from './media.js'
 import { sanitizeResponse, containsCredential, sensitiveKey } from './evidence.js'
 import { classifyCompletion, normalizeUsage } from './completion.js'
 
@@ -51,6 +52,7 @@ export const prepareChatRequest = ({
     url,
     model,
     messages,
+    resources,
     generationParameters = {},
     apiKey = null,
     requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
@@ -96,7 +98,7 @@ export const prepareChatRequest = ({
             (message) =>
                 !object(message) ||
                 !['system', 'user', 'assistant'].includes(message.role) ||
-                typeof message.content !== 'string' ||
+                (typeof message.content !== 'string' && !Array.isArray(message.content)) ||
                 Object.keys(message).some((key) => !['role', 'content'].includes(key))
         )
     )
@@ -105,7 +107,12 @@ export const prepareChatRequest = ({
         throw new TypeError('Generation parameters must be an object.')
     const parameters = jsonCopy(generationParameters)
     validateParameters(parameters)
-    const requestBody = jsonCopy({ ...parameters, model, messages, stream: false })
+    const requestBody = jsonCopy({
+        ...parameters,
+        model,
+        messages: transportMessages(messages, resources),
+        stream: false
+    })
     const wireBody = JSON.stringify(requestBody)
     if (apiKey && containsCredential(wireBody, apiKey))
         throw new TypeError('Request body contains credential material.')

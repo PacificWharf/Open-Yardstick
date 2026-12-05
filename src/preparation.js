@@ -1,4 +1,10 @@
-import { randomInt, randomUUID, createHash } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
+import {
+    loadResources,
+    examinationFingerprint,
+    validateResourceSnapshot,
+    eligibleQuestionIds
+} from './resources.js'
 import { inspectExamination } from './examinations.js'
 import { presentChoices, buildStandardPrompts } from './formats/standard-1.js'
 
@@ -28,7 +34,7 @@ const freeze = (value) => {
 }
 
 // Accept decoded source text, as the existing loader does. No endpoint or run state is created.
-export const prepareExamination = (sourceText, settings = {}) => {
+export const prepareExamination = (sourceText, settings = {}, resourceContext = {}) => {
     if (typeof sourceText !== 'string') throw new TypeError('Examination source must be text.')
     const inspected = inspectExamination(sourceText)
     if (!inspected.valid) {
@@ -41,14 +47,16 @@ export const prepareExamination = (sourceText, settings = {}) => {
         'questionOrder',
         'choiceOrder',
         'conversation',
-        'allowSkip'
+        'allowSkip',
+        'modalities'
     ])
     const {
         selection = { mode: 'all' },
         questionOrder = 'default',
         choiceOrder = 'authored',
         conversation = 'independent',
-        allowSkip = false
+        allowSkip = false,
+        modalities = ['text', 'image']
     } = settings
     if (
         !['default', 'shuffled'].includes(questionOrder) ||
@@ -62,13 +70,24 @@ export const prepareExamination = (sourceText, settings = {}) => {
     const { examination } = inspected
     const allIds = Object.keys(examination.questions)
     if (
+        !Array.isArray(modalities) ||
+        modalities.length === 0 ||
+        new Set(modalities).size !== modalities.length ||
+        Array.from(modalities).some((type) => !['text', 'image'].includes(type))
+    )
+        throw new TypeError('Select at least one supported question modality: text or image.')
+    const eligibleIds = eligibleQuestionIds(examination, modalities)
+    const resources = resourceContext.resources
+        ? validateResourceSnapshot(examination, resourceContext.resources)
+        : loadResources(examination, resourceContext.examinationPath)
+    if (
         !['all', 'ids', 'sample'].includes(mode) ||
         !Array.isArray(requestedIds) ||
         (mode !== 'ids' && requestedIds.length !== 0) ||
         (mode !== 'sample' && sampleSize !== null)
     )
         throw new TypeError('Invalid selection settings.')
-    let selectedIds = allIds
+    let selectedIds = eligibleIds
     if (mode === 'ids') {
         if (
             requestedIds.length === 0 ||
@@ -79,13 +98,15 @@ export const prepareExamination = (sourceText, settings = {}) => {
             )
         )
             throw new TypeError('Select unique, nonempty, existing question IDs.')
-        selectedIds = requestedIds
+        selectedIds = requestedIds.filter((id) => eligibleIds.includes(id))
     }
     if (mode === 'sample') {
-        if (!Number.isSafeInteger(sampleSize) || sampleSize < 1 || sampleSize > allIds.length)
+        if (!Number.isSafeInteger(sampleSize) || sampleSize < 1 || sampleSize > eligibleIds.length)
             throw new TypeError('Sample size must be an integer within the examination size.')
-        selectedIds = shuffle(allIds).slice(0, sampleSize)
+        selectedIds = shuffle(eligibleIds).slice(0, sampleSize)
     }
+    if (selectedIds.length === 0)
+        throw new TypeError('The selected question IDs and modalities leave no questions.')
     const membership = new Set(selectedIds)
     let questionSequence = allIds.filter((id) => membership.has(id))
     if (questionOrder === 'shuffled') questionSequence = shuffle(questionSequence)
@@ -126,11 +147,8 @@ export const prepareExamination = (sourceText, settings = {}) => {
         formatVersion: examination.formatVersion,
         sourceText,
         definition: examination,
-        fingerprint: {
-            algorithm: 'sha256',
-            encoding: 'utf8',
-            value: createHash('sha256').update(sourceText, 'utf8').digest('hex')
-        },
+        fingerprint: examinationFingerprint(sourceText, resources),
+        ...(resources ? { resources } : {}),
         source: { reference: null, revision: null }
     }
     const plan = {
@@ -142,6 +160,9 @@ export const prepareExamination = (sourceText, settings = {}) => {
         choiceOrder,
         conversation,
         allowSkip,
+        ...(resources || Object.hasOwn(settings, 'modalities')
+            ? { modalities: [...modalities] }
+            : {}),
         randomization: {
             method:
                 mode === 'sample' || questionOrder === 'shuffled' || choiceOrder === 'shuffled'
@@ -155,7 +176,7 @@ export const prepareExamination = (sourceText, settings = {}) => {
     const prepared = freeze({
         snapshot,
         plan,
-        prompts: buildStandardPrompts(examination, plan),
+        prompts: buildStandardPrompts(examination, plan, resources),
         allCorrectPoints,
         plannedRequestCount: questions.length
     })

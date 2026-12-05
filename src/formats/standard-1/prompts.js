@@ -22,8 +22,8 @@ const scoringText = (scoring) =>
     `Correct: ${String(scoring.correct)} points\nIncorrect: ${String(scoring.incorrect)} points\nSkip: ${String(scoring.skip)} points`
 
 // Called with a validated examination and its prepared plan. Select public data explicitly.
-export const buildStandardPrompts = (examination, plan) => ({
-    promptVersion: PROMPT_VERSION,
+export const buildStandardPrompts = (examination, plan, resources = null) => ({
+    promptVersion: resources ? 'standard-1-prompt-4' : PROMPT_VERSION,
     conversation: plan.conversation,
     system: [
         ...administration,
@@ -36,11 +36,23 @@ export const buildStandardPrompts = (examination, plan) => ({
     questions: plan.questions.map((preparedQuestion) => {
         const question = examination.questions[preparedQuestion.questionId]
         const sections = []
+        const parts = []
         if (question.instructions) sections.push(`Question instructions:\n${question.instructions}`)
         sections.push(`Answer format:\n${answerFormats[question.answer.type]}`)
         sections.push(`Scoring for this question:\n${scoringText(preparedQuestion.scoring)}`)
         for (const [index, resourceId] of (question.resources ?? []).entries()) {
-            sections.push(`Passage ${index + 1}:\n${examination.resources[resourceId].value}`)
+            const resource = examination.resources[resourceId]
+            if (resource.type === 'text') sections.push(`Passage ${index + 1}:\n${resource.value}`)
+            else {
+                sections.push(`Figure ${resourceId}:`)
+                parts.push({ type: 'text', text: sections.join('\n\n') })
+                sections.length = 0
+                parts.push({
+                    type: 'image',
+                    resourceId,
+                    sha256: resources.manifest[resourceId].sha256
+                })
+            }
         }
         sections.push(`Question:\n${question.question}`)
         if (preparedQuestion.choices.length) {
@@ -48,7 +60,9 @@ export const buildStandardPrompts = (examination, plan) => ({
                 `Choices:\n${preparedQuestion.choices.map(({ label, text }) => `${label}. ${text}`).join('\n')}`
             )
         }
-        return { questionId: preparedQuestion.questionId, content: sections.join('\n\n') }
+        const content = sections.join('\n\n')
+        if (parts.length) parts.push({ type: 'text', text: content })
+        return { questionId: preparedQuestion.questionId, content: parts.length ? parts : content }
     })
 })
 

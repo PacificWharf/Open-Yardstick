@@ -62,6 +62,7 @@ export const createExaminationRun = (
             'Pattern timeout must be a positive integer within the native timer range.'
         )
     const preflight = prepareChatRequest({
+        resources: prepared.snapshot.resources,
         url,
         model,
         generationParameters,
@@ -186,6 +187,7 @@ export const createExaminationRun = (
         let result
         try {
             result = await request({
+                resources: prepared.snapshot.resources,
                 url: configuration.url,
                 model: configuration.model,
                 generationParameters: configuration.generationParameters,

@@ -1,3 +1,4 @@
+import { validResourcePath } from '../resources.js'
 export { gradeStandard, presentChoices, GRADER_VERSION } from './standard-1/grading.js'
 export {
     buildStandardPrompts,
@@ -183,8 +184,11 @@ export const validateStandard = (test, { allowLegacyLevel = false } = {}) => {
         for (const [key, resource] of Object.entries(resources)) {
             const path = pointer('/resources', key)
             if (object(resource, path, ['type', 'value'])) {
-                if (resource.type !== 'text') fail(`${path}/type`, 'Expected resource type "text".')
+                if (!['text', 'image'].includes(resource.type))
+                    fail(`${path}/type`, 'Expected resource type "text" or "image".')
                 string(resource.value, `${path}/value`)
+                if (resource.type === 'image' && !validResourcePath(resource.value))
+                    fail(`${path}/value`, 'Image resource must use a safe relative local path.')
             }
         }
     }

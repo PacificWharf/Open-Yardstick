@@ -12,7 +12,8 @@ const examinationIdentity = ({ snapshot }) => ({
     id: snapshot.id,
     version: snapshot.version,
     formatVersion: snapshot.formatVersion,
-    definition: snapshot.definition
+    definition: snapshot.definition,
+    ...(snapshot.resources ? { resourceManifest: snapshot.resources.manifest } : {})
 })
 const gradingIdentity = ({ configuration }) => ({
     graderVersion: configuration.graderVersion,
@@ -28,7 +29,8 @@ const conditions = ({ configuration, plan }) => ({
     'Conversation mode': plan.conversation,
     'SKIP policy': plan.allowSkip,
     'Question selection': plan.questionSequence.toSorted(),
-    'Question sequence': plan.questionSequence
+    'Question sequence': plan.questionSequence,
+    'Question modalities': plan.modalities ?? ['text', 'image']
 })
 
 export const buildRunComparison = (entries) => {
@@ -129,7 +131,10 @@ export const buildRunComparison = (entries) => {
         questions: ids.filter((id) => !assigned.has(id)).map((id) => rows.get(id))
     })
     return {
-        examination: examinationIdentity(first),
+        examination: {
+            ...examinationIdentity(first),
+            ...(first.snapshot.resources ? { resources: first.snapshot.resources } : {})
+        },
         differences,
         runs: entries.map(
             ({ run, history, configuration, plan, annotations, publicationSuitable }) => ({

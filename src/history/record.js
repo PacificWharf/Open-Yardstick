@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
+import {
+    examinationFingerprint,
+    validateResourceSnapshot,
+    eligibleQuestionIds
+} from '../resources.js'
 import { inspectExamination } from '../examinations.js'
 import { presentChoices } from '../formats/standard-1.js'
 import { summarizeRun } from '../run-summary.js'
 import { prepareChatRequest } from '../endpoints/chat-completions.js'
+import { transportMessages } from '../endpoints/media.js'
 import { compactEvidence, expandEvidence, reconstructRequest } from './codec.js'
 
 export const RESULT_FORMAT = 'open-yardstick-run-1'
@@ -70,9 +75,12 @@ const validateExpandedRecord = (record) => {
     )
     for (const prompt of evidence.prompts.questions) {
         keys(prompt, 'questionId content')
-        text(prompt.content)
+        if (!Array.isArray(prompt.content)) text(prompt.content)
     }
-    keys(snapshot, 'snapshotId id version formatVersion sourceText definition fingerprint source')
+    keys(
+        snapshot,
+        `snapshotId id version formatVersion sourceText definition fingerprint source${Object.hasOwn(snapshot, 'resources') ? ' resources' : ''}`
+    )
     assert.ok(isRunId(snapshot.snapshotId))
     text(snapshot.sourceText)
     const inspected = inspectExamination(snapshot.sourceText, { allowLegacyLevel: true })
@@ -80,11 +88,34 @@ const validateExpandedRecord = (record) => {
     assert.deepEqual(snapshot.definition, inspected.examination)
     for (const name of ['id', 'version', 'formatVersion'])
         assert.equal(snapshot[name], snapshot.definition[name])
-    assert.deepEqual(snapshot.fingerprint, {
-        algorithm: 'sha256',
-        encoding: 'utf8',
-        value: createHash('sha256').update(snapshot.sourceText, 'utf8').digest('hex')
-    })
+    const hasBinary = Object.values(snapshot.definition.resources ?? {}).some(
+        (resource) => resource.type !== 'text'
+    )
+    assert.equal(Object.hasOwn(snapshot, 'resources'), hasBinary)
+    if (hasBinary) validateResourceSnapshot(snapshot.definition, snapshot.resources)
+    for (const prompt of evidence.prompts.questions) {
+        const question = snapshot.definition.questions[prompt.questionId]
+        const expectedImages = (question.resources ?? [])
+            .filter((id) => snapshot.definition.resources[id].type !== 'text')
+            .map((resourceId) => ({
+                type: 'image',
+                resourceId,
+                sha256: snapshot.resources.manifest[resourceId].sha256
+            }))
+        if (expectedImages.length) {
+            assert.ok(Array.isArray(prompt.content))
+            assert.ok(prompt.content.every((part) => ['text', 'image'].includes(part.type)))
+            assert.deepEqual(
+                prompt.content.filter((part) => part.type === 'image'),
+                expectedImages
+            )
+            transportMessages([{ role: 'user', content: prompt.content }], snapshot.resources)
+        } else text(prompt.content)
+    }
+    assert.deepEqual(
+        snapshot.fingerprint,
+        examinationFingerprint(snapshot.sourceText, snapshot.resources)
+    )
     keys(snapshot.source, 'reference revision')
     nullableText(snapshot.source.reference)
     nullableText(snapshot.source.revision)
@@ -110,7 +141,7 @@ const validateExpandedRecord = (record) => {
     Object.values(configuration.floatDefaults).forEach(text)
     keys(
         plan,
-        'planId snapshotId selection scope questionOrder choiceOrder conversation allowSkip randomization questionSequence questions'
+        `planId snapshotId selection scope questionOrder choiceOrder conversation allowSkip randomization questionSequence questions${Object.hasOwn(plan, 'modalities') ? ' modalities' : ''}`
     )
     assert.ok(isRunId(plan.planId))
     assert.equal(plan.snapshotId, snapshot.snapshotId)
@@ -121,12 +152,27 @@ const validateExpandedRecord = (record) => {
     keys(plan.selection, 'mode requestedIds sampleSize')
     assert.ok(['all', 'ids', 'sample'].includes(plan.selection.mode))
     const allIds = Object.keys(snapshot.definition.questions)
+    const modalities = Object.hasOwn(plan, 'modalities') ? plan.modalities : ['text', 'image']
+    assert.ok(
+        Array.isArray(modalities) &&
+            modalities.length > 0 &&
+            new Set(modalities).size === modalities.length &&
+            Array.from(modalities).every((type) => ['text', 'image'].includes(type))
+    )
+    const eligibleIds = eligibleQuestionIds(snapshot.definition, modalities)
+    if (plan.selection.mode === 'ids') {
+        const ids = plan.selection.requestedIds
+        assert.ok(Array.isArray(ids) && ids.length > 0)
+        assert.equal(new Set(ids).size, ids.length)
+        assert.ok(ids.every((id) => typeof id === 'string' && id !== '' && allIds.includes(id)))
+    }
     assert.ok(Array.isArray(plan.questionSequence))
     assert.ok(plan.questionSequence.length > 0)
     assert.equal(new Set(plan.questionSequence).size, plan.questionSequence.length)
     for (const id of plan.questionSequence)
         assert.ok(Object.hasOwn(snapshot.definition.questions, id))
     const membership = new Set(plan.questionSequence)
+    assert.ok(plan.questionSequence.every((id) => eligibleIds.includes(id)))
     if (plan.questionOrder === 'default')
         assert.deepEqual(
             plan.questionSequence,
@@ -137,7 +183,10 @@ const validateExpandedRecord = (record) => {
         assert.deepEqual(plan.selection.requestedIds, [])
     } else {
         assert.equal(plan.selection.sampleSize, null)
-        const selectedIds = plan.selection.mode === 'all' ? allIds : plan.selection.requestedIds
+        const selectedIds =
+            plan.selection.mode === 'all'
+                ? eligibleIds
+                : plan.selection.requestedIds.filter((id) => eligibleIds.includes(id))
         assert.deepEqual([...selectedIds].sort(), [...plan.questionSequence].sort())
         if (plan.selection.mode === 'all') assert.deepEqual(plan.selection.requestedIds, [])
     }
@@ -284,7 +333,7 @@ const validateExpandedRecord = (record) => {
             for (const message of attempt.requestBody.messages) {
                 keys(message, 'role content')
                 assert.ok(['system', 'user', 'assistant'].includes(message.role))
-                text(message.content)
+                if (!Array.isArray(message.content)) text(message.content)
             }
             keys(
                 attempt.response,

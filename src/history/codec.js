@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { isDeepStrictEqual } from 'node:util'
 import { inspectExamination } from '../examinations.js'
+import { transportMessages } from '../endpoints/media.js'
 
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const providerFields = (bodyText) => {
@@ -48,7 +49,7 @@ export const reconstructRequest = (evidence, index) => {
     return {
         ...evidence.configuration.generationParameters,
         model: evidence.configuration.model,
-        messages,
+        messages: transportMessages(messages, evidence.snapshot.resources),
         stream: false
     }
 }

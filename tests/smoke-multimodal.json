@@ -1,0 +1,95 @@
+{
+    "formatVersion": "standard-1",
+    "id": "smoke-multimodal",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Multimodal Smoke Test",
+        "description": "Original functional checks for local image resources, mixed passages, multiple answer types, and shared image evidence. This is not a competence benchmark.",
+        "level": "elementary",
+        "language": "en-US",
+        "author": "Open Yardstick",
+        "limitations": [
+            "The two diagrams are original Open Yardstick illustrations distributed under the project MIT license."
+        ]
+    },
+    "instructions": "Answer each question in its requested format.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "resources": {
+        "note": {
+            "type": "text",
+            "value": "Each blue square represents two units."
+        },
+        "blue": {
+            "type": "image",
+            "value": "resources/smoke-multimodal/three-squares.png"
+        },
+        "red": {
+            "type": "image",
+            "value": "resources/smoke-multimodal/two-squares.jpg"
+        }
+    },
+    "questions": {
+        "plain": {
+            "question": "What is 2 plus 2?",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "resources": []
+        },
+        "passage": {
+            "question": "According to the passage, how many units does each blue square represent?",
+            "answer": {
+                "type": "integer",
+                "value": 2
+            },
+            "resources": ["note"]
+        },
+        "count": {
+            "question": "How many squares are shown in figure blue?",
+            "answer": {
+                "type": "integer",
+                "value": 3
+            },
+            "resources": ["blue"]
+        },
+        "combined": {
+            "question": "Using the passage, how many units are represented in figure blue?",
+            "answer": {
+                "type": "integer",
+                "value": 6
+            },
+            "resources": ["note", "blue"]
+        },
+        "choice": {
+            "question": "What color are the squares in figure blue?",
+            "resources": ["blue"],
+            "choices": ["Blue", "Red", "Green"],
+            "answer": {
+                "type": "choice",
+                "value": "Blue"
+            }
+        },
+        "ratio": {
+            "question": "What is the number of squares in figure blue divided by the number of squares in figure red?",
+            "resources": ["blue", "red"],
+            "answer": {
+                "type": "float",
+                "value": 1.5
+            }
+        },
+        "color": {
+            "question": "What color are the squares in figure red?",
+            "instructions": "Return only the English color name. Capitalization is not graded.",
+            "resources": ["red"],
+            "answer": {
+                "type": "pattern",
+                "value": "(?i:red)"
+            }
+        }
+    }
+}

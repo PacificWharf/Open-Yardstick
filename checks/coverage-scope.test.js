@@ -13,6 +13,7 @@ for (const entry of entries) {
         if (
             relative === 'examinations.js' ||
             relative === 'preparation.js' ||
+            relative === 'resources.js' ||
             relative === 'runner.js' ||
             relative === 'run-summary.js' ||
             relative === 'comparison.js' ||

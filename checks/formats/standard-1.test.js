@@ -275,7 +275,7 @@ describe('standard-1 format validation', () => {
         rejects(
             'rejects unsupported resource types',
             (value) => {
-                value.resources = { r: { type: 'image', value: '' } }
+                value.resources = { r: { type: 'audio', value: '' } }
             },
             '/resources/r/type'
         )
