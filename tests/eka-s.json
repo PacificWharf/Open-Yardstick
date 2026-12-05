@@ -1,0 +1,1641 @@
+{
+    "formatVersion": "standard-1",
+    "id": "eka-s",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Elementary Knowledge Assessment — Science",
+        "description": "EKA-S covers life science, physical science, Earth and space science, and scientific investigation and engineering through US grade 5, combining concept questions, applications, and evidence interpretation.",
+        "level": "elementary",
+        "language": "en-US",
+        "author": "Open Yardstick",
+        "references": [
+            {
+                "title": "Next Generation Science Standards: Elementary Standards, K–5, by Disciplinary Core Idea",
+                "url": "https://www.nextgenscience.org/sites/default/files/K-5DCI.pdf",
+                "note": "Used to guide subject coverage through grade 5. Questions and classroom scenarios are original; no official examination questions or standards text are reproduced."
+            },
+            {
+                "title": "4-LS1-1: Structures and Functions",
+                "url": "https://www.nextgenscience.org/pe/4-ls1-1-molecules-organisms-structures-and-processes",
+                "note": "Used to guide questions about observable plant and animal structures and their functions."
+            },
+            {
+                "title": "4-LS1-2: Sensory Information and Responses",
+                "url": "https://www.nextgenscience.org/pe/4-ls1-2-molecules-organisms-structures-and-processes",
+                "note": "Used to guide coverage of senses, brain processing, and responses without requiring cellular mechanisms."
+            },
+            {
+                "title": "3-LS1-1: Life Cycles",
+                "url": "https://www.nextgenscience.org/pe/3-ls1-1-molecules-organisms-structures-and-processes",
+                "note": "Used to guide coverage of life-cycle patterns and reproduction."
+            },
+            {
+                "title": "3-LS3-2: Environmental Influences on Traits",
+                "url": "https://www.nextgenscience.org/pe/3-ls3-2-heredity-inheritance-and-variation-traits",
+                "note": "Used to guide questions about learned behavior and environmental influences on plant growth."
+            },
+            {
+                "title": "5-LS1-1: Materials for Plant Growth",
+                "url": "https://www.nextgenscience.org/pe/5-ls1-1-molecules-organisms-structures-and-processes",
+                "note": "Used to guide coverage of air and water as the main sources of material for plant growth."
+            },
+            {
+                "title": "5-LS2-1: Ecosystems, Interactions, Energy, and Dynamics",
+                "url": "https://www.nextgenscience.org/pe/5-ls2-1-ecosystems-interactions-energy-and-dynamics",
+                "note": "Used to guide coverage of food webs, decomposers, cycling of matter, and changes in ecosystems."
+            },
+            {
+                "title": "5-PS3-1: Energy in Food",
+                "url": "https://www.nextgenscience.org/pe/5-ps3-1-energy",
+                "note": "Used to guide coverage of sunlight as the original source of energy in plant-based food chains."
+            },
+            {
+                "title": "3-LS4-3: Organisms and Their Habitats",
+                "url": "https://www.nextgenscience.org/pe/3-ls4-3-biological-evolution-unity-and-diversity",
+                "note": "Used to guide questions about how habitat conditions affect survival."
+            },
+            {
+                "title": "5-PS1-1: Matter and Unseen Particles",
+                "url": "https://www.nextgenscience.org/pe/5-ps1-1-matter-and-its-interactions",
+                "note": "Used to guide coverage of gases, dissolving, and matter too small to see, without requiring atomic-scale explanations."
+            },
+            {
+                "title": "5-PS1-2: Conservation of Matter",
+                "url": "https://www.nextgenscience.org/pe/5-ps1-2-matter-and-its-interactions",
+                "note": "Used to guide questions about conservation during changes of state and mixing, including measurements in grams."
+            },
+            {
+                "title": "5-PS1-3: Properties of Materials",
+                "url": "https://www.nextgenscience.org/pe/5-ps1-3-matter-and-its-interactions",
+                "note": "Used to guide identification using observable properties, including color, solubility, and attraction to a magnet."
+            },
+            {
+                "title": "5-PS1-4: Mixing and New Substances",
+                "url": "https://www.nextgenscience.org/pe/5-ps1-4-matter-and-its-interactions",
+                "note": "Used to guide questions about evidence that mixing materials can produce a new substance."
+            },
+            {
+                "title": "3-PS2-1: Balanced and Unbalanced Forces",
+                "url": "https://www.nextgenscience.org/pe/3-ps2-1-motion-and-stability-forces-and-interactions",
+                "note": "Used to guide conceptual questions about forces and changes in motion, without quantitative force calculations."
+            },
+            {
+                "title": "3-PS2-2: Patterns of Motion",
+                "url": "https://www.nextgenscience.org/pe/3-ps2-2-motion-and-stability-forces-and-interactions",
+                "note": "Used to guide prediction from observed motion patterns without requiring terms such as period or frequency."
+            },
+            {
+                "title": "3-PS2-3: Magnetic and Electrical Interactions",
+                "url": "https://www.nextgenscience.org/pe/3-ps2-3-motion-and-stability-forces-and-interactions",
+                "note": "Used to guide coverage of magnets and static electricity, including forces between objects that are not touching."
+            },
+            {
+                "title": "5-PS2-1: Earth's Gravitational Force",
+                "url": "https://www.nextgenscience.org/pe/5-ps2-1-motion-and-stability-forces-and-interactions",
+                "note": "Used to guide coverage of gravity pulling objects near Earth's surface toward its center."
+            },
+            {
+                "title": "4-PS3-1: Motion and Energy",
+                "url": "https://www.nextgenscience.org/pe/4-ps3-1-energy",
+                "note": "Used to guide qualitative comparison of the energy of motion of otherwise identical objects moving at different speeds."
+            },
+            {
+                "title": "4-PS3-2: Energy Transfer",
+                "url": "https://www.nextgenscience.org/pe/4-ps3-2-energy",
+                "note": "Used to guide coverage of energy transfer through light, sound, heat, and electric currents."
+            },
+            {
+                "title": "4-PS3-4: Energy Changes in Devices",
+                "url": "https://www.nextgenscience.org/pe/4-ps3-4-energy",
+                "note": "Used to guide coverage of simple circuits and devices that convert electrical energy into motion, light, or sound."
+            },
+            {
+                "title": "4-PS4-2: Light and Seeing Objects",
+                "url": "https://www.nextgenscience.org/pe/4-ps4-2-waves-and-their-applications-technologies-information-transfer",
+                "note": "Used to guide coverage of reflected light entering the eyes, without requiring cellular mechanisms of vision."
+            },
+            {
+                "title": "1-PS4-1: Sound and Vibrations",
+                "url": "https://www.nextgenscience.org/pe/1-ps4-1-waves-and-their-applications-technologies-information-transfer",
+                "note": "Used to guide earlier-grade foundations linking vibrating materials and sound."
+            },
+            {
+                "title": "5-ESS2-1: Interacting Earth Systems",
+                "url": "https://www.nextgenscience.org/pe/5-ess2-1-earths-systems",
+                "note": "Used to guide coverage of interactions among air, water, land, and living things."
+            },
+            {
+                "title": "5-ESS2-2: Distribution of Earth's Water",
+                "url": "https://www.nextgenscience.org/pe/5-ess2-2-earths-systems",
+                "note": "Used to guide coverage of salt water, fresh water, and water storage. The bead model is an illustrative simplification, not a measured inventory of Earth's water."
+            },
+            {
+                "title": "4-ESS2-1: Weathering and Erosion",
+                "url": "https://www.nextgenscience.org/pe/4-ess2-1-earths-systems",
+                "note": "Used to guide questions about changes to rocks and soil caused by water and living things."
+            },
+            {
+                "title": "3-ESS2-1: Weather Patterns",
+                "url": "https://www.nextgenscience.org/pe/3-ess2-1-earths-systems",
+                "note": "Used to guide interpretation of precipitation records and patterns across time and places."
+            },
+            {
+                "title": "4-ESS3-2: Reducing Natural-Hazard Impacts",
+                "url": "https://www.nextgenscience.org/pe/4-ess3-2-earth-and-human-activity",
+                "note": "Used to guide coverage of reducing flood impacts without claiming that hazards can be eliminated."
+            },
+            {
+                "title": "5-ESS3-1: Protecting Resources and Environments",
+                "url": "https://www.nextgenscience.org/pe/5-ess3-1-earth-and-human-activity",
+                "note": "Used to guide questions about how human activities affect water and the environment."
+            },
+            {
+                "title": "Ice, Snow, and Glaciers and the Water Cycle — U.S. Geological Survey",
+                "url": "https://www.usgs.gov/water-science-school/science/ice-snow-and-glaciers-and-water-cycle",
+                "note": "Factual reference for glaciers and ice caps storing most of Earth's fresh water. Source wording and numerical estimates are not reproduced."
+            },
+            {
+                "title": "Basic Information about Wetland Restoration and Protection — U.S. Environmental Protection Agency",
+                "url": "https://www.epa.gov/wetlands/basic-information-about-wetland-restoration-and-protection",
+                "note": "Factual reference for wetlands temporarily storing floodwater and helping reduce flood impacts. Source wording is not reproduced."
+            },
+            {
+                "title": "5-ESS1-1: Stars and Apparent Brightness",
+                "url": "https://www.nextgenscience.org/pe/5-ess1-1-earths-place-universe",
+                "note": "Used to guide coverage of the Sun as a nearby star and qualitative comparisons of apparent brightness and distance."
+            },
+            {
+                "title": "5-ESS1-2: Observable Earth and Sky Patterns",
+                "url": "https://www.nextgenscience.org/pe/5-ess1-2-earths-place-universe",
+                "note": "Used to guide coverage of day and night, shadows, daylight, and star visibility across seasons. Questions do not require an explanation of the cause of seasons."
+            },
+            {
+                "title": "Moonlight — NASA Science",
+                "url": "https://science.nasa.gov/moon/moonlight/",
+                "note": "Factual reference for moonlight as reflected sunlight. Source wording is not reproduced."
+            },
+            {
+                "title": "Facts About Earth — NASA Science",
+                "url": "https://science.nasa.gov/earth/facts/",
+                "note": "Factual reference for Earth's rotation and its approximately year-long orbit around the Sun. Source wording is not reproduced."
+            },
+            {
+                "title": "3-5-ETS1-1: Design Criteria and Constraints",
+                "url": "https://www.nextgenscience.org/pe/3-5-ets1-1-engineering-design",
+                "note": "Used to guide coverage of design requirements and limits on materials, time, or cost."
+            },
+            {
+                "title": "3-5-ETS1-2: Comparing Design Solutions",
+                "url": "https://www.nextgenscience.org/pe/3-5-ets1-2-engineering-design",
+                "note": "Used to guide comparison of proposed solutions against stated requirements."
+            },
+            {
+                "title": "3-5-ETS1-3: Fair Tests and Design Improvement",
+                "url": "https://www.nextgenscience.org/pe/3-5-ets1-3-engineering-design",
+                "note": "Used to guide fair comparisons, repeated trials, and using test results to improve designs."
+            }
+        ],
+        "limitations": [
+            "This is an original standards-informed sample, not an official or endorsed examination, a complete assessment of every standard, or a validated grade-equivalency credential. No human-normed proficiency or passing threshold is established. Coverage does not establish alignment with every state's curriculum.",
+            "Text-only questions and tables do not fully assess observing real specimens, interpreting scientific illustrations, using laboratory equipment, conducting investigations, or building and testing designs.",
+            "Answer-only grading assesses the selected option or requested number, not an explanation of reasoning or a practical demonstration. No partial credit is awarded.",
+            "Investigations, studies, and measurements presented as assessment scenarios are fictional, not reported research or benchmark measurements.",
+            "The category allocations and mix of concept, application, and evidence questions are authoring choices. Each question is assigned to its primary subject or skill; questions may exercise overlapping skills, and categories do not impose an administration order."
+        ],
+        "categories": [
+            {
+                "name": "Organisms, structures, and life cycles",
+                "questionIds": [
+                    "C7A2F9",
+                    "C4E8B1",
+                    "C9D36A",
+                    "C1B7E4",
+                    "CF82D6",
+                    "C6A19E",
+                    "CB45F2",
+                    "C3E97D",
+                    "CD12A8",
+                    "C8F4B3",
+                    "C2D6E5",
+                    "CEA731",
+                    "C5B8D4",
+                    "CA93F6"
+                ]
+            },
+            {
+                "name": "Ecosystems and relationships",
+                "questionIds": [
+                    "C04FA7",
+                    "CDA285",
+                    "C718BE",
+                    "C39F60",
+                    "CB8D24",
+                    "C956AC",
+                    "C2E417",
+                    "CF603B",
+                    "CA7D58",
+                    "C46B92",
+                    "CE15F8",
+                    "C83A6D",
+                    "C5D092",
+                    "CB26E9"
+                ]
+            },
+            {
+                "name": "Matter and its changes",
+                "questionIds": [
+                    "C6F248",
+                    "CAD71B",
+                    "C08E95",
+                    "CBA460",
+                    "C3D8F1",
+                    "CF174A",
+                    "C72B09",
+                    "C49EA6",
+                    "CE803D",
+                    "C156B7",
+                    "C9A42E",
+                    "CDB570",
+                    "C24C8F",
+                    "C80F63"
+                ]
+            },
+            {
+                "name": "Forces and motion",
+                "questionIds": [
+                    "C6D3A0",
+                    "CF9B25",
+                    "C31E7A",
+                    "C8A064",
+                    "CD47F1",
+                    "C0BE93",
+                    "CA625D",
+                    "C57FC8",
+                    "CE2A10",
+                    "C94D6B"
+                ]
+            },
+            {
+                "name": "Energy, light, sound, and electricity",
+                "questionIds": [
+                    "C12F8A",
+                    "CB7E05",
+                    "C60A3D",
+                    "CE94B2",
+                    "C4F176",
+                    "C873CA",
+                    "CD05E8",
+                    "C2A9B4",
+                    "CF68D1",
+                    "C73C50",
+                    "CA4E69",
+                    "C091BF"
+                ]
+            },
+            {
+                "name": "Earth systems, weather, and resources",
+                "questionIds": [
+                    "C38AD7",
+                    "CF5E02",
+                    "C619B4",
+                    "CB03F8",
+                    "C8D471",
+                    "CE7A96",
+                    "C250DB",
+                    "C974E3",
+                    "CA18F5",
+                    "C4B6D0",
+                    "CD93A7",
+                    "C0F82C",
+                    "C72E51",
+                    "CE46B9",
+                    "C5A30F",
+                    "CB869D"
+                ]
+            },
+            {
+                "name": "Earth and space patterns",
+                "questionIds": [
+                    "C41A8E",
+                    "CD6F20",
+                    "C8B359",
+                    "C05DA4",
+                    "CEB712",
+                    "C637FC",
+                    "CA209D",
+                    "C79E46",
+                    "CF34B8",
+                    "C1D590"
+                ]
+            },
+            {
+                "name": "Scientific investigation and engineering",
+                "questionIds": [
+                    "C54E8B",
+                    "CDA037",
+                    "C26F91",
+                    "C8C4A5",
+                    "CE109B",
+                    "C7B62D",
+                    "C03A78",
+                    "CBF514",
+                    "C691E0",
+                    "CA82F7"
+                ]
+            }
+        ]
+    },
+    "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions. Use the supplied observations and tables when answering questions about them. Follow each question's required choice-letter or numeric format.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "questions": {
+        "C7A2F9": {
+            "question": "Which part of a bean plant takes in most of the water the plant absorbs from the soil?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Flowers", "Roots", "Leaves", "Seed pods"],
+            "answer": {
+                "type": "choice",
+                "value": "Roots"
+            }
+        },
+        "C4E8B1": {
+            "question": "A plant's stem is crushed in a way that blocks the movement of water through it. Its roots remain in moist soil. Which effect is most likely soon afterward?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "More water reaches the leaves because the stem is narrower.",
+                "The roots send water to the leaves without passing through the stem.",
+                "The leaves above the damage no longer need water.",
+                "Less water reaches the leaves above the damaged stem."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Less water reaches the leaves above the damaged stem."
+            }
+        },
+        "C9D36A": {
+            "question": "What is a main function of the green leaves of a bean plant?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Using light energy to help make sugars for the plant.",
+                "Taking in pieces of soil as the plant's main food.",
+                "Anchoring the plant firmly in the soil.",
+                "Protecting the plant's seeds inside pods."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Using light energy to help make sugars for the plant."
+            }
+        },
+        "C1B7E4": {
+            "question": "Which organ pumps blood through the human body?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Stomach", "Lung", "Heart", "Brain"],
+            "answer": {
+                "type": "choice",
+                "value": "Heart"
+            }
+        },
+        "CF82D6": {
+            "question": "What is a main function of the human lungs?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Breaking food into small pieces by chewing.",
+                "Moving oxygen from inhaled air into the blood and carbon dioxide from the blood into air that is exhaled.",
+                "Pumping blood to every part of the body.",
+                "Supporting the body in the same way bones do."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Moving oxygen from inhaled air into the blood and carbon dioxide from the blood into air that is exhaled."
+            }
+        },
+        "C6A19E": {
+            "question": "A rabbit hears a nearby branch snap and turns toward the sound. Which sequence best describes how the rabbit uses this sensory information?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Its ears detect the sound, its brain processes the information, and signals guide its movement.",
+                "Its ears detect the sound and guide the movement without the brain processing the information.",
+                "Its brain detects the outside sound first and then sends the sound to its ears.",
+                "Its neck muscles identify the sound and then tell its ears which direction it came from."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Its ears detect the sound, its brain processes the information, and signals guide its movement."
+            }
+        },
+        "CB45F2": {
+            "question": "Which sequence shows the stages in a butterfly's life cycle, beginning with an egg?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Egg, pupa, caterpillar, adult butterfly.",
+                "Egg, adult butterfly, caterpillar, pupa.",
+                "Egg, caterpillar, adult butterfly, pupa.",
+                "Egg, caterpillar, pupa, adult butterfly."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Egg, caterpillar, pupa, adult butterfly."
+            }
+        },
+        "C3E97D": {
+            "question": "A class grows bean plants from seeds. The plants grow leaves and flowers, but none produces any new seeds. Which part of the life cycle has not been completed?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The original seeds sprouting.",
+                "The plants growing leaves.",
+                "The plants producing seeds for the next generation.",
+                "The plants forming flowers."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The plants producing seeds for the next generation."
+            }
+        },
+        "CD12A8": {
+            "question": "Which characteristic of a cat is inherited from its parents?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The natural color of its fur.",
+                "A scar left by an injury.",
+                "Coming when it hears a food container being opened after learning that the sound means feeding time.",
+                "A patch of fur shortened by a haircut."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The natural color of its fur."
+            }
+        },
+        "C8F4B3": {
+            "question": "A puppy does not sit when it first hears the word 'sit.' After several days of training with rewards, it sits when it hears the word. What best explains this change?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The puppy inherited the meaning of the word during training.",
+                "The puppy's parents learned the command when the puppy was rewarded.",
+                "Every puppy knows the meaning of human words at birth.",
+                "The puppy learned a response through experience."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The puppy learned a response through experience."
+            }
+        },
+        "C2D6E5": {
+            "question": "Two kittens have the same mother and father, but their natural fur markings differ. Which statement best explains why this is possible?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Kittens with the same parents must have identical markings.",
+                "Offspring can inherit different combinations of traits from the same parents.",
+                "Fur markings are learned by watching other cats.",
+                "Different markings mean the kittens must be different species."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Offspring can inherit different combinations of traits from the same parents."
+            }
+        },
+        "CEA731": {
+            "question": "A desert plant has a thick, waxy covering on its outer surface. How can this covering help the plant survive in a dry place?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It lets the plant live without any water.",
+                "It changes sunlight directly into liquid water.",
+                "It slows the loss of water from the plant.",
+                "It makes the plant release water more quickly."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It slows the loss of water from the plant."
+            }
+        },
+        "C5B8D4": {
+            "question": "In a classroom investigation, students divide 20 bean seeds from the same packet into two groups of 10. They keep both groups at the same temperature with the same light and access to air. One group rests on a paper towel kept moist; the other rests on a dry paper towel.\n\nAfter seven days:\nMoist towel: 9 seeds have sprouted.\nDry towel: 0 seeds have sprouted.\n\nWhich conclusion is best supported by these results?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Bean seeds sprout equally well with or without water.",
+                "Every seed given water will always sprout.",
+                "The dry seeds failed to sprout because they received less light.",
+                "Access to water helped the bean seeds sprout under these conditions."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Access to water helped the bean seeds sprout under these conditions."
+            }
+        },
+        "CA93F6": {
+            "question": "Students place 12 young bean plants of the same variety into two groups with similar starting heights. Both groups receive the same soil, water, temperature, and growing time. Only the amount of light differs.\n\nAfter two weeks:\nGroup A, adequate light: most leaves are green.\nGroup B, very little light: most leaves are pale yellow.\n\nWhich claim is best supported by these observations?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The amount of light can affect the leaf color that a plant develops.",
+                "Leaf color is determined only by inherited traits and cannot be affected by growing conditions.",
+                "Giving a bean plant very little light turns it into a different species.",
+                "The plants in Group B received more water than the plants in Group A."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The amount of light can affect the leaf color that a plant develops."
+            }
+        },
+        "C04FA7": {
+            "question": "Which organism is a producer that makes its own food using light energy?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A rabbit eating clover",
+                "A hawk eating a mouse",
+                "A clover plant",
+                "A fungus breaking down a dead log"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A clover plant"
+            }
+        },
+        "CDA285": {
+            "question": "As a small tree grows into a much larger tree, where does most of the material added to its body come from?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Air and water.",
+                "Pieces of soil taken in by its roots.",
+                "Sunlight alone, without material from air or water.",
+                "Minerals from rocks alone."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Air and water."
+            }
+        },
+        "C718BE": {
+            "question": "Grass captures energy that can pass to a rabbit when it eats the grass and then to a fox when it eats the rabbit. What is the original source of this energy?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Minerals in the soil",
+                "Water absorbed by the grass",
+                "Air breathed by the rabbit",
+                "Sunlight"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Sunlight"
+            }
+        },
+        "C39F60": {
+            "question": "What role do decomposers such as many fungi and bacteria play in a forest?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They turn all dead material into sunlight.",
+                "They break down dead material and return some of its nutrients to the environment.",
+                "They keep all nutrients permanently locked inside dead organisms.",
+                "They provide all living plants with food by hunting animals."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They break down dead material and return some of its nutrients to the environment."
+            }
+        },
+        "CB8D24": {
+            "question": "Which description includes both living and nonliving parts of a pond ecosystem?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Only the fish and frogs in the pond.",
+                "Only the plants and animals that eat each other.",
+                "The organisms, water, sunlight, air, and other surroundings that interact in and around the pond.",
+                "Only the water, rocks, and mud in the pond."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The organisms, water, sunlight, air, and other surroundings that interact in and around the pond."
+            }
+        },
+        "C956AC": {
+            "question": "Bees visit apple flowers to collect food and carry pollen from one flower to another. How does this activity help the apple trees?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It replaces the trees' need for sunlight.",
+                "It helps the trees produce seeds and fruit.",
+                "It supplies most of the water the roots need.",
+                "It prevents all animals from eating the fruit."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It helps the trees produce seeds and fruit."
+            }
+        },
+        "C2E417": {
+            "question": "A seed has small hooks that catch on a passing animal's fur. The seed later falls off far from the parent plant. How can this help the plant's offspring?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The seed no longer needs water to sprout.",
+                "The animal's fur becomes the seed's permanent source of food.",
+                "The seed can grow only while attached to the animal.",
+                "The seed may reach a suitable new place with less competition from the parent plant."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The seed may reach a suitable new place with less competition from the parent plant."
+            }
+        },
+        "CF603B": {
+            "question": "In a meadow, both owls and hawks eat mice. The number of mice drops sharply. If other food sources stay the same, what is a likely effect on the owls and hawks?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Both have less of a shared food source available.",
+                "Only the owls have less food because hawks are also predators.",
+                "Only the hawks have less food because hawks are also predators.",
+                "Neither is affected because they also eat plants."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Both have less of a shared food source available."
+            }
+        },
+        "CA7D58": {
+            "question": "Tadpoles of a certain frog species must live in water until they develop into young frogs. A shallow pond dries completely before its tadpoles reach that stage, and no other water is available to them. What is the most likely result?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The tadpoles can continue living on dry soil without changing.",
+                "Every tadpole immediately completes its development into a frog.",
+                "The tadpoles are unlikely to survive because a habitat requirement is no longer met.",
+                "The tadpoles no longer need food once the water is gone."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The tadpoles are unlikely to survive because a habitat requirement is no longer met."
+            }
+        },
+        "C46B92": {
+            "question": "Birds in a population vary in beak strength. During a dry season, mostly hard-shelled seeds remain available. Which birds are most likely to get food successfully from these seeds?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Birds whose beaks are too weak to break the shells.",
+                "Birds that stop using their beaks to feed.",
+                "All birds equally, regardless of whether their beaks can break the shells.",
+                "Birds whose beaks are strong enough to crack the shells."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Birds whose beaks are strong enough to crack the shells."
+            }
+        },
+        "CE15F8": {
+            "question": "A newly introduced plant spreads rapidly across a pond and forms a dense mat on the water's surface. Much less light reaches plants growing underwater. What is a likely effect on those underwater plants?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They make more food because the mat blocks light.",
+                "Their growth may decrease because less light is available for making food.",
+                "They begin getting all their energy from the pond's rocks.",
+                "Their need for light ends as soon as the mat forms."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Their growth may decrease because less light is available for making food."
+            }
+        },
+        "C83A6D": {
+            "question": "Scientists find fossils of fish and other water-dwelling organisms in an undisturbed rock layer in a region that is now dry land. What do these fossils provide evidence for?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The area had a water environment when those organisms lived there.",
+                "The area's environment has always been as dry as it is today.",
+                "The fossil fish lived on dry land in the same way land animals do.",
+                "The region must still have a pond at the surface today."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The area had a water environment when those organisms lived there."
+            }
+        },
+        "C5D092": {
+            "question": "In a fictional study, birds hunt beetles on light-colored ground and on dark-colored ground. Each area starts with 20 light-colored beetles and 20 dark-colored beetles of the same species. The beetles differ in color but are otherwise similar.\n\nBeetles remaining after the same amount of hunting time:\nLight-colored ground: 16 light-colored beetles and 5 dark-colored beetles.\nDark-colored ground: 4 light-colored beetles and 17 dark-colored beetles.\n\nWhich explanation is best supported by these results?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Light-colored beetles survive better on every ground color.",
+                "Dark-colored beetles survive better on every ground color.",
+                "Beetles whose color matches the ground may be harder for birds to find.",
+                "The color of the ground has no relationship to which beetles remain."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Beetles whose color matches the ground may be harder for birds to find."
+            }
+        },
+        "CB26E9": {
+            "question": "A simple food-web model contains these feeding relationships:\n\nGrass is eaten by rabbits.\nSeeds are eaten by mice.\nRabbits are eaten by foxes.\nMice are eaten by foxes.\nBerries are eaten by foxes.\n\nAccording to this model, how many different food sources do foxes eat directly? Do not count food eaten only by their prey.",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 3
+            }
+        },
+        "C6F248": {
+            "question": "Which description fits liquid water at room temperature?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It keeps its own shape when poured into a different container.",
+                "It takes the shape of the part of the container it occupies while keeping about the same volume.",
+                "It expands to fill all the available space in any closed container.",
+                "Its volume always doubles when it is poured into a wider container."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It takes the shape of the part of the container it occupies while keeping about the same volume."
+            }
+        },
+        "CAD71B": {
+            "question": "Which statement best describes the air inside an inflated basketball?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It is empty space because it cannot be seen.",
+                "It is made of particles that remain fixed in place like those in a solid.",
+                "It takes up space only while a pump is adding more air.",
+                "It is made of moving particles too small to see, and it takes up space."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It is made of moving particles too small to see, and it takes up space."
+            }
+        },
+        "C08E95": {
+            "question": "What is the name of the change when solid ice becomes liquid water?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Melting", "Freezing", "Condensation", "Evaporation"],
+            "answer": {
+                "type": "choice",
+                "value": "Melting"
+            }
+        },
+        "CBA460": {
+            "question": "A shallow puddle on a waterproof surface gets smaller on a warm day. No water runs off, and the water does not boil. Which explanation best describes evaporation from the puddle?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The water stops being matter when it can no longer be seen.",
+                "The water must freeze before it can leave the puddle.",
+                "Some liquid water changes into water vapor and mixes with the surrounding air.",
+                "Liquid water cannot become a gas unless it is boiling."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Some liquid water changes into water vapor and mixes with the surrounding air."
+            }
+        },
+        "C3D8F1": {
+            "question": "A spoonful of sugar dissolves completely when stirred into water. The sugar grains can no longer be seen. What has happened to the sugar?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It has been destroyed and no longer exists.",
+                "It is still present, with particles spread through the water that are too small to see.",
+                "It has all changed into a gas and left the water.",
+                "It has become the same substance as water."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It is still present, with particles spread through the water that are too small to see."
+            }
+        },
+        "CF174A": {
+            "question": "A sealed, waterproof bottle of cold water is placed in a warm room. Its outside is dry at first, but water droplets soon appear on it. Where does the water in these outside droplets come from?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Liquid water passes through the waterproof wall of the bottle.",
+                "The bottle's outer surface melts into water.",
+                "Water vapor in the room's air cools and condenses on the bottle.",
+                "The cold bottle creates water from nothing."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Water vapor in the room's air cools and condenses on the bottle."
+            }
+        },
+        "C72B09": {
+            "question": "Sand is mixed with water. The sand does not dissolve. A filter has openings small enough to trap the sand grains while allowing water through. Which method would separate the sand from most of the water?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Pouring the mixture through the filter.",
+                "Stirring until the sand becomes water.",
+                "Pouring the mixture into a larger container without using the filter.",
+                "Adding more water without removing any material."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Pouring the mixture through the filter."
+            }
+        },
+        "C49EA6": {
+            "question": "Table salt has dissolved completely in water. Which method could recover solid salt from the solution?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Pouring it through a kitchen strainer that catches only large pieces.",
+                "Using a magnet to pull out the dissolved salt.",
+                "Adding more water until all the salt becomes a solid.",
+                "Letting the water evaporate and collecting the salt left behind."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Letting the water evaporate and collecting the salt left behind."
+            }
+        },
+        "CE803D": {
+            "question": "Which change forms a new substance rather than only changing a material's size, shape, or state?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "An iron nail forming rust.",
+                "An ice cube melting.",
+                "A sheet of paper being torn into strips.",
+                "A piece of chalk being crushed into powder."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An iron nail forming rust."
+            }
+        },
+        "C156B7": {
+            "question": "Students record the properties of four samples:\n\nP: white; dissolves in water; not attracted to a magnet.\nQ: white; does not dissolve in water; not attracted to a magnet.\nR: gray; does not dissolve in water; attracted to a magnet.\nS: gray; does not dissolve in water; not attracted to a magnet.\n\nAn unknown sample is white, does not dissolve in water, and is not attracted to a magnet. Which recorded sample matches all three observations?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Sample P", "Sample Q", "Sample R", "Sample S"],
+            "answer": {
+                "type": "choice",
+                "value": "Sample Q"
+            }
+        },
+        "C9A42E": {
+            "question": "A sealed container and the ice inside it have a total mass of 135 grams. All the ice melts. No matter enters or leaves the container, and its outside stays dry. What is the total mass, in grams, of the container and its contents after melting?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 135
+            }
+        },
+        "CDB570": {
+            "question": "A student adds 10 grams of table salt to 90 grams of water. All the salt dissolves. No material is spilled, and no water evaporates. What is the mass of the resulting solution, in grams? Do not include the container's mass.",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 100
+            }
+        },
+        "C24C8F": {
+            "question": "A dish of water is left uncovered. The dish is not moved, and no water spills. Only water vapor leaves the dish.\n\nMass of dish and water at the start: 180 grams.\nMass of dish and water after one day: 165 grams.\n\nHow many grams of water have moved from the dish into the air?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 15
+            }
+        },
+        "C80F63": {
+            "question": "In a classroom investigation, a teacher combines materials at room temperature without heating them. Students record these observations:\n\nBaking soda and water: no steady production of bubbles.\nVinegar and water: no steady production of bubbles.\nBaking soda and vinegar: steady production of bubbles, and gas can be collected.\n\nWhich conclusion is best supported by comparing these observations?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Water produces a gas whenever any material is added to it.",
+                "The bubbles show that all of the liquid has boiled away.",
+                "Mixing baking soda and vinegar provides evidence that a new substance forms as a gas.",
+                "The collected gas is not matter because it is not a solid or liquid."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Mixing baking soda and vinegar provides evidence that a new substance forms as a gas."
+            }
+        },
+        "C6D3A0": {
+            "question": "Which statement correctly describes a force?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A force is the amount of space an object takes up.",
+                "A force can act only on an object that is already moving.",
+                "A force is a push or pull that can change an object's motion.",
+                "A force always makes an object move faster, never slower."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A force is a push or pull that can change an object's motion."
+            }
+        },
+        "CF9B25": {
+            "question": "A book rests motionless on a level table. Which statement best describes the vertical forces acting on the book?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "No forces act on the book because it is not moving.",
+                "The table's upward push balances Earth's downward gravitational pull.",
+                "Both the table and gravity push the book upward.",
+                "Earth's gravitational pull stops when the book touches the table."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The table's upward push balances Earth's downward gravitational pull."
+            }
+        },
+        "C31E7A": {
+            "question": "A cart starts at rest on a level floor. One child pushes it to the right while another pushes it to the left. The push to the right is stronger. The cart rolls easily, and friction is too small to prevent it from moving. In which direction will the cart begin to move?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "To the right.",
+                "To the left.",
+                "It must remain at rest whenever pushes act in opposite directions.",
+                "It must move upward because there are two pushes."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "To the right."
+            }
+        },
+        "C8A064": {
+            "question": "A soccer ball rolls across grass and gradually slows down. Which force between the ball and the grass helps slow its motion?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Magnetic attraction",
+                "An upward electrical force",
+                "A forward push from the grass",
+                "Friction"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Friction"
+            }
+        },
+        "CD47F1": {
+            "question": "In which direction does Earth's gravitational force pull an object near Earth's surface?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Toward Earth's north pole, wherever the object is.",
+                "Away from Earth's center.",
+                "Toward Earth's center.",
+                "Only in the direction the object is already moving."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Toward Earth's center."
+            }
+        },
+        "C0BE93": {
+            "question": "The north poles of two bar magnets face each other at close range. What magnetic force acts between these facing poles?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "They attract each other.",
+                "They repel each other.",
+                "They exert no magnetic force until they touch.",
+                "They attract only if the magnets have different colors."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They repel each other."
+            }
+        },
+        "CA625D": {
+            "question": "A steel paper clip rests on a thin sheet of cardboard held still. A magnet is moved just beneath the cardboard without touching it. The paper clip moves along the top, following the magnet. Which explanation best accounts for this?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The cardboard must be sliding and carrying the clip with it.",
+                "The magnet can pull the clip only after touching the clip directly.",
+                "The magnet removes Earth's gravity from the clip.",
+                "The magnet can exert a force on the clip across the gap and through the cardboard."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The magnet can exert a force on the clip across the gap and through the cardboard."
+            }
+        },
+        "C57FC8": {
+            "question": "After a balloon is rubbed with a cloth, it is held still near small pieces of paper. The pieces move toward it before touching it. Which explanation best accounts for this observation?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "An electrical force can attract the paper without contact with the balloon.",
+                "The paper can move only if the balloon is already touching it.",
+                "The force must be magnetic because all forces acting without contact are magnetic.",
+                "Gravity stops acting on paper whenever a balloon is nearby."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "An electrical force can attract the paper without contact with the balloon."
+            }
+        },
+        "CE2A10": {
+            "question": "Students slide the same wooden block across level tile and level carpet. Each trial begins with the block moving at the same speed, and no one continues pushing it. They measure how far the block slides before stopping.\n\nTile: 90 cm, 92 cm, 88 cm.\nCarpet: 30 cm, 28 cm, 32 cm.\n\nWhich conclusion is best supported by these results?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The block started faster on the tile in every trial.",
+                "The tile and carpet resist the block's sliding equally.",
+                "The carpet resists the block's sliding more than the tile under these conditions.",
+                "No force opposed the block's motion on either surface."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The carpet resists the block's sliding more than the tile under these conditions."
+            }
+        },
+        "C94D6B": {
+            "question": "A playground swing moves back and forth in a regular pattern. A student records every time it reaches its highest point on the forward side:\n\n0 seconds, 3 seconds, 6 seconds, 9 seconds.\n\nIf this pattern continues, at what time, in seconds, will it next reach its highest point on the forward side?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 12
+            }
+        },
+        "C12F8A": {
+            "question": "Two identical toy cars are moving on a level floor. One is moving faster than the other. Which statement correctly compares their energy of motion?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The faster car has more energy of motion.",
+                "The slower car has more energy of motion.",
+                "They have equal energy of motion because they are the same size.",
+                "Neither has energy of motion unless someone is touching it."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The faster car has more energy of motion."
+            }
+        },
+        "CB7E05": {
+            "question": "When a warm object touches a cooler object, in which direction does energy transfer overall as heat?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "From the cooler object to the warmer object.",
+                "From the smaller object to the larger object, regardless of their temperatures.",
+                "From the warmer object to the cooler object.",
+                "No energy can transfer unless both objects are already at the same temperature."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "From the warmer object to the cooler object."
+            }
+        },
+        "C60A3D": {
+            "question": "What motion of a guitar string produces sound when the string is plucked?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Remaining completely still.",
+                "Vibrating back and forth.",
+                "Moving once to a new position and staying there.",
+                "Slowly stretching without vibrating."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Vibrating back and forth."
+            }
+        },
+        "CE94B2": {
+            "question": "A lamp lights a book, allowing a student to see it. Which path of light makes this possible?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Light travels from the student's eyes to the book and then to the lamp.",
+                "The book creates its own light whenever someone looks at it.",
+                "Light travels from the lamp into the student's eyes without any light coming from the book.",
+                "Light travels from the lamp to the book and reflects from the book into the student's eyes."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Light travels from the lamp to the book and reflects from the book into the student's eyes."
+            }
+        },
+        "C4F176": {
+            "question": "Which material is a good electrical conductor for connecting parts of a simple battery-powered circuit?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Dry rubber", "Bare copper wire", "Dry wood", "Glass"],
+            "answer": {
+                "type": "choice",
+                "value": "Bare copper wire"
+            }
+        },
+        "C873CA": {
+            "question": "The lower ends of a metal spoon and a wooden spoon are placed in the same warm water. Both handles remain above the water. The metal handle warms more quickly. Which explanation best accounts for this?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The metal transfers heat along the spoon more readily than the wood does.",
+                "The metal creates new energy when it touches water.",
+                "The wooden handle sends cold into the water instead of receiving heat.",
+                "Heat can move through the metal only because its handle is underwater."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The metal transfers heat along the spoon more readily than the wood does."
+            }
+        },
+        "CD05E8": {
+            "question": "A small lamp shines toward a wall. An opaque card between the lamp and the wall casts a shadow. The lamp and wall stay fixed. The card is moved closer to the lamp while kept facing the wall. What happens to the shadow on the wall?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It becomes smaller.",
+                "It stays exactly the same size because the card's size has not changed.",
+                "It disappears because the card becomes transparent near the lamp.",
+                "It becomes larger."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It becomes larger."
+            }
+        },
+        "C2A9B4": {
+            "question": "A flashlight beam strikes a mirror and then travels in a different direction. What happens to the light at the mirror?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It changes into sound.",
+                "It stops existing and is replaced by light made inside the mirror.",
+                "It reflects from the mirror's surface.",
+                "It passes straight through the mirror without changing direction."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It reflects from the mirror's surface."
+            }
+        },
+        "CF68D1": {
+            "question": "A working battery, bulb, wires, and switch form a single complete loop, and the bulb is lit. The switch is opened, making a gap in that loop. What happens?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The bulb goes out because the path for electric current is broken.",
+                "The bulb becomes brighter because the gap adds energy.",
+                "The bulb stays lit because a battery can power it without a complete path.",
+                "The bulb stays lit until all the electricity stored in the wires is used up."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The bulb goes out because the path for electric current is broken."
+            }
+        },
+        "C73C50": {
+            "question": "A battery-powered fan is switched on, and its motor turns the blades. Which energy change allows the blades to move?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The motor changes the blades' motion into sunlight.",
+                "The motor creates energy without receiving any.",
+                "The motor changes all the electrical energy into light and none into motion.",
+                "The motor converts electrical energy into energy of motion."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The motor converts electrical energy into energy of motion."
+            }
+        },
+        "CA4E69": {
+            "question": "Students pluck the same stretched rubber band in three trials. Its length and tightness stay the same, and the listener stays in the same place. They record these observations:\n\nSmall back-and-forth movement: soft sound.\nMedium back-and-forth movement: moderately loud sound.\nLarge back-and-forth movement: loud sound.\n\nWhich conclusion is best supported by these observations?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The band must stop vibrating to produce a louder sound.",
+                "Larger back-and-forth vibrations produced louder sounds in these trials.",
+                "The listener moved closer to the band in each trial.",
+                "The band was longer in the trial with the loudest sound."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Larger back-and-forth vibrations produced louder sounds in these trials."
+            }
+        },
+        "C091BF": {
+            "question": "Students place a metal plate in sunlight and measure its temperature before and after ten minutes.\n\nStarting temperature: 22 degrees Celsius.\nTemperature after ten minutes: 35 degrees Celsius.\n\nBy how many degrees Celsius did the plate's temperature increase?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 13
+            }
+        },
+        "C38AD7": {
+            "question": "Which statement describes a region's climate rather than its weather on a particular day?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Rain fell there yesterday afternoon.",
+                "Tomorrow's forecast calls for strong winds.",
+                "The temperature there is 18 degrees Celsius right now.",
+                "Over many years, its summers have usually been hot and dry."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Over many years, its summers have usually been hot and dry."
+            }
+        },
+        "CF5E02": {
+            "question": "Where is most of Earth's water found?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "In freshwater rivers",
+                "In clouds",
+                "In the oceans as salt water",
+                "In freshwater lakes"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "In the oceans as salt water"
+            }
+        },
+        "C619B4": {
+            "question": "Where is most of Earth's fresh water stored?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "In glaciers and ice caps.",
+                "In rivers flowing across the land.",
+                "In clouds above the oceans.",
+                "In the bodies of plants and animals."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "In glaciers and ice caps."
+            }
+        },
+        "CB03F8": {
+            "question": "Which statement describes weathering?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A river carries loose sand downstream.",
+                "A rock breaks into smaller pieces while remaining in the same place.",
+                "Loose sand settles to the bottom of a lake.",
+                "Water vapor changes into droplets in the air."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A rock breaks into smaller pieces while remaining in the same place."
+            }
+        },
+        "C8D471": {
+            "question": "Which description best identifies what ordinary garden soil can contain?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Only tiny pieces of rock, with no other materials.",
+                "Only decayed leaves, with no mineral particles.",
+                "Mineral particles, decayed organic material, water, and air.",
+                "A single solid material with no spaces for water or air."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Mineral particles, decayed organic material, water, and air."
+            }
+        },
+        "CE7A96": {
+            "question": "Which energy resource is renewable on a human timescale?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Coal", "Sunlight", "Petroleum", "Natural gas"],
+            "answer": {
+                "type": "choice",
+                "value": "Sunlight"
+            }
+        },
+        "C250DB": {
+            "question": "Water from a lake evaporates, later becomes part of clouds, and eventually falls as rain. What role does the Sun play in this cycle?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It supplies energy that helps liquid water evaporate.",
+                "It creates new water whenever it shines on the lake.",
+                "It pulls all falling raindrops upward instead of allowing them to fall.",
+                "It turns the lake's water into salt before clouds can form."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It supplies energy that helps liquid water evaporate."
+            }
+        },
+        "C974E3": {
+            "question": "A river carries sand into a calm lake. The water slows, and some sand settles to the bottom near the river's mouth. What process is shown by the sand settling?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Evaporation", "Condensation", "Weathering", "Deposition"],
+            "answer": {
+                "type": "choice",
+                "value": "Deposition"
+            }
+        },
+        "CA18F5": {
+            "question": "A tree root grows into a narrow crack in a rock. Over several years, the root becomes thicker and the crack widens. Which explanation best accounts for this change?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The growing root pushes against the rock and helps break it apart.",
+                "The root turns the whole rock into liquid water.",
+                "The crack widens because the root removes Earth's gravity from the rock.",
+                "Living things cannot affect rocks, so the root cannot contribute to the change."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The growing root pushes against the rock and helps break it apart."
+            }
+        },
+        "C4B6D0": {
+            "question": "Wind blowing across a lake produces waves on its surface. Which interaction between Earth systems does this show?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Air changes into liquid water to make the waves.",
+                "The lake's rocks turn into air.",
+                "Living things create all movement of lake water.",
+                "Moving air exerts a force on the water."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Moving air exerts a force on the water."
+            }
+        },
+        "CD93A7": {
+            "question": "A town protects a wetland beside a river rather than filling it and paving it. How can keeping the wetland help reduce flooding downstream?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It prevents all future storms from forming.",
+                "It can temporarily store some floodwater and slow its movement downstream.",
+                "It makes all river water evaporate immediately.",
+                "It guarantees that the river will never overflow."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It can temporarily store some floodwater and slow its movement downstream."
+            }
+        },
+        "C0F82C": {
+            "question": "Litter and spilled oil lie on a street. During heavy rain, water flows from the street into a storm drain that empties directly into a stream. Why can the litter and oil become a problem for the stream?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Rainwater destroys every pollutant before reaching the drain.",
+                "A storm drain always removes every pollutant from the water.",
+                "Flowing rainwater can carry the litter and oil into the stream.",
+                "Materials on land cannot move into a body of water."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Flowing rainwater can carry the litter and oil into the stream."
+            }
+        },
+        "C72E51": {
+            "question": "Students read and empty a rain gauge at the same time each day. Each reading represents the rainfall since the previous reading.\n\nMonday: 4 millimeters.\nTuesday: 0 millimeters.\nWednesday: 6 millimeters.\nThursday: 7 millimeters.\n\nWhat is the total rainfall, in millimeters, recorded across these four readings?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 17
+            }
+        },
+        "CE46B9": {
+            "question": "A simplified classroom model uses 1,000 beads to represent water stored in four groups. These are illustrative model counts, not exact measurements of Earth's water.\n\nSalt water in oceans: 970 beads.\nFrozen fresh water in glaciers and ice caps: 20 beads.\nLiquid fresh water underground: 9 beads.\nLiquid fresh water in lakes and rivers: 1 bead.\n\nHow many beads in this model represent fresh water that is not frozen?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            }
+        },
+        "C5A30F": {
+            "question": "Students compare trays of bare soil with trays of the same soil covered by established grass. The trays have the same slope and receive the same amount of simulated rain at the same rate. Students collect and dry the soil washed out of each tray.\n\nMass of soil washed out in three trials:\nBare soil: 60 g, 64 g, 62 g.\nGrass-covered soil: 12 g, 10 g, 11 g.\n\nWhich conclusion is best supported by these results?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Grass cover reduced the amount of soil carried away by water under these conditions.",
+                "Grass cover prevented every particle of soil from being carried away.",
+                "The bare-soil trays received more rain than the grass-covered trays.",
+                "Grass cover caused more soil to be washed away in every trial."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Grass cover reduced the amount of soil carried away by water under these conditions."
+            }
+        },
+        "CB869D": {
+            "question": "A classroom example gives average monthly precipitation for two fictional towns, calculated from 30 years of records.\n\nJanuary: Town P, 80 mm; Town Q, 8 mm.\nFebruary: Town P, 75 mm; Town Q, 5 mm.\nMarch: Town P, 90 mm; Town Q, 10 mm.\n\nWhich claim is supported by these averages?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It will definitely rain in Town P tomorrow.",
+                "Town Q never receives any precipitation.",
+                "Town P receives exactly the listed amount in each of these months every year.",
+                "Town P has higher average precipitation than Town Q in each of these three months."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Town P has higher average precipitation than Town Q in each of these three months."
+            }
+        },
+        "C41A8E": {
+            "question": "What causes the regular pattern of day and night at most places on Earth?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The Sun turns its light on and off each day.",
+                "Earth rotates, carrying places into and out of sunlight.",
+                "The Moon blocks sunlight from half of Earth every night.",
+                "Earth completes one trip around the Sun every day."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Earth rotates, carrying places into and out of sunlight."
+            }
+        },
+        "CD6F20": {
+            "question": "What kind of object is the Sun?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["A planet", "A moon", "A comet", "A star"],
+            "answer": {
+                "type": "choice",
+                "value": "A star"
+            }
+        },
+        "C8B359": {
+            "question": "Why does the Sun appear much brighter from Earth than the other stars we see in the night sky?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The Sun is much closer to Earth than the other stars are.",
+                "The Sun is the only star that gives off its own light.",
+                "All other stars are smaller than Earth.",
+                "Other stars give off light only when it is nighttime on Earth."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The Sun is much closer to Earth than the other stars are."
+            }
+        },
+        "C05DA4": {
+            "question": "Why does the bright part of the Moon appear to shine?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The Moon makes its own visible light in the same way the Sun does.",
+                "The Moon stores daylight and releases all of it after sunset.",
+                "The Moon reflects sunlight toward Earth.",
+                "Earth's shadow produces light on the Moon's surface."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The Moon reflects sunlight toward Earth."
+            }
+        },
+        "CEB712": {
+            "question": "A class uses a globe and a lamp to model Earth's motion over one year. The lamp represents the Sun. Which movement represents the motion Earth completes in about one year?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Moving the globe once around the lamp.",
+                "Spinning the globe once on its axis without moving it around the lamp.",
+                "Turning the lamp off and then on once.",
+                "Moving the lamp once around a globe that stays fixed in place."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Moving the globe once around the lamp."
+            }
+        },
+        "C637FC": {
+            "question": "The Sun is low in the sky directly west of an upright pole. In which direction does the pole's shadow extend across level ground?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["West", "North", "South", "East"],
+            "answer": {
+                "type": "choice",
+                "value": "East"
+            }
+        },
+        "CA209D": {
+            "question": "Two stars give off equal amounts of light in all directions. Star P is much closer to Earth than Star Q, and neither is hidden by dust or clouds. Which should appear brighter from Earth?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Star Q, because it is farther away.",
+                "Star P, because it is closer.",
+                "They must appear equally bright because they give off equal amounts of light.",
+                "Neither can be seen unless it is inside Earth's atmosphere."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Star P, because it is closer."
+            }
+        },
+        "C79E46": {
+            "question": "At a city in the northern United States, the Sun is higher in the sky at local noon in June than at local noon in December. How will shadows from the same upright pole on level ground compare at those times?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The June shadow will be longer.",
+                "The shadows must be the same length because the pole's height is unchanged.",
+                "The June shadow will be shorter.",
+                "The pole will cast a shadow only in December."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The June shadow will be shorter."
+            }
+        },
+        "CF34B8": {
+            "question": "In a classroom example, observers look for two groups of stars from the same location at 9 p.m. on clear, dark nights. They have an unobstructed view of the sky. Their records show:\n\nJanuary: Group P visible; Group Q not visible.\nApril: Group P visible; Group Q visible.\nJuly: Group P not visible; Group Q visible.\nOctober: Group P not visible; Group Q not visible.\n\nWhich conclusion is best supported by these records?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "The groups of stars visible at the same evening time can differ across seasons.",
+                "Group P stops existing after April.",
+                "Clouds hid Group Q in January.",
+                "The same groups of stars are always visible at 9 p.m. in every month."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The groups of stars visible at the same evening time can differ across seasons."
+            }
+        },
+        "C1D590": {
+            "question": "On one day in a classroom example, sunrise is at 6 a.m. and sunset is at 8 p.m. How many hours pass between sunrise and sunset that day?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 14
+            }
+        },
+        "C54E8B": {
+            "question": "Which question can be answered by carrying out a test and making measurements?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Which paper towel absorbs the largest volume of water before dripping?",
+                "Which paper towel has the prettiest pattern?",
+                "Which paper towel is the most fun to use?",
+                "Which paper towel has the nicest name?"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Which paper towel absorbs the largest volume of water before dripping?"
+            }
+        },
+        "CDA037": {
+            "question": "Why is it useful to repeat an investigation using the same procedure?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Repeating guarantees that the original prediction is correct.",
+                "Repeating removes the need to record observations.",
+                "Only the final trial counts as scientific evidence.",
+                "Repeating helps show whether results are consistent and how much they vary."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Repeating helps show whether results are consistent and how much they vary."
+            }
+        },
+        "C26F91": {
+            "question": "Which tool is designed to measure the volume of a small amount of liquid directly?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["A thermometer", "A graduated cylinder", "A balance", "A ruler"],
+            "answer": {
+                "type": "choice",
+                "value": "A graduated cylinder"
+            }
+        },
+        "C8C4A5": {
+            "question": "In an engineering design problem, what is a constraint?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "A measurement recorded after a test.",
+                "A feature that describes what a successful design should do.",
+                "A limit the design must stay within, such as available materials, time, or cost.",
+                "A guarantee that the first design will work."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A limit the design must stay within, such as available materials, time, or cost."
+            }
+        },
+        "CE109B": {
+            "question": "Students want to test whether water temperature affects how long sugar takes to dissolve. Which plan makes the fairest comparison?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Use warm water with one spoonful of sugar and cool water with three spoonfuls.",
+                "Use identical cups, equal amounts of water, equal amounts of the same sugar, and the same stirring method; vary only the water temperature.",
+                "Use warm water that is stirred and cool water that is not stirred.",
+                "Use powdered sugar in warm water and sugar cubes in cool water."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Use identical cups, equal amounts of water, equal amounts of the same sugar, and the same stirring method; vary only the water temperature."
+            }
+        },
+        "C7B62D": {
+            "question": "One result in a series of repeated trials differs greatly from the others. The students do not yet know why. What should they do before deciding what the difference means?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Keep the result in their records, check the procedure and measurements, and repeat the trial carefully.",
+                "Erase the result because it does not match the others.",
+                "Change the result to the value they expected.",
+                "Report only the result that best supports their prediction."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Keep the result in their records, check the procedure and measurements, and repeat the trial carefully."
+            }
+        },
+        "C03A78": {
+            "question": "A paper bridge bends and collapses in the middle before supporting the required load. The team may change the folds but must use the same amount of paper and span the same gap. Which next step best helps improve the design?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "Use a smaller load and declare that the original requirement has been met.",
+                "Make the gap narrower without reporting the change.",
+                "Repeat the same design but stop recording trials when it collapses.",
+                "Try a fold pattern intended to make the bridge stiffer, then test it with the same gap and loading method."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Try a fold pattern intended to make the bridge stiffer, then test it with the same gap and loading method."
+            }
+        },
+        "CBF514": {
+            "question": "Students use a sloped tray of soil and a watering can to model rain falling on a hillside. Which statement correctly describes a limitation of this model?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": [
+                "It must include every feature of a real hillside to teach anything useful.",
+                "It can help show how water moves soil, but it does not include every feature or condition of a real hillside.",
+                "Its results are guaranteed to predict exactly what happens on every hillside.",
+                "It cannot provide evidence because it is smaller than a real hillside."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It can help show how water moves soil, but it does not include every feature or condition of a real hillside."
+            }
+        },
+        "C691E0": {
+            "question": "A model bridge must span a gap of at least 20 centimeters, support at least 15 identical coins, and cost no more than $8 in materials. Tests give these results:\n\nDesign P: spans 20 cm; supports 18 coins; costs $9.\nDesign Q: spans 18 cm; supports 20 coins; costs $6.\nDesign R: spans 20 cm; supports 15 coins; costs $8.\nDesign S: spans 20 cm; supports 12 coins; costs $7.\n\nWhich design meets all three requirements?",
+            "instructions": "Respond with only the letter of the correct answer.",
+            "choices": ["Design P", "Design Q", "Design R", "Design S"],
+            "answer": {
+                "type": "choice",
+                "value": "Design R"
+            }
+        },
+        "CA82F7": {
+            "question": "A student lays a straight twig along a ruler. One end lines up with the 2-centimeter mark, and the other end lines up with the 9-centimeter mark. What is the twig's length, in centimeters?",
+            "instructions": "Respond with only a whole number, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 7
+            }
+        }
+    }
+}

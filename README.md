@@ -708,6 +708,14 @@ one-word responses. Scoring matches EKA-M: 1 point per correct answer and 0 for 
 permitted skips. Its metadata includes standards references, public-domain passage attribution,
 limitations, and seven skill categories; shared passages are included with each relevant question.
 
+[`tests/eka-s.json`](tests/eka-s.json) contains the Elementary Knowledge Assessment — Science
+(EKA-S), an original 100-question examination through US grade 5. It covers life science, physical
+science, Earth and space science, and scientific investigation and engineering across eight
+categories, using 90 multiple-choice and 10 whole-number responses. Scoring matches EKA-M and EKA-R:
+1 point per correct answer and 0 for incorrect answers or permitted skips. Its metadata includes
+NGSS coverage references, factual sources, and limitations of text-only assessment. Classroom data
+and investigations are illustrative scenarios rather than reported research.
+
 [`tests/gata.json`](tests/gata.json) contains the General Academic & Technical Assessment (GATA), a
 text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,
 source attribution, reuse terms, and limitations, which the app presents on its inspection page.
