@@ -110,6 +110,21 @@ a controlled loopback server with supplied model lists and replies. Real-model r
 separate authorization of the destination and request scope. Keep route and browser checks manual;
 do not add them to the core coverage denominator.
 
+- In examination inspection, search by an exact ID and a mixed-case phrase, then combine category
+  and modality filters. ARKA should show 1,431 questions with both modalities, 1,387 text-only, and
+  44 image-dependent; Technician plus images should show 12. Text resources alone remain text-only.
+  Clearing both modalities or using an unmatched search shows zero and an empty state. Reset
+  restores all questions and original numbering. Check Uncategorized on exams without category
+  metadata, references and answer displays after filtering, mobile layout, keyboard access, and that
+  Set up run does not inherit these viewing filters.
+
+- In live and historical run review, combine search, category, and modalities with each outcome
+  filter and both sort orders. Counts and category headings must follow visible cards, while scores
+  and category totals stay unchanged. Subset runs must count and show only planned questions. Reset
+  filters includes unanswered questions again; live updates preserve the controls and open cards.
+  Check successive repeated-batch runs retain the viewing filters. Check historical text-only
+  results and exams with no category metadata, no matches, and both modalities unchecked.
+
 - Verify Run history retains its original cards and links, with no checkboxes or comparison button.
   Open Compare runs from the header and confirm `/results/compare` without run parameters shows the
   dedicated picker. Check empty/one-run states, unreadable files, loading failures, and the return

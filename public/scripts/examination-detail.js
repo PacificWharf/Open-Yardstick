@@ -2,6 +2,7 @@ import { renderAttribution } from './attribution.js'
 import { appendReferenceLinks } from './question-references.js'
 import { levelLabel } from './run-ui.js'
 import { enableExamDeletion, initializeExamActions } from './examination-actions.js'
+import { createQuestionFilters } from './question-filters.js'
 
 const select = (id) => document.getElementById(id)
 const inspection = select('inspection')
@@ -116,6 +117,7 @@ const render = ({ examination, summary, resourceSnapshot, answerTolerances }) =>
     select('all-correct').textContent = summary.allCorrectPoints
     select('resource-count').textContent = summary.resourceCount
     const questions = select('questions')
+    const cards = new Map()
     questions.replaceChildren()
     Object.entries(examination.questions).forEach(([id, question], index) => {
         const card = element('article', undefined, 'question')
@@ -179,7 +181,26 @@ const render = ({ examination, summary, resourceSnapshot, answerTolerances }) =>
         )
             card.append(element('p', pointsText(question.scoring), 'scoring'))
         questions.append(card)
+        cards.set(id, card)
     })
+    let filters = null
+    const applyFilters = () => {
+        let visible = 0
+        for (const [id, card] of cards) {
+            card.hidden = !filters.matches(id)
+            card.inert = card.hidden
+            if (!card.hidden) visible += 1
+        }
+        filters.showCount(visible)
+        select('exam-question-empty').hidden = visible > 0
+    }
+    filters = createQuestionFilters(
+        select('exam-question-filters'),
+        examination,
+        [...cards.keys()],
+        applyFilters
+    )
+    applyFilters()
     inspection.hidden = false
 }
 const load = async () => {

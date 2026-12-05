@@ -183,6 +183,17 @@ patterns are shown directly; decimal answers use `value ± tolerance`, including
 default rounding allowance. Points appear on a question only when they differ from the examination
 defaults.
 
+The question list can be searched by ID or question text and filtered by category and required
+modalities. **Text** and **Image** checkboxes are both enabled initially. Text selects questions
+without non-text resources; Image selects image-dependent questions. Filters combine, with a visible
+matching-question count, an empty state, and **Reset filters**. Question numbering and order remain
+unchanged. These inspection filters do not change the examination or run setup. Run review offers
+the same filters within that run's selected questions, combined with its outcome filter and existing
+sort order. Outcome-menu counts reflect the search, category, and modalities; the visible count also
+includes the outcome filter. Run scores and category totals remain unchanged. Reset filters restores
+all planned questions, including unanswered ones. Viewing filters and open question cards survive
+live refreshes; filters also carry over between runs in a repeated batch.
+
 Question inspection and comparisons provide a collapsed **Sources and licenses** entry for source
 references, including complete license and adaptation notes. Inspection shows the author in its
 overview; comparison includes it in the credits when present. Run results keep these credits in

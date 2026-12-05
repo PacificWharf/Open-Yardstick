@@ -80,17 +80,17 @@
                             </div>
                             <div><strong id="elapsed">—</strong><span>Elapsed time</span></div>
                         </div>
-                        <div class="metrics run-counts" aria-label="Question outcomes">
-                            <div><strong id="correct">—</strong><span>Correct</span></div>
-                            <div><strong id="incorrect">—</strong><span>Incorrect</span></div>
-                            <div><strong id="skipped">—</strong><span>Skipped</span></div>
-                            <div><strong id="remaining">—</strong><span>Remaining</span></div>
-                        </div>
                         <div class="metrics run-totals run-tokens">
                             <div><strong id="input-tokens">—</strong><span>Input tokens</span></div>
                             <div>
                                 <strong id="output-tokens">—</strong><span>Output tokens</span>
                             </div>
+                        </div>
+                        <div class="metrics run-counts" aria-label="Question outcomes">
+                            <div><strong id="correct">—</strong><span>Correct</span></div>
+                            <div><strong id="incorrect">—</strong><span>Incorrect</span></div>
+                            <div><strong id="skipped">—</strong><span>Skipped</span></div>
+                            <div><strong id="remaining">—</strong><span>Remaining</span></div>
                         </div>
                         <div class="run-results-details">
                             <details id="category-results">
@@ -117,17 +117,19 @@
                 <section class="run-section">
                     <div class="questions-heading">
                         <h2>Questions</h2>
-                        <div class="question-filters">
-                            <label for="question-order" class="sr-only">Sort questions</label>
+                        <label for="question-order" class="question-sort">
+                            Sort order
                             <select id="question-order">
                                 <option value="ask">Ask order</option>
                                 <option value="category">Category</option>
                             </select>
-                            <label for="question-filter" class="sr-only"
-                                >Filter questions by outcome</label
-                            >
+                        </label>
+                    </div>
+                    <div id="run-question-filters">
+                        <label id="question-outcome" for="question-filter">
+                            Outcome
                             <select id="question-filter"></select>
-                        </div>
+                        </label>
                     </div>
                     <p id="question-filter-empty" class="muted" role="status" hidden></p>
                     <div id="run-questions"></div>

@@ -1817,22 +1817,69 @@ button.delete-confirm {
 .questions-heading h2 {
     margin: 0;
 }
-.question-filters {
+.question-sort {
     display: flex;
-    flex: 0 1 460px;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 1 320px;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+}
+.question-sort select {
+    width: min(240px, 70%);
+}
+@media (max-width: 540px) {
+    .question-sort {
+        flex-basis: 100%;
+    }
+}
+.question-browser-filters {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-width: 0;
+}
+.question-browser-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+}
+.question-browser-controls label {
+    display: flex;
+    flex-direction: column;
     gap: 8px;
     min-width: 0;
 }
-.question-filters select {
+.question-browser-controls input,
+.question-browser-controls select {
+    width: 100%;
+    min-width: 0;
+}
+.question-browser-controls input {
+    padding: 12px;
+    background: #152831;
+    color: #edf2f1;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.question-browser-modalities {
+    margin: 16px 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.question-browser-modalities .check-row {
+    margin: 12px 0;
+}
+.question-sort select,
+.question-browser-controls select {
     min-height: 44px;
 }
-#question-order {
-    flex: 3;
-}
-#question-filter {
-    flex: 2;
-}
-.question-filters select:focus-visible {
+.question-sort select:focus-visible,
+.question-browser-controls select:focus-visible,
+.question-browser-controls input:focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
 }
@@ -1936,7 +1983,8 @@ button.delete-confirm {
                 border-width: 0;
             }
         }
-        #run-questions > .run-question {
+        #run-questions > .run-question,
+        #questions > .question {
             interpolate-size: allow-keywords;
             height: auto;
             overflow: clip;
@@ -1944,20 +1992,25 @@ button.delete-confirm {
             transition:
                 height 220ms ease-in-out,
                 opacity 220ms ease-in-out,
+                padding-block 220ms ease-in-out,
                 margin-block 220ms ease-in-out,
                 border-width 220ms ease-in-out,
                 display 220ms allow-discrete;
         }
-        #run-questions > .run-question[hidden] {
+        #run-questions > .run-question[hidden],
+        #questions > .question[hidden] {
             height: 0;
             opacity: 0;
+            padding-block: 0;
             margin-block: 0;
             border-width: 0;
         }
         @starting-style {
-            #run-questions > .run-question:not([hidden]) {
+            #run-questions > .run-question:not([hidden]),
+            #questions > .question:not([hidden]) {
                 height: 0;
                 opacity: 0;
+                padding-block: 0;
                 margin-block: 0;
                 border-width: 0;
             }

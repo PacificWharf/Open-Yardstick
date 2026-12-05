@@ -1,6 +1,7 @@
 import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
 import { runActions } from './run-actions.js'
 import { appendReferenceLinks } from './question-references.js'
+import { createQuestionFilters } from './question-filters.js'
 
 const batchPage = location.pathname.startsWith('/batches/')
 const pageId = location.pathname.split('/').at(-1)
@@ -25,6 +26,7 @@ const updateText = (node, text) => {
 }
 let selectedQuestionFilter = 'all'
 let selectedQuestionOrder = 'ask'
+let questionViewFilters = null
 const categoryGroups = []
 const outcomeCounts = (cards) => {
     const counts = { planned: 0, correct: 0, incorrect: 0, skipped: 0, unanswered: 0 }
@@ -106,16 +108,20 @@ select('question-filter').value = selectedQuestionFilter
 select('question-order').value = selectedQuestionOrder
 const applyQuestionFilter = () => {
     const active = questionFilters.find(({ value }) => value === selectedQuestionFilter)
-    const counts = outcomeCounts(questions.values())
+    const matching = new Map(
+        [...questions].filter(([id]) => questionViewFilters?.matches(id) ?? true)
+    )
+    const counts = outcomeCounts(matching.values())
     for (const filter of questionFilters)
         updateText(filter.option, `${filter.label} (${counts[filter.count]})`)
     let visible = 0
-    for (const card of questions.values()) {
+    for (const [id, card] of questions) {
         const matches =
-            selectedQuestionFilter === 'all' ||
-            (selectedQuestionFilter === 'remaining'
-                ? card.recordedOutcome === null
-                : card.recordedOutcome === selectedQuestionFilter)
+            matching.has(id) &&
+            (selectedQuestionFilter === 'all' ||
+                (selectedQuestionFilter === 'remaining'
+                    ? card.recordedOutcome === null
+                    : card.recordedOutcome === selectedQuestionFilter))
         if (!matches && card.node.contains(document.activeElement))
             select('question-filter').focus()
         card.node.inert = !matches
@@ -127,7 +133,11 @@ const applyQuestionFilter = () => {
         group.heading.hidden =
             selectedQuestionOrder !== 'category' ||
             !group.ids.some((id) => !questions.get(id).node.hidden)
-    updateText(select('question-filter-empty'), visible ? '' : active.empty)
+    questionViewFilters?.showCount(visible)
+    const emptyMessage = questionViewFilters?.isFiltered()
+        ? 'No questions match these filters.'
+        : active.empty
+    updateText(select('question-filter-empty'), visible ? '' : emptyMessage)
     select('question-filter-empty').hidden = visible > 0
 }
 select('question-filter').addEventListener('change', () => {
@@ -468,6 +478,18 @@ const render = (evidence) => {
     const mismatch = models.some((model) => model !== configuration.model)
     if (!initialized) {
         initializeCategories(evidence)
+        // Repeated batch runs share one prepared question set; keep viewing filters between runs.
+        if (!questionViewFilters)
+            questionViewFilters = createQuestionFilters(
+                select('run-question-filters'),
+                evidence.snapshot.definition,
+                run.questions.map(({ questionId }) => questionId),
+                applyQuestionFilter,
+                () => {
+                    selectedQuestionFilter = 'all'
+                },
+                [select('question-outcome')]
+            )
         select('page-title').textContent = evidence.snapshot.definition.metadata.title
         select('page-description').textContent = configuration.model
         initialized = true
