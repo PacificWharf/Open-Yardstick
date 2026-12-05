@@ -124,6 +124,11 @@ ambiguous or incorrectly keyed question into a useful assessment.
 Adding a harder battery should add another measurement. It should not erase what an earlier test
 established or change previously recorded results.
 
+The [SKA implementation plan](docs/ska/README.md) records the approved blueprint for eight Secondary
+Knowledge Assessment exams targeting high-school completion: 200 questions per exam, with category
+allocations, scope boundaries, and 1/0/0 scoring. These exams are planned; the blueprint does not
+add examination files or implement battery administration.
+
 Changes to questions, instructions, answer keys, or grading rules require an identifiable new test
 version. Document corrections and retain earlier results with their original versions so readers can
 understand what was measured and any known limitations.
