@@ -178,6 +178,11 @@ point values and identifies questions with different scoring; all-correct points
 overrides. Instructions and question inspection remain available below the overview. There is no
 separately maintained examination overview document required by the application.
 
+Question inspection displays the correct choice in green text. Numeric answers and accepted text
+patterns are shown directly; decimal answers use `value ± tolerance`, including the effective
+default rounding allowance. Points appear on a question only when they differ from the examination
+defaults.
+
 Question inspection and comparisons provide a collapsed **Sources and licenses** entry for source
 references, including complete license and adaptation notes. Inspection shows the author in its
 overview; comparison includes it in the credits when present. Run results keep these credits in
@@ -665,8 +670,10 @@ Custom entries appear newest first. If the custom directory cannot be read, `cus
 the failure while the bundled list remains available. `GET /api/examinations/:filename` loads an
 exact listed filename (URL-encoded), returning the inspection result and decoded `sourceText` used
 to prepare the original examination snapshot; `POST /api/examinations/validate` validates an upload.
-Both loading paths use the same examination validator. Missing library entries return 404; invalid
-definitions return 422. Arbitrary paths are not accepted by the library endpoint.
+Valid bundled and custom inspection responses include `answerTolerances`, mapping float question IDs
+to their effective absolute tolerance as decimal strings from the grader's calculation. Both loading
+paths use the same examination validator. Missing library entries return 404; invalid definitions
+return 422. Arbitrary paths are not accepted by the library endpoint.
 
 Uploads must be UTF-8 JSON without a byte-order mark and are limited to 5 MiB per request. This is
 an application upload limit, not a `standard-1` format restriction. The upload page sends the file

@@ -1,6 +1,7 @@
 import express from 'express'
 import { fileURLToPath } from 'node:url'
 import { inspectExamination } from './examinations.js'
+import { floatAllowance } from './formats/standard-1/numeric.js'
 import { listExaminations, loadExamination } from './library.js'
 import { runRoutes } from './run-routes.js'
 import {
@@ -12,6 +13,17 @@ import {
 
 export const MAX_EXAMINATION_BYTES = 5 * 1024 * 1024
 export const app = express()
+const inspectionDetails = (result) => {
+    if (!result.valid) return result
+    return {
+        ...result,
+        answerTolerances: Object.fromEntries(
+            Object.entries(result.examination.questions)
+                .filter(([, question]) => question.answer.type === 'float')
+                .map(([id, question]) => [id, floatAllowance(question.answer)])
+        )
+    }
+}
 app.disable('x-powered-by')
 app.use((_request, response, next) => {
     response.set('Cache-Control', 'no-store')
@@ -61,7 +73,7 @@ app.get('/api/examinations/custom/:key', async (request, response) => {
         })
         return
     }
-    response.status(result.valid ? 200 : 422).json(result)
+    response.status(result.valid ? 200 : 422).json(inspectionDetails(result))
 })
 const requireCustomExamMutation = (request, response, next) => {
     const origin = request.get('origin')
@@ -140,7 +152,7 @@ app.get('/api/examinations/:filename', async (request, response) => {
         })
         return
     }
-    response.status(result.valid ? 200 : 422).json(result)
+    response.status(result.valid ? 200 : 422).json(inspectionDetails(result))
 })
 app.post(
     '/api/examinations/validate',

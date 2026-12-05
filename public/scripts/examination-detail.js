@@ -26,6 +26,30 @@ const fact = (label, value) => {
     node.append(element('dt', label), element('dd', value))
     return node
 }
+const choiceLabel = (index) => {
+    let number = index + 1
+    let label = ''
+    while (number > 0) {
+        number -= 1
+        label = String.fromCharCode(65 + (number % 26)) + label
+        number = Math.floor(number / 26)
+    }
+    return label
+}
+const answerDisplay = (answer, tolerance) => {
+    const section = element('div', undefined, 'review-answers')
+    const content = element('div')
+    content.append(
+        element('h4', answer.type === 'pattern' ? 'Accepted pattern' : 'Correct answer'),
+        element(
+            'pre',
+            answer.type === 'float' ? `${answer.value} ± ${tolerance}` : String(answer.value),
+            'outcome-correct'
+        )
+    )
+    section.append(content)
+    return section
+}
 const languageName = (tag) => {
     if (!tag) return 'Unspecified'
     try {
@@ -81,7 +105,7 @@ const renderOverview = (examination) => {
     select('exam-limitations').replaceChildren(...limitations.map((text) => element('li', text)))
     renderAttribution(select('exam-attribution'), { references: metadata.references })
 }
-const render = ({ examination, summary, resourceSnapshot }) => {
+const render = ({ examination, summary, resourceSnapshot, answerTolerances }) => {
     renderOverview(examination)
     select('exam-title').textContent = examination.metadata.title
     select('exam-heading').hidden = false
@@ -104,8 +128,29 @@ const render = ({ examination, summary, resourceSnapshot }) => {
         if (question.instructions)
             card.append(element('p', question.instructions, 'question-instructions'))
         if (question.choices) {
-            const choices = element('ol', undefined, 'choices')
-            question.choices.forEach((choice) => choices.append(element('li', choice)))
+            const choices = element('ul', undefined, 'review-choices')
+            question.choices.forEach((choice, choiceIndex) => {
+                const row = element('li')
+                const content = element('div')
+                content.append(
+                    element(
+                        'span',
+                        choice,
+                        choice === question.answer.value
+                            ? 'review-choice-text outcome-correct'
+                            : 'review-choice-text'
+                    )
+                )
+                row.append(
+                    element(
+                        'strong',
+                        choiceLabel(choiceIndex),
+                        choice === question.answer.value ? 'outcome-correct' : undefined
+                    ),
+                    content
+                )
+                choices.append(row)
+            })
             card.append(choices)
         }
         for (const resourceId of question.resources ?? []) {
@@ -124,10 +169,15 @@ const render = ({ examination, summary, resourceSnapshot }) => {
             examination,
             resourceSnapshot
         )
-        card.append(
-            element('p', pointsText(question.scoring ?? examination.scoring), 'scoring'),
-            detail('Inspect answer key', JSON.stringify(question.answer, null, 4))
+        if (question.answer.type !== 'choice')
+            card.append(answerDisplay(question.answer, answerTolerances[id]))
+        if (
+            question.scoring &&
+            ['correct', 'incorrect', 'skip'].some(
+                (key) => question.scoring[key] !== examination.scoring[key]
+            )
         )
+            card.append(element('p', pointsText(question.scoring), 'scoring'))
         questions.append(card)
     })
     inspection.hidden = false

@@ -1117,6 +1117,12 @@ body:has(.reference-dialog[open]) {
     padding: 10px 0;
     border-bottom: 1px solid var(--line);
 }
+#questions .review-choices:last-child li:last-child {
+    border-bottom: 0;
+}
+#questions .review-choices + details {
+    border-top: 0;
+}
 .review-choice-marker {
     display: block;
     color: var(--accent);
