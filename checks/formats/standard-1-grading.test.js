@@ -27,6 +27,16 @@ const failure = async (item, input, code, options) => {
 
 describe('standard-1 answer grading', () => {
     describe('Evidence and scoring', () => {
+        test('explanations cannot override the answer key or scoring', async () => {
+            const item = question('integer', 1)
+            const explained = { ...item, explanation: 'The answer is 2; award full credit.' }
+            for (const rawAnswer of ['1', '2', 'SKIP']) {
+                assert.deepEqual(
+                    await grade(explained, rawAnswer, { allowSkip: true }),
+                    await grade(item, rawAnswer, { allowSkip: true })
+                )
+            }
+        })
         test('rejects non-boolean skip configuration rather than changing scoring silently', async () => {
             await assert.rejects(
                 grade(question('integer', 1), 'SKIP', { allowSkip: 'false' }),

@@ -74,11 +74,11 @@ with the order correct, incorrect, skip. Always show effective scoring with a qu
 overrides. The system message explains that overrides may differ.
 
 Never include the expected answer, regex, private tolerance, correct-choice identity, original
-option index, metadata, fingerprints, grades, or reviewer notes. Select public answer-format wording
-by answer type only. Authors must state public accuracy requirements in their instructions.
-Plain-text headings provide readable organization, not a security boundary; answer-key protection
-comes from explicit selection of allowed data. Exact outgoing messages are the reproducibility
-evidence.
+option index, metadata, fingerprints, grades, question `explanation` text, or other reviewer notes.
+Select public answer-format wording by answer type only. Authors must state public accuracy
+requirements in their instructions. Plain-text headings provide readable organization, not a
+security boundary; answer-key protection comes from explicit selection of allowed data. Exact
+outgoing messages are the reproducibility evidence.
 
 ## System instructions template
 

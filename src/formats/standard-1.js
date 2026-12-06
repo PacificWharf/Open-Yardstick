@@ -203,6 +203,7 @@ export const validateStandard = (test, { allowLegacyLevel = false } = {}) => {
                 'question',
                 'instructions',
                 'answer',
+                'explanation',
                 'choices',
                 'resources',
                 'scoring'
@@ -211,6 +212,8 @@ export const validateStandard = (test, { allowLegacyLevel = false } = {}) => {
             string(question.question, `${path}/question`, true)
             if (Object.hasOwn(question, 'instructions'))
                 string(question.instructions, `${path}/instructions`)
+            if (Object.hasOwn(question, 'explanation'))
+                string(question.explanation, `${path}/explanation`, true)
             if (Object.hasOwn(question, 'scoring')) scoring(question.scoring, `${path}/scoring`)
             const points = Object.hasOwn(question, 'scoring') ? question.scoring : test.scoring
             if (

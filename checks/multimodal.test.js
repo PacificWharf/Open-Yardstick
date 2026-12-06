@@ -47,9 +47,14 @@ for (const conversation of ['independent', 'shared'])
             join(directory, 'resources/smoke-multimodal'),
             { recursive: true }
         )
-        writeFileSync(join(directory, 'exam.json'), source)
+        const definitionWithExplanations = JSON.parse(source)
+        const explanation = 'PRIVATE_EXPLANATION\nImage reasoning and answer details.\r\n'
+        for (const question of Object.values(definitionWithExplanations.questions))
+            question.explanation = explanation
+        const explainedSource = JSON.stringify(definitionWithExplanations)
+        writeFileSync(join(directory, 'exam.json'), explainedSource)
         const prepared = prepareExamination(
-            source,
+            explainedSource,
             { conversation, choiceOrder: 'shuffled' },
             { examinationPath: join(directory, 'exam.json') }
         )
@@ -88,6 +93,10 @@ for (const conversation of ['independent', 'shared'])
         assert.equal(evidence.run.summary.counts.correct, 7)
         assert.equal(evidence.run.summary.points.finalScore, 7)
         assert.equal(requests.length, 7)
+        assert.ok(!JSON.stringify(requests).includes('PRIVATE_EXPLANATION'))
+        assert.equal(evidence.snapshot.sourceText, explainedSource)
+        for (const question of Object.values(evidence.snapshot.definition.questions))
+            assert.equal(question.explanation, explanation)
         assert.equal(typeof requests[0].messages.at(-1).content, 'string')
         assert.equal(typeof requests[1].messages.at(-1).content, 'string')
         const { content } = requests[2].messages.at(-1)

@@ -215,6 +215,25 @@ describe('standard-1 format validation', () => {
             '/questions/q/answer/tolerance'
         )
     })
+    describe('Optional question explanations', () => {
+        test('preserves multiline reviewer text verbatim without interpreting it', () => {
+            const value = examination()
+            value.questions.q.explanation =
+                '  First step.\r\nSecond step: <script>literal</script>\n '
+            const before = structuredClone(value)
+            assert.deepEqual(validateStandard(value), [])
+            assert.deepEqual(value, before)
+        })
+        for (const invalid of [undefined, null, false, 42, [], {}, '', ' \r\n\t ']) {
+            rejects(
+                `rejects invalid explanation ${JSON.stringify(invalid)}`,
+                (value) => {
+                    value.questions.q.explanation = invalid
+                },
+                '/questions/q/explanation'
+            )
+        }
+    })
     describe('Scoring rules', () => {
         for (const field of ['correct', 'incorrect', 'skip']) {
             for (const invalid of [undefined, '1', null, Infinity, NaN]) {

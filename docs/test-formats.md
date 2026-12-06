@@ -185,22 +185,35 @@ choice array, in contrast, is meaningful.
 
 Each entry in `questions` defines one question. The core fields are:
 
-| Property       | Type             | Meaning                                          |
-| -------------- | ---------------- | ------------------------------------------------ |
-| `question`     | string           | Question text                                    |
-| `instructions` | string           | Question-specific instructions, when supplied    |
-| `answer`       | object           | Required answer definition                       |
-| `choices`      | array of strings | Options for a `choice` answer                    |
-| `resources`    | array of strings | Optional references to test-level resources      |
-| `scoring`      | object           | Optional complete override of test-level scoring |
+| Property       | Type             | Meaning                                             |
+| -------------- | ---------------- | --------------------------------------------------- |
+| `question`     | string           | Question text                                       |
+| `instructions` | string           | Question-specific instructions, when supplied       |
+| `answer`       | object           | Required answer definition                          |
+| `explanation`  | string           | Optional reviewer-only worked solution or reasoning |
+| `choices`      | array of strings | Options for a `choice` answer                       |
+| `resources`    | array of strings | Optional references to test-level resources         |
+| `scoring`      | object           | Optional complete override of test-level scoring    |
 
 Question text and the answer are required. Choices are required for `choice` answers.
 Question-specific instructions are optional strings.
 
-Never send the answer definition, the full test object, or private grading material to the model.
-Only transmit applicable instructions, question text, presented choices, referenced resources, and
-the run context permitted by the administration mode. Communicate applicable point values and answer
-requirements without revealing which answer is correct.
+`explanation` is an optional nonempty string. When present, it must contain non-whitespace text;
+null, empty strings, and other types are invalid. Preserve its exact text and line breaks. Authors
+may record a worked solution, the reasoning behind the answer, relevant assumptions, or why other
+choices fail. Refer to choice text rather than presentation letters, which can be shuffled. This is
+reviewer material, not instructions for the examinee and not executable code or a grading rule. The
+`answer` definition alone determines correctness; an explanation cannot override it.
+
+Explanations remain in the source JSON, downloaded definitions, and full examination snapshots in
+saved results. They are optional for every answer type; existing definitions without them remain
+valid under `standard-1`. Adding or revising explanations requires an identifiable examination
+version, and changes the source fingerprint. It does not change the prompt or grader version.
+
+Never send the answer definition, explanation, full test object, or private grading material to the
+model. Only transmit applicable instructions, question text, presented choices, referenced
+resources, and the run context permitted by the administration mode. Communicate applicable point
+values and answer requirements without revealing which answer is correct.
 
 ## Resources
 
@@ -597,6 +610,7 @@ This example illustrates the core format. It is not a calibrated examination or 
             "question": "What is 6 multiplied by 7?",
             "instructions": "Respond with only the letter of the correct answer.",
             "choices": ["36", "40", "42", "48"],
+            "explanation": "Six groups of seven contain 7 + 7 + 7 + 7 + 7 + 7 = 42 items.",
             "answer": {
                 "value": "42",
                 "type": "choice"

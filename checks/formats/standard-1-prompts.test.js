@@ -13,6 +13,30 @@ const fromDefinition = (examination, settings) =>
     prepareExamination(JSON.stringify(examination), settings)
 
 describe('standard-1 prompt construction', () => {
+    for (const conversation of ['independent', 'shared']) {
+        test(`explanations survive snapshots without changing ${conversation} prompts`, () => {
+            const examination = JSON.parse(source)
+            const before = fromDefinition(examination, { conversation })
+            const explanation = 'PRIVATE_EXPLANATION\r\nAnswer reasoning stays with the key.\n'
+            for (const question of Object.values(examination.questions))
+                question.explanation = explanation
+            const after = fromDefinition(examination, { conversation })
+            assert.deepEqual(after.prompts, before.prompts)
+            assert.notEqual(after.snapshot.fingerprint.value, before.snapshot.fingerprint.value)
+            assert.deepEqual(JSON.parse(after.snapshot.sourceText), examination)
+            for (const question of Object.values(after.snapshot.definition.questions))
+                assert.equal(question.explanation, explanation)
+            const index = after.prompts.questions.length - 1
+            const previousAnswers =
+                conversation === 'shared' ? Array(index).fill('original raw reply') : []
+            const messages = buildQuestionMessages(after.prompts, index, previousAnswers)
+            assert.deepEqual(
+                messages,
+                buildQuestionMessages(before.prompts, index, previousAnswers)
+            )
+            assert.ok(!JSON.stringify(messages).includes('PRIVATE_EXPLANATION'))
+        })
+    }
     test('matches the complete approved system instructions and question examples byte for byte', () => {
         assert.equal(examples.length, 4)
         const { prompts } = prepareExamination(source)

@@ -114,7 +114,8 @@ JSON string escaping in the export does not change the recovered text. Whitespac
 this fingerprint. Duplicate members remain visible in source text but `definition` follows
 `JSON.parse` last-member semantics. Validate that parsing source text produces the recorded
 definition and identity. A source reference is provenance, not a replacement for the embedded
-snapshot. Neither snapshot nor answer keys are sent to the model.
+snapshot. Optional question explanations are retained verbatim in that definition and source text.
+Neither snapshots, answer keys, nor explanations are sent to the model.
 
 ## Model configuration
 

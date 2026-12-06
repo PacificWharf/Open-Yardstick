@@ -143,7 +143,9 @@ understand what was measured and any known limitations.
 ## Test definitions
 
 Each test lives in its own self-contained JSON file. The file contains its metadata, instructions
-for the model, questions, and answer definitions.
+for the model, questions, and answer definitions. Questions may also include an optional
+`explanation` containing a worked solution or answer reasoning for reviewers. It is preserved in the
+JSON and saved examination snapshots, excluded from model prompts, and never used for grading.
 
 Questions are stored in an object keyed by short lookup codes, such as `A7C2F9`, rather than in an
 array. Identifiers are arbitrary valid JSON object keys, unique within the question object and

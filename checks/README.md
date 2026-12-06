@@ -44,6 +44,11 @@ unknown/duplicate question assignments, normalized duplicate category names, the
 Uncategorized name, unassigned questions, and opaque question IDs. Confirm metadata is preserved in
 snapshots and excluded from model messages.
 
+Optional question explanation checks cover absent and multiline values, invalid types and blank
+text, exact snapshot/history preservation, and exclusion from independent/shared text and image
+requests. Explanations cannot change grading; these are format-system checks, not examination
+answer-key tests.
+
 Automated checks verify system behavior using the smoke examination and focused fixtures. Do not add
 a dedicated check suite for each examination or duplicate its answer key in code. Review question
 content, answer correctness, and passage assignments during examination authoring; use the shared
