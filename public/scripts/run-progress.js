@@ -1,4 +1,15 @@
-import { select, element, detail, api, feedback, seconds, elapsedTime } from './run-ui.js'
+import {
+    select,
+    element,
+    detail,
+    api,
+    feedback,
+    seconds,
+    elapsedTime,
+    gradedCount,
+    statusLabel,
+    scoreLabel
+} from './run-ui.js'
 import { runActions } from './run-actions.js'
 import { appendReferenceLinks } from './question-references.js'
 import { createQuestionFilters } from './question-filters.js'
@@ -29,7 +40,7 @@ let selectedQuestionOrder = 'ask'
 let questionViewFilters = null
 const categoryGroups = []
 const outcomeCounts = (cards) => {
-    const counts = { planned: 0, correct: 0, incorrect: 0, skipped: 0, unanswered: 0 }
+    const counts = { planned: 0, correct: 0, incorrect: 0, skipped: 0, errored: 0, unanswered: 0 }
     for (const card of cards) {
         counts.planned += 1
         counts[card.recordedOutcome ?? 'unanswered'] += 1
@@ -60,11 +71,15 @@ const initializeCategories = (evidence) => {
             ['correct', 'Correct'],
             ['incorrect', 'Incorrect'],
             ['skipped', 'Skipped'],
+            ['errored', 'Errored'],
             ['unanswered', 'Remaining']
         ]) {
             const cell = element('div')
             const value = element('dd', '0', `outcome-${key}`)
-            cell.append(element('dt', label), value)
+            cell.append(
+                element('dt', label, key === 'errored' ? 'outcome-errored' : undefined),
+                value
+            )
             counts.append(cell)
             values.set(key, value)
         }
@@ -92,6 +107,7 @@ const questionFilters = [
     { value: 'incorrect', label: 'Incorrect', count: 'incorrect', empty: 'No incorrect answers.' },
     { value: 'correct', label: 'Correct', count: 'correct', empty: 'No correct answers yet.' },
     { value: 'skipped', label: 'Skipped', count: 'skipped', empty: 'No skipped questions.' },
+    { value: 'errored', label: 'Errored', count: 'errored', empty: 'No errored questions.' },
     {
         value: 'remaining',
         label: 'Remaining',
@@ -156,7 +172,7 @@ const summarizeAttempt = (attempt) => {
         displaySummary: {
             note: 'This display shows only the latest user message and its response, not the complete request. Original response evidence is unchanged.',
             context:
-                'The actual request also included system instructions and all previous questions and model responses.',
+                'The actual request also included system instructions and previous successful exchanges. Errored exchanges are omitted.',
             omittedMessages: omitted.length,
             omittedSystemMessages: omitted.filter(({ role }) => role === 'system').length,
             omittedPreviousQuestions: omitted.filter(({ role }) => role === 'user').length,
@@ -288,6 +304,7 @@ const renderQuestion = (card, record, evidence) => {
     card.recordedOutcome = record.outcome
     updateText(card.outcome, record.outcome ?? 'Unanswered')
     card.outcome.classList.toggle('outcome-correct', record.outcome === 'correct')
+    card.outcome.classList.toggle('outcome-errored', record.outcome === 'errored')
     const choiceAnswer = card.questionData.answerKey.type === 'choice'
     const showExpected = ['incorrect', 'skipped'].includes(record.outcome)
     const selected =
@@ -326,6 +343,14 @@ const renderQuestion = (card, record, evidence) => {
         'malformed-skip': 'The response does not follow the required SKIP format.'
     }
     let explanation = record.outcome === 'incorrect' ? explanations[record.grading?.reason] : null
+    if (record.outcome === 'errored') {
+        const attempt = record.attempts.at(-1)
+        const metadata = attempt.response.providerMetadata
+        const message = [metadata.error?.message, metadata.error, metadata.message].find(
+            (value) => typeof value === 'string' && value.trim()
+        )
+        explanation = `Request error: ${attempt.error.code}${attempt.response.httpStatus ? ` (HTTP ${attempt.response.httpStatus})` : ''}. ${message ? message.slice(0, 1000) : 'See request evidence for details.'}`
+    }
     if (record.outcome === 'skipped') {
         const tentative = record.grading?.tentative
         explanation = tentative
@@ -334,10 +359,12 @@ const renderQuestion = (card, record, evidence) => {
     }
     updateText(card.explanation, explanation ?? '')
     card.explanation.hidden = !explanation
+    const ungradedLabel =
+        record.outcome === 'errored' ? 'Not graded because the request failed.' : 'Not graded yet.'
     updateText(
         card.points,
         record.points === null
-            ? 'Not graded yet.'
+            ? ungradedLabel
             : `${record.points} / ${card.questionData.scoring.correct} points`
     )
     updateText(
@@ -513,6 +540,7 @@ const render = (evidence) => {
                     questionOrder: plan.questionOrder,
                     choiceOrder: plan.choiceOrder,
                     allowSkip: plan.allowSkip,
+                    questionErrorPolicy: configuration.questionErrorPolicy ?? 'stop',
                     plannedRequests: plan.questions.length,
                     retries: 0
                 },
@@ -535,7 +563,7 @@ const render = (evidence) => {
         )
     )
     select('run-content').hidden = false
-    select('run-state').textContent = history.status[0].toUpperCase() + history.status.slice(1)
+    select('run-state').textContent = statusLabel(history.status, summary.counts)
     let saveStatus = 'Not saved yet.'
     if (history.savedAt) saveStatus = 'Checkpoint saved.'
     if (history.fullySaved) saveStatus = 'Results saved.'
@@ -553,11 +581,12 @@ const render = (evidence) => {
     select('cancel-run').hidden = !(pending || running)
     select('run-progress-status').hidden = !(pending || running || history.settling)
     select('active-run-note').hidden = !(pending || running || history.settling)
-    const graded = summary.counts.planned - summary.counts.unanswered
+    const graded = gradedCount(summary.counts)
+    const errored = summary.counts.errored ?? 0
     select('progress').max = summary.counts.planned
-    select('progress').value = graded
+    select('progress').value = graded + errored
     select('progress-text').textContent =
-        `${graded} of ${summary.counts.planned} questions graded${active ? ` · ${active.phase}${active.questionId === null ? '' : `: ${active.questionId}`}` : ''}`
+        `${graded} of ${summary.counts.planned} questions graded · ${errored} errors${active ? ` · ${active.phase}${active.questionId === null ? '' : `: ${active.questionId}`}` : ''}`
     const score = summary.points.finalScore ?? summary.points.accumulated
     const percentage =
         summary.points.allCorrect === 0 ? NaN : (score / summary.points.allCorrect) * 100
@@ -566,10 +595,11 @@ const render = (evidence) => {
         : 'percentage unavailable'
     select('points').textContent = `${score}/${summary.points.allCorrect}`
     select('points-label').textContent =
-        `${summary.points.partial ? 'Partial score' : 'Final score'} (${percentageText})`
+        `${scoreLabel(summary.points, summary.counts)} (${percentageText}) · ${graded}/${summary.counts.planned} graded`
     select('correct').textContent = String(summary.counts.correct)
     select('incorrect').textContent = String(summary.counts.incorrect)
     select('skipped').textContent = String(summary.counts.skipped)
+    select('errored').textContent = String(errored)
     select('remaining').textContent = String(summary.counts.unanswered)
     select('elapsed').textContent = elapsedTime(summary.timing.elapsedMs)
     select('elapsed').title = seconds(summary.timing.elapsedMs)

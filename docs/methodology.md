@@ -64,9 +64,11 @@ apply FCC passing thresholds.
 Record modality selection alongside other conditions. Text-only and image-only administrations are
 subsets when they exclude examination questions. All selected questions receive their required
 resources, regardless of model capability. An inability claim in answer text is graded normally; an
-HTTP/transport failure remains an execution failure. Never silently drop images or historical image
-messages to make an endpoint work. See [image administration](multimodal.md) for complete resource
-fingerprints and self-contained, deduplicated result evidence.
+HTTP/transport failure remains an ungraded request error governed by the recorded question error
+policy. Never silently drop images from a question to make an endpoint work. Under the explicit
+continue policy, shared history omits entire errored exchanges; their evidence remains intact. See
+[image administration](multimodal.md) for complete resource fingerprints and self-contained,
+deduplicated result evidence.
 
 ## Comparison design
 

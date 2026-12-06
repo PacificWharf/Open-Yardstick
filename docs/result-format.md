@@ -196,8 +196,10 @@ grading defaults for a shared plan. Import validation checks this consistency.
 
 A question record contains `questionId`, `attempts` (zero or one attempt), `rawAnswer` (string or
 null), `gradingInput` (trimmed string or null), `grading` (object or null), `outcome` (correct,
-incorrect, skipped, or null), and `points` (finite number or null). There are no introduction
-records or introduction references.
+incorrect, skipped, errored, or null), and `points` (finite number or null). There are no
+introduction records or introduction references. Under the recorded `continue` policy, `errored`
+requires one failed, non-cancelled request attempt and null raw answer, grading input, grading, and
+points. It is not an incorrect answer or a model skip, and is not in `unansweredQuestionIds`.
 
 A grading object contains `rule` (`pattern`, `integer`, `float`, `choice`, `empty-answer`, or
 `skip`), `reason` (stable code such as `match`, `mismatch`, `invalid-syntax`, `disabled-skip`,
@@ -234,7 +236,8 @@ no end. Nonterminal exports are snapshots for inspection, not resumable jobs or 
 | `error`                | `{ "code": string, "message": string }` or null                                |
 
 Each attempt belongs to a question. Its request starts with system instructions, followed by the
-question and, in shared mode, prior question/answer history. No acknowledgment is generated.
+question and, in shared mode, prior question/answer history excluding errored exchanges. No
+acknowledgment or synthetic error answer is generated. Exact failed requests remain in evidence.
 
 The response object contains:
 
@@ -278,11 +281,14 @@ each request's usage; there is no separate setup completion.
 A run summary contains:
 
 - `counts`: `planned`, `correct`, `incorrect`, `skipped`, `unanswered`, `tentativeGuesses`, and
-  `correctTentativeGuesses`, all counts. `planned = correct + incorrect + skipped + unanswered`.
+  `correctTentativeGuesses`, all counts. `errored` is present when positive; absence means zero,
+  preserving historical summary representations.
+  `planned = correct + incorrect + skipped + errored + unanswered`.
 - `points`: `accumulated`, `allCorrect`, and `finalScore` (number or null), plus `partial`
   (boolean). Pending accumulated points are zero because no grades exist; this is not a zero final
-  score. `finalScore` equals accumulated points only when completed; otherwise null and partial
-  true.
+  score. `finalScore` equals accumulated points only when completed with no errored questions;
+  otherwise null and partial true. Completion with errors means execution finished, not full
+  grading. Show points earned, graded/planned count, and errors together.
 - `rates`: nullable `overallAccuracy`, `committedAccuracy`, `participation`, `skipRate`, and
   `tentativeAccuracy`, using methodology denominators. For incomplete runs these remain partial
   observations under `points.partial`, never final examination rates. Planned count stays the
@@ -361,3 +367,10 @@ Publication reports independently identify maintainer/community origin, review, 
 reproduction. Those claims belong to report metadata or annotations, not automatic inference from
 successful JSON validation. Preserve separate run IDs for later reproductions and link their
 evidence.
+
+### Question error policy compatibility
+
+New run configurations record `questionErrorPolicy` as `continue` or `stop`. The runner defaults to
+`continue`. Absence in an older saved record means `stop`; loading does not insert the field or
+rewrite outcomes, scores, or history. Terminal status remains `completed` for a run that attempted
+all selected questions, including errors; the display labels it **Completed with errors**.

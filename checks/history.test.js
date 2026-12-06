@@ -509,7 +509,10 @@ test('skips count toward checkpoints; failed processing and failed attempts do n
             },
             grade: async () => ({ conditions: {}, failure: { code: 'pattern-timeout' } })
         })
-        const runId = await failed.create(options(), { checkpointEveryQuestions: 1 })
+        const runId = await failed.create(
+            { ...options(), questionErrorPolicy: 'stop' },
+            { checkpointEveryQuestions: 1 }
+        )
         await (
             await failed.start(runId)
         ).completion
@@ -575,4 +578,78 @@ test('development reset rejects acknowledgment-era and expanded request records'
         messages: [{ role: 'user', content: 'legacy' }]
     }
     assert.throws(() => validateRecord(wrongRole))
+})
+
+test('continued errors round-trip with exact shared requests and remain distinct from grades', async () => {
+    const prepared = selected(['B71E42', 'B832F1', 'C92D14'], { conversation: 'shared' })
+    let calls = 0
+    const result = await createExaminationRun(
+        { prepared, ...connection },
+        {
+            request: async (requestOptions) => {
+                calls += 1
+                return calls === 2
+                    ? response(requestOptions, null, 'http_error')
+                    : response(requestOptions, '-5')
+            }
+        }
+    ).start()
+    const record = createRecord(result, policy, 0, application)
+    validateRecord(record)
+    const expanded = expandRecord(record).evidence
+    assert.deepEqual(expanded, result)
+    const { messages } = expanded.run.questions[2].attempts[0].requestBody
+    assert.equal(messages.length, 4)
+    assert.equal(messages[1].content, prepared.prompts.questions[0].content)
+    assert.equal(messages[2].content, '-5')
+    assert.equal(messages[3].content, prepared.prompts.questions[2].content)
+    for (const mutate of [
+        (r) => {
+            r.evidence.configuration.questionErrorPolicy = 'stop'
+        },
+        (r) => {
+            delete r.evidence.configuration.questionErrorPolicy
+        },
+        (r) => {
+            r.evidence.configuration.questionErrorPolicy = 'retry'
+        },
+        (r) => {
+            r.evidence.configuration.questionErrorPolicy = null
+        },
+        (r) => {
+            r.evidence.run.questions[1].points = 0
+        },
+        (r) => {
+            r.evidence.run.questions[1].rawAnswer = 'SKIP'
+            r.evidence.run.questions[1].gradingInput = 'SKIP'
+        },
+        (r) => {
+            r.evidence.run.questions[1].attempts = []
+        },
+        (r) => {
+            r.evidence.run.questions[1].attempts[0].error = null
+        },
+        (r) => {
+            r.evidence.run.questions[1].attempts[0].error.code = 'cancelled'
+        },
+        (r) => {
+            r.summary.points.finalScore = r.summary.points.accumulated
+            r.summary.points.partial = false
+        }
+    ]) {
+        const invalid = structuredClone(record)
+        mutate(invalid)
+        assert.throws(() => validateRecord(invalid))
+    }
+})
+test('legacy saved runs without an error policy retain their original representation', async () => {
+    const result = await createExaminationRun(options(), {
+        request: scripted(['-5', '6']).request
+    }).start()
+    delete result.configuration.questionErrorPolicy
+    const record = createRecord(result, policy, 0, application)
+    const before = structuredClone(record)
+    validateRecord(record)
+    assert.deepEqual(record, before)
+    assert.equal(Object.hasOwn(record.summary.counts, 'errored'), false)
 })

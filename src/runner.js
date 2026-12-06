@@ -31,7 +31,8 @@ export const createExaminationRun = (
         'generationParameters',
         'requestTimeoutMs',
         'apiKey',
-        'patternTimeoutMs'
+        'patternTimeoutMs',
+        'questionErrorPolicy'
     ]
     if (
         options === null ||
@@ -47,8 +48,11 @@ export const createExaminationRun = (
         generationParameters = {},
         requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
         apiKey = null,
-        patternTimeoutMs = PATTERN_MATCH_TIMEOUT_MS
+        patternTimeoutMs = PATTERN_MATCH_TIMEOUT_MS,
+        questionErrorPolicy = 'continue'
     } = options
+    if (!['continue', 'stop'].includes(questionErrorPolicy))
+        throw new TypeError('Question error policy must be continue or stop.')
     if (!isPreparedExamination(prepared))
         throw new TypeError(
             'Use the unchanged result of prepareExamination; imported records cannot execute.'
@@ -89,6 +93,7 @@ export const createExaminationRun = (
         generationParameters: parameters,
         requestTimeoutMs,
         graderVersion: GRADER_VERSION,
+        questionErrorPolicy,
         promptVersion: prepared.prompts.promptVersion,
         gradingLimits: {
             patternTimeoutMs,
@@ -209,7 +214,10 @@ export const createExaminationRun = (
 
         record.rawAnswer = result.rawAnswer
         record.gradingInput = result.rawAnswer === null ? null : result.rawAnswer.trim()
-        if (result.error !== null)
+        if (
+            result.error !== null &&
+            (result.error.code === 'cancelled' || questionErrorPolicy === 'stop')
+        )
             terminate(
                 result.error.code === 'cancelled' ? 'cancelled' : 'failed',
                 result.error.code,
@@ -222,35 +230,43 @@ export const createExaminationRun = (
         try {
             for (const [index, question] of run.questions.entries()) {
                 const history = prepared.plan.conversation === 'shared' ? answers : []
-                await exchange(
+                const exchangeResult = await exchange(
                     question,
                     index,
                     buildQuestionMessages(prepared.prompts, index, history)
                 )
                 if (terminal()) break
-                active = { phase: 'grading', questionId: question.questionId }
-                const planned = prepared.plan.questions[index]
-                const result = await grade({
-                    question: prepared.snapshot.definition.questions[question.questionId],
-                    scoring: planned.scoring,
-                    rawAnswer: question.rawAnswer,
-                    allowSkip: prepared.plan.allowSkip,
-                    choiceOrder: planned.choices.map(({ originalIndex }) => originalIndex),
-                    patternTimeoutMs
-                })
-                if (terminal()) break
-                gradingConditions.push({ questionId: question.questionId, ...result.conditions })
-                if (result.failure !== null) {
-                    terminate('failed', result.failure.code, question.questionId)
-                    break
+                if (exchangeResult.error !== null) {
+                    question.outcome = 'errored'
+                    answers.push(null)
+                } else {
+                    active = { phase: 'grading', questionId: question.questionId }
+                    const planned = prepared.plan.questions[index]
+                    const result = await grade({
+                        question: prepared.snapshot.definition.questions[question.questionId],
+                        scoring: planned.scoring,
+                        rawAnswer: question.rawAnswer,
+                        allowSkip: prepared.plan.allowSkip,
+                        choiceOrder: planned.choices.map(({ originalIndex }) => originalIndex),
+                        patternTimeoutMs
+                    })
+                    if (terminal()) break
+                    gradingConditions.push({
+                        questionId: question.questionId,
+                        ...result.conditions
+                    })
+                    if (result.failure !== null) {
+                        terminate('failed', result.failure.code, question.questionId)
+                        break
+                    }
+                    // No await between cancellation check and commit: whichever runs first wins.
+                    Object.assign(question, {
+                        grading: result.grading,
+                        outcome: result.outcome,
+                        points: result.points
+                    })
+                    answers.push(question.rawAnswer)
                 }
-                // No await between cancellation check and commit: whichever runs first wins.
-                Object.assign(question, {
-                    grading: result.grading,
-                    outcome: result.outcome,
-                    points: result.points
-                })
-                answers.push(question.rawAnswer)
                 active = null
                 if (checkpoint !== null && index < run.questions.length - 1) {
                     try {

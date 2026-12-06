@@ -39,10 +39,15 @@ export const reconstructRequest = (evidence, index) => {
     const messages = [{ role: 'system', content: evidence.prompts.system }]
     if (evidence.plan.conversation === 'shared') {
         for (let previous = 0; previous < index; previous += 1) {
-            const answer = evidence.run.questions[previous].rawAnswer
-            assert.equal(typeof answer, 'string')
-            messages.push({ role: 'user', content: evidence.prompts.questions[previous].content })
-            messages.push({ role: 'assistant', content: answer })
+            if (evidence.run.questions[previous].outcome !== 'errored') {
+                const answer = evidence.run.questions[previous].rawAnswer
+                assert.equal(typeof answer, 'string')
+                messages.push({
+                    role: 'user',
+                    content: evidence.prompts.questions[previous].content
+                })
+                messages.push({ role: 'assistant', content: answer })
+            }
         }
     }
     messages.push({ role: 'user', content: evidence.prompts.questions[index].content })

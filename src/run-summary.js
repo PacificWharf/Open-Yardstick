@@ -83,7 +83,8 @@ export const summarizeRun = (run, allCorrectPoints, inFlightPhase = null) => {
     }
     let accumulated = 0
     for (const question of run.questions) {
-        if (question.outcome === null) counts.unanswered += 1
+        if (question.outcome === 'errored') counts.errored = (counts.errored ?? 0) + 1
+        else if (question.outcome === null) counts.unanswered += 1
         else {
             counts[question.outcome] += 1
             accumulated += question.points
@@ -100,7 +101,7 @@ export const summarizeRun = (run, allCorrectPoints, inFlightPhase = null) => {
         '/run/summary/requestPhases/question'
     )
     const overall = measurements(questions, Number(inFlightPhase !== null), '/run/summary')
-    const completed = run.status === 'completed'
+    const completed = run.status === 'completed' && !counts.errored
     return {
         summary: {
             counts,

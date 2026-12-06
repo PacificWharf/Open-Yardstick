@@ -1,4 +1,13 @@
 export const select = (id) => document.getElementById(id)
+export const gradedCount = (counts) => counts.correct + counts.incorrect + counts.skipped
+export const scoreLabel = (points, counts) => {
+    if (counts.errored) return 'Points earned; incomplete grading'
+    return points.finalScore === null ? 'Partial score' : 'Final score'
+}
+export const statusLabel = (status, counts) =>
+    status === 'completed' && counts.errored
+        ? 'Completed with errors'
+        : status[0].toUpperCase() + status.slice(1)
 export const levelLabel = (level) =>
     ({
         elementary: 'Elementary',

@@ -98,8 +98,11 @@ without images. Historical request reconstruction uses saved resources, not curr
 Users may select images for any endpoint/model. Incorrect interpretations, guesses, and ordinary
 text claiming inability to see images are graded normally. SKIP follows the configured policy.
 Unrecognized/empty answer text follows existing grading. HTTP, transport, protocol, and missing
-response failures follow existing execution rules. No extra credit, exemptions, or automatic skips
-are given for unsupported modalities.
+response errors follow the recorded question error policy: continue by default, or stop. Continued
+errors remain ungraded and visible; their entire exchange is omitted from later shared context,
+while exact request evidence is preserved. No images are removed from a dispatched question, and
+there is no image-less retry. No extra credit, exemptions, or automatic skips are given for
+unsupported modalities.
 
 ## Fingerprints and compact saved evidence
 

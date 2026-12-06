@@ -1,9 +1,19 @@
-import { select, element, api, feedback, elapsedTime } from './run-ui.js'
+import {
+    select,
+    element,
+    api,
+    feedback,
+    elapsedTime,
+    gradedCount,
+    statusLabel,
+    scoreLabel
+} from './run-ui.js'
 import { loadComparisonSelection } from './comparison-selection.js'
 import { renderAttribution } from './attribution.js'
 import { appendReferenceLinks } from './question-references.js'
 
 const states = {
+    errored: { symbol: '!', label: 'Errored (not graded)' },
     correct: { symbol: '✓', label: 'Correct' },
     incorrect: { symbol: '×', label: 'Incorrect' },
     skipped: { symbol: '○', label: 'Skipped' },
@@ -39,7 +49,7 @@ const overview = (run, index) => {
         ),
         element(
             'p',
-            `${points.partial ? 'Partial score' : 'Final score'} · ${counts.planned} questions · ${run.status}`
+            `${scoreLabel(points, counts)} · ${gradedCount(counts)}/${counts.planned} graded · ${counts.errored ?? 0} errors · ${statusLabel(run.status, counts)}`
         ),
         element(
             'p',
@@ -121,7 +131,9 @@ const questionDetails = (row, comparison) => {
     )
     for (const [index, cell] of row.cells.entries()) {
         const response = element('p', `Run ${index + 1}: `, 'comparison-response')
-        const text = multipleChoice ? choiceResponse(cell, labels) : (cell.rawAnswer ?? '')
+        let text = multipleChoice ? choiceResponse(cell, labels) : (cell.rawAnswer ?? '')
+        if (cell.state === 'errored')
+            text = 'Request error; not graded. See the run for request evidence.'
         response.append(element('span', text, `comparison-${cell.state}`))
         content.append(response)
     }
@@ -145,7 +157,7 @@ const renderCategories = (comparison) => {
             const heading = element('th', group.name)
             heading.scope = 'row'
             row.append(heading)
-            for (const { correct, graded } of group.summaries) {
+            for (const [index, { correct, graded }] of group.summaries.entries()) {
                 const cell = element('td')
                 const ratio = element('span')
                 ratio.setAttribute('aria-hidden', 'true')
@@ -167,6 +179,11 @@ const renderCategories = (comparison) => {
                         'sr-only'
                     )
                 )
+                const errors = group.questions.filter(
+                    ({ cells }) => cells[index].state === 'errored'
+                ).length
+                if (errors)
+                    cell.append(element('span', ` (${errors} errors)`, 'comparison-errored'))
                 row.append(cell)
             }
             return row
@@ -262,6 +279,8 @@ const render = (comparison) => {
                 const { record } = item
                 const show =
                     filter === 'all' ||
+                    (filter === 'errored' &&
+                        record.cells.some(({ state }) => state === 'errored')) ||
                     (filter === 'correct' &&
                         record.graded >= 2 &&
                         record.cells.every(({ state }) =>

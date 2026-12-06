@@ -162,7 +162,14 @@ runRoutes.post('/', async (request, response) => {
     }
     if (
         Object.keys(body.connection).some(
-            (key) => !['url', 'model', 'generationParameters', 'requestTimeoutMs'].includes(key)
+            (key) =>
+                ![
+                    'url',
+                    'model',
+                    'generationParameters',
+                    'requestTimeoutMs',
+                    'questionErrorPolicy'
+                ].includes(key)
         )
     ) {
         response.status(400).json({ error: 'Unknown connection setting.' })

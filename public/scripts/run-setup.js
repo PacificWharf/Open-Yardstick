@@ -247,6 +247,7 @@ select('run-form').addEventListener('submit', async (event) => {
                 url: chatEndpoint(),
                 model: select('model').value.trim(),
                 generationParameters,
+                questionErrorPolicy: select('question-error-policy').value,
                 requestTimeoutMs: select('custom-timeout').checked
                     ? Number(select('timeout').value) * 1000
                     : 300000
@@ -314,6 +315,7 @@ const restoreRun = async () => {
     timeoutFields()
     select('timeout').value = String(configuration.requestTimeoutMs / 1000)
     select('generation').value = JSON.stringify(configuration.generationParameters, null, 2)
+    select('question-error-policy').value = configuration.questionErrorPolicy ?? 'stop'
     select('selection').value = plan.selection.mode
     select('sample-size').value = String(plan.selection.sampleSize ?? 1)
     const requestedIds = new Set(plan.selection.requestedIds)

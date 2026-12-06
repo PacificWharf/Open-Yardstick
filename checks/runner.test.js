@@ -233,7 +233,11 @@ describe('Single-examination runner', () => {
         test(`first-question failure stops ${conversation} runs without grading`, async () => {
             let calls = 0
             const result = await createExaminationRun(
-                { prepared: selected(undefined, { conversation }), ...connection },
+                {
+                    prepared: selected(undefined, { conversation }),
+                    ...connection,
+                    questionErrorPolicy: 'stop'
+                },
                 {
                     request: async (options) => {
                         calls += 1
@@ -254,7 +258,11 @@ describe('Single-examination runner', () => {
     test('question failure preserves earlier grades and usage from the failed attempt', async () => {
         let calls = 0
         const result = await createExaminationRun(
-            { prepared: selected(undefined, { conversation: 'shared' }), ...connection },
+            {
+                prepared: selected(undefined, { conversation: 'shared' }),
+                ...connection,
+                questionErrorPolicy: 'stop'
+            },
             {
                 request: async (options) => {
                     calls += 1
@@ -637,4 +645,84 @@ describe('Single-examination runner', () => {
             })
         }
     }
+})
+
+for (const conversation of ['independent', 'shared']) {
+    test(`continues after request errors without grading or retry in ${conversation}`, async () => {
+        for (const code of [
+            'http_error',
+            'protocol_error',
+            'missing_content',
+            'transport_error',
+            'timeout',
+            'structured_refusal'
+        ]) {
+            const prepared = selected(undefined, { conversation })
+            const calls = []
+            const checkpoints = []
+            const result = await createExaminationRun(
+                { prepared, ...connection },
+                {
+                    request: async (options) => {
+                        calls.push(options)
+                        return calls.length === 1
+                            ? response(options, null, code)
+                            : response(options, '6')
+                    },
+                    checkpoint: async (evidence) => checkpoints.push(evidence)
+                }
+            ).start()
+            assert.equal(result.configuration.questionErrorPolicy, 'continue')
+            assert.equal(result.run.status, 'completed')
+            assert.equal(result.run.termination, null)
+            assert.equal(calls.length, 2)
+            assert.equal(result.run.questions[0].outcome, 'errored')
+            assert.equal(result.run.questions[0].grading, null)
+            assert.equal(result.run.questions[0].points, null)
+            assert.equal(result.run.questions[0].attempts[0].error.code, code)
+            assert.equal(result.run.questions[1].outcome, 'correct')
+            assert.deepEqual(calls[1].messages, [
+                { role: 'system', content: prepared.prompts.system },
+                { role: 'user', content: prepared.prompts.questions[1].content }
+            ])
+            assert.equal(result.gradingConditions.length, 1)
+            assert.equal(result.run.summary.counts.errored, 1)
+            assert.equal(result.run.summary.counts.unanswered, 0)
+            assert.deepEqual(result.run.unansweredQuestionIds, [])
+            assert.equal(result.run.summary.points.accumulated, 2)
+            assert.equal(result.run.summary.points.finalScore, null)
+            assert.equal(result.run.summary.points.partial, true)
+            assert.equal(result.run.summary.points.allCorrect, 3)
+            assert.equal(result.run.summary.usage.inputTokens.knownTotal, 4)
+            assert.equal(checkpoints.length, 1)
+            assert.equal(checkpoints[0].run.questions[0].outcome, 'errored')
+        }
+    })
+}
+test('all request errors finish without a final grade, and invalid error policies reject before dispatch', async () => {
+    for (const policy of [null, 'retry', '', 1])
+        assert.throws(
+            () =>
+                createExaminationRun({
+                    prepared: selected(),
+                    ...connection,
+                    questionErrorPolicy: policy
+                }),
+            /error policy/
+        )
+    const result = await createExaminationRun(
+        { prepared: selected(), ...connection },
+        {
+            request: async (options) => response(options, null, 'http_error'),
+            grade: async () => {
+                throw new Error('Must not grade errors')
+            }
+        }
+    ).start()
+    assert.equal(result.run.status, 'completed')
+    assert.equal(result.run.summary.counts.errored, 2)
+    assert.equal(result.run.summary.counts.unanswered, 0)
+    assert.equal(result.run.summary.points.accumulated, 0)
+    assert.equal(result.run.summary.points.finalScore, null)
+    assert.equal(result.run.summary.rates.committedAccuracy, null)
 })

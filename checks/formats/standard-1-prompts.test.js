@@ -179,7 +179,7 @@ describe('standard-1 conversation assembly', () => {
             'text',
             [],
             ['a', 'b'],
-            [null],
+            [42],
             [{ rawAnswer: 'text', grade: 'correct' }],
             new Array(1)
         ])

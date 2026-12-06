@@ -27,12 +27,15 @@ has no earlier-question context; shared mode starts a new conversation for every
 controller creates the next run only after the current run finishes and its final save succeeds.
 Incorrect and skipped answers are ordinary results and do not stop a batch.
 
-An execution failure, checkpoint/final-save failure, or failure to create/start a later run stops
-the batch. No automatic retry, skipped failure, or continuation is allowed. **Cancel batch** cancels
-the current run and prevents further requests in later repeats, including cancellation during run
-creation or saving. Existing run cancellation and evidence rules remain authoritative. A run created
-during a cancellation race is cancelled without dispatch. Cancellation before Start sends no model
-requests. Cancellation cannot reverse grades already committed or completed saves.
+Runs completed with question errors under the `continue` policy count as completed for batch
+progress, retain incomplete grading, and allow the next repeat to start. The same recorded error
+policy applies to every repeat. A fatal execution failure, stop-policy request error,
+checkpoint/final-save failure, or failure to create/start a later run stops the batch. No automatic
+retry or continuation after these fatal failures is allowed. **Cancel batch** cancels the current
+run and prevents further requests in later repeats, including cancellation during run creation or
+saving. Existing run cancellation and evidence rules remain authoritative. A run created during a
+cancellation race is cancelled without dispatch. Cancellation before Start sends no model requests.
+Cancellation cannot reverse grades already committed or completed saves.
 
 The batch retains credentials only in server memory while pending or executing, so later repeats can
 authenticate. Release retained connection options when the batch settles. Never put credentials in

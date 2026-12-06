@@ -1,4 +1,13 @@
-import { select, element, api, feedback, elapsedTime } from './run-ui.js'
+import {
+    select,
+    element,
+    api,
+    feedback,
+    elapsedTime,
+    gradedCount,
+    statusLabel,
+    scoreLabel
+} from './run-ui.js'
 import { runActions } from './run-actions.js'
 
 let cards = []
@@ -90,13 +99,12 @@ const makeRun = (run) => {
     const heading = element('div', undefined, 'history-run-heading')
     const model = element('h2', run.model, 'history-model')
     const score = element('div', undefined, 'history-score')
-    const partial = run.points.finalScore === null
     score.append(
         element(
             'strong',
             `${run.points.finalScore ?? run.points.accumulated}/${run.points.allCorrect}`
         ),
-        element('span', partial ? 'Partial score' : 'Final score')
+        element('span', scoreLabel(run.points, run.counts))
     )
     heading.append(model, score)
     const metadata = []
@@ -116,14 +124,15 @@ const makeRun = (run) => {
                   minute: '2-digit'
               })
     )
-    const status = run.status[0].toUpperCase() + run.status.slice(1)
+    const status = statusLabel(run.status, run.counts)
     const state = [status]
-    if (run.status !== 'completed')
-        state.push(`${run.counts.planned - run.counts.unanswered}/${run.counts.planned} graded`)
+    if (run.status !== 'completed' || run.counts.errored)
+        state.push(`${gradedCount(run.counts)}/${run.counts.planned} graded`)
+    if (run.counts.errored) state.push(`${run.counts.errored} errors`)
     if (run.history.error) state.push('Save failed')
     else if (run.history.saving) state.push('Saving...')
     else if (run.history.fullySaved) state.push('Saved')
-    else if (run.history.savedAt) state.push(`Checkpoint: ${run.history.savedQuestions} graded`)
+    else if (run.history.savedAt) state.push(`Checkpoint: ${run.history.savedQuestions} processed`)
     else state.push('Not saved yet')
     const stateClass =
         run.history.error || ['failed', 'interrupted', 'cancelled'].includes(run.status)

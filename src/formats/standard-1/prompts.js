@@ -78,11 +78,12 @@ export const buildQuestionMessages = (prompts, questionIndex, previousAnswers = 
     if (
         !Array.isArray(previousAnswers) ||
         previousAnswers.length !== expectedAnswers ||
-        Array.from(previousAnswers).some((answer) => typeof answer !== 'string')
+        Array.from(previousAnswers).some((answer) => answer !== null && typeof answer !== 'string')
     )
         throw new TypeError('Supply exactly the preceding raw answers for this conversation.')
     const messages = [{ role: 'system', content: prompts.system }]
     previousAnswers.forEach((answer, index) => {
+        if (answer === null) return
         messages.push({ role: 'user', content: prompts.questions[index].content })
         messages.push({ role: 'assistant', content: answer })
     })

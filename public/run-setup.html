@@ -247,6 +247,17 @@
                                     scoring.</span
                                 ></label
                             >
+                            <label
+                                >Question request errors
+                                <select id="question-error-policy">
+                                    <option value="continue">Record the error and continue</option>
+                                    <option value="stop">Stop the run</option>
+                                </select>
+                            </label>
+                            <p class="field-hint">
+                                Errored questions remain ungraded. Requests are not retried. Storage
+                                and internal grading failures always stop the run.
+                            </p>
                             <h3>Saving</h3>
                             <p class="field-hint">
                                 Runs save when completed, failed, or cancelled. A server crash
@@ -269,8 +280,8 @@
                             /></label>
                             <p class="field-hint">
                                 Optional checkpoints retain progress through the last saved
-                                question. Correct, incorrect, and skipped answers all count.
-                                Interrupted runs cannot resume.
+                                question. Correct, incorrect, skipped, and errored questions all
+                                count. Interrupted runs cannot resume.
                             </p>
                             <details>
                                 <summary>Generation settings</summary>

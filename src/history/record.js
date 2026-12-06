@@ -121,8 +121,10 @@ const validateExpandedRecord = (record) => {
     nullableText(snapshot.source.revision)
     keys(
         configuration,
-        'configurationId adapter url model generationParameters requestTimeoutMs graderVersion promptVersion gradingLimits floatDefaults'
+        `configurationId adapter url model generationParameters requestTimeoutMs graderVersion promptVersion gradingLimits floatDefaults${Object.hasOwn(configuration, 'questionErrorPolicy') ? ' questionErrorPolicy' : ''}`
     )
+    if (Object.hasOwn(configuration, 'questionErrorPolicy'))
+        assert.ok(['continue', 'stop'].includes(configuration.questionErrorPolicy))
     assert.ok(isRunId(configuration.configurationId))
     assert.deepEqual(configuration.adapter, { id: 'chat-completions-1', version: '1' })
     for (const name of ['url', 'model', 'graderVersion', 'promptVersion']) text(configuration[name])
@@ -275,6 +277,15 @@ const validateExpandedRecord = (record) => {
             unanswered = true
             assert.equal(question.points, null)
             assert.equal(question.grading, null)
+        } else if (question.outcome === 'errored') {
+            assert.equal(unanswered, false)
+            assert.equal(configuration.questionErrorPolicy, 'continue')
+            assert.equal(question.rawAnswer, null)
+            assert.equal(question.grading, null)
+            assert.equal(question.points, null)
+            assert.equal(question.attempts.length, 1)
+            assert.ok(question.attempts[0].error)
+            assert.notEqual(question.attempts[0].error.code, 'cancelled')
         } else {
             assert.equal(unanswered, false)
             assert.ok(['correct', 'incorrect', 'skipped'].includes(question.outcome))

@@ -276,3 +276,25 @@ describe('Saved run comparison', () => {
         }
     })
 })
+
+test('comparison separates request errors from grades and reports changed error policy', () => {
+    const first = fixture('1', [
+        ['A', 'errored'],
+        ['B', 'correct']
+    ])
+    first.configuration.questionErrorPolicy = 'continue'
+    const other = fixture('2', [
+        ['A', 'correct'],
+        ['B', 'correct']
+    ])
+    const result = buildRunComparison([first, other])
+    assert.ok(result.differences.includes('Question error policy'))
+    const row = result.groups[0].questions.find((q) => q.questionId === 'A')
+    assert.equal(row.cells[0].state, 'errored')
+    assert.equal(row.graded, 1)
+    assert.equal(row.incorrect, 0)
+    assert.deepEqual(result.groups[0].summaries, [
+        { correct: 1, graded: 1 },
+        { correct: 2, graded: 2 }
+    ])
+})

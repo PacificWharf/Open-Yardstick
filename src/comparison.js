@@ -25,6 +25,7 @@ const conditions = ({ configuration, plan }) => ({
     Endpoint: configuration.url,
     'Generation parameters': configuration.generationParameters,
     'Request timeout': configuration.requestTimeoutMs,
+    'Question error policy': configuration.questionErrorPolicy ?? 'stop',
     'Prompt version': configuration.promptVersion,
     'Conversation mode': plan.conversation,
     'SKIP policy': plan.allowSkip,

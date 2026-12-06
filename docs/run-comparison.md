@@ -215,3 +215,12 @@ response evidence manually, following the project's existing verification bounda
 
 This exploratory view follows the disclosure principles in [methodology](methodology.md). Controlled
 benchmark comparisons still need a planned protocol and matched conditions where appropriate.
+
+## Question request errors
+
+Show errored outcomes with `!`, labeled Errored (not graded), and offer an Any error filter. Errors
+do not count as correct, incorrect, skipped, or graded. Category cells retain correct/graded counts
+and additionally show their error count when nonzero. Run overviews show points earned, incomplete
+grading, graded/planned count, and error count. Completed execution with errors is labeled
+**Completed with errors**. Differences in `questionErrorPolicy` are reported; absent legacy policies
+mean `stop`. Comparisons never regrade or repair historical results.

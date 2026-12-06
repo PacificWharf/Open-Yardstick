@@ -46,13 +46,14 @@ checkpoints. Set the policy before starting and keep it fixed for that run. Fres
 default to end-only; Repeat run prefills the policy from the source run. This preference is not
 saved in browser storage.
 
-Count questions with committed outcomes, including correct, incorrect, and skipped answers.
-Attempts, unanswered questions, and grading-processing failures do not count. At each multiple of N,
-save a complete accumulated snapshot before dispatching another request. Always save the settled
-terminal snapshot even if the next threshold has not been reached. If the last question also reaches
-a threshold, coalesce that checkpoint into the terminal save. For a completed 1,000-question run
-with N equal to 100, this means ten run snapshots; with the default policy it means one. An interval
-exceeding the question count results in only the terminal save.
+Count questions with committed outcomes, including correct, incorrect, skipped, and errored
+questions. An errored outcome counts as processed, not graded. Unanswered questions and fatal
+grading-processing failures do not count. At each multiple of N, save a complete accumulated
+snapshot before dispatching another request. Always save the settled terminal snapshot even if the
+next threshold has not been reached. If the last question also reaches a threshold, coalesce that
+checkpoint into the terminal save. For a completed 1,000-question run with N equal to 100, this
+means ten run snapshots; with the default policy it means one. An interval exceeding the question
+count results in only the terminal save.
 
 Each save serializes a compact form of the in-memory evidence without rereading the previous file.
 It replaces the whole accumulated record; it is not an incremental write. Shared conversation
@@ -237,9 +238,10 @@ expiration, a run-count cap, or automatic cleanup in this increment.
 Present history as compact, whole-row links led by the requested model and earned/all-correct
 points. Each row includes the examination title, conversation mode, readable elapsed time, local
 start date/time, effective status, and save state. Show final scores only when recorded; incomplete
-runs retain an explicit Partial score label and graded/planned count. Save failures remain visible.
-Sort started runs newest first, with unstarted pending runs at the top. Unknown start times are not
-invented. Rows open the existing run detail page rather than introducing comparisons.
+runs retain an explicit Partial score label and graded/planned count. Runs completed with errors
+show points earned, incomplete grading, graded/planned count, and errors. Save failures remain
+visible. Sort started runs newest first, with unstarted pending runs at the top. Unknown start times
+are not invented. Rows open the existing run detail page rather than introducing comparisons.
 
 Above the cards, provide Examination and Model dropdowns, defaulting to All examinations and All
 models on a new page. Populate both from readable runs in the loaded history, not the examination

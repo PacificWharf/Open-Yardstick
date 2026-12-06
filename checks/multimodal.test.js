@@ -165,7 +165,7 @@ for (const conversation of ['independent', 'shared'])
         }
     })
 
-test('image inability replies are incorrect, SKIP follows ordinary rules, HTTP errors fail without image-less retry', async (t) => {
+test('image inability replies are incorrect, SKIP follows ordinary rules, HTTP errors stay ungraded without image-less retry', async (t) => {
     let status = 200
     let answer = 'I cannot see images.'
     let calls = 0
@@ -189,7 +189,7 @@ test('image inability replies are incorrect, SKIP follows ordinary rules, HTTP e
         ['I cannot see images.', 200, false, 'incorrect'],
         ['SKIP', 200, false, 'incorrect'],
         ['SKIP', 200, true, 'skipped'],
-        ['', 400, false, null]
+        ['', 400, false, 'errored']
     ]) {
         answer = reply
         status = code
@@ -205,7 +205,12 @@ test('image inability replies are incorrect, SKIP follows ordinary rules, HTTP e
         })
         const result = await handle.start()
         assert.equal(result.run.questions[0].outcome, expected)
-        assert.equal(result.run.status, code === 200 ? 'completed' : 'failed')
+        assert.equal(result.run.status, 'completed')
+        if (code !== 200) {
+            assert.equal(result.run.summary.counts.errored, 1)
+            assert.equal(result.run.summary.points.finalScore, null)
+            assert.equal(result.run.questions[0].points, null)
+        }
         validateRecord(encode(result))
     }
     assert.equal(calls, 4)

@@ -392,16 +392,20 @@ for matching and scoring details.
 
 ### Incomplete runs
 
-An endpoint failure immediately terminates the affected model's run. The run is marked `failed` and
-incomplete, while other models in the comparison may continue. No automatic retries, silent
-recovery, or resume functionality are provided initially. A user may cancel a run or start a new run
-manually. Use `completed`, `failed`, and `cancelled` as terminal run statuses.
+Question request errors are recorded separately from incorrect answers and skips. By default,
+execution continues with the next question; setup also offers a stop-on-error policy. Record the
+chosen policy in each run. No automatic retries, silent recovery, or resume functionality are
+provided. Storage and internal grading/application failures still stop execution. A user may cancel
+a run or start a new run manually. Terminal run statuses remain `completed`, `failed`, and
+`cancelled`; a completed run with errored questions displays **Completed with errors**.
 
 Retain completed question results, partial points, collected measurements, the failure details and
 question ID where applicable, and all unanswered question IDs. Failed requests receive neither
-grades nor points. Incomplete runs have no final examination score; partial results remain available
-for review. A completed intentional subset is distinct from an incomplete run and from a completed
-full examination.
+grades nor points. Runs with errors have no final examination score: show points earned, the
+graded/planned count, and the error count together, retaining the planned denominator. A completed
+intentional subset is distinct from incomplete grading and from a fully graded full examination. In
+shared mode, omit errored exchanges from subsequent requests while retaining their exact evidence.
+Existing saved results retain their original outcomes and stop-on-error policy.
 
 ## Results and resource measurements
 
@@ -773,9 +777,10 @@ cannot supply binary files; use the local examination/resource layout described 
 Default administration is all questions, authored choices, default question order, independent
 context, SKIP disabled, and one run. **Number of runs** accepts 1–20. Multiple runs use the same
 prepared questions and order, with fresh conversation state, sequential execution, and separate
-saved results. Review shows total planned requests before **Start batch**. Failure, save error, or
-**Cancel batch** stops further repeats. Closing the browser does not stop execution; restarting the
-server loses batch state and does not resume queued work. See
+saved results. Review shows total planned requests before **Start batch**. Runs completed with
+question errors allow later repeats to proceed. A fatal failure, stop-policy request error, save
+error, or **Cancel batch** stops further repeats. Closing the browser does not stop execution;
+restarting the server loses batch state and does not resume queued work. See
 [repeated runs](docs/repeated-runs.md). Generation settings are omitted unless explicitly selected.
 Model discovery and chat runs are explicit actions; loading the setup page does not contact the
 model server. See the [manual checks](checks/README.md#manual-browser-and-route-checks) for

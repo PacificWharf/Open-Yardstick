@@ -455,3 +455,13 @@ model requests.
 
 When the core coverage scope changes, keep the include patterns in `package.json` and module
 discovery in `coverage-scope.test.js` aligned with the policy in this guide.
+
+### Continuing after question request errors
+
+Core checks cover continue/stop policies, request-error classification without grading or retries,
+shared-history omission and exact reconstruction, incomplete score accounting, malformed-record
+rejection, legacy records, error checkpoints, and repeated runs through a controlled HTTP stub.
+Manually verify the setup policy (including repeat prefilling), Completed with errors labels,
+graded/error counts, error filters and details, comparison markers/category counts, downloads, and
+that existing historical runs retain their original status and score. Use a local fixture endpoint
+and isolated history directory; do not start real-model benchmarks for verification.

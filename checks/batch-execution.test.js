@@ -115,3 +115,83 @@ for (const conversation of ['independent', 'shared']) {
         }
     })
 }
+
+for (const conversation of ['independent', 'shared'])
+    test(`batch continues after HTTP errors and saves checkpoints in ${conversation}`, async (t) => {
+        const requests = []
+        const server = createServer(async (req, res) => {
+            let body = ''
+            for await (const chunk of req) body += chunk
+            requests.push(JSON.parse(body))
+            res.setHeader('Content-Type', 'application/json')
+            if (requests.length % 3 === 2) {
+                res.statusCode = 500
+                res.end(JSON.stringify({ error: { message: 'Fixture unsupported input' } }))
+            } else
+                res.end(
+                    JSON.stringify({
+                        choices: [
+                            {
+                                message: { role: 'assistant', content: 'SKIP' },
+                                finish_reason: 'stop'
+                            }
+                        ]
+                    })
+                )
+        })
+        server.listen(0, '127.0.0.1')
+        await once(server, 'listening')
+        t.after(() => {
+            server.closeAllConnections()
+            server.close()
+        })
+        const saved = []
+        const store = {
+            directory: '/fixture',
+            load: async () => ({ records: [], unreadable: [] }),
+            preflight: async () => {},
+            save: async (record) => {
+                validateRecord(record)
+                saved.push(structuredClone(record))
+            }
+        }
+        const history = await createRunHistory(store, application)
+        const batches = createRunBatches(history)
+        const prepared = prepareExamination(source, {
+            conversation,
+            allowSkip: true,
+            selection: { mode: 'ids', requestedIds: ['B71E42', 'B832F1', 'C92D14'] }
+        })
+        const id = await batches.create(
+            {
+                prepared,
+                url: `http://127.0.0.1:${server.address().port}/chat`,
+                model: 'fixture'
+            },
+            { checkpointEveryQuestions: 1 },
+            2
+        )
+        await batches.start(id).completion
+        assert.equal(batches.get(id).status, 'completed')
+        assert.equal(batches.get(id).completedRuns, 2)
+        assert.equal(requests.length, 6)
+        assert.equal(saved.length, 6)
+        for (const runId of batches.get(id).runIds) {
+            const run = history.get(runId)
+            assert.equal(run.run.status, 'completed')
+            assert.equal(run.history.fullySaved, true)
+            assert.equal(run.run.summary.counts.skipped, 2)
+            assert.equal(run.run.summary.counts.errored, 1)
+            assert.equal(run.run.summary.points.finalScore, null)
+            validateRecord(history.download(runId))
+        }
+        assert.equal(saved[1].summary.counts.errored, 1)
+        assert.equal(saved[1].summary.counts.unanswered, 1)
+        assert.equal(requests[2].messages.length, conversation === 'shared' ? 4 : 2)
+        const reloaded = await createRunHistory(
+            { ...store, load: async () => ({ records: [saved[2], saved[5]], unreadable: [] }) },
+            application
+        )
+        for (const runId of batches.get(id).runIds)
+            assert.equal(reloaded.get(runId).run.summary.counts.errored, 1)
+    })

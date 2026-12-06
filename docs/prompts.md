@@ -40,9 +40,13 @@ SKIP policy, and test-wide instructions. It is followed by the current `user` qu
 preliminary completion or acknowledgment. A compatible endpoint/chat template must support the
 system role; rejection fails the run without retry or silent role fallback.
 
-In shared mode, include all previous user questions and actual assistant answers between the system
-message and the current question. In independent mode, include only the system message and current
-question. Do not rely on server-side conversational memory.
+In shared mode, include previous successfully received exchanges (user questions and actual
+assistant answers) between the system message and the current question. When continuing after a
+request error, omit that entire exchange from subsequent requests while preserving its evidence. Do
+not insert error text, empty synthetic replies, or feedback. The recorded question error policy
+identifies this history behavior; the model-facing prompt template is unchanged. In independent
+mode, include only the system message and current question. Do not rely on server-side
+conversational memory.
 
 N completed questions require N requests in either mode: ten for the smoke examination. These are
 planned request counts, not observed measurements. General instructions are resent with every

@@ -188,20 +188,20 @@ message shapes or non-string content are protocol failures, not text obtained by
 
 The grading actions in the following table apply to question responses.
 
-| Observed response                                           | Classification and action                                                     |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| String `message.content` with non-whitespace text           | Grade the entire text normally                                                |
-| String content with `finish_reason` indicating output limit | Grade normally; preserve reason without retry                                 |
-| Explicit empty or whitespace-only string                    | Record `empty_text`; grade incorrect                                          |
-| Refusal expressed in ordinary answer text                   | Grade normally; do not use a heuristic to reinterpret its meaning             |
-| Structured refusal metadata plus string answer content      | Preserve refusal metadata and grade content, including explicit empty content |
-| Structured refusal and absent/null content                  | Record `structured_refusal`; fail the run without a grade or points           |
-| Absent/null content without structured refusal              | Record `missing_content`; fail run with no grade or points                    |
-| Tool calls or unsupported content blocks                    | Record `protocol_error`; fail without executing anything                      |
-| Non-success HTTP, invalid JSON, malformed completion        | Record HTTP/protocol failure; preserve available sanitized evidence, no grade |
-| Transport error or timeout                                  | Fail run; preserve partial body/measurements if available, no grade           |
-| User cancellation                                           | Cancel run; preserve completed grades and any partial attempt evidence        |
-| Application/grading error                                   | Fail run without assigning a grade to the affected question                   |
+| Observed response                                           | Classification and action                                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| String `message.content` with non-whitespace text           | Grade the entire text normally                                                       |
+| String content with `finish_reason` indicating output limit | Grade normally; preserve reason without retry                                        |
+| Explicit empty or whitespace-only string                    | Record `empty_text`; grade incorrect                                                 |
+| Refusal expressed in ordinary answer text                   | Grade normally; do not use a heuristic to reinterpret its meaning                    |
+| Structured refusal metadata plus string answer content      | Preserve refusal metadata and grade content, including explicit empty content        |
+| Structured refusal and absent/null content                  | Record `structured_refusal`; apply question error policy, no grade or points         |
+| Absent/null content without structured refusal              | Record `missing_content`; apply question error policy, no grade or points            |
+| Tool calls or unsupported content blocks                    | Record `protocol_error`; apply question error policy; never execute tools            |
+| Non-success HTTP, invalid JSON, malformed completion        | Record HTTP/protocol error; apply question error policy, preserve evidence, no grade |
+| Transport error or timeout                                  | Apply question error policy; preserve partial body/measurements, no grade            |
+| User cancellation                                           | Cancel run; preserve completed grades and any partial attempt evidence               |
+| Application/grading error                                   | Fail run without assigning a grade to the affected question                          |
 
 For classification, a structured refusal is a nonempty string in `message.refusal`. Absent/null
 refusal metadata indicates no declared refusal. Other refusal representations are unsupported
@@ -296,8 +296,9 @@ coordinates sequential repeats and batch cancellation; broader scheduling remain
 
 `createExaminationRun(options)` from `src/runner.js` creates a pending in-memory run for one
 prepared examination and one model. It accepts `prepared`, `url`, `model`, optional
-`generationParameters`, `requestTimeoutMs`, `apiKey`, and `patternTimeoutMs`. Defaults match the
-adapter and grader. Unknown fields, including repeat/scheduling settings, are rejected.
+`generationParameters`, `requestTimeoutMs`, `apiKey`, `patternTimeoutMs`, and `questionErrorPolicy`.
+The error policy is `continue` (default) or `stop`; it is recorded in configuration. Other defaults
+match the adapter and grader. Unknown fields, including repeat/scheduling settings, are rejected.
 
 Pass the original immutable object returned by `prepareExamination`. Preparation tracks these
 objects with a weak reference set; a parsed export, clone, or fabricated plan cannot execute through
@@ -333,10 +334,16 @@ const evidence = await completion
 
 Execution is sequential. Every request includes the system instructions. Shared mode retains actual
 preceding answers; independent mode isolates each question. Answers use the prepared mappings and
-effective scoring without feedback or retries. Transport/protocol failures and grading processing
-failures terminate the run, retaining prior grades, request evidence, available measurements, and
-unanswered IDs. Unexpected exceptions become generic application failures without copying exception
-messages into records.
+effective scoring without feedback or retries. Under `continue`, request errors (HTTP, transport,
+timeout, protocol, missing content, or structured refusal without content) settle that question as
+`errored`, with null answer, grading, and points, and dispatch the next question. Under `stop`, they
+retain the previous fatal behavior. Cancellation, storage failure, grading-processing failure, and
+unexpected application exceptions always stop execution. Preserve request evidence and available
+measurements. Do not copy unexpected exception messages into records.
+
+Shared history omits both the question and reply for an errored exchange; it preserves all actual
+replies from successfully received exchanges, including incorrect and skipped answers. An error is
+not sent to the model as a fabricated answer or feedback. Later questions retain their own images.
 
 Cancellation and grade commitment are serialized. If cancellation wins while a transfer or grader is
 pending, retain available answer/request evidence but leave that question's grading, outcome, and
@@ -345,7 +352,9 @@ deadline before cleanup settles; its late grade is discarded. The `start()` prom
 cleanup and evidence collection. Thus request evidence can finish arriving after `cancel()` changes
 the status, but the terminal state/time and committed scores cannot change. A cancelled-before-start
 run has null start time/duration and no request attempts. Failed/cancelled runs always have null
-final scores; partial points remain visible.
+final scores; partial points remain visible. Runs that finish all questions with errors retain
+`status: completed`, null termination, and null final score with `partial: true`; display
+**Completed with errors**, points earned, graded/planned count, and error count.
 
 Evidence snapshots contain `configuration`, the examination `snapshot`, `plan`, exact prepared
 `prompts`, `run`, `active`, `gradingConditions`, `redactions`, `annotations`, and
@@ -507,8 +516,8 @@ Creation accepts `source`, optional `settings`, `connection`, optional `apiKey`,
   multiple runs return `{ batchId }`. See [batch endpoints and lifecycle](repeated-runs.md).
 - `settings` uses the [offline preparation options](#offline-preparation-api): selection,
   conversation, question order, choice order, `allowSkip`, and `modalities`.
-- `connection` supplies `url` and `model`, with optional `generationParameters` and
-  `requestTimeoutMs`, using the runner's defaults. The browser sends the resolved full chat URL.
+- `connection` supplies `url` and `model`, with optional `generationParameters`, `requestTimeoutMs`,
+  and `questionErrorPolicy` (`continue` by default, or `stop`). The browser sends the full chat URL.
 - `apiKey` is a transient bearer token or null; it is not part of stored configuration or evidence.
 - `savePolicy` is `{ checkpointEveryQuestions: null }` by default; a positive safe integer enables
   checkpoints at that many committed questions. Creation and start check known storage availability
@@ -577,10 +586,12 @@ this presentation change does not change measurement collection or exported data
 Repeat run links to `/runs/new?repeat=<runId>`. Setup reads the compact record from the local
 download endpoint and validates its retained examination source using the current validator. It
 prefills server/chat endpoint, requested model, generation parameters, timeout, question selection,
-conversation mode, question and choice ordering, SKIP, and checkpoint policy. The examination source
-selector identifies the original examination from the run; it remains available even if a library
-file changed or the original was uploaded. The user can instead choose a library examination or
-upload. No API key, response, conversation history, or grade is copied into the new run.
+conversation mode, question and choice ordering, SKIP, question error policy, and checkpoint policy.
+Legacy runs without an error policy prefill `stop`; the user can change it before starting. The
+examination source selector identifies the original examination from the run; it remains available
+even if a library file changed or the original was uploaded. The user can instead choose a library
+examination or upload. No API key, response, conversation history, or grade is copied into the new
+run.
 
 The copied model is explicitly labeled as recorded, not rediscovered; Load Models remains available
 and no model-server requests occur automatically. Normal review and explicit Start run still apply.
@@ -634,14 +645,14 @@ with no omission summary. For shared-context runs only, `requestBody.messages` i
 latest user message for display; response bodies, settings, measurements, and other attempt fields
 remain unchanged. A formatted context summary above the JSON explains that this is not the complete
 request and counts omitted messages, broken down into system messages, previous questions, and
-previous model responses. Shared runs explicitly note that the actual request included all previous
-questions and responses. The annotation is not included in the displayed JSON. This is a
-display-only copy; expanded source evidence and compact downloads are unchanged. The dropdown also
-retains the full question/setup and grading JSON, including raw answer, grading input, answer key,
-scoring, conditions, outcome, and points. Null and empty values remain distinct. Live updates
-preserve both disclosure states. Question and nested evidence disclosures use a short CSS height
-transition where supported; reduced-motion preferences and unsupported browsers retain instant
-toggling. This presentation does not change saved evidence or grading.
+previous model responses. Shared runs explicitly note that the actual request included previous
+successfully received exchanges, excluding errored exchanges. The annotation is not included in the
+displayed JSON. This is a display-only copy; expanded source evidence and compact downloads are
+unchanged. The dropdown also retains the full question/setup and grading JSON, including raw answer,
+grading input, answer key, scoring, conditions, outcome, and points. Null and empty values remain
+distinct. Live updates preserve both disclosure states. Question and nested evidence disclosures use
+a short CSS height transition where supported; reduced-motion preferences and unsupported browsers
+retain instant toggling. This presentation does not change saved evidence or grading.
 
 For a run stopped by an HTTP error, the progress page shows the status code, question number and ID,
 and the server's explanation from the attempt's sanitized provider metadata. Recognized message

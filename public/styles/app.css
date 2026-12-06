@@ -1367,6 +1367,13 @@ body:has(.reference-dialog[open]) {
 .comparison-skipped {
     color: var(--signal);
 }
+.comparison-errored,
+.outcome-errored,
+.question .outcome-errored,
+.run-counts .outcome-errored,
+.category-counts .outcome-errored {
+    color: #efb2a6;
+}
 .comparison-ungraded {
     color: var(--muted);
 }

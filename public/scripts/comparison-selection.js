@@ -1,4 +1,4 @@
-import { select, element, api } from './run-ui.js'
+import { select, element, api, gradedCount, statusLabel } from './run-ui.js'
 import { enableComparisonDrag } from './comparison-drag.js'
 
 const eligible = (run) =>
@@ -20,7 +20,11 @@ const runInfo = (run) => {
             `${score}/${run.points.allCorrect} · ${run.counts.planned} questions · ${mode}`,
             'muted'
         ),
-        element('span', `${timestamp} · ${run.status}`, 'muted')
+        element(
+            'span',
+            `${timestamp} · ${statusLabel(run.status, run.counts)} · ${gradedCount(run.counts)}/${run.counts.planned} graded · ${run.counts.errored ?? 0} errors`,
+            'muted'
+        )
     )
     return info
 }
