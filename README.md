@@ -128,13 +128,9 @@ ambiguous or incorrectly keyed question into a useful assessment.
 Adding a harder battery should add another measurement. It should not erase what an earlier test
 established or change previously recorded results.
 
-The [SKA implementation plan](docs/ska/README.md) records the approved blueprint for eight Secondary
-Knowledge Assessment exams targeting high-school completion: 200 questions per exam, with category
-allocations, scope boundaries, and 1/0/0 scoring. These exams are planned; the blueprint does not
-implement battery administration. Mathematics drafting is underway. The approved
-[SKA image plan](docs/ska/README.md#image-question-strategy) includes 40 image-dependent Mathematics
-questions and subject-specific planning ranges for the other exams, all within their 200-question
-totals. Images use the existing local-resource format and ARKA directory convention.
+The [SKA implementation plan](docs/ska/README.md) defines eight high-school-level exams with 200
+questions each and 1/0/0 scoring, including subject coverage, category allocations, and image
+authoring guidance.
 
 Changes to questions, instructions, answer keys, or grading rules require an identifiable new test
 version. Document corrections and retain earlier results with their original versions so readers can
@@ -754,6 +750,11 @@ categories, using 90 multiple-choice and 10 whole-number responses. Scoring matc
 1 point per correct answer and 0 for incorrect answers or permitted skips. Its metadata includes
 NGSS coverage references, factual sources, and limitations of text-only assessment. Classroom data
 and investigations are illustrative scenarios rather than reported research.
+
+[`tests/ska-m.json`](tests/ska-m.json) contains SKA-M 1.0.0, a 200-question high-school mathematics
+exam covering algebra, geometry, trigonometry, statistics, and probability, with 1/0/0 scoring. It
+excludes calculus and dedicated precalculus content. Forty questions require images; copy
+`resources/ska-m/` with the JSON when moving the exam.
 
 [`tests/gata.json`](tests/gata.json) contains the General Academic & Technical Assessment (GATA), a
 text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,

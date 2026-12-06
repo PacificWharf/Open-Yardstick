@@ -4,8 +4,9 @@
 
 This is the approved authoring blueprint for the Secondary Knowledge Assessment (SKA), pronounced
 “skah.” It records the planned exams, category allocations, scoring, and scope for implementation.
-Individual questions still require drafting and approval. This document does not introduce exam JSON
-files, a combined battery score, or battery administration features.
+Mathematics is complete in version 1.0.0, with all 200 questions approved. The other exams still
+require drafting and question approval. This plan does not implement a combined battery score or
+battery administration features.
 
 The design scenario is a student completing high school and taking comprehensive final exams.
 Questions should assess the knowledge and reasoning a student should retain and apply after a
@@ -19,7 +20,7 @@ also follow the [local image-resource contract](../multimodal.md).
 
 ## Exam inventory and scoring
 
-| Exam                | Title                          | Planned ID and filename     | Questions |
+| Exam                | Title                          | ID and filename             | Questions |
 | ------------------- | ------------------------------ | --------------------------- | --------: |
 | SKA-M               | Mathematics                    | `ska-m`, `tests/ska-m.json` |       200 |
 | SKA-R               | Reading and Language           | `ska-r`, `tests/ska-r.json` |       200 |
@@ -189,8 +190,13 @@ identifiable new exam version and preserve earlier results.
 
 Cover Algebra I and II, geometry, and introductory trigonometry. Exclude calculus and dedicated
 precalculus content. Ordinary function notation, graphs, and exponential growth remain part of
-algebra. Specify the detailed trigonometry and function boundaries before drafting those categories.
-Mathematical modeling, quantitative reasoning, and multistep applications belong across categories.
+algebra. Mathematical modeling, quantitative reasoning, and multistep applications belong across
+categories.
+
+Use multiple-choice and integer responses. Trigonometry includes right triangles, special angles,
+elevation and depression, and the laws of sines and cosines. Exclude limits, series, trigonometric
+identity proofs, general trigonometric equations, and polar coordinates. Expect standard
+special-angle values to be known or derived; supply needed nonstandard approximations.
 
 ### Mathematics image allocation
 
@@ -208,9 +214,8 @@ Mathematical modeling, quantitative reasoning, and multistep applications belong
 | Probability, counting, and conditional reasoning                 |                         2 |
 | **Total**                                                        |                    **40** |
 
-These allocations are included in the category totals above. Preserve approved questions 1–55 as
-text-only questions. Complete the current algebra categories as text; introduce image questions in
-Algebraic functions, graphs, and modeling.
+These allocations are included in the category totals above. The first three algebra categories are
+text-only; image questions begin in Algebraic functions, graphs, and modeling.
 
 ## SKA-R — Reading and Language
 

@@ -1,0 +1,2673 @@
+{
+    "formatVersion": "standard-1",
+    "id": "ska-m",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Secondary Knowledge Assessment — Mathematics",
+        "description": "SKA-M covers algebra, geometry, trigonometry, statistics, and probability through US high-school completion, combining calculations, conceptual questions, graph and diagram interpretation, and multistep applications across 200 questions. Calculus and dedicated precalculus content are excluded.",
+        "level": "secondary",
+        "language": "en-US",
+        "author": "Open Yardstick",
+        "references": [
+            {
+                "title": "High School Algebra: Reasoning with Equations and Inequalities",
+                "url": "https://www.thecorestandards.org/Math/Content/HSA/REI/",
+                "note": "Used to guide coverage of linear and quadratic equations, inequalities, and systems, including solution methods, parameters, and solution counts. Questions are original; no official examination questions or standards text are reproduced."
+            },
+            {
+                "title": "High School Algebra: Creating Equations",
+                "url": "https://www.thecorestandards.org/Math/Content/HSA/CED/",
+                "note": "Used to guide modeling of constraints and relationships and rearrangement of formulas. Business and classroom scenarios are illustrative."
+            },
+            {
+                "title": "High School Algebra: Arithmetic with Polynomials and Rational Expressions",
+                "url": "https://www.thecorestandards.org/Math/Content/HSA/APR/",
+                "note": "Used to guide polynomial arithmetic and the relationships between zeros and factors. Questions are original."
+            },
+            {
+                "title": "High School: Functions",
+                "url": "https://www.thecorestandards.org/Math/Content/HSF/",
+                "note": "Coverage reference reviewed for function notation, graphs, modeling, and linear and exponential relationships. This examination does not attempt to cover the entire domain."
+            },
+            {
+                "title": "High School: Geometry",
+                "url": "https://www.thecorestandards.org/Math/Content/HSG/",
+                "note": "Coverage reference reviewed for congruence, similarity, circles, coordinate geometry, geometric measurement, and right- and non-right-triangle trigonometry. Figures and questions are original."
+            },
+            {
+                "title": "High School: Statistics and Probability",
+                "url": "https://www.thecorestandards.org/Math/Content/HSS/",
+                "note": "Coverage reference reviewed for data interpretation, sampling and study design, conditional probability, counting, and expected value. Datasets and scenarios are illustrative."
+            }
+        ],
+        "limitations": [
+            "This is an original standards-informed sample, not an official or endorsed examination, a complete assessment of every standard, or a validated high-school-equivalency credential. No human-normed proficiency or passing threshold is established.",
+            "Answer-only grading assesses the submitted result and required representation, not written explanations or intermediate methods. No partial credit is awarded.",
+            "Graph interpretation is included, but this answer-only examination does not assess constructing graphs, drawing figures, or using physical measurement tools. Image-dependent questions require the accompanying image resources; a text-only subset does not cover the complete examination.",
+            "Calculus and dedicated precalculus content are excluded. Category allocations are authoring choices and do not impose an administration order. Classroom datasets and scenarios are illustrative, not reported research."
+        ],
+        "categories": [
+            {
+                "name": "Linear equations, inequalities, and systems",
+                "questionIds": [
+                    "D7C2A9",
+                    "D4E8B1",
+                    "D9A36C",
+                    "D1B7E4",
+                    "DF82C6",
+                    "D6A19E",
+                    "DB45F2",
+                    "D3E97A",
+                    "DD12B8",
+                    "D8F4C3",
+                    "D2C6E5",
+                    "DEA731",
+                    "D5B8C4",
+                    "DA93F6",
+                    "D04FA7",
+                    "DDA285",
+                    "D718BE",
+                    "D39F60",
+                    "DB8C24",
+                    "D956AC"
+                ]
+            },
+            {
+                "name": "Polynomials, factoring, and quadratic equations",
+                "questionIds": [
+                    "D2E417",
+                    "DF603B",
+                    "DA7D58",
+                    "D46B92",
+                    "DE15F8",
+                    "D83A6D",
+                    "D5D092",
+                    "DB26E9",
+                    "D6F248",
+                    "DAD71B",
+                    "D08E95",
+                    "DBA460",
+                    "D3D8F1",
+                    "DF174A",
+                    "D72B09",
+                    "D49EA6",
+                    "DE803D",
+                    "D156B7",
+                    "D9A42E",
+                    "DDB570",
+                    "D24C8F",
+                    "D80F63",
+                    "D6D3A0",
+                    "DF9B25"
+                ]
+            },
+            {
+                "name": "Exponents, radicals, and rational expressions",
+                "questionIds": [
+                    "D31E7A",
+                    "D8A064",
+                    "DD47F1",
+                    "D0BE93",
+                    "DA625D",
+                    "D57FC8",
+                    "DE2A10",
+                    "D94D6B",
+                    "D12F8A",
+                    "DB7E05",
+                    "D60A3D",
+                    "D4F271",
+                    "DA90C5",
+                    "D728BE",
+                    "DE13F6",
+                    "D5C809",
+                    "D6F204",
+                    "DAB317",
+                    "D208EC",
+                    "D79B40"
+                ]
+            },
+            {
+                "name": "Algebraic functions, graphs, and modeling",
+                "questionIds": [
+                    "DC461A",
+                    "D82F19",
+                    "DB106E",
+                    "D4A8C2",
+                    "D9E630",
+                    "D37BC5",
+                    "D65E28",
+                    "DA3C91",
+                    "D0F7B4",
+                    "DC28A6",
+                    "D91B53",
+                    "D46F82",
+                    "DBE309",
+                    "D2A751",
+                    "D83C0E",
+                    "D5B694"
+                ]
+            },
+            {
+                "name": "Plane geometry: angles, triangles, polygons, and circles",
+                "questionIds": [
+                    "D7A4E0",
+                    "D18C6B",
+                    "DE904A",
+                    "D3B28F",
+                    "DAF653",
+                    "D6E1A4",
+                    "D29F8C",
+                    "DBC470",
+                    "D04D9E",
+                    "D8B235",
+                    "D9C1F7",
+                    "D42B6E",
+                    "DE7A30",
+                    "D05F92",
+                    "DB638C",
+                    "D7F0C3",
+                    "D31A8B",
+                    "DCE462",
+                    "D09B7E",
+                    "D64E91",
+                    "D12AE8",
+                    "D8F354",
+                    "D5C0A7",
+                    "DAE816"
+                ]
+            },
+            {
+                "name": "Coordinate geometry, transformations, similarity, and congruence",
+                "questionIds": [
+                    "D30F6C",
+                    "D24C9A",
+                    "D7B163",
+                    "DE40A8",
+                    "D95E2C",
+                    "D0B738",
+                    "D4E7B2",
+                    "D83A1F",
+                    "D16C90",
+                    "DAB4E6",
+                    "D50F3A",
+                    "D7A205",
+                    "D3E8C1",
+                    "DBC059",
+                    "D40A7E",
+                    "D9F162"
+                ]
+            },
+            {
+                "name": "Solid geometry, surface area, volume, and measurement",
+                "questionIds": [
+                    "D28F6B",
+                    "DC51A9",
+                    "D07E34",
+                    "D6B8C0",
+                    "D91E7A",
+                    "D38A6F",
+                    "D9C407",
+                    "D1E5B8",
+                    "D74F20",
+                    "DB0A63",
+                    "D2A84E",
+                    "D65C19",
+                    "DE930B",
+                    "D4F7A1"
+                ]
+            },
+            {
+                "name": "Trigonometry and triangle applications",
+                "questionIds": [
+                    "D8C062",
+                    "D6A2F0",
+                    "D09B7C",
+                    "DC8E41",
+                    "D35F92",
+                    "DA170E",
+                    "D70B2E",
+                    "DFA631",
+                    "D42C85",
+                    "D9E30A",
+                    "D15B74",
+                    "D82F5C",
+                    "D0C6A4",
+                    "DB793E",
+                    "D4A18F",
+                    "DE2650",
+                    "D6E9A2",
+                    "D31C8F",
+                    "DAB072",
+                    "D5F46E"
+                ]
+            },
+            {
+                "name": "Statistics, data interpretation, sampling, and study design",
+                "questionIds": [
+                    "D90A3C",
+                    "D7E2B0",
+                    "DC49A6",
+                    "D18F73",
+                    "D60B9E",
+                    "DA5C21",
+                    "D8B4F6",
+                    "D27A90",
+                    "DE6C35",
+                    "D4D18A",
+                    "DB73E2",
+                    "D23E7F",
+                    "D8A9C1",
+                    "DF05B6",
+                    "D6C482",
+                    "D19FAD",
+                    "D7C940",
+                    "D04EA2",
+                    "DA816F",
+                    "D3B7C5",
+                    "DE92A8",
+                    "D6F8B3",
+                    "D20C7E",
+                    "DA94F0",
+                    "D45A6C",
+                    "D8E137"
+                ]
+            },
+            {
+                "name": "Probability, counting, and conditional reasoning",
+                "questionIds": [
+                    "D5B80E",
+                    "D97C24",
+                    "D0A6F1",
+                    "DE41B9",
+                    "D3F792",
+                    "D9F40B",
+                    "D2E6A7",
+                    "DC80F2",
+                    "D57B19",
+                    "DA3E68",
+                    "D6A83F",
+                    "D10E9B",
+                    "DC572A",
+                    "D8F04C",
+                    "D32B6E",
+                    "D71E4B",
+                    "D0F93A",
+                    "DB62D8",
+                    "D4A705",
+                    "DE8C21"
+                ]
+            }
+        ]
+    },
+    "instructions": "Answer each question exactly as instructed. Return only the requested answer, without explanations, labels, or Markdown, except as permitted by the administration instructions. Follow each question's required choice-letter or numeric format. Use only the information supplied in the question for its stated scenario.",
+    "scoring": {
+        "correct": 1,
+        "incorrect": 0,
+        "skip": 0
+    },
+    "questions": {
+        "D7C2A9": {
+            "question": "Solve for x:\n\n3(2x - 5) - 4 = 2(x + 1) + 7",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 7
+            },
+            "explanation": "Expand both sides: 6x - 15 - 4 = 2x + 2 + 7, so 6x - 19 = 2x + 9. Subtract 2x and add 19 to obtain 4x = 28. Dividing by 4 gives x = 7."
+        },
+        "D4E8B1": {
+            "question": "Solve for x:\n\n(x - 2)/3 - (x + 1)/4 = 2",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 35
+            },
+            "explanation": "Multiply every term by the common denominator 12: 4(x - 2) - 3(x + 1) = 24. Expanding gives 4x - 8 - 3x - 3 = 24, or x - 11 = 24. Therefore x = 35."
+        },
+        "D9A36C": {
+            "question": "Which inequality describes all real solutions of 5 - 3(2x - 1) >= 20?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x >= 2", "x <= 2", "x <= -2", "x >= -2"],
+            "answer": {
+                "type": "choice",
+                "value": "x <= -2"
+            },
+            "explanation": "Expand: 5 - 6x + 3 >= 20, so -6x >= 12. Dividing by the negative number -6 reverses the inequality. The solution is x <= -2."
+        },
+        "D1B7E4": {
+            "question": "A print shop offers two monthly plans. Plan A costs $18 plus $0.04 per page. Plan B costs $6 plus $0.10 per page. There are no other charges. What is the smallest whole number of pages for which Plan A costs strictly less than Plan B?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 201
+            },
+            "explanation": "Let p be the number of pages. Plan A is cheaper when 18 + 0.04p < 6 + 0.10p. Subtract 6 and 0.04p to get 12 < 0.06p, so p > 200. At 200 pages the plans tie; the smallest whole number giving a strictly lower price is 201."
+        },
+        "DF82C6": {
+            "question": "A school sells 120 tickets to a performance. Adult tickets cost $12 each, and student tickets cost $8 each. These are the only ticket types, and every ticket is sold at its listed price. Total ticket revenue is $1,160. How many adult tickets were sold?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 50
+            },
+            "explanation": "Let a be the adult-ticket count. The student-ticket count is 120 - a. Revenue gives 12a + 8(120 - a) = 1160. Thus 4a + 960 = 1160, so 4a = 200 and a = 50. The remaining 70 student tickets contribute 560 dollars and the adult tickets contribute 600 dollars."
+        },
+        "D6A19E": {
+            "question": "A tank contains 12 liters of a mixture that is 30% concentrate by volume. Pure water is added until the mixture is 20% concentrate by volume. Assume volumes add exactly, the concentrate is conserved, and no liquid is removed. How many liters of water are added?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 6
+            },
+            "explanation": "The concentrate volume is 12 * 0.30 = 3.6 liters and remains constant. Let w be the liters of added water. The final concentration equation is 3.6/(12 + w) = 0.20. Therefore 12 + w = 18, giving w = 6 liters."
+        },
+        "DB45F2": {
+            "question": "A classroom supply order costs C dollars, where C = 3n + 2r + 5. Here n is the number of notebooks, r is the number of rulers, and $5 is a fixed delivery charge. Which expression gives n in terms of C and r?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(C - 2r + 5)/3", "C - (2r + 5)/3", "(C + 2r - 5)/3", "(C - 2r - 5)/3"],
+            "answer": {
+                "type": "choice",
+                "value": "(C - 2r - 5)/3"
+            },
+            "explanation": "Start with C = 3n + 2r + 5. Subtract 2r and 5 from both sides: C - 2r - 5 = 3n. Divide the entire left side by 3 to obtain n = (C - 2r - 5)/3."
+        },
+        "D3E97A": {
+            "question": "A measurement is acceptable when -3 < (2x + 1)/5 <= 3. Which condition describes exactly the acceptable real values of x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["-8 <= x <= 7", "-8 < x <= 7", "-7 < x <= 8", "-8 < x < 7"],
+            "answer": {
+                "type": "choice",
+                "value": "-8 < x <= 7"
+            },
+            "explanation": "Multiply all three parts by positive 5: -15 < 2x + 1 <= 15. Subtract 1: -16 < 2x <= 14. Divide by positive 2: -8 < x <= 7. The lower endpoint stays excluded and the upper endpoint stays included."
+        },
+        "DD12B8": {
+            "question": "For which value of k does this system have no solution in real numbers?\n\nkx + 2y = 6\n3x + y = 4",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 6
+            },
+            "explanation": "Multiply the second equation by 2 to obtain 6x + 2y = 8. When k = 6, the first equation instead requires 6x + 2y = 6, so the equations contradict each other. If k is not 6, subtraction gives (k - 6)x = -2, which determines one x and then one y. Thus only k = 6 gives no solution."
+        },
+        "D8F4C3": {
+            "question": "The equation a(2x - 3) = 8x + b is true for every real number x. Which pair of values must a and b have?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "a = 4 and b = -12",
+                "a = 4 and b = 12",
+                "a = 8 and b = -3",
+                "a = 8 and b = -12"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "a = 4 and b = -12"
+            },
+            "explanation": "Expand the left side to 2ax - 3a. For equality with 8x + b at every x, the x coefficients and constant terms must match: 2a = 8 and -3a = b. Hence a = 4 and b = -12."
+        },
+        "D2C6E5": {
+            "question": "What is the value of y in the solution of this system?\n\n2x + 3y = 19\n5x - 2y = 0",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 5
+            },
+            "explanation": "Multiply 2x + 3y = 19 by 5 to get 10x + 15y = 95. Multiply 5x - 2y = 0 by 2 to get 10x - 4y = 0. Subtract the second result from the first: 19y = 95. Therefore y = 5."
+        },
+        "DEA731": {
+            "question": "Which statement describes the real solutions of 4(2x - 3) = 8x + 5?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The only solution is x = -17/8.",
+                "The only solution is x = 17/8.",
+                "Every real number is a solution.",
+                "There are no real solutions."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "There are no real solutions."
+            },
+            "explanation": "Expanding gives 8x - 12 = 8x + 5. Subtracting 8x leaves -12 = 5, which is false regardless of x. There are no real solutions."
+        },
+        "D5B8C4": {
+            "question": "A school club has at most $600 to spend on a trip. A bus costs a fixed $185, and admission costs $14 per student. There are no other costs, and the bus has enough seats for every student the budget can cover. What is the greatest number of students who can attend without exceeding the budget?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 29
+            },
+            "explanation": "Let n be the student count. The budget requires 185 + 14n <= 600, so 14n <= 415 and n <= 415/14 = 29 + 9/14. The greatest allowable whole number is 29. Its total cost is 591 dollars; 30 students would cost 605 dollars."
+        },
+        "DA93F6": {
+            "question": "Which ordered pair (x, y) satisfies all four inequalities?\n\nx + 2y <= 10\n3x + y >= 12\nx >= 0\ny >= 0",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(1, 4)", "(2, 5)", "(4, 2)", "(5, 3)"],
+            "answer": {
+                "type": "choice",
+                "value": "(4, 2)"
+            },
+            "explanation": "For (4, 2), x + 2y = 8 <= 10 and 3x + y = 14 >= 12, and both coordinates are nonnegative. The other choices fail: (1, 4) has 3x + y = 7; (2, 5) has x + 2y = 12; (5, 3) has x + 2y = 11. Therefore only (4, 2) satisfies all four inequalities."
+        },
+        "D04FA7": {
+            "question": "A jacket's original price is reduced by 20%. A fixed $6 shipping charge is then added to the discounted price. The total paid is $70, with no tax or other charges. What was the jacket's original price in dollars?",
+            "instructions": "Respond with only an integer, without a currency symbol, commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 80
+            },
+            "explanation": "Let p be the original price. After a 20% discount, the price is 0.80p. Including shipping gives 0.80p + 6 = 70. Subtract 6 and divide by 0.80: p = 64/0.80 = 80 dollars."
+        },
+        "DDA285": {
+            "question": "A club pays $75 to rent a sales booth. Each item it produces costs $3, and every item produced is sold for $8. There are no other costs. What is the smallest number of items the club must produce and sell to earn a profit of at least $200 after all costs?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 55
+            },
+            "explanation": "Let n be the number sold. Revenue is 8n and total cost is 3n + 75, so profit is 5n - 75. Require 5n - 75 >= 200. Then 5n >= 275 and n >= 55. Selling 55 items gives exactly 200 dollars profit."
+        },
+        "D718BE": {
+            "question": "One cyclist leaves a starting point and travels at a constant 12 kilometers per hour. A second cyclist leaves the same point 45 minutes later, follows the same route in the same direction, and travels at a constant 18 kilometers per hour. Neither cyclist stops. How many minutes after the second cyclist starts will the second cyclist catch the first?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 90
+            },
+            "explanation": "The first cyclist has a 45/60 = 0.75 hour head start, covering 12 * 0.75 = 9 kilometers. The second closes the gap at 18 - 12 = 6 kilometers per hour. Catch-up time after the second starts is 9/6 = 1.5 hours, or 90 minutes."
+        },
+        "D39F60": {
+            "question": "A student solves ax + 3 <= 7 by writing ax <= 4 and then x <= 4/a. The student claims this is the solution for every nonzero real value of a. Which statement correctly evaluates the claim?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The claim is correct for every nonzero real value of a.",
+                "The claim is correct when a > 0; when a < 0, the solution is x >= 4/a.",
+                "The claim is correct when a < 0; when a > 0, the solution is x >= 4/a.",
+                "The claim is incorrect for every nonzero real value of a."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The claim is correct when a > 0; when a < 0, the solution is x >= 4/a."
+            },
+            "explanation": "Subtracting 3 correctly gives ax <= 4. If a > 0, division preserves the inequality and gives x <= 4/a. If a < 0, division reverses it and gives x >= 4/a. The stated conclusion is therefore valid only for positive a."
+        },
+        "DB8C24": {
+            "question": "A system currently contains these two equations:\n\n2x + 3y = 17\n4x + 6y = 34\n\nWhich additional equation would make the three-equation system have exactly one solution in real numbers?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["6x + 9y = 51", "2x + 3y = 18", "3x + 2y = 16", "8x + 12y = 68"],
+            "answer": {
+                "type": "choice",
+                "value": "3x + 2y = 16"
+            },
+            "explanation": "The second original equation is twice the first, so they describe one line. The added equation 3x + 2y = 16 has a different slope and intersects it once. Eliminating y from 2x + 3y = 17 and 3x + 2y = 16 gives x = 14/5, then y = 19/5. The choices 6x + 9y = 51 and 8x + 12y = 68 repeat the original line; 2x + 3y = 18 contradicts it."
+        },
+        "D956AC": {
+            "question": "A workshop makes two types of kits. Each Type A kit requires 2 wooden panels and 1 metal bracket. Each Type B kit requires 1 wooden panel and 2 metal brackets. The workshop has 14 panels and 16 brackets. Materials cannot be subdivided or reused, and no additional materials are available. What is the greatest total number of complete kits it can make?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            },
+            "explanation": "Every kit uses three total pieces, and there are 14 + 16 = 30 pieces, so at most 10 kits are possible. This bound is attainable with 4 Type A kits and 6 Type B kits: panels used are 2*4 + 6 = 14 and brackets used are 4 + 2*6 = 16. Thus the maximum is 10 complete kits."
+        },
+        "D2E417": {
+            "question": "Which expression is equivalent to (2x - 3)(x + 4) - x(x - 2)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["2x^2 + 5x - 12", "x^2 + 7x - 12", "x^2 + 3x - 12", "x^2 + 7x + 12"],
+            "answer": {
+                "type": "choice",
+                "value": "x^2 + 7x - 12"
+            },
+            "explanation": "Expand (2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12. Also x(x - 2) = x^2 - 2x. Subtracting the latter gives x^2 + 7x - 12."
+        },
+        "DF603B": {
+            "question": "Which product is equal to 6x^2 + x - 2 for every real number x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "(3x - 2)(2x + 1)",
+                "(6x - 1)(x + 2)",
+                "(3x + 1)(2x - 2)",
+                "(3x + 2)(2x - 1)"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "(3x + 2)(2x - 1)"
+            },
+            "explanation": "Expand (3x + 2)(2x - 1): 6x^2 - 3x + 4x - 2 = 6x^2 + x - 2. Thus this product matches the polynomial for every x."
+        },
+        "DA7D58": {
+            "question": "A rectangular garden has an area of 84 square meters. Its length is 5 meters greater than its width. What is its width in meters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 7
+            },
+            "explanation": "Let w be the width; the length is w + 5. Area gives w(w + 5) = 84, so w^2 + 5w - 84 = 0. Factor: (w + 12)(w - 7) = 0. The candidates are -12 and 7, but a physical width must be positive. The width is 7 meters."
+        },
+        "D46B92": {
+            "question": "A ball is thrown upward. Its height h in meters is modeled by h = -5t^2 + 20t + 1, where t is the number of seconds after release. The model applies from release until the ball reaches the ground. What is the greatest height in meters predicted by this model?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 21
+            },
+            "explanation": "Complete the square: h = -5(t^2 - 4t) + 1 = -5((t - 2)^2 - 4) + 1 = 21 - 5(t - 2)^2. A square is nonnegative, so h is at most 21, attained at t = 2 seconds. This time lies between release and landing, so the greatest modeled height is 21 meters."
+        },
+        "DE15F8": {
+            "question": "A student solves (x - 2)(x + 5) = 3(x - 2) by dividing both sides by x - 2. The student then solves x + 5 = 3 and concludes that x = -2 is the only solution. What is the complete set of real solutions of the original equation?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["Only x = -2", "Only x = 2", "x = -2 and x = 2", "x = -5 and x = 2"],
+            "answer": {
+                "type": "choice",
+                "value": "x = -2 and x = 2"
+            },
+            "explanation": "Move all terms to one side: (x - 2)(x + 5) - 3(x - 2) = 0. Factor out x - 2: (x - 2)(x + 2) = 0. Hence x = 2 or x = -2. Dividing by x - 2 had excluded x = 2 even though it makes both original sides zero."
+        },
+        "D83A6D": {
+            "question": "Which expression is the complete factorization of 3x^3 - 27x over the integers?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3x(x - 9)(x + 9)", "3x(x - 3)^2", "3(x - 3)(x + 3)", "3x(x - 3)(x + 3)"],
+            "answer": {
+                "type": "choice",
+                "value": "3x(x - 3)(x + 3)"
+            },
+            "explanation": "First factor out the greatest common factor 3x: 3x(x^2 - 9). The remaining expression is a difference of squares: x^2 - 9 = (x - 3)(x + 3). The complete factorization is 3x(x - 3)(x + 3)."
+        },
+        "D5D092": {
+            "question": "Which pair gives the exact real solutions of 2x^2 - 4x - 3 = 0? In the choices, sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "x = (2 + sqrt(10))/2 or x = (2 - sqrt(10))/2",
+                "x = 2 + sqrt(10) or x = 2 - sqrt(10)",
+                "x = 1 + sqrt(5)/2 or x = 1 - sqrt(5)/2",
+                "x = (1 + sqrt(10))/2 or x = (1 - sqrt(10))/2"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "x = (2 + sqrt(10))/2 or x = (2 - sqrt(10))/2"
+            },
+            "explanation": "For 2x^2 - 4x - 3 = 0, the quadratic formula gives x = (4 +/- sqrt((-4)^2 - 4*2*(-3)))/(2*2). The discriminant is 16 + 24 = 40, so x = (4 +/- 2*sqrt(10))/4 = (2 +/- sqrt(10))/2. Both signs give real solutions."
+        },
+        "DB26E9": {
+            "question": "A small business models its profit, in dollars, from producing and selling n items as P(n) = -n^2 + 50n - 400. The model applies to whole numbers n from 0 through 50. According to this model, what is the smallest number of items that gives a strictly positive profit?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 11
+            },
+            "explanation": "Factor P(n) = -(n^2 - 50n + 400) = -(n - 10)(n - 40). This is positive exactly when 10 < n < 40: one factor is positive and the other negative before the outside minus sign. The smallest whole number in that interval is 11; n = 10 gives zero profit, not positive profit."
+        },
+        "D6F248": {
+            "question": "A rectangular garden is 8 meters long and 5 meters wide. A path of uniform width is built around the outside of all four sides, making a larger rectangle. The total area of the garden and path together is 108 square meters. What is the width of the path in meters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 2
+            },
+            "explanation": "Let w be the path width. Extending both ends of each dimension gives outer dimensions 8 + 2w and 5 + 2w. Thus (8 + 2w)(5 + 2w) = 108, or 4w^2 + 26w - 68 = 0. Divide by 2 and factor: (2w + 17)(w - 2) = 0. Only w = 2 is a nonnegative physical width."
+        },
+        "DAD71B": {
+            "question": "For which value of k does x^2 - 6x + k = 0 have exactly one distinct real solution?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 9
+            },
+            "explanation": "Move k to the right: x^2 - 6x = -k. Half the coefficient -6 is -3, whose square is 9. Add 9 to both sides: x^2 - 6x + 9 = 9 - k, so (x - 3)^2 = 9 - k. A positive right side gives two roots, a negative right side gives none, and zero gives exactly one. Thus k = 9, with the sole root x = 3."
+        },
+        "D08E95": {
+            "question": "After combining like terms, what is the degree of this polynomial?\n\n(4x^4 - 3x^3 + 2x) - (4x^4 + 5x^3 - 7)",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 3
+            },
+            "explanation": "Distribute the subtraction: 4x^4 - 3x^3 + 2x - 4x^4 - 5x^3 + 7. The fourth-degree terms cancel, leaving -8x^3 + 2x + 7. Its highest nonzero power is 3, so the degree is 3."
+        },
+        "DBA460": {
+            "question": "Solve x^2 + 3x = 28. What is the positive solution?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "Move 28 to the left: x^2 + 3x - 28 = 0. Factor as (x + 7)(x - 4) = 0. The solutions are -7 and 4, so the requested positive solution is 4."
+        },
+        "D3D8F1": {
+            "question": "A quadratic polynomial has zeros at x = -2 and x = 5. Its value at x = 0 is -20. Which polynomial satisfies all of these conditions?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x^2 - 3x - 10", "2x^2 - 6x - 20", "2x^2 + 6x - 20", "2x^2 - 6x + 20"],
+            "answer": {
+                "type": "choice",
+                "value": "2x^2 - 6x - 20"
+            },
+            "explanation": "The zeros -2 and 5 require factors (x + 2) and (x - 5). Write the polynomial as k(x + 2)(x - 5), where k is the unknown constant multiplier. At x = 0 this is -10k; the given value -20 therefore requires k = 2. Expanding gives 2x^2 - 6x - 20."
+        },
+        "DF174A": {
+            "question": "A school estimates that it will sell 80 tickets to a performance at $10 per ticket. For every $1 increase in the ticket price, it expects to sell 4 fewer tickets. According to this estimate, what whole-dollar ticket price above $10 would bring in exactly $800 from ticket sales?",
+            "instructions": "Respond with only an integer, without a currency symbol, commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 20
+            },
+            "explanation": "Let n be the whole-dollar increase above 10 dollars. Then the price is 10 + n and expected ticket count is 80 - 4n. Set revenue equal to 800: (10 + n)(80 - 4n) = 800. Expanding and subtracting 800 gives 40n - 4n^2 = 0, or 4n(10 - n) = 0. The roots are n = 0 and n = 10. The price must exceed 10 dollars, so n = 10 and the ticket price is 20 dollars."
+        },
+        "D72B09": {
+            "question": "A student claims that (x - 4)(x + 1) = 6 has solutions x = 4 and x = -1 because one of the factors must be zero. Which pair actually gives the complete set of real solutions of the equation?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "x = -1 and x = 4",
+                "x = -5 and x = 2",
+                "x = -2 and x = 5",
+                "x = -4 and x = 1"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "x = -2 and x = 5"
+            },
+            "explanation": "The zero-product rule applies only when the product equals zero. Expanding gives x^2 - 3x - 4 = 6, so x^2 - 3x - 10 = 0. Factor: (x - 5)(x + 2) = 0. The complete solution set is x = 5 and x = -2."
+        },
+        "D49EA6": {
+            "question": "What is the complete set of real solutions of (2x - 1)^2 = 25?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x = -3 and x = 2", "x = -2 and x = 3", "Only x = 3", "Only x = -2"],
+            "answer": {
+                "type": "choice",
+                "value": "x = -2 and x = 3"
+            },
+            "explanation": "If (2x - 1)^2 = 25, then 2x - 1 = 5 or 2x - 1 = -5. The first equation gives x = 3; the second gives x = -2. Both must be included."
+        },
+        "DE803D": {
+            "question": "What is the greatest real solution of x^3 - 4x^2 - 9x + 36 = 0?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "Group terms: x^2(x - 4) - 9(x - 4) = (x - 4)(x^2 - 9) = (x - 4)(x - 3)(x + 3). The roots are 4, 3, and -3. The greatest is 4."
+        },
+        "D156B7": {
+            "question": "A ball is thrown upward from a platform 20 meters above the ground. Its height h in meters is modeled by h = -5t^2 + 15t + 20, where t is the number of seconds after release. The model applies until the ball reaches the ground. According to this model, how many seconds after release does the ball reach the ground?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "At ground level h = 0, so -5t^2 + 15t + 20 = 0. Divide by -5: t^2 - 3t - 4 = 0. Factor as (t - 4)(t + 1) = 0. The roots are 4 and -1 seconds; the model concerns time after release, so the landing time is 4 seconds."
+        },
+        "D9A42E": {
+            "question": "The equation x^2 + bx + 12 = 0 has x = 3 as one solution. Here b is a real constant. What is the other solution?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "Substitute the known root 3: 9 + 3b + 12 = 0, giving b = -7. The equation becomes x^2 - 7x + 12 = (x - 3)(x - 4) = 0. Thus the other root is 4."
+        },
+        "DDB570": {
+            "question": "Which condition describes all real solutions of x^2 - 5x + 6 <= 0?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x <= 2 or x >= 3", "x < 2 or x > 3", "2 < x < 3", "2 <= x <= 3"],
+            "answer": {
+                "type": "choice",
+                "value": "2 <= x <= 3"
+            },
+            "explanation": "Factor x^2 - 5x + 6 = (x - 2)(x - 3). Between 2 and 3 the factors have opposite signs, so their product is negative. At either endpoint it is zero. Outside the interval both factors have the same sign and the product is positive. Therefore the solution is 2 <= x <= 3."
+        },
+        "D24C8F": {
+            "question": "Which expression is equivalent to x^2 + 10x + 7 for every real number x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(x + 5)^2 - 18", "(x + 5)^2 + 7", "(x + 10)^2 - 93", "(x + 5)^2 + 18"],
+            "answer": {
+                "type": "choice",
+                "value": "(x + 5)^2 - 18"
+            },
+            "explanation": "To complete the square, take half of 10, which is 5, and square it to get 25. Write x^2 + 10x + 7 = (x^2 + 10x + 25) - 25 + 7 = (x + 5)^2 - 18."
+        },
+        "D80F63": {
+            "question": "Which is the greater real solution of 3x^2 + 5x - 2 = 0?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["-2", "-1/3", "1/3", "2"],
+            "answer": {
+                "type": "choice",
+                "value": "1/3"
+            },
+            "explanation": "Factor 3x^2 + 5x - 2 = (3x - 1)(x + 2). Setting each factor equal to zero gives x = 1/3 and x = -2. The greater solution is 1/3."
+        },
+        "D6D3A0": {
+            "question": "An open-top box is made from a rectangular sheet of cardboard measuring 12 centimeters by 10 centimeters. A square of side length x centimeters is cut from each corner, and the sides are folded upward. Assume 0 < x < 5 and ignore the cardboard's thickness. Which expression gives the box's volume in cubic centimeters?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "x^3 - 22x^2 + 120x",
+                "4x^3 - 22x^2 + 120x",
+                "4x^3 - 44x^2 + 120",
+                "4x^3 - 44x^2 + 120x"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "4x^3 - 44x^2 + 120x"
+            },
+            "explanation": "After cutting and folding, the height is x, the base length is 12 - 2x, and the base width is 10 - 2x. Volume is x(12 - 2x)(10 - 2x). Expanding the base product gives 120 - 44x + 4x^2, so volume is 4x^3 - 44x^2 + 120x. The specified interval keeps every dimension positive."
+        },
+        "DF9B25": {
+            "question": "Which condition on the real number k makes x^2 + 4x + k strictly positive for every real number x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["k < 4", "k <= 4", "k >= 4", "k > 4"],
+            "answer": {
+                "type": "choice",
+                "value": "k > 4"
+            },
+            "explanation": "Complete the square: x^2 + 4x + k = (x + 2)^2 + k - 4. The square has minimum zero at x = -2, so the polynomial has minimum k - 4. Strict positivity for every x requires k - 4 > 0, or k > 4. Equality k = 4 would allow the value zero."
+        },
+        "D31E7A": {
+            "question": "For a nonzero real number x, which expression is equivalent to (x^3 * x^(-5))/x^(-1)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x", "1/x", "1/x^2", "1/x^3"],
+            "answer": {
+                "type": "choice",
+                "value": "1/x"
+            },
+            "explanation": "Combine powers in the numerator: x^3 * x^(-5) = x^(-2). Dividing by x^(-1) subtracts its exponent: x^(-2 - (-1)) = x^(-1) = 1/x. The condition x != 0 makes the negative powers valid."
+        },
+        "D8A064": {
+            "question": "What is the value of 64^(2/3)?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 16
+            },
+            "explanation": "The exponent 2/3 means take the cube root and then square. The cube root of 64 is 4, so 64^(2/3) = 4^2 = 16."
+        },
+        "DD47F1": {
+            "question": "Which expression is equal to sqrt(72) - sqrt(8)? Here sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["8", "2 * sqrt(2)", "4 * sqrt(2)", "8 * sqrt(2)"],
+            "answer": {
+                "type": "choice",
+                "value": "4 * sqrt(2)"
+            },
+            "explanation": "Extract perfect-square factors: sqrt(72) = sqrt(36*2) = 6*sqrt(2), and sqrt(8) = sqrt(4*2) = 2*sqrt(2). Subtracting gives 4*sqrt(2)."
+        },
+        "D0BE93": {
+            "question": "Which option correctly simplifies (x^2 - 9)/(x^2 - x - 6) and states every real value of x excluded by the original expression?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "(x + 3)/(x + 2), with only x = -2 excluded",
+                "(x + 3)/(x + 2), with x = -2 and x = 3 excluded",
+                "(x - 3)/(x - 2), with x = -3 and x = 2 excluded",
+                "(x + 3)/(x + 2), with x = -3 and x = -2 excluded"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "(x + 3)/(x + 2), with x = -2 and x = 3 excluded"
+            },
+            "explanation": "Factor the numerator as (x - 3)(x + 3) and the denominator as (x - 3)(x + 2). The original denominator vanishes at x = 3 or x = -2, so both values are excluded. Cancel x - 3 only on this domain to get (x + 3)/(x + 2). Cancellation does not restore the excluded value x = 3."
+        },
+        "DA625D": {
+            "question": "Solve for x:\n\n5/(x - 1) = 2/(x + 2)",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": -4
+            },
+            "explanation": "The denominators exclude x = 1 and x = -2. Multiply by (x - 1)(x + 2): 5(x + 2) = 2(x - 1). Thus 5x + 10 = 2x - 2, giving 3x = -12 and x = -4. It is allowed, and both original sides then equal -1."
+        },
+        "D57FC8": {
+            "question": "Which option gives the complete set of real solutions of sqrt(x + 6) = x? Here sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "x = -2 and x = 3",
+                "Only x = -2",
+                "There are no real solutions.",
+                "Only x = 3"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Only x = 3"
+            },
+            "explanation": "Because the principal square root is nonnegative, any solution must have x >= 0. Squaring gives x + 6 = x^2, or (x - 3)(x + 2) = 0. The candidates are 3 and -2. At 3, sqrt(9) = 3; at -2, sqrt(4) = 2, not -2. Therefore only x = 3 solves the original equation."
+        },
+        "DE2A10": {
+            "question": "Which expression equals the nonnegative square root of x^2 for every real number x? In the choices, |x| denotes the absolute value of x.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x", "|x|", "-x", "x^2"],
+            "answer": {
+                "type": "choice",
+                "value": "|x|"
+            },
+            "explanation": "The principal square root must be nonnegative. For x >= 0, sqrt(x^2) = x; for x < 0 it equals -x. These two cases are exactly the definition of |x|."
+        },
+        "D94D6B": {
+            "question": "Solve for x:\n\n9^(x + 1) = 27^(x - 1)",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 5
+            },
+            "explanation": "Rewrite both bases as powers of 3: (3^2)^(x + 1) = (3^3)^(x - 1). Therefore 3^(2x + 2) = 3^(3x - 3). Equal powers of the base 3 have equal exponents, so 2x + 2 = 3x - 3 and x = 5."
+        },
+        "D12F8A": {
+            "question": "For real x other than 1 and -1, which single fraction is equivalent to 2/(x - 1) + 3/(x + 1)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["5/(2x)", "(5x + 1)/(x^2 - 1)", "(5x - 1)/(x^2 - 1)", "(5x - 1)/(x^2 + 1)"],
+            "answer": {
+                "type": "choice",
+                "value": "(5x - 1)/(x^2 - 1)"
+            },
+            "explanation": "Use common denominator (x - 1)(x + 1) = x^2 - 1. The combined numerator is 2(x + 1) + 3(x - 1) = 2x + 2 + 3x - 3 = 5x - 1. The result is (5x - 1)/(x^2 - 1) on the given domain."
+        },
+        "DB7E05": {
+            "question": "Which expression is equal to 6/(sqrt(5) - 1)? Here sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3(sqrt(5) + 1)/2", "3(sqrt(5) - 1)/2", "6(sqrt(5) + 1)", "3(sqrt(5) + 1)"],
+            "answer": {
+                "type": "choice",
+                "value": "3(sqrt(5) + 1)/2"
+            },
+            "explanation": "Multiply numerator and denominator by the conjugate sqrt(5) + 1. The denominator becomes (sqrt(5) - 1)(sqrt(5) + 1) = 5 - 1 = 4. The fraction is 6(sqrt(5) + 1)/4 = 3(sqrt(5) + 1)/2."
+        },
+        "D60A3D": {
+            "question": "Which statement describes the complete set of real solutions of x/(x - 2) = 2/(x - 2) + 1?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The only solution is x = 2.",
+                "Every real number is a solution.",
+                "There are no real solutions.",
+                "Every real number except 2 is a solution."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Every real number except 2 is a solution."
+            },
+            "explanation": "The original expression is undefined at x = 2. For every other x, the right side is 2/(x - 2) + (x - 2)/(x - 2) = x/(x - 2), exactly the left side. Hence every real number except 2 is a solution."
+        },
+        "D4F271": {
+            "question": "What is the value of 27^(-2/3)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["-9", "1/9", "-1/9", "1/3"],
+            "answer": {
+                "type": "choice",
+                "value": "1/9"
+            },
+            "explanation": "The negative exponent takes a reciprocal: 27^(-2/3) = 1/27^(2/3). The cube root of 27 is 3, and 3^2 = 9. Therefore the value is 1/9."
+        },
+        "DA90C5": {
+            "question": "Pump A can fill an empty tank in 6 hours, and pump B can fill the same empty tank in 12 hours. Each pump operates at a constant rate, and their rates add when both run together. If both pumps start with the tank empty and no water leaves the tank, how many hours will they take to fill it?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, or units.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "Pump A fills 1/6 of the tank per hour and pump B fills 1/12. Their combined rate is 1/6 + 1/12 = 1/4 tank per hour. One tank therefore takes 1/(1/4) = 4 hours."
+        },
+        "D728BE": {
+            "question": "For nonzero real numbers x and y with x != y, which expression is equivalent to (1/x + 1/y)/(1/x - 1/y)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(x + y)/(x - y)", "-1", "1/(x - y)", "(x + y)/(y - x)"],
+            "answer": {
+                "type": "choice",
+                "value": "(x + y)/(y - x)"
+            },
+            "explanation": "Combine each part over xy: the numerator is (x + y)/(xy), while the denominator is (y - x)/(xy). Dividing cancels the common nonzero factor 1/(xy), giving (x + y)/(y - x). The given x != y ensures that the divisor is not zero."
+        },
+        "DE13F6": {
+            "question": "Which expression is equal to (sqrt(6) + sqrt(2))^2? Here sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["8 + 4 * sqrt(3)", "8", "8 + 2 * sqrt(3)", "8 + 4 * sqrt(2)"],
+            "answer": {
+                "type": "choice",
+                "value": "8 + 4 * sqrt(3)"
+            },
+            "explanation": "Use (u + v)^2 = u^2 + 2uv + v^2. The result is 6 + 2*sqrt(12) + 2. Since sqrt(12) = 2*sqrt(3), this simplifies to 8 + 4*sqrt(3). The cross term cannot be omitted."
+        },
+        "D5C809": {
+            "question": "Solve for the real number x:\n\nsqrt(x + 12) = sqrt(x) + 2\n\nHere sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 4
+            },
+            "explanation": "The real domain requires x >= 0. Square both sides: x + 12 = x + 4*sqrt(x) + 4. Subtract x + 4 to get 8 = 4*sqrt(x), so sqrt(x) = 2 and x = 4. Check in the original equation: sqrt(16) = sqrt(4) + 2 = 4."
+        },
+        "D6F204": {
+            "question": "Which expression is equal to (6 * 10^7)/(3 * 10^(-2))?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["2 * 10^5", "2 * 10^9", "2 * 10^(-9)", "3 * 10^9"],
+            "answer": {
+                "type": "choice",
+                "value": "2 * 10^9"
+            },
+            "explanation": "Divide coefficients and subtract exponents: (6/3)*10^(7 - (-2)) = 2*10^9. Subtracting the negative exponent adds 2."
+        },
+        "DAB317": {
+            "question": "For real x other than -3, -2, and 2, which expression is equivalent to ((x^2 - 9)/(x^2 - 4)) divided by ((x + 3)/(x - 2))?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "(x - 3)/(x + 2)",
+                "(x + 3)/(x - 2)",
+                "(x - 3)/(x - 2)",
+                "((x - 3)(x + 3))/(x + 2)^2"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "(x - 3)/(x + 2)"
+            },
+            "explanation": "Replace division by multiplication by the reciprocal: ((x - 3)(x + 3))/((x - 2)(x + 2)) * (x - 2)/(x + 3). On the stated domain, cancel x - 2 and x + 3 to obtain (x - 3)/(x + 2). The original exclusions remain in force."
+        },
+        "D208EC": {
+            "question": "Which option describes all real solutions of (x + 1)/(x - 2) > 0?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["-1 < x < 2", "x > 2 only", "x <= -1 or x >= 2", "x < -1 or x > 2"],
+            "answer": {
+                "type": "choice",
+                "value": "x < -1 or x > 2"
+            },
+            "explanation": "The ratio is positive when numerator and denominator have the same sign. For x < -1, both x + 1 and x - 2 are negative. For x > 2, both are positive. Between -1 and 2 their signs differ. At -1 the ratio is zero, and at 2 it is undefined, so neither endpoint belongs. The solution is x < -1 or x > 2."
+        },
+        "D79B40": {
+            "question": "Let a and b be nonnegative real numbers. Under exactly what condition does sqrt(a^2 + b^2) = a + b? Here sqrt denotes the nonnegative square root.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Whenever a = b.",
+                "Whenever both a and b are greater than zero.",
+                "Whenever at least one of a and b equals zero.",
+                "For every pair of nonnegative real numbers a and b."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Whenever at least one of a and b equals zero."
+            },
+            "explanation": "Both sides are nonnegative, so squaring preserves equivalence. The equation becomes a^2 + b^2 = (a + b)^2 = a^2 + 2ab + b^2, requiring 2ab = 0. This holds exactly when a = 0 or b = 0, including the case both are zero. Conversely, either zero makes the original equation true for the other nonnegative value."
+        },
+        "DC461A": {
+            "question": "The function f is defined by f(x) = 2x^2 - 3x + 1. What is f(-2)?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 15
+            },
+            "explanation": "Substitute -2 for every x: f(-2) = 2(-2)^2 - 3(-2) + 1 = 2*4 + 6 + 1 = 15. Squaring -2 gives positive 4."
+        },
+        "D82F19": {
+            "question": "Using the graph in figure F6B2A0, what is the minimum value of f(x) over the domain shown?",
+            "resources": ["F6B2A0"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": -4
+            },
+            "explanation": "The lowest point on the displayed curve is its vertex at (1, -4). A function value is a vertical coordinate, so the minimum f(x) is -4, not the x-coordinate 1."
+        },
+        "DB106E": {
+            "question": "Let f(x) = 3x - 2 and g(x) = x^2 + 1. What is f(g(2))?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 13
+            },
+            "explanation": "Evaluate the inner function first: g(2) = 2^2 + 1 = 5. Then evaluate f at that result: f(5) = 3*5 - 2 = 13. Therefore f(g(2)) = 13."
+        },
+        "D4A8C2": {
+            "question": "A machine is purchased for $800. In an illustrative depreciation model, its value decreases by 25% of its value at the start of each year. Which function gives its value V(t), in dollars, after t whole years, where t is a nonnegative integer?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "V(t) = 800(1/4)^t",
+                "V(t) = 800 - 200t",
+                "V(t) = 800(4/3)^t",
+                "V(t) = 800(3/4)^t"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "V(t) = 800(3/4)^t"
+            },
+            "explanation": "A loss of 25% leaves 75% = 3/4 of the previous value each year. Starting from 800 dollars and multiplying by 3/4 once per year gives V(t) = 800(3/4)^t. Subtracting a fixed 200 dollars each year would use the original value rather than each new annual value."
+        },
+        "D9E630": {
+            "question": "The real-valued function f is defined by f(x) = sqrt(12 - 3x), where sqrt denotes the nonnegative square root. Which option gives its complete domain of real inputs?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["x >= 4", "x <= 4", "x < 4", "All real numbers."],
+            "answer": {
+                "type": "choice",
+                "value": "x <= 4"
+            },
+            "explanation": "A real square root requires its radicand to be nonnegative: 12 - 3x >= 0. This gives -3x >= -12; dividing by -3 reverses the inequality to x <= 4. Equality is allowed because sqrt(0) exists."
+        },
+        "D37BC5": {
+            "question": "The function f is defined by f(x) = x^2 + 2. For which real values of x does f(2x) = 2f(x)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Every real number x.",
+                "Only x = 1.",
+                "x = -1 and x = 1 only.",
+                "No real values of x."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "x = -1 and x = 1 only."
+            },
+            "explanation": "Substitute the entire input 2x: f(2x) = (2x)^2 + 2 = 4x^2 + 2. Separately, 2f(x) = 2(x^2 + 2) = 2x^2 + 4. Equating gives 2x^2 = 2, hence x^2 = 1 and x = -1 or 1. For x = -1, f(-2) = 6 and 2f(-1) = 2*3 = 6, confirming the negative root too."
+        },
+        "D65E28": {
+            "question": "Figure F6B2A0 shows the entire graph of a function f, including its filled endpoints. What is the domain of f?",
+            "resources": ["F6B2A0"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["All real numbers.", "-4 <= x <= 5", "-2 < x < 4", "-2 <= x <= 4"],
+            "answer": {
+                "type": "choice",
+                "value": "-2 <= x <= 4"
+            },
+            "explanation": "The domain consists of the horizontal coordinates represented on the graph. The left endpoint is at x = -2 and the right endpoint at x = 4. Filled endpoint dots include both endpoints, and the curve covers every x between them. Thus -2 <= x <= 4."
+        },
+        "DA3C91": {
+            "question": "A delivery service uses the following function for its charge C(d), in dollars, for a delivery distance d in miles:\n\nC(d) = 6 for 0 <= d <= 3\nC(d) = 6 + 2(d - 3) for d > 3\n\nWhat is C(7)?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 14
+            },
+            "explanation": "Since 7 > 3, use the second branch of the rule: C(7) = 6 + 2(7 - 3) = 6 + 8 = 14 dollars. The extra-distance rate applies only to the four miles beyond the initial three."
+        },
+        "D0F7B4": {
+            "question": "Which translation takes the graph of f(x) = x^2 to the graph of g(x) = (x - 3)^2 + 2?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "3 units left and 2 units up.",
+                "3 units right and 2 units up.",
+                "3 units right and 2 units down.",
+                "3 units left and 2 units down."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "3 units right and 2 units up."
+            },
+            "explanation": "Replacing x by x - 3 shifts the parabola three units right. Adding 2 outside the square shifts every output two units up. Its vertex moves from (0, 0) to (3, 2)."
+        },
+        "DC28A6": {
+            "question": "Using the graph in figure F31D8C, over which interval does f(x) increase at the greatest average rate?",
+            "resources": ["F31D8C"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "From x = -4 to x = -2.",
+                "From x = -2 to x = 0.",
+                "From x = 0 to x = 2.",
+                "From x = 2 to x = 4."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "From x = -4 to x = -2."
+            },
+            "explanation": "Read the plotted vertices as (-4, 0), (-2, 4), (0, 2), (2, -2), and (4, 0). Average rates of change over the listed intervals are (4-0)/2 = 2, (2-4)/2 = -1, (-2-2)/2 = -2, and (0-(-2))/2 = 1. The greatest increasing rate is 2, from x = -4 to x = -2. The negative slope -2 describes a decrease, despite having the same magnitude."
+        },
+        "D91B53": {
+            "question": "For nonnegative integers n, two functions are defined by f(n) = 10 + 5n and g(n) = 2^n. What is the smallest n for which g(n) > f(n)?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 6
+            },
+            "explanation": "The domain is the nonnegative integers, so check candidates in increasing order. For n = 0, 1, 2, 3, 4, 5, the values of g are 1, 2, 4, 8, 16, 32, while f gives 10, 15, 20, 25, 30, 35. None satisfies g > f. At n = 6, g(6) = 64 and f(6) = 40. Therefore 6 is the smallest qualifying n."
+        },
+        "D46F82": {
+            "question": "Which set of ordered pairs defines y as a function of x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "{(1, 2), (1, 3), (2, 4)}",
+                "{(0, 1), (2, 3), (2, 5)}",
+                "{(1, 4), (2, 4), (3, 4)}",
+                "{(-1, 0), (0, 1), (-1, 2)}"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "{(1, 4), (2, 4), (3, 4)}"
+            },
+            "explanation": "A function assigns exactly one output to each input. In {(1, 4), (2, 4), (3, 4)}, every x occurs once, so it defines a function even though the y-values repeat. Each other choice assigns two different y-values to the same x."
+        },
+        "DBE309": {
+            "question": "The function f(x) = 4x - 7 multiplies an input by 4 and then subtracts 7. Which function g reverses these operations, so that g(f(x)) = x for every real x?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["g(x) = 4x + 7", "g(x) = (x - 7)/4", "g(x) = x/4 + 7", "g(x) = (x + 7)/4"],
+            "answer": {
+                "type": "choice",
+                "value": "g(x) = (x + 7)/4"
+            },
+            "explanation": "To undo multiplying by 4 and then subtracting 7, reverse the order: add 7, then divide by 4. Hence g(x) = (x + 7)/4. Substitution confirms g(f(x)) = ((4x - 7) + 7)/4 = x."
+        },
+        "D2A751": {
+            "question": "Using the graphs of f and g in figure F82E19, which option gives all x-values where f(x) = g(x)?",
+            "resources": ["F82E19"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "x = -2 and x = 2",
+                "x = -2 and x = 3",
+                "x = 0 and x = 5",
+                "x = -3 and x = 2"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "x = -2 and x = 3"
+            },
+            "explanation": "The graphs intersect at (-2, 0) and (3, 5). At each intersection both functions have the same vertical coordinate for the same input. The requested x-values are therefore -2 and 3; the y-coordinate 5 is not an input solution."
+        },
+        "D83C0E": {
+            "question": "In an illustrative population model, a culture starts with 80 cells and its cell count doubles every 3 hours. According to this model, how many cells are present after 12 hours?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 1280
+            },
+            "explanation": "Twelve hours contains 12/3 = 4 doubling periods. The population is 80*2^4 = 80*16 = 1280 cells."
+        },
+        "D5B694": {
+            "question": "The function f(x) = (x - 2)^2 + 3 has domain 0 <= x <= 5. Which option gives its complete range of output values?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3 <= f(x) <= 7", "7 <= f(x) <= 12", "3 <= f(x) <= 12", "3 <= f(x) <= 28"],
+            "answer": {
+                "type": "choice",
+                "value": "3 <= f(x) <= 12"
+            },
+            "explanation": "On 0 <= x <= 5, the term x - 2 ranges from -2 to 3. Its square has minimum 0 at x = 2 and maximum 9 at x = 5. Adding 3 gives minimum 3 and maximum 12. The continuous quadratic attains every value between them, so 3 <= f(x) <= 12."
+        },
+        "D7A4E0": {
+            "question": "What is the sum, in degrees, of the interior angles of a convex pentagon?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 540
+            },
+            "explanation": "A convex polygon with n sides can be divided into n - 2 triangles from one vertex. For a pentagon, n = 5, so the angle sum is (5 - 2)*180 = 540 degrees."
+        },
+        "D18C6B": {
+            "question": "In figure F4C7D2, lines p and q are parallel. What is the value of x, in degrees?",
+            "resources": ["F4C7D2"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 115
+            },
+            "explanation": "Because p and q are parallel, the angle above q and to the right of the transversal equals the corresponding marked 65-degree angle above p. That angle and x form a straight angle at q, so x + 65 = 180. Thus x = 115 degrees."
+        },
+        "DE904A": {
+            "question": "In figure F0A935, side PQ of triangle PQR is extended beyond Q to form the marked exterior angle. What is the value of x, in degrees?",
+            "resources": ["F0A935"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 85
+            },
+            "explanation": "The interior angle at Q and the marked 120-degree exterior angle form a straight angle, giving angle Q = 180 - 120 = 60 degrees. The triangle angle sum then gives x = 180 - 35 - 60 = 85 degrees. Equivalently, the exterior angle equals the two remote interior angles: 120 = 35 + x."
+        },
+        "D3B28F": {
+            "question": "A sector of a circle has radius 6 centimeters and central angle 120 degrees. What is its exact area, in square centimeters? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["4*pi", "12*pi", "24*pi", "36*pi"],
+            "answer": {
+                "type": "choice",
+                "value": "12*pi"
+            },
+            "explanation": "The sector occupies 120/360 = 1/3 of the circle. The whole circle has area pi*6^2 = 36*pi. Therefore the sector area is (1/3)*36*pi = 12*pi square centimeters."
+        },
+        "DAF653": {
+            "question": "Two sides of a triangle have lengths 7 centimeters and 12 centimeters. The third side has a length that is a whole number of centimeters. How many different lengths are possible for the third side?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 13
+            },
+            "explanation": "Let c be the third side length. The triangle inequality requires |12 - 7| < c < 12 + 7, so 5 < c < 19. The allowable integers are 6 through 18 inclusive, giving 18 - 6 + 1 = 13 lengths. Equality at either endpoint would make a degenerate triangle."
+        },
+        "D6E1A4": {
+            "question": "Which statement must be true of every parallelogram?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "All four sides have equal length.",
+                "Its diagonals are perpendicular.",
+                "Its opposite angles are equal.",
+                "All four angles are right angles."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Its opposite angles are equal."
+            },
+            "explanation": "Opposite sides of a parallelogram are parallel, which makes consecutive interior angles supplementary and opposite angles equal. Equal side lengths, perpendicular diagonals, and four right angles require additional properties and do not hold for every parallelogram."
+        },
+        "D29F8C": {
+            "question": "The top and bottom sides of the trapezoid in figure F96B04 are parallel. What is its area, in square centimeters?",
+            "resources": ["F96B04"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 66
+            },
+            "explanation": "The parallel bases are 8 and 14 centimeters, and the dashed perpendicular height is 6 centimeters. A trapezoid has area equal to the average base length times its height: ((8 + 14)/2)*6 = 11*6 = 66 square centimeters."
+        },
+        "DBC470": {
+            "question": "In figure F18C6A, O is the center of the circle. Points P, Q, and R lie on the circle, and segment PQ passes through O. What is the value of x, in degrees?",
+            "resources": ["F18C6A"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 52
+            },
+            "explanation": "PQ joins two points on the circle and passes through its center O, so PQ is a diameter. An inscribed angle subtending a diameter is 90 degrees; therefore angle PRQ is 90 degrees regardless of how R appears in the drawing. With angle P = 38 degrees, the triangle angle sum gives x = 180 - 90 - 38 = 52 degrees."
+        },
+        "D04D9E": {
+            "question": "A square is inscribed in a circle of radius 5 centimeters, so all four vertices of the square lie on the circle. What is the area of the square, in square centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 50
+            },
+            "explanation": "The diagonal of an inscribed square is a diameter of the circle, so its length is 2*5 = 10 centimeters. If s is a side of the square, the Pythagorean theorem gives s^2 + s^2 = 10^2. Thus 2s^2 = 100 and the area s^2 is 50 square centimeters."
+        },
+        "D8B235": {
+            "question": "A rectangle has area 48 square centimeters and a diagonal of length 10 centimeters. What is its perimeter, in centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 28
+            },
+            "explanation": "Let the positive side lengths be l and w. Area gives lw = 48, and the diagonal gives l^2 + w^2 = 10^2 = 100. Then (l + w)^2 = l^2 + 2lw + w^2 = 100 + 96 = 196. Since l + w is positive, l + w = 14. The perimeter is 2(l + w) = 28 centimeters."
+        },
+        "D9C1F7": {
+            "question": "At each vertex of a regular convex polygon, extending one side forms a 24-degree exterior angle with the next side, as shown in figure F0C864. How many sides does the polygon have?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 15
+            },
+            "resources": ["F0C864"],
+            "explanation": "The marked 24-degree angle is the turn between an extended side and the next side, not the interior angle. One exterior turn at each vertex of a convex polygon sums to 360 degrees. A regular polygon has equal turns, so its side count is 360/24 = 15."
+        },
+        "D42B6E": {
+            "question": "In figure F47D0B, O is the center of the circle, and line PT is tangent to the circle at T. What is the length x of segment PT, in centimeters?",
+            "resources": ["F47D0B"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 12
+            },
+            "explanation": "A radius to a point of tangency is perpendicular to the tangent line. Thus triangle OTP is right-angled at T, with hypotenuse OP = 13 and leg OT = 5. The Pythagorean theorem gives x^2 = 13^2 - 5^2 = 169 - 25 = 144. The positive tangent length is x = 12 centimeters."
+        },
+        "DE7A30": {
+            "question": "The shaded L-shaped region in figure F8A32E has horizontal and vertical sides. What is its area, in square centimeters?",
+            "resources": ["F8A32E"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 68
+            },
+            "explanation": "Enclose the L-shaped region in a 10-by-8 rectangle, whose area is 80 square centimeters. The missing top-right rectangular notch has width 4 and height 3, so its area is 12. Subtracting gives 80 - 12 = 68 square centimeters."
+        },
+        "D05F92": {
+            "question": "In figure F5E29B, O is the center of the circle. What is the exact length, in centimeters, of the bold minor arc? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["2*pi", "4*pi", "8*pi", "18*pi"],
+            "answer": {
+                "type": "choice",
+                "value": "4*pi"
+            },
+            "resources": ["F5E29B"],
+            "explanation": "The bold minor arc corresponds to the marked central angle of 80 degrees, so it is 80/360 of the circumference. With radius 9, the circumference is 2*pi*9 = 18*pi. Arc length is (80/360)*18*pi = 4*pi centimeters."
+        },
+        "DB638C": {
+            "question": "A convex polygon has 54 diagonals. How many sides does it have?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 12
+            },
+            "explanation": "In a convex n-sided polygon, each vertex connects diagonally to n - 3 vertices; dividing by 2 avoids counting each diagonal twice. Thus n(n - 3)/2 = 54. Rearranging gives n^2 - 3n - 108 = (n - 12)(n + 9) = 0. The positive side count is 12."
+        },
+        "D7F0C3": {
+            "question": "Which type of quadrilateral is defined by having four sides of equal length?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["Rectangle", "Rhombus", "Trapezoid", "Kite"],
+            "answer": {
+                "type": "choice",
+                "value": "Rhombus"
+            },
+            "explanation": "A rhombus is a quadrilateral with four equal sides. A square is a special rhombus with four right angles, but right angles are not required by the given definition. A general rectangle, trapezoid, or kite need not have all four sides equal."
+        },
+        "D31A8B": {
+            "question": "In figure F6A097, O is the center of the circle, and OM is perpendicular to chord PQ at M. What is the length of PQ, in centimeters?",
+            "resources": ["F6A097"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 30
+            },
+            "explanation": "The perpendicular from the circle center to a chord bisects that chord, so PM = MQ. Right triangle OMQ has hypotenuse OQ = 17 and leg OM = 8. Hence MQ = sqrt(17^2 - 8^2) = sqrt(225) = 15. The complete chord is PQ = 2*15 = 30 centimeters."
+        },
+        "DCE462": {
+            "question": "A circular garden has radius 7 meters. A circular pond of radius 3 meters has the same center as the garden. What is the exact area of the garden outside the pond, in square meters? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["16*pi", "40*pi", "49*pi", "58*pi"],
+            "answer": {
+                "type": "choice",
+                "value": "40*pi"
+            },
+            "explanation": "Subtract the pond area from the garden area: pi*7^2 - pi*3^2 = (49 - 9)*pi = 40*pi square meters. The shared center makes the remaining region an annulus, but its area is still the difference of the two circle areas."
+        },
+        "D09B7E": {
+            "question": "Among all rectangles with perimeter 40 centimeters, what is the greatest possible area, in square centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 100
+            },
+            "explanation": "Let one side be x. Since the perimeter is 40, the other side is 20 - x. Area is x(20 - x) = 100 - (x - 10)^2. The square is nonnegative, so the greatest area is 100, attained when x = 10 and the rectangle is a square."
+        },
+        "D64E91": {
+            "question": "A convex quadrilateral has diagonals of equal length that bisect each other. Which classification is guaranteed?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Square",
+                "Rhombus",
+                "Rectangle",
+                "Trapezoid with exactly one pair of parallel sides"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Rectangle"
+            },
+            "explanation": "A quadrilateral whose diagonals bisect each other is a parallelogram. A parallelogram with equal diagonals is a rectangle. Equal diagonals do not require all four sides to be equal, so a square or rhombus is not guaranteed. The guaranteed classification is rectangle."
+        },
+        "D12AE8": {
+            "question": "Which statement describes the perpendicular bisector of a line segment?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "It passes through the midpoint of the segment at a right angle.",
+                "It passes through one endpoint of the segment at a right angle.",
+                "It is parallel to the segment.",
+                "It passes through the midpoint of the segment but need not meet it at a right angle."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It passes through the midpoint of the segment at a right angle."
+            },
+            "explanation": "Bisector means the line passes through the segment midpoint, dividing the segment into two equal parts. Perpendicular means it meets the segment at a right angle. Both conditions are required, so the line passes through the midpoint at a right angle."
+        },
+        "D8F354": {
+            "question": "In triangle PQR, angle P measures 40 degrees, angle Q measures 65 degrees, and angle R measures 75 degrees. Which side is longest?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["PR", "PQ", "QR", "All three sides have equal length."],
+            "answer": {
+                "type": "choice",
+                "value": "PQ"
+            },
+            "explanation": "In a triangle, the longest side lies opposite the largest angle. The largest given angle is angle R = 75 degrees. The side opposite R is PQ, so PQ is longest."
+        },
+        "D5C0A7": {
+            "question": "Figure F74B10 shows rhombus PQRS and its diagonals, with the full diagonal lengths given in centimeters. What is the perimeter of the rhombus, in centimeters?",
+            "resources": ["F74B10"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 52
+            },
+            "explanation": "The diagonals of a rhombus bisect each other at right angles. Their half-lengths are 24/2 = 12 and 10/2 = 5 centimeters. Each side is the hypotenuse of a right triangle with these legs, so its length is sqrt(12^2 + 5^2) = 13. All four sides are equal, giving perimeter 4*13 = 52 centimeters."
+        },
+        "DAE816": {
+            "question": "A triangle has side lengths 10 centimeters, 17 centimeters, and 21 centimeters. What is its area, in square centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 84
+            },
+            "explanation": "Use Heron's formula for three known side lengths. The semiperimeter, meaning half the perimeter, is s = (10 + 17 + 21)/2 = 24. Area = sqrt(s(s - 10)(s - 17)(s - 21)) = sqrt(24*14*7*3) = sqrt(7056) = 84 square centimeters."
+        },
+        "D30F6C": {
+            "question": "In the coordinate plane, P = (-4, 7) and Q = (6, -1). What are the coordinates of the midpoint of segment PQ?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(2, 6)", "(1, 4)", "(1, 3)", "(5, -4)"],
+            "answer": {
+                "type": "choice",
+                "value": "(1, 3)"
+            },
+            "explanation": "Average the x-coordinates and the y-coordinates separately: midpoint = ((-4 + 6)/2, (7 + (-1))/2) = (1, 3)."
+        },
+        "D24C9A": {
+            "question": "Point P in figure F46C81 is reflected across the y-axis. What are the coordinates of its image?",
+            "resources": ["F46C81"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(-3, -2)", "(3, 2)", "(-3, 2)", "(-2, 3)"],
+            "answer": {
+                "type": "choice",
+                "value": "(-3, -2)"
+            },
+            "explanation": "The graph places P at (3, -2). Reflection across the y-axis changes the sign of x and leaves y unchanged: (x, y) becomes (-x, y). Therefore the image is (-3, -2)."
+        },
+        "D7B163": {
+            "question": "Which translation maps triangle PQR to triangle P'Q'R' in figure F9B207, with P mapping to P', Q to Q', and R to R'?",
+            "resources": ["F9B207"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "5 units left and 4 units up.",
+                "5 units right and 4 units up.",
+                "4 units right and 5 units down.",
+                "5 units right and 4 units down."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "5 units right and 4 units down."
+            },
+            "explanation": "Read P = (-4, 1) and P' = (1, -3). Their coordinate difference is (1 - (-4), -3 - 1) = (5, -4). The other corresponding vertices move by the same vector: Q = (-1, 1) goes to (4, -3), and R = (-2, 3) goes to (3, -1). The translation is 5 units right and 4 units down."
+        },
+        "DE40A8": {
+            "question": "What is the distance, in coordinate units, between the points (-2, 1) and (4, 9)?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            },
+            "explanation": "The horizontal difference is 4 - (-2) = 6 and the vertical difference is 9 - 1 = 8. The distance formula gives sqrt(6^2 + 8^2) = sqrt(100) = 10 coordinate units."
+        },
+        "D95E2C": {
+            "question": "In figure F3E6A0, triangles PQR and STU are similar, with P corresponding to S, Q to T, and R to U. What is the length x, in centimeters?",
+            "resources": ["F3E6A0"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 12
+            },
+            "explanation": "The given correspondence makes PQ = 6 correspond to ST = 9, so the scale factor from the smaller triangle to the larger is 9/6 = 3/2. PR = 8 corresponds to SU = x. Thus x = 8*(3/2) = 12 centimeters. Similarity supplies this relationship; no right angle is given or needed."
+        },
+        "D0B738": {
+            "question": "Two similar triangles have areas 18 square centimeters and 50 square centimeters. A side of the smaller triangle has length 6 centimeters. What is the length, in centimeters, of the corresponding side of the larger triangle?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            },
+            "explanation": "For similar figures, the area ratio is the square of the length scale factor. The large-to-small area ratio is 50/18 = 25/9, so the length scale factor is sqrt(25/9) = 5/3. The corresponding large side is 6*(5/3) = 10 centimeters."
+        },
+        "D4E7B2": {
+            "question": "Point P in figure F8E051 is rotated 90 degrees counterclockwise about the origin. What are the coordinates of its image?",
+            "resources": ["F8E051"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(-3, 2)", "(3, -2)", "(-2, -3)", "(2, -3)"],
+            "answer": {
+                "type": "choice",
+                "value": "(-3, 2)"
+            },
+            "explanation": "The graph shows P = (2, 3). A 90-degree counterclockwise rotation about the origin maps (x, y) to (-y, x). Applying it gives (-3, 2)."
+        },
+        "D83A1F": {
+            "question": "What is the slope of a line perpendicular to the line through P and Q in figure F2B9D4?",
+            "resources": ["F2B9D4"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["2/3", "-2/3", "3/2", "-3/2"],
+            "answer": {
+                "type": "choice",
+                "value": "-3/2"
+            },
+            "explanation": "The graph shows P = (-3, -2) and Q = (3, 2). The line slope is (2 - (-2))/(3 - (-3)) = 4/6 = 2/3. Slopes of perpendicular nonvertical lines are negative reciprocals, so the required slope is -3/2."
+        },
+        "D16C90": {
+            "question": "Point P = (3, 1) is dilated by a scale factor of 3 about the fixed center C = (1, -2). What are the coordinates of the resulting point P'?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["(9, 3)", "(7, 7)", "(6, 9)", "(5, 4)"],
+            "answer": {
+                "type": "choice",
+                "value": "(7, 7)"
+            },
+            "explanation": "A dilation about C scales the displacement from C, not the coordinates from the origin. The displacement from C = (1, -2) to P = (3, 1) is (2, 3). Multiply by 3 to get (6, 9), then add back the fixed center: P' = (1 + 6, -2 + 9) = (7, 7)."
+        },
+        "DAB4E6": {
+            "question": "In figure F60A3D, straight lines PR and QS intersect at O. Using the labeled lengths and the angles formed at O, which rule establishes that triangles POQ and ROS are congruent?",
+            "resources": ["F60A3D"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Side-Side-Side (SSS)",
+                "Side-Angle-Side (SAS)",
+                "Angle-Side-Angle (ASA)",
+                "Angle-Angle-Angle (AAA)"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Side-Angle-Side (SAS)"
+            },
+            "explanation": "The labels give OP = OR = 5 centimeters and OQ = OS = 7 centimeters. Angles POQ and ROS are vertical angles formed by intersecting straight lines, so they are equal. Each is the angle included between the two labeled sides of its triangle. Two corresponding sides and their included angle establish congruence by Side-Angle-Side (SAS)."
+        },
+        "D50F3A": {
+            "question": "Two triangles have two pairs of equal corresponding angles. Which statement must be true?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The triangles are congruent.",
+                "The triangles have equal areas.",
+                "The triangles are similar.",
+                "All corresponding sides have equal lengths."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The triangles are similar."
+            },
+            "explanation": "Two matching angle pairs force the third pair to match because triangle angles sum to 180 degrees. The Angle-Angle similarity criterion therefore guarantees similar triangles. Similarity permits a scale factor other than 1, so congruence, equal areas, and equal corresponding side lengths are not guaranteed."
+        },
+        "D7A205": {
+            "question": "Triangle PQR in figure F7C190 is dilated by a scale factor of 2 about the origin. What is the area of the resulting triangle, in square coordinate units?",
+            "resources": ["F7C190"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 48
+            },
+            "explanation": "The graph shows P = (-2, 1), Q = (4, 1), and R = (0, 5). The horizontal base PQ has length 6 and the perpendicular height is 5 - 1 = 4, so the original area is (1/2)*6*4 = 12. Dilation by length factor 2 multiplies area by 2^2 = 4, giving 48 square coordinate units."
+        },
+        "D3E8C1": {
+            "question": "Which equation describes the perpendicular bisector of the segment with endpoints P = (2, 1) and Q = (8, 5)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3x + 2y = 21", "2x - 3y = 1", "3x + 2y = 8", "2x + 3y = 19"],
+            "answer": {
+                "type": "choice",
+                "value": "3x + 2y = 21"
+            },
+            "explanation": "The midpoint of P = (2, 1) and Q = (8, 5) is (5, 3). The segment slope is (5 - 1)/(8 - 2) = 2/3, so its perpendicular bisector has slope -3/2. Through (5, 3), its equation is y - 3 = (-3/2)(x - 5). Multiplying by 2 and rearranging yields 3x + 2y = 21."
+        },
+        "DBC059": {
+            "question": "Which is the most specific classification of quadrilateral PQRS in figure F1D6A8?",
+            "resources": ["F1D6A8"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Square",
+                "Rhombus",
+                "Rectangle",
+                "Trapezoid with exactly one pair of parallel sides"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Rectangle"
+            },
+            "explanation": "Read P = (-3, 0), Q = (-1, 3), R = (5, -1), and S = (3, -4). Slopes PQ and RS are 3/2, while slopes QR and SP are -2/3. Opposite sides are parallel and adjacent slopes multiply to -1, so all angles are right angles. Adjacent side lengths are sqrt(13) and sqrt(52), which are unequal. Thus the most specific listed classification is rectangle, not square or rhombus."
+        },
+        "D40A7E": {
+            "question": "In triangle PQR, M lies on segment PQ and N lies on segment PR. Segment MN is parallel to QR. The lengths are PM = 3 centimeters, MQ = 6 centimeters, and PN = 4 centimeters. What is the length of NR, in centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 8
+            },
+            "explanation": "The full side PQ is PM + MQ = 3 + 6 = 9. Since MN is parallel to QR, triangles PMN and PQR are similar, with scale ratio PM/PQ = 3/9 = 1/3. Therefore PN/PR = 1/3 and PR = 3*4 = 12. The requested remaining segment is NR = PR - PN = 12 - 4 = 8 centimeters."
+        },
+        "D9F162": {
+            "question": "Compare these two procedures applied to the same starting point in the coordinate plane:\n\nProcedure 1: Reflect across the y-axis, then translate 4 units right.\nProcedure 2: Translate 4 units right, then reflect across the y-axis.\n\nWhich statement correctly compares the resulting points for all starting points?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The resulting points are always the same.",
+                "The resulting points are the same only when the starting point lies on the y-axis.",
+                "The point from procedure 1 is always 8 units to the right of the point from procedure 2.",
+                "The point from procedure 1 is always 4 units to the right of the point from procedure 2."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The point from procedure 1 is always 8 units to the right of the point from procedure 2."
+            },
+            "explanation": "Let the starting point be (x, y). Procedure 1 gives (-x, y) after reflection, then (4 - x, y) after translation. Procedure 2 gives (x + 4, y) after translation, then (-x - 4, y) after reflection. The final y-coordinates agree, and the first x-coordinate minus the second is (4 - x) - (-x - 4) = 8. Procedure 1 always ends 8 units to the right of procedure 2."
+        },
+        "D28F6B": {
+            "question": "How many cubic centimeters are in 1 cubic meter?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 1000000
+            },
+            "explanation": "One meter is 100 centimeters. A cubic meter is a cube measuring 100 centimeters in each of three dimensions, so its volume is 100*100*100 = 1000000 cubic centimeters. Volume conversions cube the linear conversion factor."
+        },
+        "DC51A9": {
+            "question": "Figure F93C7A shows a complete net of a closed rectangular prism. What is the total surface area of the prism, in square centimeters?",
+            "resources": ["F93C7A"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 136
+            },
+            "explanation": "The net gives prism dimensions 8, 3, and 4 centimeters. A closed rectangular prism has two faces of each pair of dimensions. Surface area = 2(8*3 + 8*4 + 3*4) = 2(24 + 32 + 12) = 136 square centimeters. Both end faces are included because the net is complete and the prism is closed."
+        },
+        "D07E34": {
+            "question": "A right circular cylinder has radius 3 centimeters and height 10 centimeters. What is its exact volume, in cubic centimeters? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["30*pi", "60*pi", "90*pi", "180*pi"],
+            "answer": {
+                "type": "choice",
+                "value": "90*pi"
+            },
+            "explanation": "A cylinder has volume equal to base area times perpendicular height. The circular base area is pi*3^2 = 9*pi, so volume is 9*pi*10 = 90*pi cubic centimeters."
+        },
+        "D6B8C0": {
+            "question": "A right circular cone has volume 48*pi cubic centimeters and base radius 4 centimeters, where pi denotes the circle constant. What is its perpendicular height, in centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 9
+            },
+            "explanation": "The cone volume formula is V = (1/3)*pi*r^2*h, where h is the perpendicular height. Substitute V = 48*pi and r = 4: 48*pi = (16/3)*pi*h. Cancel pi and multiply by 3/16 to obtain h = 9 centimeters."
+        },
+        "D91E7A": {
+            "question": "Two geometrically similar solids have surface areas in the ratio 1:9, smaller to larger. The smaller solid has volume 40 cubic centimeters. What is the volume of the larger solid, in cubic centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 1080
+            },
+            "explanation": "For similar solids, surface areas scale as the square of the length factor. The area ratio 1:9 therefore gives a small-to-large length ratio 1:3. Volumes scale as the cube of the length factor, so the large volume is 40*3^3 = 40*27 = 1080 cubic centimeters."
+        },
+        "D38A6F": {
+            "question": "Which formula gives the volume of a sphere with radius r? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["4*pi*r^2", "(4/3)*pi*r^3", "pi*r^2", "(1/3)*pi*r^3"],
+            "answer": {
+                "type": "choice",
+                "value": "(4/3)*pi*r^3"
+            },
+            "explanation": "A sphere of radius r has volume (4/3)*pi*r^3. The expression 4*pi*r^2 is its surface area, not its volume. The cubic power is consistent with measuring volume in cubic units."
+        },
+        "D9C407": {
+            "question": "Which solid does the net in figure F27D6B form when folded along the dashed lines?",
+            "resources": ["F27D6B"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Rectangular prism",
+                "Triangular prism",
+                "Square pyramid",
+                "Triangular pyramid"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Triangular prism"
+            },
+            "explanation": "The net contains two matching triangular faces and three rectangular faces connecting their corresponding edges. Folding the strip of rectangles forms the lateral faces, and the two triangles close the ends. This is a triangular prism."
+        },
+        "D1E5B8": {
+            "question": "A rectangular tank has interior dimensions 50 centimeters by 40 centimeters by 30 centimeters. What is its capacity, in liters? Use 1 liter = 1000 cubic centimeters.",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 60
+            },
+            "explanation": "Multiply the interior dimensions to get capacity in cubic centimeters: 50*40*30 = 60000. Each liter is 1000 cubic centimeters, so capacity is 60000/1000 = 60 liters."
+        },
+        "D74F20": {
+            "question": "The solid in figure F6E3C0 consists of two rectangular prisms, with the upper prism resting on top of the lower prism and spanning its full depth. What is the total volume, in cubic centimeters?",
+            "resources": ["F6E3C0"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 152
+            },
+            "explanation": "The lower prism measures 10 by 4 by 3 centimeters, giving volume 10*4*3 = 120. The upper prism has width 4, full depth 4, and extra height 2, giving volume 4*4*2 = 32. They meet at a face without overlapping interior volume. Total volume is 120 + 32 = 152 cubic centimeters."
+        },
+        "DB0A63": {
+            "question": "Water in an upright right circular cylinder of internal radius 4 centimeters has depth 18 centimeters. All the water is transferred without loss into a second upright right circular cylinder with internal radius 6 centimeters and sufficient capacity. What is the water depth in the second cylinder, in centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 8
+            },
+            "explanation": "The original water volume is pi*4^2*18 = 288*pi cubic centimeters. Let h be the new depth. The second cylinder holds this volume when pi*6^2*h = 288*pi. Cancel pi to get 36h = 288, so h = 8 centimeters. Conservation of volume, not equal depths, determines the result."
+        },
+        "D2A84E": {
+            "question": "A right circular cone is sliced by a plane parallel to its base. The plane lies strictly between the base and the tip. What shape is the cross section?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["Triangle", "Circle", "Rectangle", "Parabola"],
+            "answer": {
+                "type": "choice",
+                "value": "Circle"
+            },
+            "explanation": "A plane parallel to the circular base of a right circular cone cuts a circular cross section. Since the plane is strictly between the base and tip, that circle has positive radius and is smaller than the base."
+        },
+        "D65C19": {
+            "question": "What is the surface area of a sphere with radius 6 centimeters? In the choices, pi denotes the circle constant.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "36*pi square centimeters",
+                "72*pi square centimeters",
+                "144*pi square centimeters",
+                "288*pi square centimeters"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "144*pi square centimeters"
+            },
+            "explanation": "The surface area of a sphere is 4*pi*r^2. With radius 6, area = 4*pi*6^2 = 4*pi*36 = 144*pi square centimeters."
+        },
+        "DE930B": {
+            "question": "Figure F0B7E2 shows a rectangular prism. Points P and Q are opposite vertices, and segment PQ passes through the interior of the prism. What is the length of PQ, in centimeters?",
+            "resources": ["F0B7E2"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 13
+            },
+            "explanation": "The rectangular prism has perpendicular edge lengths 12, 4, and 3 centimeters. Let b be the base diagonal. By the Pythagorean theorem, b^2 = 12^2 + 4^2 = 160. The base diagonal and height form another right triangle with PQ as hypotenuse, so PQ^2 = b^2 + 3^2 = 169. Thus PQ = 13 centimeters."
+        },
+        "D4F7A1": {
+            "question": "A solid metal right circular cylinder has radius 6 centimeters and height 10 centimeters. It is melted and recast into solid spheres, each with radius 3 centimeters. Assuming no metal is lost and its total volume does not change, how many complete spheres can be made?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 10
+            },
+            "explanation": "The cylinder volume is pi*6^2*10 = 360*pi cubic centimeters. Each sphere has volume (4/3)*pi*3^3 = 36*pi. With volume conserved and no loss, the number of complete spheres is 360*pi/(36*pi) = 10."
+        },
+        "D8C062": {
+            "question": "In the right triangle in figure F58C31, what is sin(theta), where theta is the marked angle?",
+            "resources": ["F58C31"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["8/15", "15/17", "8/17", "17/8"],
+            "answer": {
+                "type": "choice",
+                "value": "8/17"
+            },
+            "explanation": "Sine is opposite leg divided by hypotenuse. Relative to the marked theta, the opposite leg is 8 centimeters and the hypotenuse is 17 centimeters. Therefore sin(theta) = 8/17. The 15-centimeter leg is adjacent to theta."
+        },
+        "D6A2F0": {
+            "question": "For an acute angle theta in a right triangle, which ratio equals cos(theta)? Here, adjacent side means the leg next to theta, not the hypotenuse.",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Adjacent side / hypotenuse",
+                "Opposite side / hypotenuse",
+                "Opposite side / adjacent side",
+                "Hypotenuse / adjacent side"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Adjacent side / hypotenuse"
+            },
+            "explanation": "In a right triangle, cosine of an acute angle is the adjacent leg divided by the hypotenuse. The hypotenuse lies opposite the right angle. The other leg is opposite the chosen acute angle."
+        },
+        "D09B7C": {
+            "question": "In the right triangle in figure F4A9D7, tan(theta) = 3/4. What is x, in centimeters?",
+            "resources": ["F4A9D7"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 9
+            },
+            "explanation": "The diagram places x opposite theta and the 12-centimeter leg adjacent to it. Thus tan(theta) = x/12. Substituting the given ratio gives x/12 = 3/4, so x = 12*(3/4) = 9 centimeters."
+        },
+        "DC8E41": {
+            "question": "A straight ladder 10 meters long rests against a vertical wall on level ground. The ladder makes a 60-degree angle with the ground. How far is the foot of the ladder from the wall, in meters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 5
+            },
+            "explanation": "The ladder is the hypotenuse, and the horizontal distance d from its foot to the wall is adjacent to the 60-degree angle. Thus cos(60 degrees) = d/10. The standard value is 1/2, giving d = 10*(1/2) = 5 meters."
+        },
+        "D35F92": {
+            "question": "Angle theta is acute, and sin(theta) = 3/5. What is cos(theta)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3/5", "3/4", "5/4", "4/5"],
+            "answer": {
+                "type": "choice",
+                "value": "4/5"
+            },
+            "explanation": "Sine is opposite side divided by hypotenuse. A representative right triangle can therefore use opposite side 3 and hypotenuse 5; scaling does not affect the trig ratios. Let a be its adjacent side. Then a^2 + 3^2 = 5^2, so a^2 = 16 and a = 4. Because theta is acute, cosine is positive, and cos(theta) = 4/5."
+        },
+        "DA170E": {
+            "question": "From a point on level ground 24 meters from the base of a vertical tower, the angle of elevation to its top is theta. Jordan writes tower height = 24*sin(theta). Which statement correctly evaluates this equation?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "It is correct because sine is opposite side divided by adjacent side.",
+                "It is incorrect because 24 meters is the adjacent side; use tower height = 24*tan(theta).",
+                "It is incorrect because 24 meters is the opposite side; use tower height = 24/tan(theta).",
+                "It is incorrect because the tower height is the hypotenuse; use tower height = 24/sin(theta)."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "It is incorrect because 24 meters is the adjacent side; use tower height = 24*tan(theta)."
+            },
+            "explanation": "The angle of elevation is measured from the horizontal at the ground point. The horizontal 24-meter distance is the adjacent leg, the tower height h is the opposite leg, and the slanted sightline is the hypotenuse. Tangent therefore gives tan(theta) = h/24, or h = 24*tan(theta). Multiplying 24 by sine would incorrectly treat the horizontal distance as the hypotenuse."
+        },
+        "D70B2E": {
+            "question": "What is the exact value of tan(45 degrees)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/2", "sqrt(2)/2", "1", "sqrt(3)"],
+            "answer": {
+                "type": "choice",
+                "value": "1"
+            },
+            "explanation": "A right triangle with a 45-degree acute angle has another 45-degree angle and equal legs. Tangent is opposite leg divided by adjacent leg, so tan(45 degrees) = 1."
+        },
+        "DFA631": {
+            "question": "In the right triangle in figure F71C4E, what is x, in centimeters?",
+            "resources": ["F71C4E"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 14
+            },
+            "explanation": "The 7-centimeter leg is opposite the 30-degree angle, and x is the hypotenuse. Thus sin(30 degrees) = 7/x. Using sin(30 degrees) = 1/2 gives 1/2 = 7/x. Multiply both sides by 2x to obtain x = 14 centimeters."
+        },
+        "D42C85": {
+            "question": "Figure F2A086 shows a vertical building PB on level ground. From P, the angle of depression to ground point C is marked. What is the horizontal distance BC?",
+            "resources": ["F2A086"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "20*sqrt(3)/3 meters",
+                "20*sqrt(3) meters",
+                "40 meters",
+                "40*sqrt(3) meters"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "20*sqrt(3) meters"
+            },
+            "explanation": "The horizontal reference through P is parallel to the ground BC, so the 30-degree angle of depression equals the angle of elevation at C. Let d = BC. Relative to the angle at C, opposite leg PB = 20 and adjacent leg BC = d. Thus tan(30 degrees) = 20/d. Using tan(30 degrees) = 1/sqrt(3) gives d = 20*sqrt(3) meters."
+        },
+        "D9E30A": {
+            "question": "Angles alpha and beta are the two acute angles of a right triangle. Which expression must equal sin(alpha)?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["sin(beta)", "tan(beta)", "1/cos(beta)", "cos(beta)"],
+            "answer": {
+                "type": "choice",
+                "value": "cos(beta)"
+            },
+            "explanation": "The two acute angles of a right triangle are complementary. The leg opposite alpha is adjacent to beta, and the hypotenuse is the same for both angles. Therefore sin(alpha) = opposite(alpha)/hypotenuse = adjacent(beta)/hypotenuse = cos(beta)."
+        },
+        "D15B74": {
+            "question": "Two straight ramps each rise vertically 3 meters from level ground to a platform. Ramp A makes a 30-degree angle with the ground, and ramp B makes a 45-degree angle with the ground. How many times as long is the sloping surface of ramp A as the sloping surface of ramp B?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["sqrt(2) times", "sqrt(3) times", "2 times", "sqrt(2)/2 times"],
+            "answer": {
+                "type": "choice",
+                "value": "sqrt(2) times"
+            },
+            "explanation": "Each ramp length is a hypotenuse, while the common 3-meter rise is opposite its ground angle. Ramp A has length 3/sin(30 degrees) = 3/(1/2) = 6. Ramp B has length 3/sin(45 degrees) = 3/(sqrt(2)/2) = 6/sqrt(2). The ratio of A to B is 6/(6/sqrt(2)) = sqrt(2)."
+        },
+        "D82F5C": {
+            "question": "In triangle ABC, side a is opposite angle A and side b is opposite angle B. Which equation expresses the law of sines for these two sides?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "a/b = sin(B)/sin(A)",
+                "a/b = cos(A)/cos(B)",
+                "a/b = sin(A)/sin(B)",
+                "a/b = tan(A)/tan(B)"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "a/b = sin(A)/sin(B)"
+            },
+            "explanation": "The law of sines pairs each side with the sine of its opposite angle: a/sin(A) = b/sin(B). Cross-multiplying gives a*sin(B) = b*sin(A). Divide by b*sin(B) to obtain a/b = sin(A)/sin(B)."
+        },
+        "D0C6A4": {
+            "question": "In triangle ABC in figure F83D10, what is x?",
+            "resources": ["F83D10"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["4*sqrt(2)", "8*sqrt(2)", "8*sqrt(3)", "16"],
+            "answer": {
+                "type": "choice",
+                "value": "8*sqrt(2)"
+            },
+            "explanation": "The side BC = 8 is opposite angle A = 30 degrees, and side AC = x is opposite angle B = 45 degrees. The law of sines gives x/sin(45 degrees) = 8/sin(30 degrees) = 16. Thus x = 16*(sqrt(2)/2) = 8*sqrt(2)."
+        },
+        "DB793E": {
+            "question": "Two sides of a triangle have lengths 5 centimeters and 8 centimeters. The angle between these two sides is 60 degrees. What is the length of the third side, in centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 7
+            },
+            "explanation": "Let c be the side opposite the included 60-degree angle. The law of cosines gives c^2 = 5^2 + 8^2 - 2*5*8*cos(60 degrees). Since cos(60 degrees) = 1/2, c^2 = 25 + 64 - 40 = 49. The positive side length is c = 7 centimeters."
+        },
+        "D4A18F": {
+            "question": "Two sides of a triangle have lengths 10 centimeters and 12 centimeters. The angle between these two sides is 30 degrees. What is the area of the triangle, in square centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 30
+            },
+            "explanation": "Use the 12-centimeter side as the base. The perpendicular height contributed by the 10-centimeter side is 10*sin(30 degrees) = 5. Area = (1/2)*12*5 = 30 square centimeters. Equivalently, use half the product of the two sides and the sine of their included angle."
+        },
+        "DE2650": {
+            "question": "In figure F5B6A2, points A, B, and P lie on the same straight, level ground line, in the order shown. TP is a vertical tower. Using the marked distances and angles of elevation, what is the height TP?",
+            "resources": ["F5B6A2"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["10 meters", "20 meters", "20*sqrt(3) meters", "10*sqrt(3) meters"],
+            "answer": {
+                "type": "choice",
+                "value": "10*sqrt(3) meters"
+            },
+            "explanation": "Let d = BP and h = TP. The diagram gives AB = 20, so AP = d + 20. From B, tan(60 degrees) = h/d, giving h = d*sqrt(3). From A, tan(30 degrees) = h/(d + 20), giving h = (d + 20)/sqrt(3). Equate these heights and multiply by sqrt(3): 3d = d + 20. Thus d = 10 and h = 10*sqrt(3) meters."
+        },
+        "D6E9A2": {
+            "question": "A triangle has side lengths 7 centimeters, 8 centimeters, and 13 centimeters. What is the measure, in degrees, of the angle opposite the 13-centimeter side?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 120
+            },
+            "explanation": "Let theta be the angle opposite the 13-centimeter side. The law of cosines gives 13^2 = 7^2 + 8^2 - 2*7*8*cos(theta), or 169 = 113 - 112*cos(theta). Therefore cos(theta) = (113 - 169)/112 = -1/2. Within the triangle-angle interval from 0 to 180 degrees, this gives theta = 120 degrees."
+        },
+        "D31C8F": {
+            "question": "An observer and a vertical flagpole stand on the same flat, horizontal ground. The observer is 18 meters from the base of the pole. The observer's eyes are 2 meters above the ground, and the angle of elevation from the observer's eyes to the top of the pole is 45 degrees. What is the total height of the flagpole, in meters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 20
+            },
+            "explanation": "Let h be the height from the observer's eye level to the pole top. The right triangle has horizontal leg 18, so tan(45 degrees) = h/18 = 1 and h = 18 meters. The observer's eyes are 2 meters above the same ground level as the pole base. Total pole height is therefore 18 + 2 = 20 meters."
+        },
+        "DAB072": {
+            "question": "In triangle ABC, angle A is 30 degrees. Side BC, opposite angle A, has length 6 centimeters. Side AC, opposite angle B, has length 6*sqrt(3) centimeters. Which choice gives all possible measures of angle B?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "60 degrees only",
+                "120 degrees only",
+                "60 degrees or 120 degrees",
+                "No triangle satisfies these measurements"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "60 degrees or 120 degrees"
+            },
+            "explanation": "The law of sines gives 6/sin(30 degrees) = 6*sqrt(3)/sin(B). Since the left side is 12, sin(B) = sqrt(3)/2. In the interval from 0 to 180 degrees, both 60 and 120 degrees have this sine. With A = 30 degrees, the remaining angle C is respectively 90 or 30 degrees; both are positive. Both triangles are therefore possible, so all possible B values are 60 degrees and 120 degrees."
+        },
+        "D5F46E": {
+            "question": "Two sides of a triangle have fixed lengths of 8 centimeters and 12 centimeters. The angle between them can vary. What is the largest possible area of the triangle, in square centimeters?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 48
+            },
+            "explanation": "Let theta be the angle between the fixed sides. Area = (1/2)*8*12*sin(theta) = 48*sin(theta). Sine is at most 1, and the allowed angle theta = 90 degrees attains 1. Therefore the largest area is 48 square centimeters, achieved when the two given sides are perpendicular."
+        },
+        "D90A3C": {
+            "question": "In an illustrative survey, a school wants to estimate the mean daily commute time of its 1200 students. It randomly selects 60 of those students and records their commute times. What is the population of interest?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The 60 selected students",
+                "All 1200 students at the school",
+                "Only students who travel by bus",
+                "All students in the United States"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "All 1200 students at the school"
+            },
+            "explanation": "The population of interest is the entire group the school wants to describe: all 1200 students at that school. The 60 selected students are the sample used to estimate the population's mean commute time. Neither only bus riders nor students outside the school match the stated target group."
+        },
+        "D7E2B0": {
+            "question": "Which variable is categorical rather than quantitative?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The number of siblings a student has",
+                "The time a student takes to travel to school",
+                "The distance a student travels to school",
+                "A student's main method of travel to school, such as walking, bicycle, bus, or car"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "A student's main method of travel to school, such as walking, bicycle, bus, or car"
+            },
+            "explanation": "Walking, bicycle, bus, and car are categories describing a travel method. In contrast, number of siblings is a numerical count, and travel time and distance are numerical measurements. Thus main travel method is the categorical variable."
+        },
+        "DC49A6": {
+            "question": "In an illustrative example, two classes take the same examination. The 20 students in class A have a mean score of 72, and the 30 students in class B have a mean score of 82. What is the mean score for all 50 students?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 78
+            },
+            "explanation": "Recover each class's total score: 20*72 = 1440 for class A and 30*82 = 2460 for class B. The combined total is 3900 across 50 students, so the overall mean is 3900/50 = 78. Simply averaging 72 and 82 would wrongly give the different-sized classes equal weight."
+        },
+        "D18F73": {
+            "question": "The dot plot in figure F0E8C4 shows illustrative data for the number of books read by 10 students in one month. What is the median number of books read?",
+            "resources": ["F0E8C4"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["4", "4.5", "5", "5.5"],
+            "answer": {
+                "type": "choice",
+                "value": "4.5"
+            },
+            "explanation": "Read the dots as the ordered values 2, 3, 3, 4, 4, 5, 5, 5, 6, 7. With ten observations, the median is the average of the fifth and sixth values: (4 + 5)/2 = 4.5. For an even number of observations, the median need not itself appear in the dataset; it lies midway between the two central values."
+        },
+        "D60B9E": {
+            "question": "The box plot in figure F69A13 summarizes illustrative commute times. What is the interquartile range, in minutes?",
+            "resources": ["F69A13"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 25
+            },
+            "explanation": "In a box plot, the left edge of the box is the first quartile Q1 (25th percentile), the interior line is the median, and the right edge is the third quartile Q3 (75th percentile). Here Q1 = 20, median = 30, and Q3 = 45 minutes. The interquartile range is the width of the box, spanning the middle 50%: Q3 - Q1 = 45 - 20 = 25 minutes. The whisker endpoints at 10 and 60 describe the full range of this plot, not the interquartile range."
+        },
+        "DA5C21": {
+            "question": "An illustrative dataset contains the values 10, 12, 12, 14, and 17. The value 17 is corrected to 47, and the other values stay the same. How do the mean and median change?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The mean and median both increase by 6.",
+                "The mean increases by 6, and the median stays the same.",
+                "The mean increases by 30, and the median stays the same.",
+                "The mean stays the same, and the median increases by 6."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The mean increases by 6, and the median stays the same."
+            },
+            "explanation": "Changing 17 to 47 increases the total by 30 without changing the number of values, which remains 5. The mean therefore increases by 30/5 = 6 (from 13 to 19). The ordered lists are 10, 12, 12, 14, 17 and 10, 12, 12, 14, 47. The middle value remains 12, so the median stays the same."
+        },
+        "D8B4F6": {
+            "question": "Two datasets are measured in the same units and have the same mean. Dataset A has a standard deviation of 2, and dataset B has a standard deviation of 7. What does the larger standard deviation of dataset B indicate?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Its values have greater spread around the mean.",
+                "Its mean is greater than the mean of dataset A.",
+                "It contains more observations than dataset A.",
+                "Its median is greater than the median of dataset A."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Its values have greater spread around the mean."
+            },
+            "explanation": "Standard deviation measures how spread out the observations are around their mean, in the original measurement units. A standard deviation of 7 indicates greater spread than 2. It does not by itself determine the number of observations or the median, and the means are explicitly stated to be equal."
+        },
+        "D27A90": {
+            "question": "The histogram in figure F7A2D9 shows illustrative travel times for 30 students. What percentage of these students have travel times of at least 20 minutes?",
+            "resources": ["F7A2D9"],
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 60
+            },
+            "explanation": "The 20-to-under-30-minute bar contains 12 students, and the 30-to-under-40-minute bar contains 6. These are the intervals at or above 20 minutes. Their total is 12 + 6 = 18 students out of 30. The percentage is (18/30)*100 = 60."
+        },
+        "DE6C35": {
+            "question": "In an illustrative examination, the mean score is 74 and the standard deviation is 6. How many standard deviations above the mean is a score of 86?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 2
+            },
+            "explanation": "The score is 86 - 74 = 12 points above the mean. One standard deviation is 6 points, so the number of standard deviations is 12/6 = 2. Equivalently, the standardized score is (86 - 74)/6 = 2."
+        },
+        "D4D18A": {
+            "question": "In an illustrative survey, a school with 800 students posts an optional online poll about a proposed lunch policy. Of the 160 students who choose to respond, 70% support the policy. Which statement best evaluates using this result to estimate support among all 800 students?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Exactly 70% of all 800 students must support the policy.",
+                "The result must overestimate support because the survey was online.",
+                "The respondents may differ from nonrespondents, so 70% may not represent the whole school.",
+                "Having more than 100 responses eliminates possible sampling bias."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The respondents may differ from nonrespondents, so 70% may not represent the whole school."
+            },
+            "explanation": "This is a voluntary-response sample: students decide whether to participate. Respondents may have different opinions from nonrespondents, so their 70% support does not necessarily represent all 800 students. A larger response count does not remove selection bias, and the information does not establish whether support is overestimated or underestimated."
+        },
+        "DB73E2": {
+            "question": "The scatter plot in figure F3C80B shows illustrative study times and quiz scores for a group of students. Which conclusion is supported by the graph?",
+            "resources": ["F3C80B"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Higher quiz scores cause students to spend more time studying.",
+                "Every student who studies longer must receive a higher quiz score.",
+                "There is no association between study time and quiz score.",
+                "Study time and quiz score have a positive association, but the graph alone does not establish causation."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Study time and quiz score have a positive association, but the graph alone does not establish causation."
+            },
+            "explanation": "The plotted points generally rise as study time increases, indicating a positive association. The pattern is not perfectly increasing for every student. A scatter plot of observed pairs alone does not establish that either variable causes the other; other factors could affect both study time and quiz scores."
+        },
+        "D23E7F": {
+            "question": "Which correlation coefficient indicates the strongest linear relationship between two quantitative variables?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["-0.92", "0.15", "0.60", "0.84"],
+            "answer": {
+                "type": "choice",
+                "value": "-0.92"
+            },
+            "explanation": "The strength of a linear relationship is measured by how close the correlation coefficient is to -1 or 1, equivalently by its absolute value. The absolute values are 0.92, 0.15, 0.60, and 0.84. The largest is 0.92, so -0.92 indicates the strongest linear relationship. Its negative sign indicates direction, not weaker strength."
+        },
+        "D8A9C1": {
+            "question": "In an illustrative study, a fitted line predicts quiz score from study time using predicted score = 50 + 4h, where h is study time in hours. A student studies for 5 hours and receives a score of 76. What is the residual for this student, in score points?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 6
+            },
+            "explanation": "The residual is the observed value minus the predicted value. At h = 5, the predicted score is 50 + 4*5 = 70. The observed score is 76, so the residual is 76 - 70 = 6 points. The positive sign means the student scored above the fitted line's prediction."
+        },
+        "DF05B6": {
+            "question": "Figure F92B5D shows a normal distribution with its mean and standard deviation labeled. Approximately what percentage of observations lie in the shaded region?",
+            "resources": ["F92B5D"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["34%", "68%", "95%", "99.7%"],
+            "answer": {
+                "type": "choice",
+                "value": "68%"
+            },
+            "explanation": "The mean is 100 and the standard deviation is 15. The shaded region runs from 85 to 115, which is 100 - 15 to 100 + 15: one standard deviation below through one standard deviation above the mean. For a normal distribution, approximately 68% of observations lie within one standard deviation of the mean."
+        },
+        "D6C482": {
+            "question": "An illustrative dataset has mean 20 and standard deviation 3. Every value is transformed using new value = 4*(original value) + 10. What are the mean and standard deviation of the transformed dataset?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Mean 90; standard deviation 22",
+                "Mean 80; standard deviation 12",
+                "Mean 90; standard deviation 3",
+                "Mean 90; standard deviation 12"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Mean 90; standard deviation 12"
+            },
+            "explanation": "The mean follows the same linear transformation as each observation: 4*20 + 10 = 90. Multiplying every value by 4 multiplies its distance from the mean by 4, so the standard deviation becomes 4*3 = 12. Adding 10 shifts every observation and the mean equally, leaving those distances and the standard deviation unchanged."
+        },
+        "D19FAD": {
+            "question": "In an illustrative study, researchers recruit 100 student volunteers from one school and randomly assign 50 to a new teaching method and 50 to the usual method. Both groups study the same material for the same amount of time and take the same quiz. Which statement correctly describes the study design?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Random assignment makes the volunteers representative of all students.",
+                "Volunteering prevents the study from supporting any causal comparison.",
+                "Random assignment supports a causal comparison, but the volunteer sample limits generalization to all students.",
+                "Using the same quiz removes the need for random assignment when comparing causal effects."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Random assignment supports a causal comparison, but the volunteer sample limits generalization to all students."
+            },
+            "explanation": "Random assignment helps balance preexisting characteristics between the two treatment groups and supports comparing the causal effects of the teaching methods. It does not guarantee identical groups or a statistically meaningful effect. Recruiting volunteers from one school does not create a representative random sample of all students, so broad generalization is limited. Giving both groups the same quiz standardizes measurement but does not by itself address preexisting differences."
+        },
+        "D7C940": {
+            "question": "Which feature distinguishes a randomized experiment from an observational study?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The researchers record numerical data.",
+                "The researchers compare more than one group.",
+                "The researchers randomly assign participants to treatments.",
+                "The researchers summarize results using a graph."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The researchers randomly assign participants to treatments."
+            },
+            "explanation": "In a randomized experiment, researchers deliberately assign treatments using a random process. In an observational study, they observe existing conditions without assigning the treatments under study. Either kind of study can record numerical data, compare groups, and use graphs."
+        },
+        "D04EA2": {
+            "question": "In an illustrative survey, a school with 1200 students plans to sample 100 students. Of the students at the school, 360 are in grade 10. The sample must include grade 10 students in the same proportion as the school. How many grade 10 students should be included in the sample?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 30
+            },
+            "explanation": "Grade 10 makes up 360/1200 = 0.30, or 30%, of the school. To preserve that proportion in a sample of 100 students, include 0.30*100 = 30 grade 10 students. This determines the sample allocation; it does not by itself specify how students within the grade are selected."
+        },
+        "DA816F": {
+            "question": "An illustrative measurement follows a normal distribution with mean 60 and standard deviation 4. Approximately what percentage of observations are greater than 68?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["2.5%", "5%", "95%", "97.5%"],
+            "answer": {
+                "type": "choice",
+                "value": "2.5%"
+            },
+            "explanation": "The value 68 is (68 - 60)/4 = 2 standard deviations above the mean. Approximately 95% of observations lie within two standard deviations, leaving 5% outside that central interval. A normal distribution is symmetric, so half of that 5%, or 2.5%, lies above 68."
+        },
+        "D3B7C5": {
+            "question": "Treat the four values 2, 2, 6, and 6 as the entire population. What is the population standard deviation?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 2
+            },
+            "explanation": "The population mean is (2 + 2 + 6 + 6)/4 = 4. Deviations from the mean are -2, -2, 2, and 2; their squares are all 4. Population variance is the sum of squared deviations divided by the population size: (4 + 4 + 4 + 4)/4 = 4. The population standard deviation is sqrt(4) = 2. Dividing by 3 would use the sample-variance formula, which is not requested."
+        },
+        "DE92A8": {
+            "question": "Figure F4D91E shows illustrative weekly library checkout counts. Which statement accurately describes the change from week 1 to week 2 and the way the graph presents it?",
+            "resources": ["F4D91E"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Checkouts increased by 200%, and the bar heights accurately show that relative increase.",
+                "Checkouts increased by 20%, but the vertical axis starting at 90 exaggerates the relative increase in bar heights.",
+                "Checkouts increased by 20%, and the vertical axis starts at zero.",
+                "Checkouts increased by 120%, but the graph understates the relative increase."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Checkouts increased by 20%, but the vertical axis starting at 90 exaggerates the relative increase in bar heights."
+            },
+            "explanation": "The counts are 100 in week 1 and 120 in week 2. The increase is 20, so the percentage increase is (120 - 100)/100 * 100 = 20%. The graph begins at 90, making the visible bar heights proportional to 100 - 90 = 10 and 120 - 90 = 30. The second bar therefore looks three times as tall even though its count is only 1.2 times the first. The truncated axis exaggerates the relative increase."
+        },
+        "D6F8B3": {
+            "question": "A statistical method constructs 95% confidence intervals for a population mean. When the method's assumptions hold, what does the 95% confidence level mean?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Each interval contains 95% of the individual observations in the population.",
+                "Over many repeated random samples, approximately 95% of the intervals constructed this way contain the true population mean.",
+                "The sample mean equals the population mean in 95% of samples.",
+                "The population mean changes to fall inside 95% of the intervals."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Over many repeated random samples, approximately 95% of the intervals constructed this way contain the true population mean."
+            },
+            "explanation": "A confidence level describes the long-run coverage of the interval-building method. Across repeated random samples under the same conditions, about 95% of the resulting intervals would contain the fixed population mean. It does not describe the percentage of individual observations in one interval, nor does it mean the sample mean usually equals the population mean exactly."
+        },
+        "D20C7E": {
+            "question": "In an illustrative survey, the estimated mean commute time is 32 minutes with a margin of error of 3 minutes. What is the reported confidence interval?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "29 to 35 minutes",
+                "30.5 to 33.5 minutes",
+                "3 to 32 minutes",
+                "32 to 35 minutes"
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "29 to 35 minutes"
+            },
+            "explanation": "A confidence interval expressed as an estimate plus or minus its margin of error extends 3 minutes on each side of 32. The lower endpoint is 32 - 3 = 29 and the upper endpoint is 32 + 3 = 35. Thus the interval is 29 to 35 minutes; its total width is 6 minutes."
+        },
+        "DA94F0": {
+            "question": "For an illustrative survey design at a fixed confidence level, suppose the margin of error is proportional to 1/sqrt(n), where n is the sample size. A sample of 400 has a margin of error of 4 percentage points. What margin of error, in percentage points, does this model predict for a sample of 1600?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 2
+            },
+            "explanation": "The sample size increases by a factor of 1600/400 = 4, so its square root increases by a factor of 2. Because margin of error is inversely proportional to that square root, the margin is halved. Equivalently, the new margin is 4*sqrt(400/1600) = 4*(1/2) = 2 percentage points."
+        },
+        "D45A6C": {
+            "question": "In an illustrative study, a fitted line predicts plant height from age using observations only from ages 2 through 8 weeks. The line fits those observations closely. A researcher uses it to predict height at 52 weeks. Which statement best evaluates that prediction?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "A close fit from 2 through 8 weeks guarantees an accurate prediction at 52 weeks.",
+                "The prediction must be lower than the actual height because 52 is outside the observed range.",
+                "The prediction is an extrapolation, and the relationship may not continue far beyond the observed age range.",
+                "Any prediction at an age outside the observed range is mathematically impossible to calculate."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The prediction is an extrapolation, and the relationship may not continue far beyond the observed age range."
+            },
+            "explanation": "The observed ages range from 2 to 8 weeks, while 52 weeks lies far outside that interval. Predicting outside the observed input range is extrapolation. The fitted equation can produce a numerical prediction, but a close fit within the observed range does not establish that the same relationship continues to 52 weeks. The information also does not determine whether the prediction is too high or too low."
+        },
+        "D8E137": {
+            "question": "The following illustrative results compare successful task completions in two training programs. Each participant completes one task.\n\nProgram A: easy tasks, 72 successes out of 80 participants; hard tasks, 4 successes out of 20 participants.\nProgram B: easy tasks, 19 successes out of 20 participants; hard tasks, 24 successes out of 80 participants.\n\nWhich comparison of success rates is correct?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Program A has a higher success rate for each task difficulty and overall.",
+                "Program B has a higher success rate for each task difficulty and overall.",
+                "Program A has a higher success rate for each task difficulty, but program B has a higher overall rate.",
+                "Program B has a higher success rate for each task difficulty, but program A has a higher overall rate."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Program B has a higher success rate for each task difficulty, but program A has a higher overall rate."
+            },
+            "explanation": "For easy tasks, A succeeds at 72/80 = 90% and B at 19/20 = 95%, so B is higher. For hard tasks, A succeeds at 4/20 = 20% and B at 24/80 = 30%, so B is again higher. Overall, A has (72 + 4)/(80 + 20) = 76%, while B has (19 + 24)/(20 + 80) = 43%. Thus A is higher overall. The reversal occurs because A has a much larger proportion of participants doing easy tasks; overall rates use different mixtures of task difficulties."
+        },
+        "D5B80E": {
+            "question": "An event E has probability 0.35. What is the probability that E does not occur?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["0.35", "0.65", "0.70", "1.35"],
+            "answer": {
+                "type": "choice",
+                "value": "0.65"
+            },
+            "explanation": "An event and its complement together include all possible outcomes, so their probabilities sum to 1. Therefore P(E does not occur) = 1 - P(E) = 1 - 0.35 = 0.65."
+        },
+        "D97C24": {
+            "question": "Two fair six-sided dice, each numbered 1 through 6, are rolled independently. What is the probability that their sum is 9?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/6", "1/9", "1/12", "1/4"],
+            "answer": {
+                "type": "choice",
+                "value": "1/9"
+            },
+            "explanation": "There are 6*6 = 36 equally likely ordered outcomes. The pairs summing to 9 are (3, 6), (4, 5), (5, 4), and (6, 3). Thus the probability is 4/36 = 1/9. A sum is not itself an equally likely outcome; different sums have different numbers of contributing pairs."
+        },
+        "D0A6F1": {
+            "question": "Figure F8C26A shows illustrative club membership for 40 students. Each number counts students in that region. If one of the 40 students is selected uniformly at random, what is the probability that the student belongs to at least one of the two clubs?",
+            "resources": ["F8C26A"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3/20", "1/2", "13/20", "4/5"],
+            "answer": {
+                "type": "choice",
+                "value": "13/20"
+            },
+            "explanation": "The diagram gives 12 students in music only, 6 in both clubs, 8 in robotics only, and 14 in neither club. At least one club includes the first three regions: 12 + 6 + 8 = 26 students. Count the overlap only once. The probability is 26/40 = 13/20. Equivalently, subtract the neither probability from 1: 1 - 14/40 = 13/20."
+        },
+        "DE41B9": {
+            "question": "A bag contains 5 red balls and 3 blue balls. Two balls are drawn one after the other without replacement, with each remaining ball equally likely on each draw. What is the probability that both balls are red?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["25/64", "5/8", "1/4", "5/14"],
+            "answer": {
+                "type": "choice",
+                "value": "5/14"
+            },
+            "explanation": "The first draw is red with probability 5/8. Given that a red ball was removed, 4 red balls remain among 7 total balls, so the probability that the second is red is 4/7. Multiply along this sequence: (5/8)*(4/7) = 20/56 = 5/14. Without replacement, the second probability changes after the first draw."
+        },
+        "D3F792": {
+            "question": "Events A and B are mutually exclusive, with P(A) = 1/3 and P(B) = 1/4. Which statement is correct?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "They are independent because they cannot occur together.",
+                "They are independent because their probabilities are different.",
+                "They are not independent because P(A and B) = 0, while P(A)*P(B) = 1/12.",
+                "They are not independent because P(A) + P(B) is greater than 1."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "They are not independent because P(A and B) = 0, while P(A)*P(B) = 1/12."
+            },
+            "explanation": "Mutually exclusive events cannot both occur, so P(A and B) = 0. Independence would require P(A and B) = P(A)*P(B) = (1/3)*(1/4) = 1/12. These values differ, so the events are not independent. Knowing A occurred makes B impossible, changing its probability from 1/4 to 0. Their probabilities sum to 7/12, not more than 1."
+        },
+        "D9F40B": {
+            "question": "A lunch menu offers 3 main dishes, 4 side dishes, and 2 drinks. A meal consists of exactly one main dish, one side dish, and one drink, and every combination is allowed. How many different meals are possible?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 24
+            },
+            "explanation": "For each of the 3 main dishes, there are 4 choices of side dish, giving 3*4 = 12 main-and-side pairs. Each pair can be combined with either of 2 drinks. The multiplication principle gives 3*4*2 = 24 different meals."
+        },
+        "D2E6A7": {
+            "question": "A club has 7 candidates for three distinct offices: president, vice president, and secretary. Each office must be filled by one person, and no person may hold more than one office. How many different assignments of people to the offices are possible?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 210
+            },
+            "explanation": "There are 7 choices for president. Once the president is chosen, 6 candidates remain for vice president; then 5 remain for secretary. Because the offices are distinct, exchanging two people produces a different assignment. The number of assignments is 7*6*5 = 210."
+        },
+        "DC80F2": {
+            "question": "A three-person committee is selected from 8 students. The committee members have no distinct roles, and the order in which they are selected does not matter. How many different committees can be formed?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 56
+            },
+            "explanation": "Selecting three students in order gives 8*7*6 = 336 ordered selections. Each committee of three distinct students appears in 3*2*1 = 6 orders. Since those orders represent the same committee, divide by 6: 336/6 = 56. This is the combination 8 choose 3."
+        },
+        "D57B19": {
+            "question": "For events A and B with P(B) > 0, what does P(A | B) mean?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "The probability that both A and B occur.",
+                "The probability that A occurs, given that B has occurred.",
+                "The probability that B occurs, given that A has occurred.",
+                "The probability that at least one of A and B occurs."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "The probability that A occurs, given that B has occurred."
+            },
+            "explanation": "The vertical bar means given. P(A | B) is the probability of A after restricting attention to outcomes where B occurred. Its formula is P(A and B)/P(B), which is defined here because P(B) > 0. Reversing A and B generally gives a different conditional probability."
+        },
+        "DA3E68": {
+            "question": "In an illustrative reliability model, each of three components has probability 1/5 of failing during a test. The three failure events are independent. What is the probability that at least one component fails during the test?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/125", "3/5", "64/125", "61/125"],
+            "answer": {
+                "type": "choice",
+                "value": "61/125"
+            },
+            "explanation": "The complement of at least one failure is no failures. Each component avoids failure with probability 1 - 1/5 = 4/5. Independence gives P(no failures) = (4/5)^3 = 64/125. Thus P(at least one failure) = 1 - 64/125 = 61/125. Adding the three individual failure probabilities would count outcomes with multiple failures more than once."
+        },
+        "D6A83F": {
+            "question": "A random variable X can take only the values 0, 1, and 2. Its probabilities are P(X = 0) = 0.20, P(X = 1) = 0.50, and P(X = 2) = p. What is p?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["0.20", "0.30", "0.50", "0.70"],
+            "answer": {
+                "type": "choice",
+                "value": "0.30"
+            },
+            "explanation": "The three listed outcomes are mutually exclusive and cover all possible values of X, so their probabilities sum to 1. Thus 0.20 + 0.50 + p = 1, giving p = 1 - 0.70 = 0.30."
+        },
+        "D10E9B": {
+            "question": "A fair coin is tossed 5 times independently. What is the probability of getting exactly 2 heads?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/32", "1/5", "5/16", "1/2"],
+            "answer": {
+                "type": "choice",
+                "value": "5/16"
+            },
+            "explanation": "There are 2^5 = 32 equally likely sequences of heads and tails. A sequence with exactly 2 heads is determined by choosing which 2 of the 5 positions contain heads. There are (5*4)/(2*1) = 10 such choices. Thus the probability is 10/32 = 5/16."
+        },
+        "DC572A": {
+            "question": "Figure F1A7C9 shows the probabilities for selecting a box and then drawing one ball from that box. What is the probability that the drawn ball is red?",
+            "resources": ["F1A7C9"],
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/5", "3/10", "2/5", "1/2"],
+            "answer": {
+                "type": "choice",
+                "value": "1/2"
+            },
+            "explanation": "There are two mutually exclusive ways to draw red. The Box A then red path has probability (3/5)*(1/3) = 1/5. The Box B then red path has probability (2/5)*(3/4) = 3/10. Add the two path probabilities: 1/5 + 3/10 = 2/10 + 3/10 = 1/2. The second-stage probabilities are conditional on the selected box."
+        },
+        "D8F04C": {
+            "question": "In an illustrative group of 100 students, 40 travel by bus. Of those 40, 30 arrive before 8 a.m. Of the 60 students who do not travel by bus, 12 arrive before 8 a.m. One student is selected uniformly at random from those who arrive before 8 a.m. What is the probability that the selected student travels by bus?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["3/10", "3/4", "5/7", "2/7"],
+            "answer": {
+                "type": "choice",
+                "value": "5/7"
+            },
+            "explanation": "The selection is restricted to students who arrive before 8 a.m. That group contains 30 bus travelers and 12 non-bus travelers, for a total of 42. Of these, 30 travel by bus. Therefore the conditional probability is 30/42 = 5/7. The denominator is neither the full group of 100 nor the 40 bus travelers."
+        },
+        "D32B6E": {
+            "question": "A group consists of 6 seniors and 4 juniors. How many different three-person committees can be formed with at least one senior and at least one junior? Count each group of three students only once; choosing the same students in a different order does not create a different committee.",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 96
+            },
+            "explanation": "There are two disjoint cases. For 2 seniors and 1 junior, choose a senior pair in (6*5)/2 = 15 ways and a junior in 4 ways, giving 60 committees. For 1 senior and 2 juniors, choose the senior in 6 ways and the junior pair in (4*3)/2 = 6 ways, giving 36 committees. Add the cases: 60 + 36 = 96. Each pair count divides by 2 because the same two students can be listed in either order."
+        },
+        "D71E4B": {
+            "question": "A game awards points on each play. The expected value of the points awarded per play is 2.4. Which statement correctly interprets this expected value?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": [
+                "Every play awards exactly 2.4 points.",
+                "Over many independent plays with the same outcome probabilities, the average points awarded per play tends to approach 2.4.",
+                "The most likely number of points awarded on one play is necessarily 2.4.",
+                "After any 10 plays, the total points awarded must be 24."
+            ],
+            "answer": {
+                "type": "choice",
+                "value": "Over many independent plays with the same outcome probabilities, the average points awarded per play tends to approach 2.4."
+            },
+            "explanation": "Expected value is the probability-weighted average of the possible outcomes. Over many independent repetitions with the same outcome probabilities, the observed average tends to approach that value. It does not specify the result of an individual play, the most likely outcome, or an exact total after a fixed number of plays. The value 2.4 need not itself be a possible score on one play."
+        },
+        "D0F93A": {
+            "question": "On each play of a game, a player receives 0 points with probability 0.50, 4 points with probability 0.30, or 9 points with probability 0.20. These are the only possible outcomes. What is the expected number of points received per play?",
+            "instructions": "Respond with only an integer, without commas, a decimal point, units, or a variable label.",
+            "answer": {
+                "type": "integer",
+                "value": 3
+            },
+            "explanation": "Multiply each possible score by its probability and add the products: 0*0.50 + 4*0.30 + 9*0.20 = 0 + 1.2 + 1.8 = 3 points per play. This is a long-run average, even though no individual play awards exactly 3 points."
+        },
+        "DB62D8": {
+            "question": "A point is selected uniformly at random from the interior of a circle with radius 6 centimeters, so the probability of landing in a region is proportional to its area. What is the probability that the point is more than 3 centimeters from the center?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["1/4", "1/2", "2/3", "3/4"],
+            "answer": {
+                "type": "choice",
+                "value": "3/4"
+            },
+            "explanation": "The full circle has area pi*6^2 = 36*pi. The region within 3 centimeters of the center has area pi*3^2 = 9*pi. The desired outer region therefore has area 36*pi - 9*pi = 27*pi. Uniform selection by area gives probability (27*pi)/(36*pi) = 3/4. A ratio of radii would not give the required ratio of areas."
+        },
+        "D4A705": {
+            "question": "A player makes 3 independent attempts to hit a target. The probability of a hit on each attempt is 1/5. What is the probability of exactly one hit in the 3 attempts?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["48/125", "16/125", "3/5", "1/125"],
+            "answer": {
+                "type": "choice",
+                "value": "48/125"
+            },
+            "explanation": "A miss has probability 4/5. For one particular order, such as hit-miss-miss, independence gives probability (1/5)*(4/5)*(4/5) = 16/125. Exactly one hit can occur in three mutually exclusive orders: hit-miss-miss, miss-hit-miss, or miss-miss-hit. Add their equal probabilities: 3*(16/125) = 48/125."
+        },
+        "DE8C21": {
+            "question": "Two fair six-sided dice, each numbered 1 through 6, are rolled independently. Given that at least one die shows a 6, what is the probability that exactly one die shows a 6?",
+            "instructions": "Respond with only the letter of the correct answer, without punctuation or prose.",
+            "choices": ["25/36", "5/6", "10/11", "35/36"],
+            "answer": {
+                "type": "choice",
+                "value": "10/11"
+            },
+            "explanation": "Label the dice first and second to count 36 equally likely ordered outcomes. In 5*5 = 25 outcomes neither die shows 6, leaving 36 - 25 = 11 outcomes with at least one 6. Of these, 5 have the first die show 6 and the second show 1 through 5, and 5 have the second die show 6 and the first show 1 through 5. Thus 10 of the 11 eligible outcomes have exactly one 6, giving probability 10/11. The remaining eligible outcome is (6,6). Conditioning on at least one 6 does not identify a particular die as the one that shows 6."
+        }
+    },
+    "resources": {
+        "F6B2A0": {
+            "type": "image",
+            "value": "resources/ska-m/F6B2A0.png"
+        },
+        "F31D8C": {
+            "type": "image",
+            "value": "resources/ska-m/F31D8C.png"
+        },
+        "F82E19": {
+            "type": "image",
+            "value": "resources/ska-m/F82E19.png"
+        },
+        "F4C7D2": {
+            "type": "image",
+            "value": "resources/ska-m/F4C7D2.png"
+        },
+        "F0A935": {
+            "type": "image",
+            "value": "resources/ska-m/F0A935.png"
+        },
+        "F96B04": {
+            "type": "image",
+            "value": "resources/ska-m/F96B04.png"
+        },
+        "F18C6A": {
+            "type": "image",
+            "value": "resources/ska-m/F18C6A.png"
+        },
+        "F47D0B": {
+            "type": "image",
+            "value": "resources/ska-m/F47D0B.png"
+        },
+        "F8A32E": {
+            "type": "image",
+            "value": "resources/ska-m/F8A32E.png"
+        },
+        "F0C864": {
+            "type": "image",
+            "value": "resources/ska-m/F0C864.png"
+        },
+        "F5E29B": {
+            "type": "image",
+            "value": "resources/ska-m/F5E29B.png"
+        },
+        "F6A097": {
+            "type": "image",
+            "value": "resources/ska-m/F6A097.png"
+        },
+        "F74B10": {
+            "type": "image",
+            "value": "resources/ska-m/F74B10.png"
+        },
+        "F46C81": {
+            "type": "image",
+            "value": "resources/ska-m/F46C81.png"
+        },
+        "F9B207": {
+            "type": "image",
+            "value": "resources/ska-m/F9B207.png"
+        },
+        "F3E6A0": {
+            "type": "image",
+            "value": "resources/ska-m/F3E6A0.png"
+        },
+        "F8E051": {
+            "type": "image",
+            "value": "resources/ska-m/F8E051.png"
+        },
+        "F2B9D4": {
+            "type": "image",
+            "value": "resources/ska-m/F2B9D4.png"
+        },
+        "F60A3D": {
+            "type": "image",
+            "value": "resources/ska-m/F60A3D.png"
+        },
+        "F7C190": {
+            "type": "image",
+            "value": "resources/ska-m/F7C190.png"
+        },
+        "F1D6A8": {
+            "type": "image",
+            "value": "resources/ska-m/F1D6A8.png"
+        },
+        "F93C7A": {
+            "type": "image",
+            "value": "resources/ska-m/F93C7A.png"
+        },
+        "F27D6B": {
+            "type": "image",
+            "value": "resources/ska-m/F27D6B.png"
+        },
+        "F6E3C0": {
+            "type": "image",
+            "value": "resources/ska-m/F6E3C0.png"
+        },
+        "F0B7E2": {
+            "type": "image",
+            "value": "resources/ska-m/F0B7E2.png"
+        },
+        "F58C31": {
+            "type": "image",
+            "value": "resources/ska-m/F58C31.png"
+        },
+        "F4A9D7": {
+            "type": "image",
+            "value": "resources/ska-m/F4A9D7.png"
+        },
+        "F71C4E": {
+            "type": "image",
+            "value": "resources/ska-m/F71C4E.png"
+        },
+        "F2A086": {
+            "type": "image",
+            "value": "resources/ska-m/F2A086.png"
+        },
+        "F83D10": {
+            "type": "image",
+            "value": "resources/ska-m/F83D10.png"
+        },
+        "F5B6A2": {
+            "type": "image",
+            "value": "resources/ska-m/F5B6A2.png"
+        },
+        "F0E8C4": {
+            "type": "image",
+            "value": "resources/ska-m/F0E8C4.png"
+        },
+        "F69A13": {
+            "type": "image",
+            "value": "resources/ska-m/F69A13.png"
+        },
+        "F7A2D9": {
+            "type": "image",
+            "value": "resources/ska-m/F7A2D9.png"
+        },
+        "F3C80B": {
+            "type": "image",
+            "value": "resources/ska-m/F3C80B.png"
+        },
+        "F92B5D": {
+            "type": "image",
+            "value": "resources/ska-m/F92B5D.png"
+        },
+        "F4D91E": {
+            "type": "image",
+            "value": "resources/ska-m/F4D91E.png"
+        },
+        "F8C26A": {
+            "type": "image",
+            "value": "resources/ska-m/F8C26A.png"
+        },
+        "F1A7C9": {
+            "type": "image",
+            "value": "resources/ska-m/F1A7C9.png"
+        }
+    }
+}
