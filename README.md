@@ -673,6 +673,10 @@ shared logo, title, and navigation in one place, and share `styles/app.css`. The
 loads `scripts/app.js`; its dedicated inspection page loads `scripts/examination-detail.js`. Upload
 uses `scripts/examination-upload.js`; Create has no editor logic yet.
 
+Expandable sections share a rotating right/down arrow and a sliding content tray. Reduced-motion
+settings make both changes immediate; browsers without intrinsic-size transition support retain
+instant content toggles and native keyboard controls.
+
 The saved-result placeholder route does not resolve its identifier. Examination pages resolve exact
 bundled filenames or custom storage keys. Run IDs resolve to live runs or validated local history,
 and `/runs/:runId` remains the inspection route after a run finishes or the server restarts.

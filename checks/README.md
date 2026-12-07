@@ -295,6 +295,11 @@ do not add them to the core coverage denominator.
   mobile/desktop wrapping, smooth opening and closing, rapid toggles, and long content without
   clipping after expansion. Reduced motion and unsupported browsers retain functional instant
   toggles.
+- Across run results, examination inspection, run setup, and history, verify disclosure arrows
+  rotate from right to down on expansion and back on collapse, with the content sliding both ways.
+  Check mouse/tap, Enter/Space, rapid reversals, nested sections, long content, and mobile wrapping.
+  Reduced motion must disable both animations; browsers without intrinsic-size transition support
+  must retain usable instant content toggles. Closed content must remain out of keyboard navigation.
 - For shared-context runs, verify the evidence dropdown retains the attempt JSON layout with only
   the latest user message in `requestBody.messages`. A formatted summary above the JSON must explain
   the omission and count all omitted messages, including separate counts for system instructions,

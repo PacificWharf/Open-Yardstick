@@ -571,8 +571,49 @@ details {
     padding: 14px 0;
 }
 summary {
+    display: block;
+    list-style: none;
     font-size: 13px;
     color: var(--signal);
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    background: currentColor;
+    clip-path: polygon(20% 0, 90% 50%, 20% 100%);
+    transform: rotate(0deg);
+}
+details[open] > summary::before {
+    transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+    summary::before {
+        transition: transform 240ms ease-in-out;
+    }
+}
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @media (prefers-reduced-motion: no-preference) {
+        details {
+            interpolate-size: allow-keywords;
+        }
+        details::details-content {
+            height: 0;
+            overflow: clip;
+            transition:
+                height 240ms ease-in-out,
+                content-visibility 240ms allow-discrete;
+        }
+        details[open]::details-content {
+            height: auto;
+        }
+    }
 }
 .source-credits {
     border-top: 0;
@@ -977,10 +1018,11 @@ details.run-question {
     list-style: none;
     color: inherit;
 }
-.question-summary::-webkit-details-marker {
-    display: none;
+.question-summary::before {
+    margin-right: 0;
 }
 .question-summary strong {
+    flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -994,24 +1036,6 @@ details.run-question {
 }
 .question-body {
     padding: 0 20px 8px;
-}
-
-@supports (interpolate-size: allow-keywords) and selector(::details-content) {
-    @media (prefers-reduced-motion: no-preference) {
-        #run-questions details {
-            interpolate-size: allow-keywords;
-        }
-        #run-questions details::details-content {
-            height: 0;
-            overflow: clip;
-            transition:
-                height 240ms ease-in-out,
-                content-visibility 240ms allow-discrete;
-        }
-        #run-questions details[open]::details-content {
-            height: auto;
-        }
-    }
 }
 
 .review-question,
