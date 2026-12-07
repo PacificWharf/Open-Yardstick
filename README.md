@@ -756,6 +756,11 @@ exam covering algebra, geometry, trigonometry, statistics, and probability, with
 excludes calculus and dedicated precalculus content. Forty questions require images; copy
 `resources/ska-m/` with the JSON when moving the exam.
 
+[`tests/ska-s.json`](tests/ska-s.json) contains SKA-S 1.0.0, a 200-question high-school science exam
+with 50 questions each in biology, chemistry, physics, and Earth and space science, using 1/0/0
+scoring. All questions include reviewer explanations. Forty questions require original figures; copy
+`resources/ska-s/` with the JSON when moving the exam.
+
 [`tests/gata.json`](tests/gata.json) contains the General Academic & Technical Assessment (GATA), a
 text-only examination inspired by ASVAB subject coverage. The JSON contains its coverage, scoring,
 source attribution, reuse terms, and limitations, which the app presents on its inspection page.

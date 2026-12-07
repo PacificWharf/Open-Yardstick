@@ -4,9 +4,10 @@
 
 This is the approved authoring blueprint for the Secondary Knowledge Assessment (SKA), pronounced
 “skah.” It records the planned exams, category allocations, scoring, and scope for implementation.
-Mathematics is complete in version 1.0.0, with all 200 questions approved. The other exams still
-require drafting and question approval. This plan does not implement a combined battery score or
-battery administration features.
+Mathematics and [Science](../../tests/ska-s.json) are complete in version 1.0.0, with all 200
+questions approved in each exam. Science includes 40 original image resources. The remaining exams
+still require drafting and question approval. This plan does not implement a combined battery score
+or battery administration features.
 
 The design scenario is a student completing high school and taking comprehensive final exams.
 Questions should assess the knowledge and reasoning a student should retain and apply after a
@@ -98,10 +99,10 @@ as text and omit decorative images.
 | SKA-H |                     10–20 | Historical maps, timelines, political cartoons, and primary-source images |
 | SKA-D |                     20–30 | Flowcharts, networks, spreadsheets, and interface examples                |
 
-Mathematics has an approved allocation of 40 image-dependent and 160 text-only questions. The other
-subjects have planning ranges, not rigid quotas; settle their category allocations during authoring.
-These counts refer to questions requiring images, not unique image files. Several questions may
-share a resource when each question remains independently answerable.
+Mathematics and Science each contain 40 approved image-dependent and 160 text-only questions. The
+remaining subjects have planning ranges, not rigid quotas; settle their category allocations during
+authoring. These counts refer to questions requiring images, not unique image files. Several
+questions may share a resource when each question remains independently answerable.
 
 ### Image authoring and review
 
