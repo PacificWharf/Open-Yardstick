@@ -556,25 +556,29 @@ unfinished-download note appears only while pending, running, or settling. The d
 reminder remains visible inside Run configuration after the run settles.
 
 The progress page groups counters, score, elapsed time, and token totals in one panel beneath an
-external `Run results` heading, matching the heading treatment for Questions. Subtle dividers
-separate metric groups. Score and elapsed time lead the panel in larger type, followed by Correct,
-Incorrect, Skipped, and Remaining counters, then smaller token totals. All update with each
-snapshot. The header shows the examination title and model; examination ID and version remain in Run
-configuration. Completion is shown once with save status; ordinary successful snapshots do not add a
-separate feedback banner. A three-dot menu beside the Run results heading contains Download JSON,
-Repeat run, and Delete run; deletion is hidden when the run is protected. Refresh appears when
-fetching or an action fails. Start, Cancel, progress, and failure notices remain above results when
-applicable. Remaining is the recorded unanswered count, including any question still being
-processed; it reaches zero only when every question has a committed grade. Failed, cancelled, and
-interrupted runs retain their ungraded remainder without implying that they will resume. The four
-counters appear in one row on larger screens and a two-column grid on mobile. Score and elapsed time
-occupy two centered columns on all screen sizes. Show points as earned/all-correct points, with a
-`Final score (percentage)` label; incomplete runs use `Partial score`. Calculate the percentage from
-points, not the count of correct answers, and display at most one decimal place. A zero denominator
-or nonfinite ratio shows `percentage unavailable`; never clamp negative scores or scores above 100%.
-The `Elapsed time` label covers the full recorded duration, including grading. Display seconds to
-two decimals below one minute, whole minutes and seconds below one hour, and whole hours and minutes
-thereafter. Exact seconds remain in the value tooltip; JSON timing is unchanged.
+external `Run results` heading, matching the heading treatment for Questions. Subtle horizontal
+dividers separate metric groups; there are no vertical dividers between values. Score and elapsed
+time lead the panel in larger type, followed by smaller token totals and the Correct, Incorrect,
+Skipped, Errored, and Remaining counters. All update with each snapshot. The header shows the
+examination title and model; examination ID and version remain in Run configuration. Completion is
+shown once with save status; ordinary successful snapshots do not add a separate feedback banner. A
+three-dot menu beside the Run results heading contains Download JSON, Repeat run, and Delete run;
+deletion is hidden when the run is protected. Refresh appears when fetching or an action fails.
+Start, Cancel, progress, and failure notices remain above results when applicable. Remaining is the
+recorded unanswered count, including any question still being processed; it reaches zero when every
+question has been graded or errored. Failed, cancelled, and interrupted runs retain their unanswered
+remainder without implying that they will resume. All five counters appear in one row with numbers
+above labels in both the summary and category sections, including on mobile. Summary and category
+values share outcome colors: green for correct, amber for incorrect, blue for skipped, red for
+errored, and muted gray for remaining. Very narrow views allow horizontal scrolling within the
+counter row instead of wrapping counters. Score and elapsed time occupy two centered columns on all
+screen sizes. Show points as earned/all-correct points, with a `Final score (percentage)` label;
+incomplete runs use `Partial score`. Calculate the percentage from points, not the count of correct
+answers, and display at most one decimal place. A zero denominator or nonfinite ratio shows
+`percentage unavailable`; never clamp negative scores or scores above 100%. The `Elapsed time` label
+covers the full recorded duration, including grading. Display seconds to two decimals below one
+minute, whole minutes and seconds below one hour, and whole hours and minutes thereafter. Exact
+seconds remain in the value tooltip; JSON timing is unchanged.
 
 Measurements show input and output token totals once, side by side. Omit the Measurement details
 disclosure, reporting coverage counts, duplicate phase rows, additional request timing, and
