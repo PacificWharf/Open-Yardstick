@@ -173,6 +173,7 @@ const render = ({ examination, summary, resourceSnapshot, answerTolerances }) =>
         )
         if (question.answer.type !== 'choice')
             card.append(answerDisplay(question.answer, answerTolerances[id]))
+        if (question.explanation) card.append(detail('Answer explanation', question.explanation))
         if (
             question.scoring &&
             ['correct', 'incorrect', 'skip'].some(

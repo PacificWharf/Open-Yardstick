@@ -397,6 +397,12 @@ their effective scoring, resources, choices, and answer-key inspection. Check mu
 HTML-like metadata as literal text, long names on mobile, and keyboard access to instructions and
 sources.
 
+For answer explanations, inspect an exam containing explanations and one without them. Each authored
+explanation must appear in a collapsed **Answer explanation** section on its question card, with no
+empty section when absent. Check mouse and keyboard expansion, exact multiline and HTML-like text
+(displayed literally), readable wrapping on a narrow window, and preservation when filtering and
+resetting the question list. Check both choice and numeric/pattern questions.
+
 For the library/detail split, confirm `/examinations` shows metadata cards, Custom Exams above
 Bundled Exams, and no inline question inspector. Open bundled and custom cards, refresh their detail
 URLs, go Back, and use Set up run to preselect the exact source without contacting a model. Check

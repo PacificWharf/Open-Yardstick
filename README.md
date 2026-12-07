@@ -184,6 +184,10 @@ patterns are shown directly; decimal answers use `value ± tolerance`, including
 default rounding allowance. Points appear on a question only when they differ from the examination
 defaults.
 
+When a question includes an `explanation`, its inspection card offers a collapsed **Answer
+explanation** section. Expand it to read the author's reasoning or worked solution, with line breaks
+preserved. Questions without an explanation omit this section.
+
 The question list can be searched by ID or question text and filtered by category and required
 modalities. **Text** and **Image** checkboxes are both enabled initially. Text selects questions
 without non-text resources; Image selects image-dependent questions. Filters combine, with a visible
